@@ -1130,6 +1130,40 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   #selectScreen .roleRowLabel{margin:5px 0 4px !important;font-size:11px !important}
   #selectScreen .rowBtns{margin-top:6px !important}
 }
+/* ===== 手机竖屏：5V5 也开放角色选择后，压缩纵向留白，尽量让「开始战斗」一屏可见 ===== */
+@media (max-width:560px){
+  #selectScreen{gap:9px !important;padding:8px 12px 12px !important}
+  #selectScreen .title{font-size:22px !important;margin:0 !important}
+  #selectScreen .sub{display:none !important}
+  #selectScreen .roleRowLabel{margin:3px 0 2px !important;font-size:11px !important}
+  #selectScreen .rowBtns{margin-top:4px !important}
+  #selectScreen #selSkillTip{font-size:11px !important}
+}
+/* ===== ENG-FIX-0320：电脑端（鼠标设备）布局修复 ===== */
+@media (min-width:900px){
+  /* 首页：四张模式卡均分一行。以前固定 300px 宽，四张加起来超出可用宽度被挤压、和排行榜块叠在一起 */
+  #menuScreen{gap:14px !important;padding:24px 20px !important}
+  #menuScreen .modeGrid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(720px,92vw);justify-content:center}
+  #menuScreen .modeCard{width:auto !important;min-height:96px;padding:16px 18px !important;background:linear-gradient(160deg,rgba(24,40,66,.94),rgba(10,18,32,.94)) !important;border:1px solid rgba(103,232,249,.28) !important;box-shadow:0 6px 20px rgba(0,0,0,.38) !important}
+  #menuScreen .modeCard:hover{transform:translateY(-3px);border-color:#22d3ee !important}
+  #menuScreen .rowBtns{display:flex;justify-content:center;gap:12px;margin-top:4px}
+  #menuScreen .modeCard .mcName{font-size:22px;width:100%;text-align:center}
+  #menuScreen #noticeHome,#menuScreen #dailyTask,#menuScreen #rankHero,#menuScreen #bestRecord,#menuScreen .rowBtns{width:min(720px,92vw) !important;max-width:720px !important;box-sizing:border-box}
+  /* 选人页：电脑是鼠标+滚轮，没有横向拖动；横向滚动的行必须换行显示，否则后半截角色永远点不到 */
+  html body .roleRow.scrollX{flex-wrap:wrap !important;justify-content:center !important;overflow:visible !important;-webkit-mask-image:none !important;mask-image:none !important;row-gap:10px}
+  html body .roleRow.scrollX .diffChip{flex:0 0 auto}
+  #selectScreen .roleRow,#prepScreen .roleRow{width:min(1080px,94vw)}
+  /* 电脑上压缩纵向留白：角色/武器/地图一次看全，「开始战斗」不用滚半天 */
+  #selectScreen{gap:8px !important;padding:10px 16px 14px !important;justify-content:flex-start !important}
+  #selectScreen .title{font-size:26px !important;margin:0 !important;letter-spacing:2px}
+  #selectScreen .sub{font-size:12px !important}
+  #selectScreen .roleRowLabel{margin:5px 0 3px !important;font-size:12px !important}
+  /* 角色卡在电脑上排成整齐网格：15 个角色两行放得下，不用滚很远才能看到开始按钮 */
+  #selectScreen #rowP1,#selectScreen #rowP2,#prepScreen #rowP1,#prepScreen #rowP2{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;width:min(1000px,94vw);margin:0 auto}
+  #selectScreen .roleCard,#prepScreen .roleCard{width:auto !important;padding:9px 6px !important}
+  #selectScreen .rcIcon,#prepScreen .rcIcon{font-size:26px}
+  #selectScreen .rcName,#prepScreen .rcName{font-size:13px;margin:2px 0 0}
+}
 </style>
     <!-- 全服公告 -->
     <div class="overlay hidden" id="noticeScreen" style="align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 16px;z-index:70">
@@ -1229,6 +1263,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div class="roleRowLabel" id="timeLabel">限时</div>
         <div class="roleRow" id="rowTime"></div>
       </div>
+      <div id="selSkillTip" class="capRead" style="font-size:12.5px;color:#9fe8ff;margin-top:2px"></div>
       <div class="rowBtns">
         <button class="btn" id="btnFight">开 始 战 斗</button>
         <button class="btn ghost" id="btnSelBack">返回主菜单</button>
@@ -1391,7 +1426,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.31</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.32</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1448,7 +1483,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.31</b>　联机稳定性再加固：①掉线判定放宽到「对方连续 60 秒完全没消息」，判前先主动探三次；手机切后台（回微信、锁屏）这段时间不算掉线，回来自动恢复，不会再「玩一会就说对方下线」；②比分/死亡同步修复：以前每次死亡沿用同一个编号，对手端把后面的死亡全当重复包丢掉，只有第一分能同步、房主端分越打越高，现在两端比分完全一致</div><div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
+            <div><b style="color:#ffd34d">v2.9.32</b>　电脑端专项修复：①首页重排——四张模式卡以前挤成一行、和排行榜/公告叠在一起，现在 2×2 整齐排、宽度统一；②选人页的角色/武器/地图以前是横向滚动条，电脑鼠标拖不动，后半截角色根本点不到（「选不了角色」就是这个），现在改成换行网格，15 个角色两行全部可见可点；③5V5 以前开局会把角色强制随机，手选了也白选，现在按你选的来；④选人页底部实时显示「当前技能：XX（冷却 N 秒）」，对局左下技能框也跟着角色变</div><div><b style="color:#ffd34d">v2.9.31</b>　联机稳定性再加固：①掉线判定放宽到「对方连续 60 秒完全没消息」，判前先主动探三次；手机切后台（回微信、锁屏）这段时间不算掉线，回来自动恢复，不会再「玩一会就说对方下线」；②比分/死亡同步修复：以前每次死亡沿用同一个编号，对手端把后面的死亡全当重复包丢掉，只有第一分能同步、房主端分越打越高，现在两端比分完全一致</div><div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
             <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
@@ -4330,7 +4365,8 @@ function startGame(){
   const mapNameEl = document.getElementById('mapName');
   if(mapNameEl) mapNameEl.textContent = (state.mode==='5v5'?'5V5 · ':(state.mode==='2v2'?'2V2 · ':'1V1 · '))+(mapDef?mapDef.name:'');
   state.timeLeft = state.world.time;
-  if(state.mode==='5v5'){ state.roleP1 = ROLE_IDS[Math.floor(rng()*ROLE_IDS.length)]; } // 5V5 角色随机分配，不手选
+  // 5V5 也尊重玩家在选人页选的角色；只有角色值无效时才随机兜底。以前这里无条件随机覆盖，选了也白选，技能当然不跟着变
+  if(state.mode==='5v5' && !ROLES[state.roleP1]){ state.roleP1 = ROLE_IDS[Math.floor(rng()*ROLE_IDS.length)]; }
   // 2V2 保留玩家在选人界面挑的角色（和 1V1 一样自选）
   buildPlayers();
   // 新局把上一局的所有临时对象清干净（以前漏了鬼影弹道/地雷/炸药/补给，
@@ -4691,6 +4727,13 @@ function resetSelectors(){
   selectRole('rowP1', state.roleP1, 'redSel');
   selectRole('rowP2', state.roleP2, 'blueSel');
 }
+/* 选人页实时显示当前角色的技能，切换角色立刻变，避免"技能和角色对不上" */
+function updateSelSkillTip(){
+  const el=document.getElementById('selSkillTip'); if(!el) return;
+  const r=ROLES[state.roleP1]; if(!r){ el.textContent=''; return; }
+  const sk=r.skill||{};
+  el.textContent='当前技能：'+(sk.name||'—')+'（冷却 '+String(sk.cd||0)+' 秒）'+(isTouch?' · 点技能按钮释放':' · 按 E 释放');
+}
 function selectRole(rowId, roleId, cls){
   const row=document.getElementById(rowId);
   row.querySelectorAll('.roleCard').forEach(c=>c.classList.remove('sel',cls));
@@ -4847,13 +4890,15 @@ function openSelect(mode){
     roleRowP2.classList.add('hidden');
     diffRow.classList.remove('hidden');
   } else {
+    // 5V5 也让玩家自己选角色：以前这里直接隐藏整行，电脑端看起来就是「选不了角色」
     selTip.textContent = '';
-    roleRowP1.classList.add('hidden');
+    labelP1.textContent='你 · 红队 请选择你的角色（其余队友由 AI 补位）';
+    roleRowP1.classList.remove('hidden');
     roleRowP2.classList.add('hidden');
     diffRow.classList.remove('hidden');
   }
   mapRow.classList.remove('hidden');
-  renderCapRow(); renderTimeRow();
+  renderCapRow(); renderTimeRow(); updateSelSkillTip();
   menuScreen.classList.add('hidden');
   selectScreen.classList.remove('hidden');
 }
@@ -4899,7 +4944,7 @@ function bindRoleRow(rowId, cb){
     sClick(); cb(card.dataset.role, rowId);
   });
 }
-bindRoleRow('rowP1', (role)=>{ state.roleP1=role; selectRole('rowP1',role,'redSel'); });
+bindRoleRow('rowP1', (role)=>{ state.roleP1=role; selectRole('rowP1',role,'redSel'); updateSelSkillTip(); });
 bindRoleRow('rowP2', (role)=>{ state.roleP2=role; selectRole('rowP2',role,'blueSel'); });
 
 /* 难度切换（5V5） */
@@ -9471,7 +9516,7 @@ function buildHelp(){
   }).join('');
   document.getElementById('helpBody').innerHTML =
     '<h4>一、游戏模式</h4>'+
-    '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或限时到点（默认 3 分钟）击杀多者胜；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由系统随机分配，开局前选难度、地图、击杀目标与限时。</div>'+
+    '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或限时到点（默认 3 分钟）击杀多者胜；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由你自己选（其余 4 名队友由 AI 按阵容互补补位），开局前还能选武器、难度、地图、击杀目标与限时。</div>'+
     '<div><b>1V1 单挑</b>：你单人对战一名 AI 对手，每人 100 血，默认先到 5 杀（可改 1–500），或限时到点（默认 2 分钟）击杀多者胜；开局前可选角色、地图、击杀目标与限时。<span class="pc-only">操作与 5V5 相同，鼠标瞄准、左键开火。</span><span class="mobile-only">操作与 5V5 相同，左摇杆移动、右下开火键射击。</span></div>'+
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
     '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，2V2 是 4 人（红蓝各 2）满员后房主点准备才开局。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端不能同房，双方用同一种设备。</div>'+
