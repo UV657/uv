@@ -1378,7 +1378,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.26</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.27</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1435,7 +1435,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.26</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
+            <div><b style="color:#ffd34d">v2.9.27</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
             <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
@@ -2563,9 +2563,20 @@ let SCALE_X=1, SCALE_Y=1;
 let VIEW={rot:false, scale:1, ox:0, oy:0};
 /* ---- 画质档位：低端手机 5V5 十人混战时画布像素和特效太多，容易卡顿甚至被系统杀掉页面。
    分三档（0 流畅 / 1 均衡 / 2 高清），自动档按实测帧率升降；设置里可手动锁定。 ---- */
+/* ===== 触屏输入：左摇杆移动 / 右摇杆瞄准射击 ===== */
+const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+/* ---- 手机自带浏览器 / 内置浏览器：vivo、微信、QQ、UC、夸克等，内存配额只有 Chrome 的几分之一，
+   长时间对局最容易被系统直接回收（表现就是"打着打着闪退"）。这类环境固定用流畅档、DPR 1.0，
+   并且禁止自动升档——升上去多半就是下一次闪退的开始。 ---- */
+const UA_STR = navigator.userAgent || '';
+const UA_SHELL = isTouch && (
+  /VivoBrowser|MicroMessenger|baiduboxapp|UCBrowser|Quark|HeyTapBrowser|MiuiBrowser|HuaweiBrowser|SamsungBrowser|QQBrowser|Weibo/i.test(UA_STR)
+  || (!/Chrome\/|CriOS/i.test(UA_STR) && /Android/i.test(UA_STR))   // 安卓上不带 Chrome 标识 = 厂商壳，一律按低内存处理
+);
 const PERF = { mode:'auto', tier:2, acc:0, frames:0, lowT:0, okT:0, fps:60, lowToast:false, memHold:0,
-  coolUntil:0, lastUpAt:0, lockTier:null };
-function perfDprCap(t){ return isTouch ? [1.0,1.25,1.5][t==null?PERF.tier:t] : [1.25,1.6,2][t==null?PERF.tier:t]; }
+  coolUntil:0, lastUpAt:0, lockTier:null, shell:UA_SHELL?1:0 };
+if(PERF.shell){ PERF.tier=0; PERF.lockTier=0; }
+function perfDprCap(t){ if(PERF.shell) return 1.0; return isTouch ? [1.0,1.25,1.5][t==null?PERF.tier:t] : [1.25,1.6,2][t==null?PERF.tier:t]; }
 function perfSetTier(n, why){
   n=Math.max(0,Math.min(2,n|0));
   if(n===PERF.tier) return;
@@ -2620,9 +2631,7 @@ stage.addEventListener('pointerdown', e=>{ state.mouse=worldPos(e); if(e.button=
 window.addEventListener('pointerup', ()=> state.mouse.down=false);
 stage.addEventListener('contextmenu', e=>e.preventDefault());
 
-/* ===== 触屏输入：左摇杆移动 / 右摇杆瞄准射击 ===== */
-const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-if(isTouch){ document.body.classList.add('is-touch'); if(PERF.mode==='auto') PERF.tier=1; }   // 手机别一开局就顶最高画质
+if(isTouch){ document.body.classList.add('is-touch'); if(PERF.mode==='auto' && !PERF.shell) PERF.tier=1; }   // 壳浏览器已是流畅档，别升回均衡   // 手机别一开局就顶最高画质
 
 /* 手机端适配：隐藏地址栏+横屏提示 */
 if(isTouch){
@@ -4330,6 +4339,13 @@ function netPauseAsk(){
 }
 function applyPause(on, tip){
   state.paused=on;
+  try{
+    if(AC){
+      if(on && AC.suspend) AC.suspend();
+      else if(!on && AC.state==='suspended' && AC.resume) AC.resume().catch(function(){});
+    }
+    if(on){ state.bullets.length=0; state.particles.length=0; state.floaters.length=0; }
+  }catch(e){}
   document.body.classList.toggle('paused-fight', on);
   pauseScreen.classList.toggle('hidden', !on);
   if(tip) pauseTip.textContent=tip;
@@ -9348,6 +9364,10 @@ document.addEventListener('visibilitychange', ()=>{
 setTimeout(()=>{ try{ fwInit(); }catch(e){} }, 600);
 state.world=CFG.modes['5v5'];
 try{ runMarkCheck(); }catch(e){}
+try{ if(PERF.shell && !lsGet('gunShellTip',0)){
+  lsSet('gunShellTip',1);
+  setTimeout(function(){ try{ toastMsg('当前浏览器内存较小，已自动用流畅画质防闪退'); }catch(e){} }, 2400);
+} }catch(e){}
 resetSelectors();
 resize();
 requestAnimationFrame(tick);
