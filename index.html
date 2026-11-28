@@ -803,6 +803,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       <button id="btnSettings" style="position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#cdd9f0;font-size:18px;cursor:pointer;z-index:10">⚙</button>
       <button id="btnProfileTop" title="我的主页" style="position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#3b82f6);border:1px solid rgba(140,200,255,.5);color:#04121c;font-size:15px;font-weight:800;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;padding:0">我</button>
       <div class="title">枪战对决</div>
+      <button id="btnQuick" class="btn primary" style="letter-spacing:2px;font-size:15px">⚡ 快速开战 · 5V5</button>
       <div id="bestRecord" style="display:none;font-size:13px;color:#ffd700;background:rgba(255,215,0,.1);padding:6px 16px;border-radius:20px;border:1px solid rgba(255,215,0,.3)"></div>
       <div id="dailyTask" style="font-size:12px;color:#9fb2d0;background:rgba(255,255,255,.04);padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.08);max-width:340px;line-height:1.8"></div>
       <div id="noticeHome" class="noticeHome" style="display:none">
@@ -818,6 +819,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <span style="flex:1;min-width:0;text-align:left">
           <span style="display:block;font-size:14px;font-weight:800;color:#ffe9a8;letter-spacing:.5px">排行榜</span>
         </span>
+        <span id="lvChip" style="flex:none;font-size:11px;color:#ffd34d;border:1px solid rgba(255,211,77,.4);border-radius:999px;padding:2px 8px">Lv.1 新兵</span>
         <span style="flex:none;font-size:11px;color:#67e8f9;border:1px solid rgba(103,232,249,.4);border-radius:999px;padding:2px 8px">查看</span>
       </div>
       <div class="modeGrid">
@@ -1147,6 +1149,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   #menuScreen .modeCard{width:auto !important;min-height:96px;padding:16px 18px !important;background:linear-gradient(160deg,rgba(24,40,66,.94),rgba(10,18,32,.94)) !important;border:1px solid rgba(103,232,249,.28) !important;box-shadow:0 6px 20px rgba(0,0,0,.38) !important}
   #menuScreen .modeCard:hover{transform:translateY(-3px);border-color:#22d3ee !important}
   #menuScreen .rowBtns{display:flex;justify-content:center;gap:12px;margin-top:4px}
+  #menuScreen #btnQuick{width:min(720px,92vw)!important;margin:2px auto 0}
   #menuScreen .modeCard .mcName{font-size:22px;width:100%;text-align:center}
   #menuScreen #noticeHome,#menuScreen #dailyTask,#menuScreen #rankHero,#menuScreen #bestRecord,#menuScreen .rowBtns{width:min(720px,92vw) !important;max-width:720px !important;box-sizing:border-box}
   /* 选人页：电脑是鼠标+滚轮，没有横向拖动；横向滚动的行必须换行显示，否则后半截角色永远点不到 */
@@ -1380,8 +1383,11 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div style="font-size:11.5px;color:#8fa1bf;margin-bottom:7px" id="netLikeTip">这局打得不错，给他点个赞</div>
         <button id="btnLikeFoe" style="font-size:12.5px;padding:7px 18px;border-radius:10px;border:1px solid rgba(253,164,175,.45);background:rgba(253,164,175,.12);color:#ffc2cb;cursor:pointer">♥ 给对手点赞</button>
       </div>
+      <div id="endHighlights" style="display:none;width:100%;max-width:360px;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px"></div>
       <div class="rowBtns">
         <button class="btn" id="btnAgain">再 来 一 局</button>
+        <button class="btn ghost" id="btnShareCard">📷 战绩图</button>
+
         <button class="btn ghost" id="btnMenu">返回主菜单</button>
       </div>
     </div>
@@ -1426,7 +1432,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.32</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.33</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1483,7 +1489,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.32</b>　电脑端专项修复：①首页重排——四张模式卡以前挤成一行、和排行榜/公告叠在一起，现在 2×2 整齐排、宽度统一；②选人页的角色/武器/地图以前是横向滚动条，电脑鼠标拖不动，后半截角色根本点不到（「选不了角色」就是这个），现在改成换行网格，15 个角色两行全部可见可点；③5V5 以前开局会把角色强制随机，手选了也白选，现在按你选的来；④选人页底部实时显示「当前技能：XX（冷却 N 秒）」，对局左下技能框也跟着角色变</div><div><b style="color:#ffd34d">v2.9.31</b>　联机稳定性再加固：①掉线判定放宽到「对方连续 60 秒完全没消息」，判前先主动探三次；手机切后台（回微信、锁屏）这段时间不算掉线，回来自动恢复，不会再「玩一会就说对方下线」；②比分/死亡同步修复：以前每次死亡沿用同一个编号，对手端把后面的死亡全当重复包丢掉，只有第一分能同步、房主端分越打越高，现在两端比分完全一致</div><div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
+            <div><b style="color:#ffd34d">v2.9.33</b>　本次更新：①首页新增「⚡ 快速开战」，不选模式/角色，按上次的角色与武器直接开 5V5 简单局，3 秒倒计时进场；②全新等级与经验成长：每局按评级和胜负结算经验（S 80 / A 60 / B 45 / C 30，胜利额外 +20），Lv.1 新兵 → 5 老兵 → 10 精英 → 15 王牌 → 20 传奇，跨局累计、主页实时显示；③结算页新增「本局高光」：最高连杀、最远一击（谁打谁、多少像素）、你最后几次击杀、本局经验与升级提示；④结算页新增「📷 战绩图」：用真实对局数据现场绘制 720×1040 战绩卡（昵称/等级/胜负/评级/击杀/死亡/伤害/命中率/连杀/段位分/最远一击），可保存图片或转发；⑤好友邀请文案改为「邀请你进房开战」，接受即自动填房号并加入</div><div><b style="color:#ffd34d">v2.9.32</b>　电脑端专项修复：①首页重排——四张模式卡以前挤成一行、和排行榜/公告叠在一起，现在 2×2 整齐排、宽度统一；②选人页的角色/武器/地图以前是横向滚动条，电脑鼠标拖不动，后半截角色根本点不到（「选不了角色」就是这个），现在改成换行网格，15 个角色两行全部可见可点；③5V5 以前开局会把角色强制随机，手选了也白选，现在按你选的来；④选人页底部实时显示「当前技能：XX（冷却 N 秒）」，对局左下技能框也跟着角色变</div><div><b style="color:#ffd34d">v2.9.31</b>　联机稳定性再加固：①掉线判定放宽到「对方连续 60 秒完全没消息」，判前先主动探三次；手机切后台（回微信、锁屏）这段时间不算掉线，回来自动恢复，不会再「玩一会就说对方下线」；②比分/死亡同步修复：以前每次死亡沿用同一个编号，对手端把后面的死亡全当重复包丢掉，只有第一分能同步、房主端分越打越高，现在两端比分完全一致</div><div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
             <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
@@ -2129,6 +2135,7 @@ function skinBuy(id){
 
 /* 段位条：显示当前段位、分数、距下一段还差多少 */
 function renderRankBar(){
+  try{ renderLvChip(); }catch(e){}
   const box=document.getElementById('rankBar'); if(!box) return;
   const r=rankInfo();
   box.innerHTML =
@@ -3130,6 +3137,18 @@ function killPlayer(victim,killer){
   victim.recoverLeft=0; victim.recoverTick=0;
   if(!killer || killer.team===victim.team) return; // 无击杀者/友伤：不计分不崩
   killer.kills++;
+  if(killer.isHuman){
+    killer.streak=(killer.streak||0)+1;
+    if(killer.streak>(state.maxStreak||0)) state.maxStreak=killer.streak;
+  }
+  try{
+    if(state.running && state.killLog){
+      state.killLog.push({ t:Math.round((performance.now()-(state.matchT0||performance.now()))/1000),
+        k:playerName(killer), v:playerName(victim), d:Math.round(Math.sqrt((killer.x-victim.x)*(killer.x-victim.x)+(killer.y-victim.y)*(killer.y-victim.y))),
+        w:(killer.weapon&&killer.weapon.name)||'枪械', s:killer.streak });
+      if(state.killLog.length>80) state.killLog.shift();
+    }
+  }catch(e){}
   if(killer.isHuman) addDailyKill();
   state.scores[killer.team]++;
   // 2V2：本地玩家/本地人机死亡，统一在这里广播一次，其他端据此结算，比分才一致
@@ -3153,7 +3172,6 @@ function killPlayer(victim,killer){
   spawnRing(victim.x,victim.y,killer.team==='red'?'#ff5b6e':'#4dc3ff',50);
   // 连杀提示
   if(killer.isHuman){
-    killer.streak=(killer.streak||0)+1;
     if(killer.streak>=2){
       if(isTouch){
         // 手机端：保持原来的朴素小字，不加全屏特效
@@ -4371,6 +4389,7 @@ function startGame(){
   buildPlayers();
   // 新局把上一局的所有临时对象清干净（以前漏了鬼影弹道/地雷/炸药/补给，
   // 反复开局会一直挂着，手机跑久了内存只涨不降，是“玩久了卡退”的一个来源）
+  state.killLog=[]; state.maxStreak=0; state.matchT0=performance.now();   // 本局击杀流水：结算页做高光回顾
   state.bullets=[]; state.particles=[]; state.floaters=[]; killfeed.innerHTML='';
   state.ghostShots=[]; state.mines=[]; state.bombs=[]; state.supplies=[];
   state.scores={red:0,blue:0};
@@ -4613,6 +4632,27 @@ function confetti(){
     setTimeout(()=>el.remove(), 4000);
   }
 }
+/* ===== 成长：经验与等级（跨局累计，存在本机） ===== */
+const LV_KEY='gunLevel';
+function lvLoad(){
+  const o=lsGet(LV_KEY,null);
+  if(!o || typeof o.exp!=='number' || typeof o.lv!=='number') return {exp:0, lv:1};
+  return {exp:Math.max(0,o.exp), lv:Math.max(1,o.lv)};
+}
+function lvNeed(lv){ return 120 + lv*80; }
+function lvAdd(n){
+  const o=lvLoad(); o.exp+=Math.max(0,Math.round(n));
+  let up=0;
+  while(o.exp>=lvNeed(o.lv) && o.lv<99){ o.exp-=lvNeed(o.lv); o.lv++; up++; }
+  lsSet(LV_KEY,o);
+  return {lv:o.lv, up:up, exp:o.exp, need:lvNeed(o.lv), gain:Math.round(n)};
+}
+function lvTitle(lv){ return lv>=20?'传奇':lv>=15?'王牌':lv>=10?'精英':lv>=5?'老兵':'新兵'; }
+function renderLvChip(){
+  const el=document.getElementById('lvChip'); if(!el) return;
+  const o=lvLoad();
+  el.textContent='Lv.'+o.lv+' '+lvTitle(o.lv);
+}
 /* 对局评级：胜场 + 击杀效率 + K/D 三项加权，避免只看杀人数 */
 function gradeOf(win,k,d,dmg,mode){
   const cap = mode==='1v1' ? 5 : (mode==='2v2' ? 10 : 15);
@@ -4687,6 +4727,22 @@ function endMatch(winner){
   const grade = gradeOf(state.winner==='red', p1k, p1d, p1dm, state.mode);
   const gEl=document.getElementById('endGrade');
   if(gEl){ gEl.textContent='评级 '+grade; gEl.className='endGrade g'+grade; }
+  // 经验：评级 + 胜负给分，跨局累计（每级所需 120+lv*80）
+  const expGain=(grade==='S'?80:grade==='A'?60:grade==='B'?45:30) + (state.winner==='red'?20:0);
+  const lvRes=lvAdd(expGain); state.lvRes=lvRes;
+  renderLvChip();
+  if(lvRes.up>0) setTimeout(()=>toastMsg('升级！Lv.'+lvRes.lv+' '+lvTitle(lvRes.lv)), 900);
+  state.lastResult={ me:(p1&&p1.name)||'玩家',
+    modeText:(state.netMode?'联机':(state.mode==='5v5'?'5V5':state.mode==='1v1'?'1V1':'2V2')),
+    win:state.winner==='red', draw:state.winner==='draw',
+    grade:grade, k:p1k, d:p1d, dmg:p1dm, hit:hitRate(p1),
+    streak:state.maxStreak||0, delta:state.rankChange?state.rankChange.delta:0,
+    time:min+':'+String(sec).padStart(2,'0'),
+    map:(document.getElementById('mapName').textContent||''),
+    lv:lvRes.lv, title:lvTitle(lvRes.lv), expGain:lvRes.gain,
+    best:(state.killLog||[]).slice().sort((a,b)=>b.d-a.d)[0]||null,
+    date:new Date().toLocaleDateString('zh-CN') };
+  renderEndHighlights(p1);
   profRecord(state.winner==='red', p1k, p1d, p1dm, grade);
   state.rankChange = rankUpdate(state.winner==='red', grade);
   if(state.winner==='red') dailyProgress('win', 1);
@@ -4704,6 +4760,121 @@ function endMatch(winner){
     }
   }
   endScreen.classList.remove('hidden');
+}
+/* ===== 战绩分享图：纯 canvas 现画，数据全部来自刚结束的这一局 ===== */
+function shareCardMake(){
+  const r=state.lastResult||{me:'玩家',modeText:'5V5',win:false,draw:false,grade:'C',k:0,d:0,dmg:0,hit:'—',streak:0,delta:0,time:'0:00',map:'',lv:1,title:'新兵',expGain:0,best:null,date:''};
+  const W=720,H=1040;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const c=cv.getContext('2d');
+  const bg=c.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#0a101c'); bg.addColorStop(.55,'#0d1930'); bg.addColorStop(1,'#141031');
+  c.fillStyle=bg; c.fillRect(0,0,W,H);
+  const gl=c.createLinearGradient(0,0,W,0);
+  gl.addColorStop(0,'rgba(34,211,238,.20)'); gl.addColorStop(1,'rgba(59,130,246,0)');
+  c.fillStyle=gl; c.fillRect(0,0,W,230);
+  c.strokeStyle='rgba(103,232,249,.28)'; c.lineWidth=2; c.strokeRect(16,16,W-32,H-32);
+  // 头部
+  c.fillStyle='#67e8f9'; c.font='900 36px "PingFang SC","Microsoft YaHei",sans-serif'; c.fillText('枪 战 对 决',48,88);
+  c.fillStyle='rgba(143,161,191,.9)'; c.font='13px sans-serif'; c.fillText('GUNFIGHT · 战绩卡',48,114);
+  c.textAlign='right'; c.fillStyle='#8fa1bf'; c.fillText(r.modeText+(r.map?(' · '+r.map.replace(/^.*· /,'')):''),W-48,88);
+  c.fillStyle='#8fa1bf'; c.fillText(r.date,W-48,110); c.textAlign='left';
+  // 昵称 / 等级
+  c.fillStyle='#e8f0ff'; c.font='800 26px "PingFang SC","Microsoft YaHei",sans-serif'; c.fillText(r.me,48,180);
+  c.fillStyle='#ffd34d'; c.font='700 15px sans-serif'; c.fillText('Lv.'+r.lv+'  '+r.title,48,208);
+  // 结果
+  const win=!!r.win, draw=!!r.draw;
+  c.fillStyle=draw?'#c7d2fe':(win?'#4ade80':'#ff8fa0');
+  c.font='900 66px "PingFang SC","Microsoft YaHei",sans-serif';
+  c.fillText(draw?'平 局':(win?'胜 利':'失 败'),48,300);
+  c.fillStyle='rgba(232,240,255,.55)'; c.font='13px sans-serif';
+  c.fillText(draw?'双方战至最后一刻':(win?'这一局你压住了对手':'再打一局把节奏找回来'),48,332);
+  // 评级徽章
+  c.beginPath(); c.arc(W-100,272,52,0,Math.PI*2);
+  const gg=c.createRadialGradient(W-100,272,8,W-100,272,52);
+  gg.addColorStop(0,'rgba(103,232,249,.35)'); gg.addColorStop(1,'rgba(34,211,238,.05)');
+  c.fillStyle=gg; c.fill();
+  c.strokeStyle='rgba(103,232,249,.7)'; c.lineWidth=2; c.stroke();
+  c.textAlign='center'; c.fillStyle='#a5f3fc'; c.font='900 40px sans-serif'; c.fillText(r.grade,W-100,286);
+  c.font='11px sans-serif'; c.fillStyle='#8fa1bf'; c.fillText('评级',W-100,306); c.textAlign='left';
+  // 数据格
+  const cells=[['击杀',String(r.k)],['死亡',String(r.d)],['伤害',String(r.dmg)],['命中率',String(r.hit)]];
+  const gy=390, cw=(W-96-24)/2, ch=104;
+  cells.forEach((x,i)=>{
+    const cx2=48+(i%2)*(cw+24), cy2=gy+Math.floor(i/2)*(ch+20);
+    c.fillStyle='rgba(255,255,255,.05)'; c.fillRect(cx2,cy2,cw,ch);
+    c.strokeStyle='rgba(255,255,255,.08)'; c.lineWidth=1; c.strokeRect(cx2,cy2,cw,ch);
+    c.fillStyle='#8fa1bf'; c.font='13px sans-serif'; c.fillText(x[0],cx2+16,cy2+30);
+    c.fillStyle='#e8f0ff'; c.font='800 34px sans-serif'; c.fillText(x[1],cx2+16,cy2+78);
+  });
+  // 附加行
+  let yy=gy+2*(ch+20)+34;
+  const rows=[['最高连杀', r.streak>1?('×'+r.streak):'—'],['段位分', r.delta?(r.delta>0?'+':'')+r.delta:'—'],
+              ['用时', r.time],['经验', '+'+r.expGain]];
+  rows.forEach((x,i)=>{
+    c.fillStyle='#8fa1bf'; c.font='14px sans-serif'; c.fillText(x[0],48,yy+i*34);
+    c.textAlign='right'; c.fillStyle='#e8f0ff'; c.font='700 15px sans-serif'; c.fillText(x[1],W-48,yy+i*34); c.textAlign='left';
+  });
+  // 最远一击
+  if(r.best){
+    const by=yy+4*34+18;
+    c.fillStyle='rgba(255,255,255,.05)'; c.fillRect(48,by,W-96,74);
+    c.fillStyle='#67e8f9'; c.font='700 13px sans-serif'; c.fillText('最远一击',64,by+26);
+    c.fillStyle='#e8f0ff'; c.font='600 15px sans-serif';
+    c.fillText(r.best.k+' → '+r.best.v+'   '+r.best.d+' px',64,by+54);
+  }
+  // 底部
+  c.fillStyle='#8fa1bf'; c.font='13px sans-serif'; c.fillText('uv657.github.io/uv',48,H-56);
+  c.textAlign='right'; c.fillStyle='#67e8f9'; c.fillText('来一局？',W-48,H-56);
+  return cv.toDataURL('image/png');
+}
+function shareCardOpen(){
+  let ov=document.getElementById('shareOv');
+  if(!ov){
+    ov=document.createElement('div'); ov.id='shareOv'; ov.className='overlay hidden';
+    ov.innerHTML='<div style="max-width:min(380px,90vw);display:flex;flex-direction:column;gap:10px;padding:14px;background:#0b1424;border:1px solid rgba(255,255,255,.12);border-radius:16px">'
+      +'<div style="font-size:13px;font-weight:800;color:#67e8f9">战绩卡（可保存/转发）</div>'
+      +'<img id="shareImg" alt="战绩卡" style="width:100%;border-radius:10px;display:block">'
+      +'<div style="font-size:11px;color:#8fa1bf;text-align:center">手机可长按图片保存到相册</div>'
+      +'<div class="rowBtns"><button class="btn" id="shareSave">保存图片</button><button class="btn ghost" id="shareClose">关闭</button></div></div>';
+    document.body.appendChild(ov);
+    document.getElementById('shareClose').addEventListener('click',()=>ov.classList.add('hidden'));
+    document.getElementById('shareSave').addEventListener('click',()=>{
+      const img=document.getElementById('shareImg');
+      const a=document.createElement('a'); a.href=img.src; a.download='GunFight_'+Date.now()+'.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      toastMsg('图片已生成，若浏览器未自动下载请长按图片保存');
+    });
+  }
+  document.getElementById('shareImg').src=shareCardMake();
+  ov.classList.remove('hidden');
+}
+bindBtn('btnShareCard', shareCardOpen);
+/* 结算页「本局高光」：最高连杀、最远一击、最后几次击杀（全用真实对局数据算） */
+function renderEndHighlights(p1){
+  const box=document.getElementById('endHighlights'); if(!box) return;
+  const log=state.killLog||[];
+  const best=log.length?log.slice().sort((a,b)=>b.d-a.d)[0]:null;
+  const mine=log.filter(x=>x.k===(p1&&p1.name));
+  const lv=state.lvRes;
+  let html='<div style="font-size:12px;font-weight:800;color:#67e8f9;margin-bottom:6px">本局高光</div>';
+  html+='<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#9fb2d0;padding:2px 0">'
+    +'<span>最高连杀</span><b style="color:#ffd34d">'+((state.maxStreak||0)>1?('×'+state.maxStreak):'—')+'</b></div>';
+  if(best){
+    html+='<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#9fb2d0;padding:2px 0">'
+      +'<span>最远一击</span><b style="color:#a5f3fc">'+esc(best.k)+' → '+esc(best.v)+' · '+best.d+' px</b></div>';
+  }
+  if(!log.length) html+='<div style="font-size:11.5px;color:#8fa1bf;padding:4px 0 0">本局没有产生击杀记录（时间到或提前结束）</div>';
+  if(mine.length){
+    html+='<div style="font-size:11.5px;color:#9fb2d0;padding:4px 0 0;line-height:1.7">你最后的击杀：'
+      + mine.slice(-3).map(x=>esc(x.v)+'（'+x.d+'px · '+esc(x.w)+'）').join('；') +'</div>';
+  }
+  if(lv){
+    html+='<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)">'
+      +'<span style="color:#9fb2d0">经验 +'+lv.gain+' · Lv.'+lv.lv+' '+lvTitle(lv.lv)+(lv.up>0?'（升级！）':'')+'</span>'
+      +'<span style="color:#8fa1bf">'+lv.exp+'/'+lv.need+'</span></div>';
+  }
+  box.innerHTML=html; box.style.display='block';
 }
 function restartGame(){ startGame(); }
 function bindBtn(id,fn){
@@ -7131,7 +7302,7 @@ function fwShowInvite(m){
   if(!m || !m.code) return;
   FW.invite=m;
   const t=document.getElementById('inviteText');
-  if(t) t.innerHTML='<b>'+esc(m.fromName||'好友')+'</b> 邀请你 1V1 对战<br><span style="font-size:12px;color:#9fb2d0">房间码 '+esc(m.code)+'</span>';
+  if(t) t.innerHTML='<b>'+esc(m.fromName||'好友')+'</b> 邀请你进房开战<br><span style="font-size:12px;color:#9fb2d0">房间码 '+esc(m.code)+'，点接受直接进入</span>';
   document.getElementById('inviteScreen').classList.remove('hidden');
 }
 
@@ -9325,10 +9496,9 @@ function saveSettings(){
   syncOverlayHud();
 })();
 applySettings();
-bindBtn('btnFight', ()=>{
-  // 用户可能在输入框里改完直接开战、没按回车：这里先把输入值收下再开局
-  try{ const ci=document.querySelector('#rowCap .capIn'); if(ci && ci.value){ const v=capSetVal(state.mode||'5v5', ci.value); ci.value=v; } }catch(e){}
-  // 倒计时3秒开战
+/* 3 秒倒计时开局（选人页「开始战斗」和首页「快速开战」共用） */
+function startWithCountdown(){
+  if(state.running) return;
   const ov = document.createElement('div');
   ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:center;justify-content:center;font-size:80px;font-weight:900;color:#67e8f9';
   document.body.appendChild(ov);
@@ -9339,6 +9509,22 @@ bindBtn('btnFight', ()=>{
     if(n>0){ ov.textContent=n; }
     else { clearInterval(t); ov.remove(); startGame(); }
   },1000);
+}
+/* 首页「快速开战」：不选模式/角色/地图，按上次的角色与武器直接开 5V5 简单局 */
+function quickFight(){
+  if(state.running) return;
+  if(!ROLES[state.roleP1]) state.roleP1=ROLE_IDS[0];
+  state.mode='5v5';
+  state.difficulty='easy';
+  if(typeof state.mapIdx!=='number' || !(MAPS['5v5']||[])[state.mapIdx]) state.mapIdx=0;
+  menuScreen.classList.add('hidden'); selectScreen.classList.add('hidden');
+  startWithCountdown();
+}
+bindBtn('btnQuick', quickFight);
+bindBtn('btnFight', ()=>{
+  // 用户可能在输入框里改完直接开战、没按回车：这里先把输入值收下再开局
+  try{ const ci=document.querySelector('#rowCap .capIn'); if(ci && ci.value){ const v=capSetVal(state.mode||'5v5', ci.value); ci.value=v; } }catch(e){}
+  startWithCountdown();
 });
 bindBtn('btnSelBack', backToMenu);
 document.getElementById('btnLikeFoe').addEventListener('click', async ()=>{
