@@ -1391,7 +1391,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.29</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.30</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1448,7 +1448,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
+            <div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
             <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
@@ -6002,12 +6002,22 @@ function net22RenderBots(){
   if(f) f.onclick=function(){ net22FillBots(); toastMsg('已补满 4 人，点准备就能开'); };
 }
 /* 客机：敲门 → 等房主分配槽位 */
+function net22Knock(){
+  net22Pub(net22Topic(NET22.code,'a1'), {m22:1,t:'join22',tk:NET22.tk,name:currentNick(),
+    role:PREP.myRole, weapon:PREP.myWeapon});
+}
 function net22Join(){
   NET22.on=true; NET22.want=true; NET22.host=false; NET22.slot='';
   NET22.tk='t'+Math.random().toString(36).slice(2,9);
-  net22SubAll();
-  net22Pub(net22Topic(NET22.code,'a1'), {m22:1,t:'join22',tk:NET22.tk,name:currentNick(),
-    role:PREP.myRole, weapon:PREP.myWeapon});
+  net22SubAll(); net22Knock();
+  // 公共中转偶尔会吞掉一条敲门消息（尤其刚连上时订阅还没生效），这里每 2.5 秒重敲一次，最多 8 次
+  if(NET22.joinTimer){ clearInterval(NET22.joinTimer); }
+  NET22.tries=0;
+  NET22.joinTimer=setInterval(function(){
+    if(!NET22.on || NET22.slot || state.netMode){ clearInterval(NET22.joinTimer); NET22.joinTimer=null; return; }
+    if(NET22.tries++>=10){ clearInterval(NET22.joinTimer); NET22.joinTimer=null; return; }
+    net22SubAll(); net22Knock();
+  }, 1500);
 }
 /* 准备室/成员表刷新（房主广播） */
 function net22PushMembers(){
@@ -8531,8 +8541,10 @@ document.getElementById('btnNetJoin').addEventListener('click', async ()=>{
     NET.role='b'; NET.isHost=false; NET.code=code;
     netSub(netTopic(code,'b'));
     netPub(netTopic(code,'a'), JSON.stringify({t:'join', name:currentNick(), role:state.roleP1, uid:ensureUid()}), 1);
+    const knock=()=>{ try{ netPub(netTopic(code,'a'), JSON.stringify({t:'join', name:currentNick(), role:state.roleP1, uid:ensureUid()}), 1); }catch(e){} };
+    setTimeout(knock, 1800); setTimeout(knock, 4200);   // 敲门补发：公共中转偶发吞第一条
     netStatus('正在敲门，等房主回应…','#8fa1bf');
-    setTimeout(()=>{ if(!state.netMode) netStatus('没收到回应：检查房间码；电脑和手机不互通','#ff9f9f'); }, 4000);
+    setTimeout(()=>{ if(!state.netMode) netStatus('没收到回应：检查房间码；电脑和手机不互通','#ff9f9f'); }, 7000);
     return;
   }
   if(!NET.ws){ if(!await netOpen()) return; }
