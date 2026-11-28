@@ -1391,7 +1391,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.30</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.31</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1448,7 +1448,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
+            <div><b style="color:#ffd34d">v2.9.31</b>　联机稳定性再加固：①掉线判定放宽到「对方连续 60 秒完全没消息」，判前先主动探三次；手机切后台（回微信、锁屏）这段时间不算掉线，回来自动恢复，不会再「玩一会就说对方下线」；②比分/死亡同步修复：以前每次死亡沿用同一个编号，对手端把后面的死亡全当重复包丢掉，只有第一分能同步、房主端分越打越高，现在两端比分完全一致</div><div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
             <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
@@ -3099,11 +3099,14 @@ function killPlayer(victim,killer){
   state.scores[killer.team]++;
   // 2V2：本地玩家/本地人机死亡，统一在这里广播一次，其他端据此结算，比分才一致
   try{
-    if(state.netMode && NET22.on && victim.netSlot && !victim.isRemote){
-      if(!victim.diedK) victim.diedK='d-'+victim.netSlot+'-'+Date.now()+'-'+Math.round(Math.random()*999);
+    if(state.netMode && NET22.on && victim.netSlot && (!victim.isRemote || (killer && !killer.isRemote && !killer.isHuman))){
+      // 每次死亡都必须生成新的编号：以前只在第一次生成，之后一直沿用同一个，
+      // 对手端看到「编号重复」就把后面所有死亡都当成补发丢掉了——表现为比分只有第一分同步
+      if(!victim._netDied){ victim.diedK='d-'+victim.netSlot+'-'+Date.now()+'-'+Math.round(Math.random()*999); }
+      victim._netDied=0;
       const _k=victim.diedK, _by=(killer&&killer.netSlot)||'';
-      net22Send({m22:1,t:'died22',f:victim.netSlot,by:_by,k:_k});
-      setTimeout(function(){ try{ net22Send({m22:1,t:'died22',f:victim.netSlot,by:_by,k:_k}); }catch(e){} }, 600);
+      net22Send({m22:1,t:'died22',f:victim.netSlot,by:_by,k:_k,self:1});
+      setTimeout(function(){ try{ net22Send({m22:1,t:'died22',f:victim.netSlot,by:_by,k:_k,self:1}); }catch(e){} }, 600);
     }
   }catch(e){}
   popChip(killer.team==='red'?scoreRed:scoreBlue); // 比分弹跳动画
@@ -5397,7 +5400,8 @@ function runSelfCheck(){
     && DIFFS.easy.fireMul===1 && DIFFS.normal.fireMul===1 && DIFFS.hard.fireMul===1, 'aiFireMul='+CFG.aiFireMul+' aiSpeedMul='+AI_SPEED_MUL);
   ok('复活不刷新恢复冷却（死亡期间冷却照常走）', String(update).indexOf('p.recoverCD=0')<0
     && String(update).indexOf('死亡等待期间恢复冷却照常流逝')>=0);
-  ok('联机掉线判定不误伤（20 秒宽限/双中转并行/心跳/我方断线不判负）', String(netTick).indexOf('20000')>=0
+  ok('联机掉线判定不误伤（60 秒宽限/切后台不计时/判前探测/双中转并行/我方断线不判负）', String(netTick).indexOf('60000')>=0
+    && String(netTick).indexOf('dropProbe')>=0 && typeof NET22==='object'
     && String(startNetMatch).indexOf('NET.lastRcv=0')>=0 && String(netOnMsg).indexOf('startNetMatch(); }catch(e){}')>=0
     && String(netOnMsg).indexOf('netIsDup')>=0 && MQTT_BROKERS.length>=2
     && String(netOpenCore).indexOf('netEach')<0 ? String(netOpenCore).indexOf('arr')>=0 : true
@@ -5544,7 +5548,7 @@ window.__selfCheck = runSelfCheck;
  * 这样每颗子弹只结算一次，不会出现两边各扣一遍的双重伤害。
  */
 const NET = { foeUid:null, foeName:null,  ws:null, role:null, code:null, peer:null, peerOnline:false, lastSend:0, want:false,
-  isHost:false, myTeam:null, clients:[], subs:[] };   // clients：同时保持的多条中转链路；subs：已订阅主题（重连后自动补订）   // isHost 只在“建房/匹配到房主以外的人”时由本机动作设定，收到任何网络消息都不会翻成 false
+  isHost:false, myTeam:null, clients:[], subs:[], tag:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7) };   // clients：同时保持的多条中转链路；subs：已订阅主题（重连后自动补订）   // isHost 只在“建房/匹配到房主以外的人”时由本机动作设定，收到任何网络消息都不会翻成 false
 /* 房主身份以本机动作设定的 isHost 为准，role 会被握手消息改写，不能作为房主判据 */
 function prepIsHost(){ return NET.isHost===true; }
 function netUrl(){ return ''; }   // 统一走公共中转，不再需要用户填服务器
@@ -5943,7 +5947,7 @@ function net22Pub(topic,obj){
   return netPub(topic, JSON.stringify(obj), 1);
 }
 /* 发到自己的槽位主题 = 房间内所有人都能收到 */
-function net22Send(obj){ if(!NET22.code || !NET22.slot) return false; return net22Pub(net22Topic(NET22.code,NET22.slot), obj); }
+function net22Send(obj){ if(!NET22.code || !NET22.slot) return false; try{ obj.tg=NET.tag; }catch(e){} return net22Pub(net22Topic(NET22.code,NET22.slot), obj); }
 function net22SubAll(){
   if(!NET22.code) return;
   NET22_SLOTS.forEach(sl=>{ netSub(net22Topic(NET22.code,sl)); });
@@ -6101,11 +6105,21 @@ function net22Tick(dt){
     const myUp = !!(NET.clients && NET.clients.length);
     if(!myUp){
       if(!NET.selfWarn){ NET.selfWarn=true; toastMsg('你的网络断了，正在重连，本局先不算输'); }
-    } else if(gap>20000){
-      window.__dropped=true;
-      toastMsg('有玩家掉线，本局判你获胜');
-      endMatch(netMyTeam());
-      return;
+    } else if(gap>60000){
+      if(!NET.dropProbe){
+        NET.dropProbe=1;
+        toastMsg('正在确认其他人还在不在…');
+        for(let i=0;i<3;i++) setTimeout(function(){ try{ net22Send({m22:1,t:'ping',f:NET22.slot}); }catch(e){} }, i*1200);
+        return;
+      }
+      if(gap>68000){
+        window.__dropped=true;
+        toastMsg('有玩家掉线，本局判你获胜');
+        endMatch(netMyTeam());
+        return;
+      }
+    } else if(gap>12000 && !NET.slowWarn){
+      NET.slowWarn=true; toastMsg('有玩家网络有点慢，再等等');
     }
   }
   // 房主端的人机由本机模拟，位置要广播出去，否则客机看不到人机（也收不到它造成的结果）
@@ -6195,7 +6209,7 @@ function net22RemoteDied(f, by, k){
   if(!victim) return;
   if(k && victim.diedK===k) return;      // 同一死亡事件重复到达（补发包），只算一次
   if(k) victim.diedK=k;
-  if(victim.alive){ killPlayer(victim, killer||null); }
+  if(victim.alive){ victim._netDied=1; killPlayer(victim, killer||null); }
   else {
     const kt=net22Team(by);
     state.scores[kt]=(state.scores[kt]||0)+1;
@@ -6207,8 +6221,10 @@ function net22RemoteDied(f, by, k){
 }
 /* 2V2 消息总入口 */
 function net22OnMsg(m){
-  if(m.f===NET22.slot) return;        // 自己发出去的会回环一份，丢掉
-  NET22.lastRcv=Date.now();
+  // 自己发出去的消息会回环一份，丢掉；但「别人替我结算了我被打死」的通知必须放行，
+  // 否则客机永远不知道自己死了——比分不同步、房主端还会反复杀同一个「活着的尸体」
+  if(m.f===NET22.slot && !(m.t==='died22' && m.self)) return;
+  NET22.lastRcv=Date.now(); NET.slowWarn=false; NET.dropProbe=0; NET.selfWarn=false;
   if(m.t==='join22'){
     if(!NET22.host) return;
     let slot=NET22.byTk[m.tk];
@@ -6298,7 +6314,9 @@ function netIsDup(m){
 }
 function netOnMsg(m){
   if(netIsDup(m)) return;
-  NET.lastRcv=performance.now();
+  // 中转会把自己发的包原样回环一份；那是「我还在」，不是「对方还在」，不能用来刷新掉线计时
+  if(m && m.tg===NET.tag && (m.t==='ping'||m.t==='state'||m.t==='state22'||m.t==='died22')) return;
+  NET.lastRcv=performance.now(); NET.slowWarn=false; NET.dropProbe=0; NET.selfWarn=false;
   if(m && m.m22){ try{ net22OnMsg(m); }catch(e){ console.warn('[2v2] 消息处理失败', e); } return; }
   if(m && m.t==='ping'){ return; }
     if(m.t==='room'){ NET.code=m.code; NET.role='a'; NET.isHost=true; netShowCode(m.code,'把房间码发给好友，等他进来'); }
@@ -6628,6 +6646,7 @@ function netFoe(){
   return state.players.find(p=>p.team===ot);
 }
 function netSend(obj, qos){
+  try{ obj.tg=NET.tag; }catch(e){}   // 自己发的包会回环到自己，带上本页标记才能认出来
   const txt=JSON.stringify(obj);
   if(NET.clients && NET.clients.length){
     const to = prepIsHost() ? 'b' : 'a';   // 发往对方收件主题；用稳定房主标记，避免 role 被改写后发错人
@@ -6636,6 +6655,20 @@ function netSend(obj, qos){
   }
   if(NET.ws && NET.ws.readyState===1) NET.ws.send(txt);
 }
+/* 手机切后台（看一眼微信、锁屏）时，浏览器会把 rAF / 定时器 / WebSocket 全部冻结，
+   对手那边就会看到「十几秒没消息」→ 以前直接判掉线判负。这里把隐藏的时间从掉线计时里减掉，
+   回前台立刻补发一次心跳与状态，双方都能立刻恢复。 */
+document.addEventListener('visibilitychange', function(){
+  const now=performance.now();
+  if(document.hidden){ if(!NET.hiddenAt) NET.hiddenAt=now; return; }
+  if(!NET.hiddenAt) return;
+  const d=now-NET.hiddenAt; NET.hiddenAt=0;
+  if(NET.lastRcv) NET.lastRcv+=d;
+  if(NET.startedAt) NET.startedAt+=d;
+  NET.pingT=0; NET.lastSend=0; NET.slowWarn=false; NET.dropProbe=0; NET.selfWarn=false;
+  NET22.pingT=0; NET22.lastSend=0; NET22.botT=0;
+  try{ if(NET22.on){ net22Send({m22:1,t:'ping',f:NET22.slot}); } else { netSend({t:'ping'},1); } }catch(e){}
+});
 function netTick(dt){
   if(NET22.on){ net22Tick(dt); return; }
   if(!state.netMode || (!NET.ws && !NET.client)) return;
@@ -6649,11 +6682,22 @@ function netTick(dt){
     const myUp = !!(NET.clients && NET.clients.length);
     if(!myUp){
       if(!NET.selfWarn){ NET.selfWarn=true; toastMsg('你的网络断了，正在重连，本局先不算输'); }
-    } else if(since > 20000){
-      window.__dropped=true;
-      toastMsg('对手掉线，本局判你获胜');
-      endMatch(netMyTeam());
-      return;
+    } else if(since > 60000){
+      // 手机切后台会把定时器和 WebSocket 一起冻住，一断就说对方掉线太冤；先主动探三次再决定
+      if(!NET.dropProbe){
+        NET.dropProbe=1;
+        toastMsg('正在确认对手还在不在…');
+        for(let i=0;i<3;i++) setTimeout(function(){ try{ netSend({t:'ping'},1); }catch(e){} }, i*1200);
+        return;
+      }
+      if(since > 68000){
+        window.__dropped=true;
+        toastMsg('对手掉了，本局判你获胜');
+        endMatch(netMyTeam());
+        return;
+      }
+    } else if(since > 12000 && !NET.slowWarn){
+      NET.slowWarn=true; toastMsg('对手网络有点慢（可能切后台了），再等等');
     }
   }
   NET.lastSend+=dt;
