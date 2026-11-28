@@ -1356,7 +1356,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.19</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.20</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1413,6 +1413,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
+            <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
             <div><b style="color:#ffd34d">v2.9.19</b>　①1V1 屏幕边缘的红色敌人箭头、场地红色半场色块全部去掉，残血提示改成琥珀色微光；②新增 2V2 双人小队（红蓝各 2 人：你 + 1 名 AI 队友 vs 2 名敌人，先 10 杀，联机时可 4 名真人组队）；③主菜单把 2V2 与联机也做成模式卡，四个入口一屏可见（手机两列）；④中转连接改主备同时连，等待时间从最长 14 秒压到 1~2 秒，且不再重复建连；⑤终端"中转未连接"改为自动连中转；⑥手机长时间对局的卡退：地图背景层不再随画质反复重建，画质档位加防抖锁定，新局清空上一局残留的弹道/地雷/补给，切后台自动暂停；⑦清理掉 190 多个测试期注册的空战绩卡片</div>
             <div><b style="color:#ffd34d">v2.9.18</b>　全端体检修复：①手机竖屏菜单里 5V5 / 1V1 的模式说明不再被压成一行「…」省略号，恢复分行完整显示；②平局结算去掉自相矛盾的「MVP·胜方 / 败方 MVP」卡片，只显示全场 MVP；③大屏电脑端游戏区上限 1400→1760px，1920 屏幕几乎满屏（原来上下各留约 100px 黑边）；④手机高度改用 dvh，浏览器地址栏收起/展开时底部开火键、技能键不再被工具栏遮住</div>
             <div><b style="color:#ffd34d">v2.9.17</b>　手机端画面修正：竖屏视野放宽（横向可见范围约 46%→56%，抬头能看到更多场地），地板网格、掩体描边、红蓝场地框整体提亮，不再一片死黑；新增<b>敌人方向箭头 + 距离</b>，对手在画面外时贴着屏幕边缘指向他，1V1 不会再出现「屏幕空的、人找不到」</div>
@@ -1520,9 +1521,19 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
 
 <script>
 "use strict";
-/* 错误钩子：自动化验证用 */
+/* 错误钩子：自动化验证用（网络类噪音单独标记，不算代码错误） */
 window.addEventListener('error', function(e){
-  document.body.setAttribute('data-js-error', e.message || 'error');
+  var m=String((e&&e.message)||'error');
+  var noise=/connack timeout|Connection refused|WebSocket|socket close|mqtt|Failed to fetch|Load failed|NetworkError|network error/i.test(m);
+  document.body.setAttribute('data-js-error', noise?'net':m);
+});
+/* 未处理的 Promise 拒绝同理：中转/网络失败不弹红条 */
+window.addEventListener('unhandledrejection', function(e){
+  var m=String((e&&e.reason&&(e.reason.message||e.reason))||'');
+  if(/connack timeout|Connection refused|WebSocket|socket close|mqtt|Failed to fetch|Load failed|NetworkError/i.test(m)){
+    try{ e.preventDefault(); }catch(_e){}
+    try{ console.warn('[net]', m); }catch(_e){}
+  }
 });
 
 /* ================= 1. 配置与常量 ================= */
@@ -5198,7 +5209,7 @@ function runSelfCheck(){
   ok('评级 C 兜底', gradeOf(false,0,6,20,'5v5')==='C');
 
   // 10. 无 JS 错误标记
-  ok('本次会话无未捕获错误', !document.body.getAttribute('data-js-error'));
+  ok('本次会话无未捕获错误', (()=>{ const v=document.body.getAttribute('data-js-error')||''; return v==='' || v==='net'; })());
 
   // 11. 本地数据健康（坏了能自己修）
   ok('本地战绩档案可读', (()=>{ try{ const p=profLoad(); return !!(p && typeof p.matches==='number' && typeof p.kills==='number'); }catch(e){ return false; } })(),
@@ -5307,15 +5318,26 @@ function genRoomCode(){
   let c=''; for(let i=0;i<5;i++) c+=C[Math.floor(Math.random()*C.length)];
   return c;
 }
+/* 给 mqtt 加兜底 error 监听：公共中转在弱网 / 同 IP 连接被限流时会抛 connack timeout，
+   某处客户端若没挂 error 回调，库里就会 throw，变成"未捕获错误"红条弹在屏幕底部 */
+function mqSafe(m){
+  if(!m || m.__safeOk) return m;
+  try{
+    const orig=m.connect;
+    m.connect=function(){ const c=orig.apply(m,arguments); try{ c.on('error',()=>{}); }catch(e){} return c; };
+    m.__safeOk=true;
+  }catch(e){}
+  return m;
+}
 function loadMqttLib(){
+  if(window.mqtt) return Promise.resolve(mqSafe(window.mqtt));
   return new Promise((resolve, reject)=>{
-    if(window.mqtt) return resolve(window.mqtt);
     let i=0;
     const next=()=>{
       if(i>=MQTT_CDN.length) return reject(new Error('联机组件下载失败'));
       const sc=document.createElement('script');
       sc.src=MQTT_CDN[i++]; sc.async=true;
-      sc.onload=()=>{ window.mqtt ? resolve(window.mqtt) : next(); };
+      sc.onload=()=>{ window.mqtt ? resolve(mqSafe(window.mqtt)) : next(); };
       sc.onerror=()=>next();
       document.head.appendChild(sc);
     };
@@ -8980,7 +9002,16 @@ function buildHelp(){
 }
 
 /* ---- 初始化 ---- */
+/* 网络类噪音（公共中转 connack timeout、WebSocket 断开、组件下载失败）不是游戏 bug，
+   只在控制台记一行，绝不弹红条挡在屏幕底部 */
+const ERR_NOISE=/connack timeout|Connection refused|WebSocket|socket close|mqtt|Failed to fetch|Load failed|NetworkError|network error/i;
 window.onerror=function(msg,src,line,col,err){
+  const m=String(msg||'');
+  if(ERR_NOISE.test(m)){
+    try{ document.body.setAttribute('data-js-error','net'); }catch(e){}
+    try{ console.warn('[net]',m); }catch(e){}
+    return true;
+  }
   let d=document.getElementById('jsErrBar');
   if(!d){
     d=document.createElement('div'); d.id='jsErrBar';
