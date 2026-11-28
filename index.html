@@ -1362,7 +1362,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.23</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.24</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1419,7 +1419,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.23</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
+            <div><b style="color:#ffd34d">v2.9.24</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
             <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
@@ -6846,6 +6846,9 @@ function ptuneAdmRender(){
 /* ================= 全服公告（所有玩家主页可见） ================= */
 const NT_BROKER='wss://broker.hivemq.com:8884/mqtt';
 const NOTICE_TOPIC='gunfight9/notice';
+/* 清除标记（墓碑）：终端删公告时留一条带时间戳的保留消息，玩家端据此压掉所有更早的公告。
+   这样即便云端配置没写成功，旧公告也不会被 45 秒轮询重新拉回来。 */
+const NOTICE_CLR_TOPIC='gunfight9/noticeclr';
 const NOTICE_STATUS_TOPIC='gunfight9/status';
 const NOTICE={fromList:false, cur:null, list:[], conn:false, tried:false, maint:false};
 const NT={cli:null};
@@ -6879,8 +6882,11 @@ async function cfgPull(force){
   if(n && n.ok && n.val){
     try{
       if(Array.isArray(n.val.list)){
-        NOTICE.list=n.val.list.map(noticeSanitize).filter(Boolean).slice(0,10);
-        noticeSave(); noticeRender(); changed=true;
+        const clr=noticeClearTs(), cts=Number(n.val.ts)||0;
+        if(!(clr && cts && cts<=clr)){     // 云端这份比清除标记旧：不拉回来
+          NOTICE.list=n.val.list.map(noticeSanitize).filter(Boolean).slice(0,10);
+          noticeSave(); noticeRender(); changed=true;
+        }
       }
       if(typeof n.val.maint==='boolean' && NOTICE.maint!==n.val.maint){
         NOTICE.maint=n.val.maint; noticeRender(); maintApply(); changed=true;
@@ -6894,7 +6900,10 @@ async function cfgPull(force){
 setTimeout(()=>{ try{ cfgPull(true); }catch(e){} }, 2000);
 setInterval(()=>{ if(!document.hidden){ try{ cfgPull(true); }catch(e){} } }, 45000);
 function noticeLoad(){
-  try{ const c=lsGet('gunNoticeList',[]); if(Array.isArray(c)) NOTICE.list=c; }catch(e){}
+  try{ const c=lsGet('gunNoticeList',[]); if(Array.isArray(c)){
+    const clr=noticeClearTs();
+    NOTICE.list = clr ? c.filter(n=>((n.ts||0)>clr)) : c;
+  } }catch(e){}
 }
 function noticeSave(){
   try{ lsSet('gunNoticeList', NOTICE.list.slice(0,10)); }catch(e){}
@@ -6908,9 +6917,18 @@ function noticeSanitize(o){
   const ts=Number(o.ts)||Date.now(), until=Number(o.until)||0;
   return {id:String(o.id), title, body, ts, until, pin:!!o.pin};
 }
+function noticeClearTs(){ try{ return Number(lsGet('gunNoticeClearTs',0))||0; }catch(e){ return 0; } }
+function noticeClearMark(ts){
+  const t=Number(ts)||0; if(!t) return;
+  if(t<noticeClearTs()) return;                        // 更早的清除标记忽略
+  try{ lsSet('gunNoticeClearTs', t); }catch(e){}
+  NOTICE.list=(NOTICE.list||[]).filter(n=>((n.ts||0)>t));   // 只留比墓碑更新的
+  noticeSave(); noticeRender();
+}
 function noticeApply(o){
   const n=noticeSanitize(o);
   if(!n) return;
+  if((n.ts||0)<=noticeClearTs()) return;   // 已清空过的老公告，重连重放也不再显示
   NOTICE.list = NOTICE.list.filter(x=>x.id!==n.id);
   NOTICE.list.unshift(n);
   NOTICE.list = NOTICE.list.slice(0,10);   // 历史保留 10 条，过期只标灰不删
@@ -7055,13 +7073,15 @@ function ntClientId(){ return 'gfnt_'+Date.now().toString(36)+Math.random().toSt
 function ntBind(cli){
   cli.on('connect',()=>{
     NOTICE.conn=true;
-    try{ cli.subscribe(NOTICE_TOPIC,{qos:1}); cli.subscribe(NOTICE_STATUS_TOPIC,{qos:1}); cli.subscribe(BAN_TOPIC,{qos:1}); cli.subscribe(PTUNE_TOPIC,{qos:1}); cli.subscribe(TUNE_TOPIC,{qos:1}); }catch(e){}
+    try{ cli.subscribe(NOTICE_TOPIC,{qos:1}); cli.subscribe(NOTICE_CLR_TOPIC,{qos:1}); cli.subscribe(NOTICE_STATUS_TOPIC,{qos:1}); cli.subscribe(BAN_TOPIC,{qos:1}); cli.subscribe(PTUNE_TOPIC,{qos:1}); cli.subscribe(TUNE_TOPIC,{qos:1}); }catch(e){}
     noticeRender();
   });
   cli.on('message',(topic,payload)=>{
     let o=null; try{ o=JSON.parse(payload.toString()||'null'); }catch(e){ return; }
     if(topic===NOTICE_TOPIC){
       if(!o) noticeDelete(); else noticeApply(o);
+    } else if(topic===NOTICE_CLR_TOPIC){
+      if(o && o.ts) noticeClearMark(o.ts);
     } else if(topic===NOTICE_STATUS_TOPIC){
       NOTICE.maint = !!(o && o.mt);
       noticeRender();
@@ -7095,7 +7115,7 @@ async function noticeConnectCore(){
   NT.cli=null;
   const ok=await new Promise(resolve=>{
     let settled=false; const all=[];
-    const sub=(c)=>{ try{ c.subscribe(NOTICE_TOPIC,{qos:1}); c.subscribe(NOTICE_STATUS_TOPIC,{qos:1}); c.subscribe(BAN_TOPIC,{qos:1}); c.subscribe(PTUNE_TOPIC,{qos:1}); c.subscribe(TUNE_TOPIC,{qos:1}); }catch(e){} };
+    const sub=(c)=>{ try{ c.subscribe(NOTICE_TOPIC,{qos:1}); c.subscribe(NOTICE_CLR_TOPIC,{qos:1}); c.subscribe(NOTICE_STATUS_TOPIC,{qos:1}); c.subscribe(BAN_TOPIC,{qos:1}); c.subscribe(PTUNE_TOPIC,{qos:1}); c.subscribe(TUNE_TOPIC,{qos:1}); }catch(e){} };
     const win=(c,url)=>{
       if(settled) return; settled=true; clearTimeout(hard);
       all.forEach(x=>{ if(x!==c){ try{ x.removeAllListeners(); x.end(true); }catch(e){} } });
@@ -7234,9 +7254,22 @@ function noticePublish(obj){
   });
   return ntPublishAll(NOTICE_TOPIC, JSON.stringify(obj));
 }
-function noticeClearRemote(){
-  cfgSet('notice', {list: [], maint: false, ts: Date.now()});
-  return ntPublishAll(NOTICE_TOPIC, '');
+async function noticeClearRemote(){
+  const ts=Date.now();
+  // 1) 先写云端（要 await，之前不 await 又没查返回，静默失败也提示"已删除"）
+  let cloudOk=false, cloudErr='';
+  try{
+    const r=await cfgSet('notice', {list: [], maint: false, ts: ts});
+    cloudOk=!!(r && r.ok === true);
+    if(!cloudOk) cloudErr=(r && r.err)||'unknown';
+  }catch(e){ cloudErr='offline'; }
+  // 2) 本地立刻清 + 记墓碑
+  try{ lsSet('gunNoticeClearTs', ts); }catch(e){}
+  NOTICE.list=[]; NOTICE.cur=null; noticeSave(); noticeRender();
+  // 3) 全服清：空 retained 删公告本体；墓碑 retained 让 45 秒轮询不再回灌
+  const e1=await ntPublishAll(NOTICE_TOPIC, '');
+  const e2=await ntPublishAll(NOTICE_CLR_TOPIC, JSON.stringify({ts:ts}));
+  return {ok:!(e1&&e2), msg:(e1||e2||''), cloud:cloudOk, cloudErr:cloudErr, ts:ts};
 }
 function maintPublish(on){
   cfgSet('notice', {list: NOTICE.list, maint: !!on, ts: Date.now()});
@@ -8608,13 +8641,18 @@ document.getElementById('btnAdmNoticePub').addEventListener('click', async ()=>{
 document.getElementById('btnAdmNoticeDel').addEventListener('click', async ()=>{
   const hint=document.getElementById('admNoticeHint');
   hint.style.color='#9fb2d0'; hint.textContent='正在删除…';
-  const err=await noticeClearRemote();
-  if(err){ hint.style.color='#ff8fa0'; hint.textContent=err; admLog('删除公告失败：'+err); return; }
+  const r=await noticeClearRemote();
+  if(!r.ok){ hint.style.color='#ff8fa0'; hint.textContent=r.msg||'连不上中转，删除没发出去'; admLog('删除公告失败：'+(r.msg||'')); return; }
   document.getElementById('admNoticeTitle').value='';
   document.getElementById('admNoticeBody').value='';
   noticeDelete();
-  hint.style.color='#7ee7a0'; hint.textContent='线上公告已删除';
-  admLog('删除公告');
+  if(r.cloud){
+    hint.style.color='#7ee7a0'; hint.textContent='线上公告已删除（云端已同步，全服不再显示）';
+    admLog('删除公告（云端已同步）');
+  }else{
+    hint.style.color='#ffd34d'; hint.textContent='已删除：全服旧公告已被清除标记压制（云端写入失败：'+r.cloudErr+'，可重新登录终端再删一次）';
+    admLog('删除公告（云端未同步：'+r.cloudErr+'，已用清除标记压制）');
+  }
 });
 document.getElementById('btnAdmMaint').addEventListener('click', async ()=>{
   const on=!NOTICE.maint;
