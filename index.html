@@ -1340,7 +1340,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.16</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.17</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1397,6 +1397,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
+            <div><b style="color:#ffd34d">v2.9.17</b>　手机端画面修正：竖屏视野放宽（横向可见范围约 46%→56%，抬头能看到更多场地），地板网格、掩体描边、红蓝场地框整体提亮，不再一片死黑；新增<b>敌人方向箭头 + 距离</b>，对手在画面外时贴着屏幕边缘指向他，1V1 不会再出现「屏幕空的、人找不到」</div>
             <div><b style="color:#ffd34d">v2.9.16</b>　通用恢复技能改为<b>回满自身 80% 最大生命</b>：5 秒内持续回血、每 0.5 秒回 8%，升级加血后总量自动跟着涨，最多补到满血即停；恢复不再是免死金牌——血量被打空照样阵亡，死亡瞬间恢复立刻中断</div>
             <div><b style="color:#ffd34d">v2.9.15</b>　手机端 5V5 久战防卡死：新增画质三档（自动/高清/流畅），掉帧自动降分辨率与特效、内存吃紧自动清临时对象；HUD 改为 10Hz 刷新不再每帧改 DOM；竖屏视野外的角色/子弹/粒子直接不画；角色渐变缓存、音效节点用完断开、屏幕旋转防抖，减少发热与闪退</div>
             <div><b style="color:#ffd34d">v2.9.14</b>　修复两个问题：①恢复技能不再每次复活就刷新，死亡等待期间冷却照常走；②联机开局显示对方挂机/无法正常玩——开局重置掉线计时、掉线判胜放宽到 12 秒，客机漏收「开局」消息时收到对方状态会自动跟上，开局指令补发三次</div>
@@ -2756,8 +2757,9 @@ function resize(){
     // 竖屏镜头跟随：视野必须在「宽、高两个方向」都小于地图，render() 才会贴住玩家。
     // 旧公式 min(cw/(W*0.42), ch/(H*0.98)) 在 390x844 下由宽度主导，
     // 换算出的视野高度 > 地图高，vh<H 为假 → 镜头被钉死在地图中心（玩家乱飘）。
-    // 取两个下界中较大的 scale，同时保证 vw<=0.62W、vh<=0.88H。
-    VIEW.scale = Math.max(cw/(W*0.62), ch/(H*0.88));
+    // 取两个下界中较大的 scale。上限放宽到 vw<=0.72W、vh<=0.94H：
+    // 原来按 0.62/0.88 算，竖屏实际只看得到约 46% 地图宽，附近没掩体时画面几乎一片空黑。
+    VIEW.scale = Math.max(cw/(W*0.72), ch/(H*0.88));
     VIEW.ox = (cw - W*VIEW.scale)/2;
     VIEW.oy = (ch - H*VIEW.scale)/2;
     VIEW.cx = undefined; VIEW.cy = undefined; // 切换视图时重置镜头，避免从旧位置慢慢滑过去
@@ -3369,6 +3371,7 @@ function render(){
   drawStaticBackground(); drawMines(); drawBombs(); drawSupplies(); drawPlayers(); drawFrontArcs(); drawBullets(); drawParticles(); drawFloaters();
   drawDanger();
   drawRadar();
+  drawFoeArrow();   // 敌人在视野外时给屏幕边缘箭头，手机竖屏视野小也不至于"看不见人"
 }
 /* 当前画面能看到的世界坐标范围（外扩一圈，避免边缘刚体的角色/特效闪断）。
    横屏整张地图都在画面里时不裁剪，返回 null。 */
@@ -3382,6 +3385,69 @@ function viewWorldRect(){
   return { x0:cx-vw/2-m, y0:cy-vh/2-m, x1:cx+vw/2+m, y1:cy+vh/2+m };
 }
 
+/* ===== 场外对手方位指示 =====
+   竖屏镜头跟随只显示地图的一部分，联机/单人 1V1 里对手常在整个画面之外，
+   玩家会以为"人没了/画面坏了"。这里在屏幕边缘画箭头 + 距离，屏幕内则不画。 */
+function worldToScreenPoint(x,y){
+  const cw=canvas.width, ch=canvas.height;
+  if(VIEW.rot){
+    const cx0=VIEW.ox+(state.world.H*VIEW.scale)/2, cy0=VIEW.oy+(state.world.W*VIEW.scale)/2;
+    return { x:cx0+(y-state.world.H/2)*VIEW.scale, y:cy0-(x-state.world.W/2)*VIEW.scale };
+  }
+  if(VIEW.cam){
+    const vw=cw/VIEW.scale, vh=ch/VIEW.scale;
+    const ox = vw<state.world.W ? -(VIEW.cx-vw/2)*VIEW.scale : (cw-state.world.W*VIEW.scale)/2;
+    const oy = vh<state.world.H ? -(VIEW.cy-vh/2)*VIEW.scale : (ch-state.world.H*VIEW.scale)/2;
+    return { x:x*VIEW.scale+ox, y:y*VIEW.scale+oy };
+  }
+  return { x:x*VIEW.scale+VIEW.ox, y:y*VIEW.scale+VIEW.oy };
+}
+function drawFoeArrow(){
+  if(!state.running||state.paused||state.ended) return;
+  const me=localP(); if(!me||!me.alive) return;
+  const myTeam = state.netMode ? netMyTeam() : me.team;
+  const foes=[];
+  for(const p of state.players){
+    if(!p.alive || p.team===myTeam || p===me) continue;
+    foes.push({p, d:Math.hypot(p.x-me.x, p.y-me.y)});
+  }
+  if(!foes.length) return;
+  foes.sort((a,b)=>a.d-b.d);
+  const cw=canvas.width, ch=canvas.height, dpr=VIEW.dpr||1;
+  const pad=Math.min(cw,ch)*0.075;
+  ctx2d.setTransform(1,0,0,1,0,0);
+  const list = (state.mode==='1v1') ? foes.slice(0,1) : foes.slice(0,2);
+  let idx=-1;
+  for(const it of list){
+    idx++;
+    const p=it.p, s=worldToScreenPoint(p.x,p.y);
+    if(s.x>-pad*0.35 && s.x<cw+pad*0.35 && s.y>-pad*0.35 && s.y<ch+pad*0.35) continue; // 已在画面里
+    const cx=cw/2, cy=ch/2;
+    let vx=s.x-cx, vy=s.y-cy;
+    const len=Math.hypot(vx,vy)||1; vx/=len; vy/=len;
+    const hw=cw/2-pad, hh=ch/2-pad;
+    const t=Math.min(hw/Math.max(Math.abs(vx),1e-6), hh/Math.max(Math.abs(vy),1e-6));
+    // 同方向的两个敌人别叠在一起：沿垂直于射线的方向错开
+    const off = (idx===0?0:(idx===1?1:-1))*50*dpr;
+    const ax=cx+vx*t-vy*off, ay=cy+vy*t+vx*off;
+    const ang=Math.atan2(vy,vx);
+    ctx2d.save();
+    ctx2d.translate(ax,ay); ctx2d.rotate(ang);
+    ctx2d.fillStyle='rgba(255,91,110,.92)';
+    ctx2d.beginPath();
+    ctx2d.moveTo(13*dpr,0); ctx2d.lineTo(-9*dpr,9*dpr); ctx2d.lineTo(-9*dpr,-9*dpr);
+    ctx2d.closePath(); ctx2d.fill();
+    ctx2d.strokeStyle='rgba(255,255,255,.6)'; ctx2d.lineWidth=1.4*dpr;
+    ctx2d.stroke();
+    ctx2d.restore();
+    ctx2d.save();
+    ctx2d.font='bold '+(11*dpr)+'px system-ui,sans-serif';
+    ctx2d.textAlign='center'; ctx2d.textBaseline='middle';
+    ctx2d.fillStyle='rgba(255,214,214,.95)';
+    ctx2d.fillText(Math.max(10,Math.round(it.d/10)*10)+'m', cx+vx*(t-30*dpr)-vy*off, cy+vy*(t-30*dpr)+vx*off);
+    ctx2d.restore();
+  }
+}
 /* 残血预警：血量低于 30 时屏幕边缘红色呼吸，血量越低越浓 */
 function drawDanger(){
   const me=state.players && localP();
@@ -3402,29 +3468,29 @@ function drawFloor(c=ctx2d){
   const g=c.createLinearGradient(0,0,0,state.world.H);
   g.addColorStop(0,'#0a1122'); g.addColorStop(.5,'#0b1226'); g.addColorStop(1,'#091021');
   c.fillStyle=g; c.fillRect(0,0,state.world.W,state.world.H);
-  c.strokeStyle='rgba(120,160,255,.05)'; c.lineWidth=1; c.beginPath();
+  c.strokeStyle='rgba(120,160,255,.10)'; c.lineWidth=1; c.beginPath();
   for(let x=80;x<state.world.W;x+=80){ c.moveTo(x,0); c.lineTo(x,state.world.H); }
   for(let y=80;y<state.world.H;y+=80){ c.moveTo(0,y); c.lineTo(state.world.W,y); }
   c.stroke();
-  c.strokeStyle='rgba(140,180,255,.18)'; c.setLineDash([10,10]); c.lineWidth=2;
+  c.strokeStyle='rgba(140,180,255,.28)'; c.setLineDash([10,10]); c.lineWidth=2;
   c.beginPath(); c.moveTo(state.world.W/2,0); c.lineTo(state.world.W/2,state.world.H); c.stroke();
   c.setLineDash([]);
   drawZone(30,80,state.world.W/2-60,state.world.H-160,'#ff5b6e',c);
   drawZone(state.world.W/2+30,80,state.world.W/2-60,state.world.H-160,'#4dc3ff',c);
-  c.strokeStyle='rgba(120,180,255,.25)'; c.lineWidth=3; c.strokeRect(0,0,state.world.W,state.world.H);
+  c.strokeStyle='rgba(120,180,255,.45)'; c.lineWidth=3; c.strokeRect(0,0,state.world.W,state.world.H);
 }
 function drawZone(x,y,w,h,color,c=ctx2d){
-  c.fillStyle=color+'14'; c.fillRect(x,y,w,h);
-  c.strokeStyle=color+'40'; c.setLineDash([8,6]); c.lineWidth=2;
+  c.fillStyle=color+'20'; c.fillRect(x,y,w,h);
+  c.strokeStyle=color+'66'; c.setLineDash([8,6]); c.lineWidth=2;
   c.strokeRect(x,y,w,h); c.setLineDash([]);
 }
 function drawObstacles(c=ctx2d){
   for(const o of state.world.obs){
     const g=c.createLinearGradient(o.x,o.y,o.x,o.y+o.h);
     g.addColorStop(0,'#22324f'); g.addColorStop(1,'#131e36');
-    c.fillStyle=g; c.strokeStyle='rgba(120,180,255,.35)'; c.lineWidth=2;
+    c.fillStyle=g; c.strokeStyle='rgba(130,190,255,.58)'; c.lineWidth=2;
     roundRect(o.x,o.y,o.w,o.h,8,c); c.fill(); c.stroke();
-    c.fillStyle='rgba(255,255,255,.05)';
+    c.fillStyle='rgba(255,255,255,.10)';
     roundRect(o.x+4,o.y+4,o.w-8,10,5,c); c.fill();
   }
 }
