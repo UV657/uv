@@ -1121,6 +1121,15 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
 #nickInput,#pwdInput,#pwdOld,#pwdNew,#pwdNew2,#pauseAskTip{margin-left:auto;margin-right:auto}
 /* 布局编辑层是全屏舞台，不能被竖屏通用 padding 挤出去 */
 #layoutScreen{padding:0 !important}
+
+/* 小屏（矮屏手机）：选人页三行设置 + 按钮容易超出一屏，压缩留白让「开始战斗」不用滚才看到 */
+@media (max-height:700px){
+  #selectScreen{padding:6px 12px 10px !important}
+  #selectScreen .title{font-size:22px !important;margin:0 0 2px !important}
+  #selectScreen .sub{display:none !important}
+  #selectScreen .roleRowLabel{margin:5px 0 4px !important;font-size:11px !important}
+  #selectScreen .rowBtns{margin-top:6px !important}
+}
 </style>
     <!-- 全服公告 -->
     <div class="overlay hidden" id="noticeScreen" style="align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 16px;z-index:70">
@@ -1378,7 +1387,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.27</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.28</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1435,7 +1444,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.27</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
+            <div><b style="color:#ffd34d">v2.9.28</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
             <div><b style="color:#ffd34d">v2.9.20</b>　底部那条红色「错误: Uncaught Error: connack timeout」彻底取消：公共中转在弱网 / 同 IP 连接被限流时本来就会抛这个超时，属网络噪音不是游戏 bug，现在只记在控制台不再弹红条；同时给联机组件加兜底错误监听，中转抖动也不会再中断对局</div>
@@ -4359,10 +4368,8 @@ function togglePause(){
     netPauseAsk();
     return;
   }
-  state.paused=!state.paused;
-  document.body.classList.toggle('paused-fight', state.paused);
-  pauseScreen.classList.toggle('hidden',!state.paused);
-  pauseTip.textContent = state.mode==='1v1' ? '按 P / Esc 继续' : '按 P / Esc 继续（失焦会自动暂停）';
+  // 统一走 applyPause：暂停时挂起音效、清临时对象，否则手动暂停还在后台空跑
+  applyPause(!state.paused);
   if(!state.paused) state.lastT=performance.now();
 }
 function refreshProfileBtn(){
@@ -4712,11 +4719,18 @@ function renderCapRow(){
     row.dataset.bound='1';
     row.addEventListener('click',e=>{
       const b=e.target.closest('[data-cap]'); if(!b) return;
-      const v=capSetVal(key, b.dataset.cap); sClick(); renderCapRow(); toastMsg('先到 '+v+' 杀结束');
+      const k=state.mode||'5v5';            // 必须每次现取模式，否则切模式后还在改上一个模式的值
+      const v=capSetVal(k, b.dataset.cap); sClick(); renderCapRow(); toastMsg('先到 '+v+' 杀结束');
     });
     row.addEventListener('change',e=>{
       const i=e.target.closest('.capIn'); if(!i) return;
-      const v=capSetVal(key, i.value); i.value=v; sClick(); renderCapRow(); toastMsg('先到 '+v+' 杀结束');
+      const k=state.mode||'5v5';
+      const v=capSetVal(k, i.value); i.value=v; sClick(); renderCapRow(); toastMsg('先到 '+v+' 杀结束');
+    });
+    row.addEventListener('input',e=>{
+      const i=e.target.closest('.capIn'); if(!i) return;
+      const k=state.mode||'5v5', v=capSetVal(k, i.value);
+      row.querySelectorAll('[data-cap]').forEach(function(b){ b.classList.toggle('sel', Number(b.dataset.cap)===v); });
     });
   }
   row.innerHTML=capChipHTML(capGet(key));
@@ -4728,8 +4742,9 @@ function renderTimeRow(){
     row.dataset.bound='1';
     row.addEventListener('click',e=>{
       const b=e.target.closest('[data-time]'); if(!b) return;
-      timeSetVal(key, Number(b.dataset.time)); sClick(); renderTimeRow();
-      const t=timeGet(key); toastMsg(t>0?('限时 '+durText(t)+'，时间到按击杀多者判胜'):'不限时，先到目标击杀结束');
+      const k=state.mode||'5v5';
+      timeSetVal(k, Number(b.dataset.time)); sClick(); renderTimeRow();
+      const t=timeGet(k); toastMsg(t>0?('限时 '+durText(t)+'，时间到按击杀多者判胜'):'不限时，先到目标击杀结束');
     });
   }
   const tlab=document.getElementById('timeLabel');
@@ -4749,11 +4764,18 @@ function renderPrepCap(){
     row.dataset.bound='1';
     row.addEventListener('click',e=>{
       const b=e.target.closest('[data-prep-cap]'); if(!b || !prepIsHost()) return;
-      PREP.cap=capSetVal(key,b.dataset.prepCap); sClick(); prepSend(); prepRender();
+      const k=NET22.on?'net2':'net1';
+      PREP.cap=capSetVal(k,b.dataset.prepCap); sClick(); prepSend(); prepRender();
     });
     row.addEventListener('change',e=>{
       const i=e.target.closest('.capIn'); if(!i || !prepIsHost()) return;
-      PREP.cap=capSetVal(key,i.value); i.value=PREP.cap; sClick(); prepSend(); prepRender();
+      const k=NET22.on?'net2':'net1';
+      PREP.cap=capSetVal(k,i.value); i.value=PREP.cap; sClick(); prepSend(); prepRender();
+    });
+    row.addEventListener('input',e=>{
+      const i=e.target.closest('.capIn'); if(!i || !prepIsHost()) return;
+      PREP.cap=capSetVal(NET22.on?'net2':'net1', i.value);
+      row.querySelectorAll('[data-prep-cap]').forEach(function(b){ b.classList.toggle('sel', Number(b.dataset.prepCap)===PREP.cap); });
     });
   }
   if(host){
@@ -4775,7 +4797,8 @@ function renderPrepTime(){
     row.dataset.bound='1';
     row.addEventListener('click',e=>{
       const b=e.target.closest('[data-prep-time]'); if(!b || !prepIsHost()) return;
-      PREP.time=timeSetVal(key,Number(b.dataset.prepTime)); sClick(); prepSend(); prepRender();
+      const k=NET22.on?'net2':'net1';
+      PREP.time=timeSetVal(k,Number(b.dataset.prepTime)); sClick(); prepSend(); prepRender();
     });
   }
   if(host){
@@ -5366,6 +5389,15 @@ function runSelfCheck(){
   ok('狂战士血怒机制齐全', !!(ROLES.berserker&&ROLES.berserker.skill.rageDur>0&&ROLES.berserker.skill.rageDmgMul>1&&ROLES.berserker.skill.rageDr>0&&skillKind(ROLES.berserker.skill)==='rage'));
   ok('新武器特性到位（栓狙/拖慢/爆破）', WEAPONS.falcon.dmgMul>=2.4 && WEAPONS.rivetgun.slowHit>0 && !!(WEAPONS.breaker.explode&&WEAPONS.breaker.explode.r>0) && typeof explodeBullet==='function');
   ok('胜利条件可自定义（击杀目标 1-500 / 限时含不限）', typeof capGet==='function' && typeof capSetVal==='function' && typeof timeGet==='function' && CAP_PRESET.length>=5 && TIME_PRESET.length>=4 && !!document.getElementById('rowCap') && !!document.getElementById('rowTime') && !!document.getElementById('prepCapRow'));
+  ok('胜利条件按模式独立记忆（切模式改值不会串到别的模式）', (function(){
+    const bak=JSON.parse(JSON.stringify(capAll()));
+    try{
+      capSetVal('5v5',41); capSetVal('1v1',11); capSetVal('2v2',22);
+      return capGet('5v5')===41 && capGet('1v1')===11 && capGet('2v2')===22
+        && String(renderCapRow).indexOf('const k=state.mode')>=0   // 事件里现取模式，不靠首次绑定时的闭包
+        && String(renderTimeRow).indexOf('const k=state.mode')>=0;
+    } finally { try{ lsSet('gunCaps',bak); }catch(e){} }
+  })());
   ok('准备室可锁定地图与角色武器', typeof prepSend==='function' && String(prepRender).indexOf('data-prep-map')>=0 && String(prepRender).indexOf('data-prep-role')>=0);
   ok('房主身份用稳定 isHost 判定（不受网络消息改写）', typeof prepIsHost==='function' && String(prepRender).indexOf('prepIsHost()')>=0 && String(prepGo).indexOf('prepIsHost()')>=0 && 'isHost' in NET);
   ok('双方准备即可各自开局（不依赖单一房主触发）', String(netOnMsg).indexOf('if(PREP.ready && PREP.foeReady){ prepSend(); prepGo(); }')>=0);
