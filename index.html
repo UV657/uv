@@ -1438,7 +1438,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.37</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.38</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1499,6 +1499,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
+            <div><b style="color:#ffd34d">v2.9.38</b>　修「跳过引导点不动」：跳过按钮放大到 44px 高并同时监听按下与点击，跳过后整块卡片直接移除；就算浏览器禁用了本地存储，同一局内也不会再弹。</div>
             <div><b style="color:#ffd34d">v2.9.37</b>　修了新手引导把摇杆/开火键/比分全吃掉的问题（前一版引导层复用了弹窗的遮罩规则，一开打操作键就被隐藏），现在引导只在顶部浮一张卡，边打边看；暂停或结算会自动收起引导卡。</div>
             <div><b style="color:#ffd34d">v2.9.36</b>　收尾那份缺点清单：手机可开关震动、音效音量可拖、皮肤加「丛林」「樱粉」、战绩卡先出占位再画不再像卡死、结算多一张击杀热区图（红蓝点在战场上的分布，代替做不了的录像回放）。</div>
             <div><b style="color:#ffd34d">v2.9.35</b>　手机和电脑终于能进同一个房间了；昵称会挡脏话和冒充管理员的；升到 5 的倍数发 200 荣誉点；第一次玩有三步引导；房间里能发「集合 / 左边有人 / 小心背后」；装到桌面后断网也能打开。</div>
@@ -4404,8 +4405,10 @@ function sLose(){ [392,330,262,196].forEach((f,i)=>setTimeout(()=>blip(f,.16,'sa
 
 /* ================= 新手引导（每台设备只出现一次） ================= */
 const TUT_KEY='gunTutDone';
+let tutDoneMem=false;   // 内存兜底：localStorage 被浏览器禁用/无痕时，也不至于每局都弹
 function hideTut(){ const o=document.getElementById('tutOv'); if(o) o.style.display='none'; }
 function maybeShowTut(){
+  if(tutDoneMem) return;
   if(lsGet(TUT_KEY,0)) return;
   if(state.netMode) return;              // 联机局不打断，别让对手等
   if(/(autostart|debug)=/.test(location.search)) return;   // 自动化测试入口不弹
@@ -4428,7 +4431,7 @@ function showTutStep(i){
        技能键、摇杆层、比分血条全部 display:none —— 新手看到的就是"没有摇杆、点哪都不动"。
        这里用独立类 + 自己排版，边打边看，控件一直在。 */
     ov.style.cssText='position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start;'
-      +'padding:calc(env(safe-area-inset-top) + 54px) 12px 0;z-index:130;pointer-events:none;'
+      +'padding:calc(env(safe-area-inset-top) + 54px) 12px 0;z-index:9998;pointer-events:none;'
       +'background:linear-gradient(to bottom,rgba(4,8,18,.40),rgba(4,8,18,.04) 55%)';
     document.body.appendChild(ov);
   }
@@ -4440,12 +4443,29 @@ function showTutStep(i){
     +'<div style="font-size:13px;color:#dfe9ff;line-height:1.75">'+st.d+'</div>'
     +'<div style="font-size:11.5px;color:#8fa1bf;margin-top:10px;background:rgba(255,255,255,.05);border-radius:8px;padding:7px 9px">'+st.k+'</div>'
     +'<div class="rowBtns" style="margin-top:14px">'
-    +'<button class="btn" id="tutNext" style="padding:9px 18px">'+(i<steps.length-1?'下一步':'开始战斗')+'</button>'
-    +'<button class="btn ghost" id="tutSkip" style="padding:9px 14px">跳过</button></div></div>';
+    +'<button class="btn" id="tutNext" style="padding:12px 20px;min-height:44px;font-size:14px">'+(i<steps.length-1?'下一步':'开始战斗')+'</button>'
+    +'<button class="btn ghost" id="tutSkip" style="padding:12px 20px;min-height:44px;font-size:14px">跳过引导</button></div></div>';
   ov.classList.remove('hidden');
-  const finish=()=>{ lsSet(TUT_KEY,1); ov.style.display='none'; };
-  document.getElementById('tutNext').onclick=()=>{ sClick(); if(i<steps.length-1) showTutStep(i+1); else finish(); };
-  document.getElementById('tutSkip').onclick=()=>{ sClick(); finish(); };
+  /* 跳过/完成：先在内存记账，再把节点整块移除。只 hidden 的话，一旦外层样式被别处
+     覆盖卡片就会"复活"，看起来就像跳过没生效 */
+  const finish=()=>{
+    tutDoneMem=true;
+    try{ lsSet(TUT_KEY,1); }catch(e){}
+    ov.style.display='none';
+    setTimeout(()=>{ try{ ov.remove(); }catch(e){} }, 60);
+  };
+  const bind=(id,fn)=>{ const el=document.getElementById(id); if(!el) return;
+    let fired=false;
+    const once=(ev)=>{ if(fired) return; fired=true;
+      if(ev && ev.cancelable) ev.preventDefault();
+      try{ sClick(); }catch(e){}
+      fn();
+    };
+    el.addEventListener('pointerup', once);
+    el.addEventListener('click', once);
+  };
+  bind('tutNext', ()=>{ if(i<steps.length-1) showTutStep(i+1); else finish(); });
+  bind('tutSkip', finish);
 }
 
 /* ================= 联机快捷短语（手机上打字太慢，用三个固定指令） ================= */
