@@ -1438,7 +1438,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.36</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.37</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1499,6 +1499,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
+            <div><b style="color:#ffd34d">v2.9.37</b>　修了新手引导把摇杆/开火键/比分全吃掉的问题（前一版引导层复用了弹窗的遮罩规则，一开打操作键就被隐藏），现在引导只在顶部浮一张卡，边打边看；暂停或结算会自动收起引导卡。</div>
             <div><b style="color:#ffd34d">v2.9.36</b>　收尾那份缺点清单：手机可开关震动、音效音量可拖、皮肤加「丛林」「樱粉」、战绩卡先出占位再画不再像卡死、结算多一张击杀热区图（红蓝点在战场上的分布，代替做不了的录像回放）。</div>
             <div><b style="color:#ffd34d">v2.9.35</b>　手机和电脑终于能进同一个房间了；昵称会挡脏话和冒充管理员的；升到 5 的倍数发 200 荣誉点；第一次玩有三步引导；房间里能发「集合 / 左边有人 / 小心背后」；装到桌面后断网也能打开。</div>
             <div><b style="color:#ffd34d">v2.9.34</b>　专治「玩一会就卡退」，这版不堆功能，全部是降载：①手机端关掉全屏毛玻璃（backdrop-filter 会整屏实时模糊，是低端机 GPU 最大的一笔开销）；②低配机识别（内存 ≤4G 或核心 ≤4）自动锁最流畅档、不再自动升档；上次对局被系统中断过也会锁定，不会 12 秒后又升回去再崩；③背景离屏大图手机分辨率由 1.5x 降到 1x 并做像素总量封顶，回主菜单立即释放（下一局按需重建）；④高光/战绩图在手机上降到 540×780，关掉窗口就释放图片数据；⑤内存阈值按设备下调（手机 110MB 开始清特效、150MB 强制降档），检查加 300ms 节流，清得更早更狠；⑥粒子上限 90/160/240 → 60/120/200，结算彩带 46 → 18/32</div><div><b style="color:#ffd34d">v2.9.33</b>　本次更新：①首页新增「⚡ 快速开战」，不选模式/角色，按上次的角色与武器直接开 5V5 简单局，3 秒倒计时进场；②全新等级与经验成长：每局按评级和胜负结算经验（S 80 / A 60 / B 45 / C 30，胜利额外 +20），Lv.1 新兵 → 5 老兵 → 10 精英 → 15 王牌 → 20 传奇，跨局累计、主页实时显示；③结算页新增「本局高光」：最高连杀、最远一击（谁打谁、多少像素）、你最后几次击杀、本局经验与升级提示；④结算页新增「📷 战绩图」：用真实对局数据现场绘制 720×1040 战绩卡（昵称/等级/胜负/评级/击杀/死亡/伤害/命中率/连杀/段位分/最远一击），可保存图片或转发；⑤好友邀请文案改为「邀请你进房开战」，接受即自动填房号并加入</div><div><b style="color:#ffd34d">v2.9.32</b>　电脑端专项修复：①首页重排——四张模式卡以前挤成一行、和排行榜/公告叠在一起，现在 2×2 整齐排、宽度统一；②选人页的角色/武器/地图以前是横向滚动条，电脑鼠标拖不动，后半截角色根本点不到（「选不了角色」就是这个），现在改成换行网格，15 个角色两行全部可见可点；③5V5 以前开局会把角色强制随机，手选了也白选，现在按你选的来；④选人页底部实时显示「当前技能：XX（冷却 N 秒）」，对局左下技能框也跟着角色变</div><div><b style="color:#ffd34d">v2.9.31</b>　联机稳定性再加固：①掉线判定放宽到「对方连续 60 秒完全没消息」，判前先主动探三次；手机切后台（回微信、锁屏）这段时间不算掉线，回来自动恢复，不会再「玩一会就说对方下线」；②比分/死亡同步修复：以前每次死亡沿用同一个编号，对手端把后面的死亡全当重复包丢掉，只有第一分能同步、房主端分越打越高，现在两端比分完全一致</div><div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
@@ -4403,6 +4404,7 @@ function sLose(){ [392,330,262,196].forEach((f,i)=>setTimeout(()=>blip(f,.16,'sa
 
 /* ================= 新手引导（每台设备只出现一次） ================= */
 const TUT_KEY='gunTutDone';
+function hideTut(){ const o=document.getElementById('tutOv'); if(o) o.style.display='none'; }
 function maybeShowTut(){
   if(lsGet(TUT_KEY,0)) return;
   if(state.netMode) return;              // 联机局不打断，别让对手等
@@ -4421,14 +4423,18 @@ function showTutStep(i){
   ];
   let ov=document.getElementById('tutOv');
   if(!ov){
-    ov=document.createElement('div'); ov.id='tutOv'; ov.className='overlay';
-    ov.style.zIndex='130'; ov.style.background='rgba(4,8,18,.3)';
-    ov.style.alignItems='flex-start'; ov.style.paddingTop='12vh';
-    ov.style.pointerEvents='none';      // 浮层不挡操作：新手可以边打边看，不会一开局就被冻住
+    ov=document.createElement('div'); ov.id='tutOv';
+    /* 关键：不能用 .overlay 类。CSS 里「有 overlay 打开就让操作键/HUD 让位」会把开火键、
+       技能键、摇杆层、比分血条全部 display:none —— 新手看到的就是"没有摇杆、点哪都不动"。
+       这里用独立类 + 自己排版，边打边看，控件一直在。 */
+    ov.style.cssText='position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start;'
+      +'padding:calc(env(safe-area-inset-top) + 54px) 12px 0;z-index:130;pointer-events:none;'
+      +'background:linear-gradient(to bottom,rgba(4,8,18,.40),rgba(4,8,18,.04) 55%)';
     document.body.appendChild(ov);
   }
   const st=steps[i]||steps[0];
-  ov.innerHTML='<div style="max-width:340px;background:rgba(8,18,34,.96);border:1px solid rgba(103,232,249,.45);border-radius:16px;padding:18px 18px 14px;text-align:left;pointer-events:auto">'
+  ov.style.display='flex';
+  ov.innerHTML='<div style="max-width:min(330px,86vw);width:100%;background:rgba(8,18,34,.97);border:1px solid rgba(103,232,249,.45);border-radius:16px;padding:18px 18px 14px;text-align:left;pointer-events:auto">'
     +'<div style="font-size:11px;color:#8fa1bf;letter-spacing:1px">新手引导 '+(i+1)+'/'+steps.length+'</div>'
     +'<div style="font-size:17px;font-weight:800;color:#67e8f9;margin:6px 0 8px">'+st.t+'</div>'
     +'<div style="font-size:13px;color:#dfe9ff;line-height:1.75">'+st.d+'</div>'
@@ -4437,7 +4443,7 @@ function showTutStep(i){
     +'<button class="btn" id="tutNext" style="padding:9px 18px">'+(i<steps.length-1?'下一步':'开始战斗')+'</button>'
     +'<button class="btn ghost" id="tutSkip" style="padding:9px 14px">跳过</button></div></div>';
   ov.classList.remove('hidden');
-  const finish=()=>{ lsSet(TUT_KEY,1); ov.classList.add('hidden'); };
+  const finish=()=>{ lsSet(TUT_KEY,1); ov.style.display='none'; };
   document.getElementById('tutNext').onclick=()=>{ sClick(); if(i<steps.length-1) showTutStep(i+1); else finish(); };
   document.getElementById('tutSkip').onclick=()=>{ sClick(); finish(); };
 }
@@ -4567,6 +4573,7 @@ function applyPause(on, tip){
   else pauseTip.textContent = state.mode==='1v1' ? '按 P / Esc 继续' : '按 P / Esc 继续（失焦会自动暂停）';
 }
 function togglePause(){
+  hideTut();   // 引导卡不能压在暂停/结算/菜单上
   if(!state.running || state.ended) return;
   // 联机对局：暂停必须双方同意，否则两边计时对不上
   if(state.netMode && NET.foeUid){
@@ -4716,6 +4723,7 @@ function updateDailyTask(){ renderDaily(); }
 function addDailyKill(){ dailyProgress('kill', 1); }
 
 function backToMenu(){
+  hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
   state.running=false; state.ended=false;
   if(state.netMode){
@@ -4805,6 +4813,7 @@ function gradeOf(win,k,d,dmg,mode){
   return sc>=85?'S':sc>=70?'A':sc>=50?'B':'C';
 }
 function endMatch(winner){
+  hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
   state.ended=true; state.running=false; state.paused=false;
   document.body.classList.add('ended');
