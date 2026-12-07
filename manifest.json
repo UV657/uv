@@ -1,0 +1,15 @@
+{
+  "name": "枪战对决",
+  "short_name": "枪战对决",
+  "description": "手机/电脑双端网页枪战游戏：5V5、1V1、2V2 与真人联机",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05080f",
+  "theme_color": "#0b1424",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

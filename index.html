@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="枪战对决">
 <meta name="theme-color" content="#0a1628">
 <link rel="icon" href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a1628%22/%3E%3Cpath d=%22M32 12l14 8v16c0 10-14 16-14 16s-14-6-14-16V20z%22 fill=%22none%22 stroke=%22%2367e8f9%22 stroke-width=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2234%22 r=%226%22 fill=%22%23ff5b6e%22/%3E%3C/svg%3E'>
-<link rel="manifest" href='data:application/manifest+json,{"name":"枪战对决","short_name":"枪战","start_url":".","display":"fullscreen","background_color":"%230a1628","theme_color":"%230a1628","orientation":"landscape"}'>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>枪战对决 - 手机网页枪战游戏，1V1 联机对战免安装</title>
 <meta name="description" content="枪战对决是一款打开网页就能玩的手机枪战游戏：1V1 真人对战、5V5 团队战、4 种兵种与 4 把武器、段位晋升、皮肤与每日任务，手机横竖屏自适应，无需下载安装。">
 <meta name="keywords" content="枪战对决,手机枪战游戏,网页枪战游戏,浏览器枪战游戏,1V1联机对战,5V5团队战,免安装游戏,双人对战小游戏,射击小游戏">
@@ -1437,7 +1438,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.34</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.36</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1464,6 +1465,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <option value="night">暗夜紫（350 荣誉）</option>
           <option value="lava">熔岩（600 荣誉）</option>
           <option value="ice">极地（900 荣誉）</option>
+          <option value="forest">丛林（1200 荣誉）</option>
+          <option value="sakura">樱粉（1500 荣誉）</option>
         </select></div>
         <div class="mobile-only">技能键位置 <select id="setSkillPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="left">开火键旁边</option><option value="right">对角位置</option><option value="joy">贴着摇杆那一侧</option><option value="free">自定义（自己拖）</option></select></div>
         <div class="mobile-only"><button class="btn ghost" id="btnLayout" style="width:100%">调整按键 / 雷达位置（可拖动）</button></div>
@@ -1475,6 +1478,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div class="mobile-only">雷达透明度 <input type="range" id="setRadarAlpha" min="35" max="100" value="92" style="width:100%"></div>
         <div class="mobile-only">雷达位置 <select id="setRadarPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="right">右上角</option><option value="left">左上角</option><option value="free">自定义（拖动摆放）</option></select></div>
         <div class="mobile-only">右摇杆 <select id="setAimStick" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="aim">只瞄准（配合开火键）</option><option value="fire">推开即开火（开火摇杆）</option></select></div>
+        <div class="mobile-only">震动反馈 <select id="setVibe" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.25)"><option value="on">命中/击杀轻微震动</option><option value="off">关闭震动</option></select></div>
+        <div>音效音量 <input type="range" id="setVol" min="0" max="100" value="50" style="width:100%"></div>
         <div>画质（帧率） <select id="setQuality" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="auto">自动（掉帧自动降）</option><option value="high">高清（画面最好）</option><option value="smooth">流畅（省电，久战不卡）</option></select></div>
         <div>全屏模式 <button class="btn" id="btnFullscreen" style="width:100%;padding:8px;margin-top:6px">切换全屏 / 退出全屏</button></div>
       </div>
@@ -1494,6 +1499,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
+            <div><b style="color:#ffd34d">v2.9.36</b>　收尾那份缺点清单：手机可开关震动、音效音量可拖、皮肤加「丛林」「樱粉」、战绩卡先出占位再画不再像卡死、结算多一张击杀热区图（红蓝点在战场上的分布，代替做不了的录像回放）。</div>
+            <div><b style="color:#ffd34d">v2.9.35</b>　手机和电脑终于能进同一个房间了；昵称会挡脏话和冒充管理员的；升到 5 的倍数发 200 荣誉点；第一次玩有三步引导；房间里能发「集合 / 左边有人 / 小心背后」；装到桌面后断网也能打开。</div>
             <div><b style="color:#ffd34d">v2.9.34</b>　专治「玩一会就卡退」，这版不堆功能，全部是降载：①手机端关掉全屏毛玻璃（backdrop-filter 会整屏实时模糊，是低端机 GPU 最大的一笔开销）；②低配机识别（内存 ≤4G 或核心 ≤4）自动锁最流畅档、不再自动升档；上次对局被系统中断过也会锁定，不会 12 秒后又升回去再崩；③背景离屏大图手机分辨率由 1.5x 降到 1x 并做像素总量封顶，回主菜单立即释放（下一局按需重建）；④高光/战绩图在手机上降到 540×780，关掉窗口就释放图片数据；⑤内存阈值按设备下调（手机 110MB 开始清特效、150MB 强制降档），检查加 300ms 节流，清得更早更狠；⑥粒子上限 90/160/240 → 60/120/200，结算彩带 46 → 18/32</div><div><b style="color:#ffd34d">v2.9.33</b>　本次更新：①首页新增「⚡ 快速开战」，不选模式/角色，按上次的角色与武器直接开 5V5 简单局，3 秒倒计时进场；②全新等级与经验成长：每局按评级和胜负结算经验（S 80 / A 60 / B 45 / C 30，胜利额外 +20），Lv.1 新兵 → 5 老兵 → 10 精英 → 15 王牌 → 20 传奇，跨局累计、主页实时显示；③结算页新增「本局高光」：最高连杀、最远一击（谁打谁、多少像素）、你最后几次击杀、本局经验与升级提示；④结算页新增「📷 战绩图」：用真实对局数据现场绘制 720×1040 战绩卡（昵称/等级/胜负/评级/击杀/死亡/伤害/命中率/连杀/段位分/最远一击），可保存图片或转发；⑤好友邀请文案改为「邀请你进房开战」，接受即自动填房号并加入</div><div><b style="color:#ffd34d">v2.9.32</b>　电脑端专项修复：①首页重排——四张模式卡以前挤成一行、和排行榜/公告叠在一起，现在 2×2 整齐排、宽度统一；②选人页的角色/武器/地图以前是横向滚动条，电脑鼠标拖不动，后半截角色根本点不到（「选不了角色」就是这个），现在改成换行网格，15 个角色两行全部可见可点；③5V5 以前开局会把角色强制随机，手选了也白选，现在按你选的来；④选人页底部实时显示「当前技能：XX（冷却 N 秒）」，对局左下技能框也跟着角色变</div><div><b style="color:#ffd34d">v2.9.31</b>　联机稳定性再加固：①掉线判定放宽到「对方连续 60 秒完全没消息」，判前先主动探三次；手机切后台（回微信、锁屏）这段时间不算掉线，回来自动恢复，不会再「玩一会就说对方下线」；②比分/死亡同步修复：以前每次死亡沿用同一个编号，对手端把后面的死亡全当重复包丢掉，只有第一分能同步、房主端分越打越高，现在两端比分完全一致</div><div><b style="color:#ffd34d">v2.9.30</b>　2V2 进房更稳：加入房间的敲门消息以前只发一次，公共中转偶尔把第一条吞掉，客机就会一直卡在等待房主回应；现在每 1.5 秒自动重敲、最多 10 次，房主一收到就回，基本第一次就进。1V1 加入也补发两次敲门、提示延到 7 秒</div><div><b style="color:#ffd34d">v2.9.29</b>　联机掉线误判根治：两台公共中转改为同时保持连接、状态双发（以前两端分别连到不同中转，互相永远收不到，十几秒就互判「对方下线」）；状态包降到 6Hz 并加 3 秒心跳，掉线判定放宽到 20 秒，自己断网不判你输、自动重连。2V2 房主可在准备室「加人机 / 一键补满」，人机只在房主端跑，其余端同步，人不够也能开打</div><div><b style="color:#ffd34d">v2.9.29</b>　修 1V1 / 2V2 胜利条件改不动：切换模式后点击或输入都写进了 5V5 的记忆值，本模式永远不变；现在三个模式各记各的，输入即时生效。小屏手机选人页压紧留白，「开始战斗」不用滚动就点得到</div><div><b style="color:#ffd34d">v2.9.28</b>　vivo / 手机自带浏览器专项：自动识别低内存浏览器（vivo、微信、QQ、UC、夸克等），固定流畅画质 + 像素比 1.0 且不再自动升档；暂停时挂起音效、清掉临时特效对象，尽量不让系统回收页面</div><div><b style="color:#ffd34d">v2.9.27</b>　手机久战闪退兜底：自动画质从「均衡」档起步，掉帧升档改成稳定 12 秒才升，内存过 200MB 就清临时对象；新增运行标记——上次对局被系统中断时，下次进来自动切流畅画质并提示原因</div><div><b style="color:#ffd34d">v2.9.26</b>　所有模式都能自定义胜利条件：击杀目标 5/10/20/30/50/100 或自己填 1–500（默认 5V5 30、1V1 5、2V2 10），限时可选默认/3/5/10 分钟/不限；比分显示「我方 0/目标」，到目标立刻结束；联机由房主设定并自动同步给对手</div><div><b style="color:#ffd34d">v2.9.25</b>　修复终端「清除公告」清不掉：以前只清了中转、云端没清也没查结果，45 秒轮询又把公告拉回来；现在删除会等云端结果并发清除标记压制旧公告，新公告照常显示</div><div><b style="color:#ffd34d">v2.9.24</b>　选人页可横滑的三行（角色 / 武器 / 地图）右侧加了渐隐提示，一眼能看出还能往右滑，不再像被截断</div>
             <div><b style="color:#ffd34d">v2.9.22</b>　所有说明文字收进「玩法说明书」，首页和选人页只留按钮：①四张模式卡只显示模式名，规则原文写进说明书「一、游戏模式」（并补齐 2V2 与联机对战的完整规则）；②首页删掉「选择模式开始战斗」「浏览器里双击打开即玩…」这类冗余文案，每日任务压成一行（点「明细」才展开三条任务），内容不足一屏时居中显示；③选人页角色卡只留图标和名字，移速/伤害/射速统一放说明书「二、角色与技能」表；角色、武器、地图三行都改成一行左右滑动，一屏就能看到「开始战斗」</div>
             <div><b style="color:#ffd34d">v2.9.21</b>　①首页背景铺满：菜单内容超过一屏时背景层不再只盖住第一屏，四张模式卡和底部按钮下面不再一片纯黑；②终端连中转提速：终端打开时两条通道（联机中转 + 公告通道）并行连，本来连着就秒进，最多等 3.5 秒，名字库读取从 4.2 秒压到 2.4 秒；③单人调参「应用」按真实下发结果说话：没连上会自动先连再下发，真发不出去才提示「已存本机」；④中转连接硬超时从 6/7 秒统一压到 5 秒</div>
@@ -2054,6 +2061,19 @@ function genUid(){
   const v=(BigInt(buf[0])<<32n | BigInt(buf[1])) % 9000000000n;
   return String(1000000000n+v);
 }
+/* 代号体检：只允许中英文/数字/下划线，禁冒充官方，禁明显脏话 */
+const NICK_BAD=['管理员','官方','客服','版主','系统消息','傻逼','傻b','妈的','操你','草你','尼玛','狗日','fuck','shit','bitch'];
+function nickCheck(n){
+  const t=String(n||'').trim();
+  if(!t) return {ok:false,msg:'先取一个代号'};
+  if(t.length<2) return {ok:false,msg:'代号至少 2 个字'};
+  if(t.length>10) return {ok:false,msg:'代号最多 10 个字'};
+  if(/[^\u4e00-\u9fa5A-Za-z0-9_]/.test(t)) return {ok:false,msg:'代号只能用中文、字母、数字、下划线'};
+  const low=t.toLowerCase();
+  if(low==='admin' || low==='gm' || low==='system') return {ok:false,msg:'这个代号是系统保留的，换一个'};
+  for(const w of NICK_BAD){ if(low.includes(w.toLowerCase())) return {ok:false,msg:'代号里有不合适的词，换一个'}; }
+  return {ok:true,msg:''};
+}
 function ensureUid(){
   let u=lsGetRaw('cs_uid');
   if(u && /^\d{10}$/.test(u)) return u;
@@ -2117,6 +2137,8 @@ const SKINS = {
   sand:   { id:'sand',    name:'荒漠',   cost:200, main:'#e8c47a', dark:'#a8863f' },
   night:  { id:'night',   name:'暗夜紫', cost:350, main:'#a78bfa', dark:'#6d4fc4' },
   lava:   { id:'lava',    name:'熔岩',   cost:600, main:'#ff9f43', dark:'#c2601a' },
+  forest: { id:'forest',  name:'丛林',   cost:1200, main:'#4ade80', dark:'#166534' },
+  sakura: { id:'sakura',  name:'樱粉',   cost:1500, main:'#f472b6', dark:'#9d174d' },
   ice:    { id:'ice',     name:'极地',   cost:900, main:'#7dd3fc', dark:'#2b7ea8' },
 };
 function skinOwned(){ return lsGet('gunSkinOwned', ['default']); }
@@ -3158,7 +3180,8 @@ function killPlayer(victim,killer){
     if(state.running && state.killLog){
       state.killLog.push({ t:Math.round((performance.now()-(state.matchT0||performance.now()))/1000),
         k:playerName(killer), v:playerName(victim), d:Math.round(Math.sqrt((killer.x-victim.x)*(killer.x-victim.x)+(killer.y-victim.y)*(killer.y-victim.y))),
-        w:(killer.weapon&&killer.weapon.name)||'枪械', s:killer.streak });
+        w:(killer.weapon&&killer.weapon.name)||'枪械', s:killer.streak,
+        x:Math.round(victim.x), y:Math.round(victim.y), kt:killer.team });
       if(state.killLog.length>80) state.killLog.shift();
     }
   }catch(e){}
@@ -3182,7 +3205,7 @@ function killPlayer(victim,killer){
   for(let i=0;i<30;i++){ const a=rng()*Math.PI*2, sp=60+rng()*200;
     spawnParticle(victim.x,victim.y,Math.cos(a)*sp,Math.sin(a)*sp,killer.team==='red'?'#ff5b6e':'#4dc3ff',0.6+rng()*0.4,4+rng()*4); }
   spawnRing(victim.x,victim.y,'#ffffff',80);
-  spawnRing(victim.x,victim.y,killer.team==='red'?'#ff5b6e':'#4dc3ff',50);
+  spawnRing(victim.x,victim.y, killer.isHuman ? (currentSkin().main||'#ff5b6e') : (killer.team==='red'?'#ff5b6e':'#4dc3ff'), 50);
   // 连杀提示
   if(killer.isHuman){
     if(killer.streak>=2){
@@ -3210,7 +3233,7 @@ function killPlayer(victim,killer){
     }
   }
   if(killer.isHuman || victim.isHuman) state.shake=6;
-  if(killer.isHuman) sKill(); else if(victim.isHuman) sDie();
+  if(killer.isHuman){ sKill(); vibe(40); } else if(victim.isHuman){ sDie(); vibe(20); }
   if(victim.isHuman){
     const ov=document.createElement('div');
     ov.style.cssText='position:fixed;top:40%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:12px 24px;border-radius:10px;color:#ff8090;font-size:18px;font-weight:800;z-index:80;border:1px solid rgba(255,100,120,.4)';
@@ -4332,7 +4355,10 @@ function initAudio(){
   try{
     if(!window.AudioContext && !window.webkitAudioContext) return;   // 不支持就别硬来
     if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)();
-      master=AC.createGain(); master.gain.value=0.5; master.connect(AC.destination); }
+      master=AC.createGain();
+  let volPct=50; try{ const st=lsGet('gunSettings',{}); if(st && st.vol!==undefined && st.vol!==null) volPct=+st.vol; }catch(e){}
+  master.gain.value=Math.max(0,Math.min(1,(isNaN(volPct)?50:volPct)/100*0.85));
+  master.connect(AC.destination); }
     if(AC.state==='suspended' && AC.resume) AC.resume().catch(()=>{});
   }catch(e){ AC=null; }
 }
@@ -4354,6 +4380,15 @@ function blip(freq,dur,type,vol,slide){
 }
 /* 对局音效：不在对局中（含暂停/结算）一律不响，避免误开局或切界面后还在响 */
 function gameplaySfxOn(){ return state.running && !state.paused && !state.ended; }
+/* 手机震动：命中轻一下、击杀重一下（设置里可关；iOS 不支持就静默跳过） */
+function vibe(ms){
+  try{
+    if(!isTouch || !navigator.vibrate) return;
+    const st=lsGet('gunSettings',{}); if(st && st.vibe==='off') return;
+    if(state.paused || state.ended) return;
+    navigator.vibrate(ms);
+  }catch(e){}
+}
 function sShoot(){ if(!gameplaySfxOn()) return; blip(480+Math.random()*160,.07,'square',.045,-260); }
 function sHit(){ if(!gameplaySfxOn()) return; blip(320,.05,'triangle',.07,-140); }
 function sKill(){ if(!gameplaySfxOn()) return; blip(660,.09,'square',.07,-120); setTimeout(()=>{ if(gameplaySfxOn()) blip(880,.12,'square',.06,-160); },80); }
@@ -4365,6 +4400,80 @@ function sHeal(){ if(!gameplaySfxOn()) return; blip(520,.12,'sine',.07,260); set
 function sClick(){ blip(540,.05,'sine',.05,140); } // UI 点击反馈
 function sWin(){ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.14,'triangle',.08),i*120)); }
 function sLose(){ [392,330,262,196].forEach((f,i)=>setTimeout(()=>blip(f,.16,'sawtooth',.07),i*130)); }
+
+/* ================= 新手引导（每台设备只出现一次） ================= */
+const TUT_KEY='gunTutDone';
+function maybeShowTut(){
+  if(lsGet(TUT_KEY,0)) return;
+  if(state.netMode) return;              // 联机局不打断，别让对手等
+  if(/(autostart|debug)=/.test(location.search)) return;   // 自动化测试入口不弹
+  showTutStep(0);
+}
+function showTutStep(i){
+  const steps = isTouch ? [
+    { t:'移动与瞄准', d:'左半边屏幕按住拖动＝移动；右半边屏幕拖动＝瞄准，松手自动停火。', k:'👈 左手移动　👉 右手瞄准' },
+    { t:'开火与技能', d:'右下角是开火键，也可以直接拖动右侧瞄准自动开火；技能点左侧圆形技能键，或按 E。', k:'🔫 右下开火　⚡ 技能键 / E' },
+    { t:'赢下这一局', d:'先把「我方击杀」打满目标数就赢；阵亡 3 秒后原地复活；想暂停点左上角。', k:'🏆 打满目标即胜　⏸ 左上暂停' }
+  ] : [
+    { t:'移动与瞄准', d:'WASD 移动，鼠标瞄准，左键开火；鼠标位置就是准星。', k:'WASD 移动　🖱 瞄准/开火' },
+    { t:'技能与换弹', d:'E 释放角色技能（左下角会显示技能名和冷却）；技能冷却期间就先靠枪法。', k:'⚡ E 技能　🔄 自动换弹' },
+    { t:'赢下这一局', d:'先把「我方击杀」打满目标数就赢；阵亡 3 秒后原地复活；P 或 Esc 暂停。', k:'🏆 打满目标即胜　⏸ P 暂停' }
+  ];
+  let ov=document.getElementById('tutOv');
+  if(!ov){
+    ov=document.createElement('div'); ov.id='tutOv'; ov.className='overlay';
+    ov.style.zIndex='130'; ov.style.background='rgba(4,8,18,.3)';
+    ov.style.alignItems='flex-start'; ov.style.paddingTop='12vh';
+    ov.style.pointerEvents='none';      // 浮层不挡操作：新手可以边打边看，不会一开局就被冻住
+    document.body.appendChild(ov);
+  }
+  const st=steps[i]||steps[0];
+  ov.innerHTML='<div style="max-width:340px;background:rgba(8,18,34,.96);border:1px solid rgba(103,232,249,.45);border-radius:16px;padding:18px 18px 14px;text-align:left;pointer-events:auto">'
+    +'<div style="font-size:11px;color:#8fa1bf;letter-spacing:1px">新手引导 '+(i+1)+'/'+steps.length+'</div>'
+    +'<div style="font-size:17px;font-weight:800;color:#67e8f9;margin:6px 0 8px">'+st.t+'</div>'
+    +'<div style="font-size:13px;color:#dfe9ff;line-height:1.75">'+st.d+'</div>'
+    +'<div style="font-size:11.5px;color:#8fa1bf;margin-top:10px;background:rgba(255,255,255,.05);border-radius:8px;padding:7px 9px">'+st.k+'</div>'
+    +'<div class="rowBtns" style="margin-top:14px">'
+    +'<button class="btn" id="tutNext" style="padding:9px 18px">'+(i<steps.length-1?'下一步':'开始战斗')+'</button>'
+    +'<button class="btn ghost" id="tutSkip" style="padding:9px 14px">跳过</button></div></div>';
+  ov.classList.remove('hidden');
+  const finish=()=>{ lsSet(TUT_KEY,1); ov.classList.add('hidden'); };
+  document.getElementById('tutNext').onclick=()=>{ sClick(); if(i<steps.length-1) showTutStep(i+1); else finish(); };
+  document.getElementById('tutSkip').onclick=()=>{ sClick(); finish(); };
+}
+
+/* ================= 联机快捷短语（手机上打字太慢，用三个固定指令） ================= */
+const CHAT_PRESET=['集合','左边有人','小心背后'];
+function chatSend(text){
+  if(!state.netMode) return;
+  const now=performance.now();
+  if(now-(state.chatAt||0)<2500){ toastMsg('别刷屏，2 秒后再说'); return; }
+  state.chatAt=now;
+  const msg={t:'chat', x:text, n:currentNick(), _k:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+  try{ if(NET22.on) net22Send(msg); else netSend(msg,1); }catch(e){}
+  pushFeed('<b>你</b>：'+esc(text), 'none');
+  sClick();
+}
+function chatRecv(m){
+  if(!m || !m.x) return;
+  pushFeed('<b>'+esc(String(m.n||'对手').slice(0,10))+'</b>：'+esc(String(m.x).slice(0,20)), 'none');
+  try{ blip(880,.08,'sine',.05); }catch(e){}
+}
+function buildNetChat(){
+  const old=document.getElementById('netChatBar'); if(old) old.remove();
+  if(!state.netMode) return;
+  const bar=document.createElement('div');
+  bar.id='netChatBar';
+  bar.style.cssText='position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);display:flex;flex-direction:column;gap:6px;z-index:20';
+  CHAT_PRESET.forEach(function(t){
+    const b=document.createElement('button');
+    b.textContent=t;
+    b.style.cssText='font-size:11px;padding:6px 9px;border-radius:9px;border:1px solid rgba(103,232,249,.35);background:rgba(8,20,36,.7);color:#bfe9ff;cursor:pointer;backdrop-filter:none';
+    b.onclick=()=>chatSend(t);
+    bar.appendChild(b);
+  });
+  stage.appendChild(bar);
+}
 
 /* ================= 14. 流程：主菜单 / 选人 / 开局 ================= */
 function startGame(){
@@ -4429,6 +4538,8 @@ function startGame(){
   updateHUD();
   state.running=true; state.lastT=performance.now();
   try{ runMarkSave(true); }catch(e){}
+  try{ buildNetChat(); }catch(e){}
+  try{ maybeShowTut(); }catch(e){}
   // 操作提示 8 秒后淡出
   const tt=document.getElementById('touchTip');
   if(tt){ tt.style.opacity='1'; tt.style.display='block';
@@ -4616,6 +4727,7 @@ function backToMenu(){
   // 回到菜单把背景大图放掉：手机 GPU 内存紧张时它是最占的一块，下一局会按需重建（1 帧成本）
   try{ if(typeof STATIC_BG!=='undefined' && STATIC_BG){ STATIC_BG.width=1; STATIC_BG.height=1; STATIC_BG=null; STATIC_BG_KEY=''; } }catch(e){}
   try{ state.particles.length=0; state.floaters.length=0; state.bullets.length=0; state.ghostShots&&(state.ghostShots.length=0); state.killLog&&(state.killLog.length=0); document.querySelectorAll('.confetti').forEach(e=>e.remove()); }catch(e){}
+  try{ var nc=document.getElementById('netChatBar'); if(nc) nc.remove(); }catch(e){}
   menuScreen.classList.remove('hidden'); renderRankBar();
   selectScreen.classList.add('hidden'); endScreen.classList.add('hidden');
   pauseScreen.classList.add('hidden');
@@ -4673,7 +4785,10 @@ function lvAdd(n){
   let up=0;
   while(o.exp>=lvNeed(o.lv) && o.lv<99){ o.exp-=lvNeed(o.lv); o.lv++; up++; }
   lsSet(LV_KEY,o);
-  return {lv:o.lv, up:up, exp:o.exp, need:lvNeed(o.lv), gain:Math.round(n)};
+  // 每升到 5 的倍数就给 200 荣誉点，升级才有实感（荣誉点可买皮肤）
+  let reward=0;
+  if(up>0 && o.lv%5===0){ const h=lsGet('gunHonor',0); lsSet('gunHonor', h+200); reward=200; }
+  return {lv:o.lv, up:up, exp:o.exp, need:lvNeed(o.lv), gain:Math.round(n), reward:reward};
 }
 function lvTitle(lv){ return lv>=20?'传奇':lv>=15?'王牌':lv>=10?'精英':lv>=5?'老兵':'新兵'; }
 function renderLvChip(){
@@ -4759,7 +4874,7 @@ function endMatch(winner){
   const expGain=(grade==='S'?80:grade==='A'?60:grade==='B'?45:30) + (state.winner==='red'?20:0);
   const lvRes=lvAdd(expGain); state.lvRes=lvRes;
   renderLvChip();
-  if(lvRes.up>0) setTimeout(()=>toastMsg('升级！Lv.'+lvRes.lv+' '+lvTitle(lvRes.lv)), 900);
+  if(lvRes.up>0) setTimeout(()=>toastMsg('升级！Lv.'+lvRes.lv+' '+lvTitle(lvRes.lv)+(lvRes.reward?('　奖励 '+lvRes.reward+' 荣誉点，可去设置买皮肤'):'')), 900);
   state.lastResult={ me:(p1&&p1.name)||'玩家',
     modeText:(state.netMode?'联机':(state.mode==='5v5'?'5V5':state.mode==='1v1'?'1V1':'2V2')),
     win:state.winner==='red', draw:state.winner==='draw',
@@ -4865,8 +4980,8 @@ function shareCardOpen(){
     ov=document.createElement('div'); ov.id='shareOv'; ov.className='overlay hidden';
     ov.innerHTML='<div style="max-width:min(380px,90vw);display:flex;flex-direction:column;gap:10px;padding:14px;background:#0b1424;border:1px solid rgba(255,255,255,.12);border-radius:16px">'
       +'<div style="font-size:13px;font-weight:800;color:#67e8f9">战绩卡（可保存/转发）</div>'
-      +'<img id="shareImg" alt="战绩卡" style="width:100%;border-radius:10px;display:block">'
-      +'<div style="font-size:11px;color:#8fa1bf;text-align:center">手机可长按图片保存到相册</div>'
+      +'<img id="shareImg" alt="战绩卡" style="width:100%;border-radius:10px;display:block;min-height:120px;background:#0b1424">'
+      +'<div id="shareTip" style="font-size:11px;color:#8fa1bf;text-align:center">手机可长按图片保存到相册</div>'
       +'<div class="rowBtns"><button class="btn" id="shareSave">保存图片</button><button class="btn ghost" id="shareClose">关闭</button></div></div>';
     document.body.appendChild(ov);
     document.getElementById('shareClose').addEventListener('click',()=>{ ov.classList.add('hidden'); const im=document.getElementById('shareImg'); if(im) im.src=''; });
@@ -4877,8 +4992,18 @@ function shareCardOpen(){
       toastMsg('图片已生成，若浏览器未自动下载请长按图片保存');
     });
   }
-  document.getElementById('shareImg').src=shareCardMake();
+  // PNG 编码在主线程要 200~400ms（低端机更久），先亮出占位再画，别让玩家以为点空了
+  const img=document.getElementById('shareImg'), tip=document.getElementById('shareTip');
+  img.removeAttribute('src'); img.style.opacity='.35';
+  if(tip) tip.textContent='正在生成战绩卡…';
   ov.classList.remove('hidden');
+  setTimeout(function(){
+    try{
+      img.src=shareCardMake();
+      img.style.opacity='1';
+      if(tip) tip.textContent='手机可长按图片保存到相册';
+    }catch(e){ if(tip) tip.textContent='生成失败，重开一局再试'; }
+  }, 30);
 }
 bindBtn('btnShareCard', shareCardOpen);
 /* 结算页「本局高光」：最高连杀、最远一击、最后几次击杀（全用真实对局数据算） */
@@ -4902,9 +5027,36 @@ function renderEndHighlights(p1){
   }
   if(lv){
     html+='<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)">'
-      +'<span style="color:#9fb2d0">经验 +'+lv.gain+' · Lv.'+lv.lv+' '+lvTitle(lv.lv)+(lv.up>0?'（升级！）':'')+'</span>'
+      +'<span style="color:#9fb2d0">经验 +'+lv.gain+' · Lv.'+lv.lv+' '+lvTitle(lv.lv)+(lv.up>0?'（升级！）':'')+(lv.reward?'　<b style="color:#ffd34d">+'+lv.reward+' 荣誉点</b>':'')+'</span>'
       +'<span style="color:#8fa1bf">'+lv.exp+'/'+lv.need+'</span></div>';
   }
+  // 击杀热区：用本局真实击杀坐标画一张战场散点，代替做不了的视频回放
+  try{
+    if(log.length){
+      const cv=document.createElement('canvas'); cv.width=300; cv.height=176;
+      cv.style.cssText='width:100%;border-radius:8px;margin-top:8px;display:block;background:#070d18';
+      const c=cv.getContext('2d');
+      const W=state.world.W, H=state.world.H;
+      const sc=Math.min(292/W, 168/H), ox=(300-W*sc)/2, oy=(176-H*sc)/2;
+      c.strokeStyle='rgba(103,232,249,.35)'; c.lineWidth=1; c.strokeRect(ox,oy,W*sc,H*sc);
+      c.fillStyle='rgba(255,255,255,.06)'; c.fillRect(ox+W*sc/2,oy,1,H*sc);
+      log.forEach(function(k){
+        c.beginPath();
+        c.arc(ox+k.x*sc, oy+k.y*sc, 3.2, 0, Math.PI*2);
+        c.fillStyle = (k.kt==='red') ? 'rgba(255,91,110,.9)' : 'rgba(77,195,255,.9)';
+        c.fill();
+      });
+      const lh=document.createElement('div'); lh.style.cssText='font-size:10.5px;color:#8fa1bf;margin-top:4px';
+      lh.innerHTML='<span style="color:#ff5b6e">●</span> 红方击杀点　<span style="color:#4dc3ff">●</span> 蓝方击杀点　共 '+log.length+' 次';
+      const wrap=document.createElement('div');
+      wrap.style.marginTop='8px';
+      wrap.appendChild(cv); wrap.appendChild(lh);
+      html+='';
+      box.innerHTML=html; box.style.display='block';
+      box.appendChild(wrap);
+      return;
+    }
+  }catch(e){}
   box.innerHTML=html; box.style.display='block';
 }
 function restartGame(){ startGame(); }
@@ -5286,6 +5438,7 @@ document.getElementById('btnEnter').addEventListener('click', async ()=>{
     }
   }
   let n=nickInput.value.trim().replace(/[<>&\"']/g,'');
+  // 校验在下面统一做（nickCheck）
   const tip=document.getElementById('nickTip');
   if(!n){
     const acc0=accLoad();
@@ -5293,6 +5446,10 @@ document.getElementById('btnEnter').addEventListener('click', async ()=>{
     else { if(tip){ tip.style.color='#ff9f9f'; tip.textContent='先取一个代号（2-10 个字），账号密码就绑这个代号'; } return; }
   }
   if(n.length<2){ if(tip) tip.textContent='代号至少 2 个字'; return; }
+  {
+    const r=nickCheck(n);
+    if(!r.ok){ if(tip){ tip.style.color='#ff9f9f'; tip.textContent=r.msg; } return; }
+  }
   if(AI_NAMES.includes(n)){ if(tip) tip.textContent='「'+n+'」是 AI 专用代号，换个名字'; return; }
   let uid=ensureUid();
   const pwIn=((document.getElementById('pwdInput')||{}).value||'').trim();
@@ -5683,7 +5840,7 @@ function runSelfCheck(){
     const g=gradeOf(false,2,6,200,'5v5'); return -({S:8,A:7,B:6,C:5}[g]||6)<0;
   })());
   ok('段位分不会为负', (function(){ const p=lsGet('gunRank',0); return p>=0; })());
-  ok('皮肤表 5 套含默认', Object.keys(SKINS).length===5 && SKINS.default.cost===0);
+  ok('皮肤表 7 套且字段完整', Object.keys(SKINS).length===7 && SKINS.default.cost===0 && Object.keys(SKINS).every(function(k){var v=SKINS[k]; return v.id===k && typeof v.cost==='number' && v.main && v.dark && v.name; }));
   ok('未解锁皮肤自动回落默认', (function(){
     const before=lsGetRaw('gunSkin'), own=lsGet('gunSkinOwned',['default']);
     lsSet('gunSkin','lava'); lsSet('gunSkinOwned',['default']);
@@ -5818,7 +5975,9 @@ const MQTT_CDN = ['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',
                   'https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js'];
 function useMqtt(){ return !netUrl(); }
 /* 端类型：触屏=手机(m)，键鼠=电脑(p)。两端用不同主题前缀，房间码互不相通 */
-function netPlat(){ return isTouch ? 'm' : 'p'; }
+/* 跨端互通：手机/电脑不再分成两套主题（原来 m/p 分开，手机和电脑永远进不了同一个房间）。
+   统一成 'c'，手机、电脑、平板进同一个房间池与匹配池 */
+function netPlat(){ return 'c'; }
 function netTopic(code, to){ return 'gunfight9/'+netPlat()+'/'+code+'/to-'+to; }
 function genRoomCode(){
   const C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -6468,6 +6627,7 @@ function net22RemoteDied(f, by, k){
 }
 /* 2V2 消息总入口 */
 function net22OnMsg(m){
+  if(m.t==='chat'){ chatRecv(m); return; }
   // 自己发出去的消息会回环一份，丢掉；但「别人替我结算了我被打死」的通知必须放行，
   // 否则客机永远不知道自己死了——比分不同步、房主端还会反复杀同一个「活着的尸体」
   if(m.f===NET22.slot && !(m.t==='died22' && m.self)) return;
@@ -6565,6 +6725,7 @@ function netOnMsg(m){
   if(m && m.tg===NET.tag && (m.t==='ping'||m.t==='state'||m.t==='state22'||m.t==='died22')) return;
   NET.lastRcv=performance.now(); NET.slowWarn=false; NET.dropProbe=0; NET.selfWarn=false;
   if(m && m.m22){ try{ net22OnMsg(m); }catch(e){ console.warn('[2v2] 消息处理失败', e); } return; }
+  if(m && m.t==='chat'){ chatRecv(m); return; }
   if(m && m.t==='ping'){ return; }
     if(m.t==='room'){ NET.code=m.code; NET.role='a'; NET.isHost=true; netShowCode(m.code,'把房间码发给好友，等他进来'); }
     else if(m.t==='joined'){
@@ -9463,6 +9624,10 @@ function applySettings(){
   // 画质档位：自动/高清/流畅。手动锁定后不再按帧率自动调整
   try{ perfApplyMode(s.quality||'auto'); }catch(e){}
   const qEl=document.getElementById('setQuality'); if(qEl) qEl.value = PERF.mode;
+  const vbEl=document.getElementById('setVibe'); if(vbEl) vbEl.value = s.vibe||'on';
+  const volEl=document.getElementById('setVol');
+  if(volEl) volEl.value = (s.vol===undefined||s.vol===null)?50:s.vol;
+  try{ if(typeof master!=='undefined' && master && master.gain) master.gain.value = (((s.vol===undefined||s.vol===null)?50:s.vol)/100)*0.85; }catch(e){}
   // 自由布局：把摇杆底座 / 开火 / 技能 / 恢复 / 雷达 / 退出键摆到玩家拖好的位置
   try{ layApply(); }catch(e){}
 }
@@ -9486,7 +9651,9 @@ function saveSettings(){
     radarSize: +document.getElementById('setRadarSize').value,
     radarAlpha: +document.getElementById('setRadarAlpha').value,
     radarPos: document.getElementById('setRadarPos').value,
-    quality: document.getElementById('setQuality').value
+    quality: document.getElementById('setQuality').value,
+    vibe: (document.getElementById('setVibe')||{}).value||'on',
+    vol: +((document.getElementById('setVol')||{}).value||50)
   }));
   // 雷达位置下拉：已有自定义布局时，选左上/右上也要真的挪过去（同时更新拖动坐标）
   try{
@@ -9508,7 +9675,7 @@ function saveSettings(){
   }
   applySettings();
 }
-['setJoy','setFire','setAlpha','setSens','setJoyPos','setFirePos','setSkillPos','setJoyMode','setAutoFire','setHoldFire','setAutoAim','setRadarShow','setRadarSize','setRadarAlpha','setRadarPos','setSkin','setAimStick','setGap','setSkillDir','setQuality'].forEach(id=>{
+['setJoy','setFire','setAlpha','setSens','setJoyPos','setFirePos','setSkillPos','setJoyMode','setAutoFire','setHoldFire','setAutoAim','setRadarShow','setRadarSize','setRadarAlpha','setVol','setVibe','setRadarPos','setSkin','setAimStick','setGap','setSkillDir','setQuality'].forEach(id=>{
   document.getElementById(id).addEventListener('input', ()=>{ saveSettings(); applySettings(); });
 });
 /* 有 overlay 打开时给 body 打标记，隐藏对局 HUD/触控键。
@@ -9863,6 +10030,12 @@ try{ if(PERF.shell && !lsGet('gunShellTip',0)){
 resetSelectors();
 resize();
 requestAnimationFrame(tick);
+/* PWA：加到桌面 + 断网也能打开（只缓存本页与版本文件，网络优先保证更新） */
+try{
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+}catch(e){}
 console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v3.0 · 1V1 全键盘对战 · 战斗动画增强');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
