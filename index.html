@@ -78,6 +78,8 @@ body{
 /* ========== HUD ========== */
 #hud{position:absolute;inset:0;pointer-events:none}
 #topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--uiGap,10px) * .8) calc(var(--uiGap,10px) * 1.2)}
+/* 设置页分组标题 */
+.setSec{margin:16px 0 6px;font-size:12px;font-weight:800;color:#67e8f9;letter-spacing:1px;border-left:3px solid #67e8f9;padding-left:7px;line-height:1.5}
 /* 全局隐藏工具类：.hidden 必须真正隐藏（角色行/难度行/地图行都依赖它） */
 .hidden{display:none !important}
 /* 游戏内 HUD 默认隐藏，对局中才显示（放最后确保优先级） */
@@ -128,10 +130,10 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
 .playerPanel{position:absolute;min-width:230px;padding:10px 14px;border-radius:12px;background:rgba(10,16,30,.6);border:1px solid rgba(255,255,255,.09)}
 #panelP1{left:calc(8px + var(--uiGap,10px));bottom:calc(6px + var(--uiGap,10px) * .8)}
 #panelP2{right:calc(8px + var(--uiGap,10px));bottom:calc(6px + var(--uiGap,10px) * .8);text-align:right}
-#panelP2 #hpBar{transform:scaleX(-1)} /* P2 血条右起 */
+#panelP2 #hpBar2{transform:scaleX(-1)} /* P2 血条右起 */
 .ppHead{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#ffd;margin-bottom:6px}
 .ppHead .icon{font-size:16px}
-#hpBar{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+#hpBar,#hpBar2{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
 #hpFill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffd34d,#ff6b57);transition:width .15s linear}
 #hpFill.blue{background:linear-gradient(90deg,#38b6ff,#4dc3ff)}
 .ppSub{font-size:11px;color:#9fb2d0;margin-top:5px}
@@ -340,13 +342,13 @@ body.is-touch .playerPanel{min-width:0;padding:6px 10px;font-size:10px;backgroun
 body.is-touch #panelP1{left:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch #panelP2{right:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch .ppHead{font-size:10px;margin-bottom:3px;gap:4px}
-body.is-touch #hpBar{height:7px}
+body.is-touch #hpBar,body.is-touch #hpBar2{height:7px}
 body.is-touch .skillBox{width:30px;height:30px;margin-top:4px}
 body.is-touch .skillBox .skIcon{font-size:14px}
 body.is-touch .ppSub{display:none}
 body.is-touch #panelP1 .skillBox, body.is-touch #panelP2 .skillBox{display:none}
 body.is-touch #panelP1, body.is-touch #panelP2{padding:3px 8px !important;font-size:9px !important}
-body.is-touch #hpBar{height:5px !important}
+body.is-touch #hpBar,body.is-touch #hpBar2{height:5px !important}
 body.is-touch .ppHead{font-size:9px !important;margin-bottom:2px !important}
 body.is-touch #topbar{font-size:11px !important;top:2px !important;gap:6px !important;padding:2px 8px !important;padding-left:54px !important}
 body.is-touch #topbar > *:nth-child(n+3){display:flex}
@@ -368,7 +370,7 @@ body.is-touch .playerPanel{min-width:0;padding:6px 10px;font-size:10px;backgroun
 body.is-touch #panelP1{left:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch #panelP2{right:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch .ppHead{font-size:10px;margin-bottom:3px;gap:4px}
-body.is-touch #hpBar{height:7px}
+body.is-touch #hpBar,body.is-touch #hpBar2{height:7px}
 body.is-touch .skillBox{width:30px;height:30px;margin-top:4px}
 body.is-touch .skillBox .skIcon{font-size:14px}
 body.is-touch .ppSub{display:none}
@@ -780,7 +782,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       <!-- P2 状态（右下，1V1 显示） -->
       <div class="playerPanel hidden" id="panelP2">
         <div class="ppHead"><span class="icon" id="p2Icon">🛡️</span><span id="p2Name">对手</span></div>
-        <div id="hpBar"><div id="hpFill2" class="blue"></div></div>
+        <div id="hpBar2"><div id="hpFill2" class="blue"></div></div>
         <div class="ppSub" id="p2Sub">击杀 0 · 死亡 0</div>
         <div class="skillBox" id="skP2"><div class="skIcon" id="p2SkIcon">🛡️</div><div class="skCd" id="p2SkCd"></div><div class="skCdNum" id="p2SkCdNum"></div><div class="skKey" id="p2SkKey">1</div><div class="skName" id="p2SkName"></div></div>
       </div>
@@ -1438,18 +1440,19 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.38</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.39</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
       </div>
-      <div id="settingsWrap" style="text-align:left;max-width:320px;line-height:2.2">
+      <div id="settingsWrap" style="text-align:left;max-width:320px;line-height:1.72">
         <div id="kbBlock" class="pc-only" style="display:none;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-bottom:12px;background:rgba(255,255,255,.04);line-height:1.5">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">电脑键位</div>
           <div id="kbRows"></div>
           <div id="kbHint" style="font-size:11.5px;color:#9fb2d0;margin-top:6px">点「改」后按一下你想用的键</div>
           <button class="btn ghost" id="btnKbReset" style="width:100%;margin-top:8px;padding:6px;font-size:12px">恢复默认键位</button>
         </div>
+        <div class="setSec">操作与按键</div>
         <div class="mobile-only">摇杆大小 <input type="range" id="setJoy" min="60" max="140" value="88" style="width:100%"></div>
         <div class="mobile-only">开火键大小 <input type="range" id="setFire" min="50" max="120" value="74" style="width:100%"></div>
         <div>UI透明度 <input type="range" id="setAlpha" min="20" max="100" value="60" style="width:100%"></div>
@@ -1469,15 +1472,17 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <option value="sakura">樱粉（1500 荣誉）</option>
         </select></div>
         <div class="mobile-only">技能键位置 <select id="setSkillPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="left">开火键旁边</option><option value="right">对角位置</option><option value="joy">贴着摇杆那一侧</option><option value="free">自定义（自己拖）</option></select></div>
+        <div class="mobile-only">右摇杆 <select id="setAimStick" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="aim">只瞄准（配合开火键）</option><option value="fire">推开即开火（开火摇杆）</option></select></div>
         <div class="mobile-only"><button class="btn ghost" id="btnLayout" style="width:100%">调整按键 / 雷达位置（可拖动）</button></div>
+        <div class="setSec">战斗辅助</div>
         <div>自动开火 <select id="setAutoFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="off">手动开火</option><option value="on">自动开火</option></select></div>
         <div class="pc-only">长按开火（电脑） <select id="setHoldFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">开启（按住连发）</option><option value="off">关闭（单发，松开再按）</option></select></div>
         <div>自动瞄准 <select id="setAutoAim" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">开启</option><option value="off">关闭（手动瞄准）</option></select></div>
+        <div class="setSec">画面与声音</div>
         <div class="mobile-only">小地图雷达 <select id="setRadarShow" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">显示</option><option value="off">关闭</option></select></div>
         <div class="mobile-only">雷达大小 <input type="range" id="setRadarSize" min="70" max="180" value="112" style="width:100%"></div>
         <div class="mobile-only">雷达透明度 <input type="range" id="setRadarAlpha" min="35" max="100" value="92" style="width:100%"></div>
         <div class="mobile-only">雷达位置 <select id="setRadarPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="right">右上角</option><option value="left">左上角</option><option value="free">自定义（拖动摆放）</option></select></div>
-        <div class="mobile-only">右摇杆 <select id="setAimStick" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="aim">只瞄准（配合开火键）</option><option value="fire">推开即开火（开火摇杆）</option></select></div>
         <div class="mobile-only">震动反馈 <select id="setVibe" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.25)"><option value="on">命中/击杀轻微震动</option><option value="off">关闭震动</option></select></div>
         <div>音效音量 <input type="range" id="setVol" min="0" max="100" value="50" style="width:100%"></div>
         <div>画质（帧率） <select id="setQuality" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="auto">自动（掉帧自动降）</option><option value="high">高清（画面最好）</option><option value="smooth">流畅（省电，久战不卡）</option></select></div>
@@ -1499,6 +1504,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
+            <div><b style="color:#ffd34d">v2.9.39</b>　设置页重新分组（操作与按键 / 战斗辅助 / 画面与声音），每个滑块右边直接显示当前数值，不用再靠手感猜；顺手修了 1V1 对战双方血条共用同一个内部编号的问题。全屏界面缩短约 1/9 屏。</div>
             <div><b style="color:#ffd34d">v2.9.38</b>　修「跳过引导点不动」：跳过按钮放大到 44px 高并同时监听按下与点击，跳过后整块卡片直接移除；就算浏览器禁用了本地存储，同一局内也不会再弹。</div>
             <div><b style="color:#ffd34d">v2.9.37</b>　修了新手引导把摇杆/开火键/比分全吃掉的问题（前一版引导层复用了弹窗的遮罩规则，一开打操作键就被隐藏），现在引导只在顶部浮一张卡，边打边看；暂停或结算会自动收起引导卡。</div>
             <div><b style="color:#ffd34d">v2.9.36</b>　收尾那份缺点清单：手机可开关震动、音效音量可拖、皮肤加「丛林」「樱粉」、战绩卡先出占位再画不再像卡死、结算多一张击杀热区图（红蓝点在战场上的分布，代替做不了的录像回放）。</div>
@@ -9653,6 +9659,7 @@ function applySettings(){
   // 画质档位：自动/高清/流畅。手动锁定后不再按帧率自动调整
   try{ perfApplyMode(s.quality||'auto'); }catch(e){}
   const qEl=document.getElementById('setQuality'); if(qEl) qEl.value = PERF.mode;
+  try{ if(window.__syncRangeVals) __syncRangeVals(); }catch(e){}
   const vbEl=document.getElementById('setVibe'); if(vbEl) vbEl.value = s.vibe||'on';
   const volEl=document.getElementById('setVol');
   if(volEl) volEl.value = (s.vol===undefined||s.vol===null)?50:s.vol;
@@ -9704,6 +9711,23 @@ function saveSettings(){
   }
   applySettings();
 }
+/* 滑块旁边显示当前数值：设置项太多，靠记数字不现实 */
+(function(){
+  const w=document.getElementById('settingsWrap'); if(!w) return;
+  w.querySelectorAll('input[type="range"]').forEach(function(r){
+    const box=r.parentNode;
+    const sp=document.createElement('span');
+    sp.style.cssText='float:right;font-size:11.5px;color:#67e8f9;font-weight:700;font-family:Consolas,monospace';
+    sp.textContent=r.value;
+    box.insertBefore(sp, r);
+    r.style.display='block'; r.style.width='100%';
+    r._sp=sp;
+    r.addEventListener('input',function(){ sp.textContent=r.value; });
+  });
+  window.__syncRangeVals=function(){
+    w.querySelectorAll('input[type="range"]').forEach(function(r){ if(r._sp) r._sp.textContent=r.value; });
+  };
+})();
 ['setJoy','setFire','setAlpha','setSens','setJoyPos','setFirePos','setSkillPos','setJoyMode','setAutoFire','setHoldFire','setAutoAim','setRadarShow','setRadarSize','setRadarAlpha','setVol','setVibe','setRadarPos','setSkin','setAimStick','setGap','setSkillDir','setQuality'].forEach(id=>{
   document.getElementById(id).addEventListener('input', ()=>{ saveSettings(); applySettings(); });
 });
