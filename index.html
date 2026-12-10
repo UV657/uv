@@ -1440,7 +1440,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.40</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.41</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1505,7 +1505,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.39</b>　设置页重新分组（操作与按键 / 战斗辅助 / 画面与声音），每个滑块右边直接显示当前数值，不用再靠手感猜；顺手修了 1V1 对战双方血条共用同一个内部编号的问题。全屏界面缩短约 1/9 屏。</div>
+            <div><b style="color:#ffd34d">v2.9.41</b> · 名字库清理：全网昵称登记从 40 条降到 16 条真人名，清掉 291 张测试空卡；管理端测试名标红「测试」、一键清理改三通道同时删（原只删一条通道所以点了没用）；好友全库搜索与排行榜自动隐藏测试名</div>
+      <div><b style="color:#ffd34d">v2.9.39</b>　设置页重新分组（操作与按键 / 战斗辅助 / 画面与声音），每个滑块右边直接显示当前数值，不用再靠手感猜；顺手修了 1V1 对战双方血条共用同一个内部编号的问题。全屏界面缩短约 1/9 屏。</div>
             <div><b style="color:#ffd34d">v2.9.38</b>　修「跳过引导点不动」：跳过按钮放大到 44px 高并同时监听按下与点击，跳过后整块卡片直接移除；就算浏览器禁用了本地存储，同一局内也不会再弹。</div>
             <div><b style="color:#ffd34d">v2.9.37</b>　修了新手引导把摇杆/开火键/比分全吃掉的问题（前一版引导层复用了弹窗的遮罩规则，一开打操作键就被隐藏），现在引导只在顶部浮一张卡，边打边看；暂停或结算会自动收起引导卡。</div>
             <div><b style="color:#ffd34d">v2.9.36</b>　收尾那份缺点清单：手机可开关震动、音效音量可拖、皮肤加「丛林」「樱粉」、战绩卡先出占位再画不再像卡死、结算多一张击杀热区图（红蓝点在战场上的分布，代替做不了的录像回放）。</div>
@@ -8202,6 +8203,11 @@ function adminShow(on){
     });
   }
 }
+/* 测试/机器名识别：自动化测试与旧测试号留下的名字，界面上折叠、清理时批量删 */
+function isTestName(n){
+  n=String(n||'').trim(); if(!n) return false;
+  return /测试/.test(n) || /^(PC|PG|QK|LV|QWER)[0-9]{2,4}$/i.test(n) || /^M[0-9]{3}$/.test(n) || /^IUGT/i.test(n);
+}
 async function adminLoad(){
   const stat=document.getElementById('adminStat'), list=document.getElementById('adminList');
   stat.textContent='正在连接中转…';
@@ -8234,7 +8240,7 @@ async function adminLoad(){
   stat.innerHTML='注册名字 '+arr.length+' 个 · 当前房间 '+(NET.code?NET.code:'无')+' · 中转 '+src;
   list.innerHTML = arr.length ? arr.map(([t,d])=>
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b1220;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 10px">'
-    +'<div style="min-width:0"><div style="font-size:13px;color:#e8eefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(d.name)+'</div>'
+    +'<div style="min-width:0"><div style="font-size:13px;color:#e8eefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(d.name)+(isTestName(d.name)?'<span style="color:#ff8fa0;font-size:10px;margin-left:5px">测试</span>':'')+'</div>'
     +'<div style="font-size:10.5px;color:#7d8aa8">'+esc(d.uid)+'</div></div>'
     +'<button class="btn ghost admDel" data-t="'+esc(t)+'" data-u="'+esc(d.uid)+'" style="padding:5px 10px;font-size:11px;color:#ffb3bd;flex:none">删除</button></div>').join('')
     : '<div style="font-size:12px;color:#7d8aa8">没有读到名字</div>';
@@ -8464,18 +8470,20 @@ document.getElementById('btnAdmCleanTest').addEventListener('click', async ()=>{
     try{ ok=await netOpen(); }catch(e){}
     if(!ok || !NET.client || !NET.client.connected){ if(stat) stat.textContent='中转连不上，先检查网络再点一次'; return; }
   }
-  const pats=[/^[A-Za-z]{2,4}\d{3,4}$/i,/^体检\d+$/,/^测试\d*$/,/^[A-Za-z]{3,5}Test/i];
-  const targets=Object.entries(ADMIN.names).filter(([t,d])=>pats.some(p=>p.test(d.name||'')));
+  const targets=Object.entries(ADMIN.names).filter(([t,d])=>isTestName(d.name));
+  // 名字登记分散在好友/昵称/联机三条通道：必须每条通道都发删除，否则旧 retained 会被读回来
+  const chans=[...new Set([NT.cli,FW.cli,NET.client].filter(c=>c&&c.connected))];
+  if(!chans.length){ if(stat) stat.textContent='中转没连上，先点刷新'; return; }
   let n=0;
   for(const [t,d] of targets){
-    try{
-      netPub(t,'',1,true);
-      if(d.uid) netPub('gunfight9/card/'+fwKey(d.uid),'',1,true);
-      n++;
-    }catch(e){}
+    chans.forEach(c=>{
+      try{ c.publish(t,'',{qos:1,retain:true}); }catch(e){}
+      if(d.uid){ try{ c.publish('gunfight9/card/'+fwKey(d.uid),'',{qos:1,retain:true}); }catch(e){} }
+    });
+    n++;
   }
-  if(stat) stat.textContent='已清理测试名 '+n+' 个（共命中 '+targets.length+'）';
-  setTimeout(adminLoad, 600);
+  if(stat) stat.textContent='已清理测试名 '+n+' 个（共命中 '+targets.length+'，通道 '+chans.length+' 条）';
+  setTimeout(adminLoad, 1800);
 });
 document.getElementById('admRole').addEventListener('change', adminTuneFill);
 document.getElementById('btnAdminReload').addEventListener('click', adminLoad);
@@ -8717,6 +8725,7 @@ function fwSearchAll(q){
       if(String(t).indexOf(base)!==0) return;
       const nm=String(t).slice(base.length);
       if(!nm) return;
+      if(isTestName(nm)) return;
       if(nm.toLowerCase().indexOf(String(q).toLowerCase())<0) return;
       try{ const m=JSON.parse(p.toString());
         if(m && m.uid && fwKey(m.uid)!==fwKey(FW.uid)){ found.push({name:nm, uid:m.uid}); lastHit=Date.now(); }
@@ -8806,7 +8815,7 @@ function rankData(){
   Object.keys(RANK.cards).forEach(k=>put(RANK.cards[k]));
   put(fwMyCard(), true);           // 自己永远取本地最新，不被缓存里的旧卡片覆盖
   // 只留有真实战绩/获赞的人（历史测试留下的空档案不进榜）
-  return Object.values(map).filter(r=>r.name && (r.own || r.kills>0 || r.wins>0 || r.matches>0 || r.likes>0));
+  return Object.values(map).filter(r=>r.name && !isTestName(r.name) && (r.own || r.kills>0 || r.wins>0 || r.matches>0 || r.likes>0));
 }
 function rankRender(){
   const list=document.getElementById('rankList'); if(!list) return;
