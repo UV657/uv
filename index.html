@@ -1440,7 +1440,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.39</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.40</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1504,6 +1504,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
+            <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
             <div><b style="color:#ffd34d">v2.9.39</b>　设置页重新分组（操作与按键 / 战斗辅助 / 画面与声音），每个滑块右边直接显示当前数值，不用再靠手感猜；顺手修了 1V1 对战双方血条共用同一个内部编号的问题。全屏界面缩短约 1/9 屏。</div>
             <div><b style="color:#ffd34d">v2.9.38</b>　修「跳过引导点不动」：跳过按钮放大到 44px 高并同时监听按下与点击，跳过后整块卡片直接移除；就算浏览器禁用了本地存储，同一局内也不会再弹。</div>
             <div><b style="color:#ffd34d">v2.9.37</b>　修了新手引导把摇杆/开火键/比分全吃掉的问题（前一版引导层复用了弹窗的遮罩规则，一开打操作键就被隐藏），现在引导只在顶部浮一张卡，边打边看；暂停或结算会自动收起引导卡。</div>
@@ -4944,10 +4945,13 @@ function shareCardMake(){
   const r=state.lastResult||{me:'玩家',modeText:'5V5',win:false,draw:false,grade:'C',k:0,d:0,dmg:0,hit:'—',streak:0,delta:0,time:'0:00',map:'',lv:1,title:'新兵',expGain:0,best:null,date:''};
   const W=720,H=1040;                       // 逻辑画布尺寸（绘制坐标都按这个来）
   const small=(typeof isTouch!=='undefined' && isTouch) && ((typeof PERF!=='undefined' && PERF.tier===0) || LOW_DEV);
-  const OW=small?540:720, OH=small?780:1040;   // 手机低配出小图：编码更快、内存更省
-  const cv=document.createElement('canvas'); cv.width=OW; cv.height=OH;
+  // 导出倍率：以前直接按 540×780 出图，在 1080 宽的手机上放大近 2 倍，字和边框全糊。
+  // 逻辑坐标仍是 720×1040，物理画布按倍率放大，线条和文字按矢量重画，所以是真清晰不是拉伸。
+  const OUT=small?1.5:2.0;
+  const cv=document.createElement('canvas');
+  cv.width=Math.round(W*OUT); cv.height=Math.round(H*OUT);
   const c=cv.getContext('2d');
-  if(small) c.scale(OW/W, OH/H);
+  c.scale(cv.width/W, cv.height/H);
   const bg=c.createLinearGradient(0,0,W,H);
   bg.addColorStop(0,'#0a101c'); bg.addColorStop(.55,'#0d1930'); bg.addColorStop(1,'#141031');
   c.fillStyle=bg; c.fillRect(0,0,W,H);
@@ -5002,7 +5006,7 @@ function shareCardMake(){
     c.fillStyle='rgba(255,255,255,.05)'; c.fillRect(48,by,W-96,74);
     c.fillStyle='#67e8f9'; c.font='700 13px sans-serif'; c.fillText('最远一击',64,by+26);
     c.fillStyle='#e8f0ff'; c.font='600 15px sans-serif';
-    c.fillText(r.best.k+' → '+r.best.v+'   '+r.best.d+' px',64,by+54);
+    c.fillText(r.best.k+' → '+r.best.v+'   '+r.best.d,64,by+54);
   }
   // 底部
   c.fillStyle='#8fa1bf'; c.font='13px sans-serif'; c.fillText('uv657.github.io/uv',48,H-56);
@@ -5053,7 +5057,7 @@ function renderEndHighlights(p1){
     +'<span>最高连杀</span><b style="color:#ffd34d">'+((state.maxStreak||0)>1?('×'+state.maxStreak):'—')+'</b></div>';
   if(best){
     html+='<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#9fb2d0;padding:2px 0">'
-      +'<span>最远一击</span><b style="color:#a5f3fc">'+esc(best.k)+' → '+esc(best.v)+' · '+best.d+' px</b></div>';
+      +'<span>最远一击</span><b style="color:#a5f3fc">'+esc(best.k)+' → '+esc(best.v)+' · '+best.d+'</b></div>';
   }
   if(!log.length) html+='<div style="font-size:11.5px;color:#8fa1bf;padding:4px 0 0">本局没有产生击杀记录（时间到或提前结束）</div>';
   if(mine.length){
