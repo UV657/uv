@@ -8051,6 +8051,13 @@ function prepRender(){
   if(btn) btn.textContent = PREP.ready ? '取消准备' : '准 备';
   if(NET22.on){ net22RenderMembers(); net22RenderBots(); }
 }
+/* 联机开局：启动页/登录页/主菜单不一定带 .overlay，进房开局后它们会压在战场上（实测还停在「进入战场」） */
+function hideLaunchScreens(){
+  ['splashScreen','loginScreen','menuScreen','prepScreen','settingsScreen','adminGate'].forEach(function(id){
+    const e=document.getElementById(id); if(e) e.classList.add('hidden');
+  });
+  document.querySelectorAll('.overlay').forEach(function(e){ e.classList.add('hidden'); });
+}
 function prepGo(){
   if(PREP.started) return;
   if(state.running) return;   // 对局已开始：忽略重复的开局指令，避免对局被二次重置
@@ -8255,7 +8262,7 @@ function startNet22Match(){
   try{ lobbyClear(); }catch(e){}
   NET.prepEntered=false; PREP.started=true; PREP.ready=false;
   if(PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; }
-  document.querySelectorAll('.overlay').forEach(e=>e.classList.add('hidden'));
+  hideLaunchScreens();
   state.netMode=true; NET22.on=true;
   state.mode='2v2';
   state.mapIdx=(MAPS['2v2'][NET22.map]?NET22.map:0);
@@ -8795,7 +8802,7 @@ function startNet55Match(){
   try{ lobbyClear(); }catch(e){}
   NET.prepEntered=false; PREP.started=true; PREP.ready=false;
   if(PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; }
-  document.querySelectorAll('.overlay').forEach(e=>e.classList.add('hidden'));
+  hideLaunchScreens();
   state.netMode=true; NET55.on=true;
   state.mode='5v5';
   state.mapIdx=(MAPS['5v5'][NET55.map]?NET55.map:0);
@@ -9334,7 +9341,7 @@ function startNetMatch(){
   PREP.started=true; PREP.ready=false;
   if(PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; }
   if(NET.soloTimer){ clearTimeout(NET.soloTimer); NET.soloTimer=null; }
-  document.querySelectorAll('.overlay').forEach(e=>e.classList.add('hidden'));
+  hideLaunchScreens();
   state.netMode=true;
   state.mode='1v1';
   // 联机不再默认自动瞄准：触屏有辅助、键鼠没有，双端同池时这是单方面的优势
