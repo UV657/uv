@@ -1,5 +1,5 @@
 /* 枪战对决 PWA 缓存：核心页网络优先（保证每次都是最新版），其余缓存优先，断网也能进 */
-const CACHE = 'gunfight-core-v2951';
+const CACHE = 'gunfight-core-v2952';
 const CORE = ['./', './index.html', './manifest.json', './version.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {

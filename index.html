@@ -136,24 +136,7 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
 #hpBar,#hpBar2{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
 #hpFill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffd34d,#ff6b57);transition:width .15s linear}
 #hpFill.blue{background:linear-gradient(90deg,#38b6ff,#4dc3ff)}
-/* 对局等级：血条左边一个圆，中间是数字，外圈是「还差几杀升级」的进度（王者荣耀式） */
-.hpRow{display:flex;align-items:center;gap:6px;width:100%}
-.hpRow #hpBar,.hpRow #hpBar2{flex:1 1 auto;min-width:0}
-#lvBadge,#lvBadge2{position:relative;flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:conic-gradient(#ffd34d 0deg,#ffd34d var(--lvp,0deg),rgba(255,255,255,.12) var(--lvp,0deg));
-  box-shadow:0 0 8px rgba(255,211,77,.35)}
-#lvBadge::after,#lvBadge2::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#0b1220;border:1px solid rgba(255,255,255,.10)}
-#lvBadgeBlue{display:none}
-#lvBadge2{background:conic-gradient(#4dc3ff 0deg,#4dc3ff var(--lvp,0deg),rgba(255,255,255,.12) var(--lvp,0deg));box-shadow:0 0 8px rgba(77,195,255,.35)}
-#lvBadge b,#lvBadge2 b{position:relative;z-index:2;display:block;font-size:12.5px;font-weight:900;color:#ffd34d;line-height:1;font-variant-numeric:tabular-nums}
-#lvBadge2 b{color:#9ee7ff}
-#lvBadge.max,#lvBadge2.max{box-shadow:0 0 12px rgba(255,211,77,.85)}
-#lvBadge.pop{animation:lvPop .45s ease}
-@keyframes lvPop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
-body.is-touch .hpRow{gap:5px}
-body.is-touch #lvBadge,body.is-touch #lvBadge2{width:22px;height:22px}
-body.is-touch #lvBadge b,body.is-touch #lvBadge2 b{font-size:11px}
-body.is-touch #lvBadge::after,body.is-touch #lvBadge2::after{inset:2px}
+/* 对局等级改画在画布上：贴在每个角色头顶血条左侧，电脑手机同一处，跟着人走 */
 .ppSub{font-size:11px;color:#9fb2d0;margin-top:5px}
 /* 技能面板 */
 .skillBox{position:relative;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);overflow:hidden;margin-top:var(--uiGap,8px)}
@@ -876,7 +859,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       <!-- P1 状态（左下） -->
       <div class="playerPanel" id="panelP1">
         <div class="ppHead"><span class="icon" id="p1Icon">⚡</span><span id="p1Name">玩家</span></div>
-        <div class="hpRow"><div id="lvBadge" title="对局等级（每 3 杀升一级，最高 Lv.4）"><i></i><b id="lvBadgeNum">1</b></div><div id="hpBar"><div id="hpFill"></div></div></div>
+        <div id="hpBar"><div id="hpFill"></div></div>
         <div class="ppSub" id="p1Sub">击杀 0 · 死亡 0</div>
         <div class="ppSub pc-only" id="recoverHint" style="color:#a7f3d0;margin-top:2px"></div>
         <div class="skillBox" id="skP1"><div class="skIcon" id="p1SkIcon">⚡</div><div class="skCd" id="p1SkCd"></div><div class="skCdNum" id="p1SkCdNum"></div><div class="skKey" id="p1SkKey">E</div><div class="skName" id="p1SkName"></div></div>
@@ -885,7 +868,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       <!-- P2 状态（右下，1V1 显示） -->
       <div class="playerPanel hidden" id="panelP2">
         <div class="ppHead"><span class="icon" id="p2Icon">🛡️</span><span id="p2Name">对手</span></div>
-        <div class="hpRow"><div id="lvBadge2" class="blue" title="对手对局等级"><i></i><b id="lvBadge2Num">1</b></div><div id="hpBar2"><div id="hpFill2" class="blue"></div></div></div>
+        <div id="hpBar2"><div id="hpFill2" class="blue"></div></div>
         <div class="ppSub" id="p2Sub">击杀 0 · 死亡 0</div>
         <div class="skillBox" id="skP2"><div class="skIcon" id="p2SkIcon">🛡️</div><div class="skCd" id="p2SkCd"></div><div class="skCdNum" id="p2SkCdNum"></div><div class="skKey" id="p2SkKey">1</div><div class="skName" id="p2SkName"></div></div>
       </div>
@@ -1561,7 +1544,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.51</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.52</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1627,7 +1610,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.51</b> · AI 会打人 + 人机不再消失 + 等级圆环：①<b>AI 射速不再翻倍</b>——主循环对所有单位扣一次冷却，updateAI 里又扣一次，实际间隔只有配置的一半，难度里的 0.92/1.02/1.45 全被抵消；现在只扣一次，实测射击间隔中位数 383ms（配置 347ms）；②<b>人机打着打着全没了</b>——绕侧战术用的 flankDir 没初始化，<code>p.flankDir*=-1</code> 变成 NaN，坐标一 NaN 就既不绘制也不开枪，整局变成「没人了、0:0」；已补初值并加坐标自愈兜底；③<b>AI 打不死 AI</b>——瞄准误差从固定 0.13 弧度改成按像素换算（普通 15px），并让 AI 点射时先站住，不再边跑边泼水；实测 60 秒 26 次 AI 对 AI 击杀、比分 12:14；④<b>武器平衡</b>——霰弹枪 130/378、战术散弹 126/321、双管 132/326 成为贴脸最强（持续 58/61/45），铆钉枪 67、步枪 47/912、手枪降到 40/958、轻机枪换弹 5 秒，步枪不再是中距离最差；⑤<b>爆炸枪标签</b>——破障/火箭筒改成「直击 DPS + 爆炸伤害」，不再显示成 12/15 的废枪；⑥<b>结算修好</b>——「你的最远击杀」只算你打死的（以前会显示你被打死的记录）、击杀热区同一位置合并成更大的点并标次数（17 次不再只画 1 个点）、败方 0 杀 0 伤害不再评「虽败犹荣」；⑦<b>难度分层</b>——简单档从站桩改成慢速横移（速度约普通一半），仍有明显误差但不像靶子；⑧<b>联机限伤</b>——每秒上限按「两个敌人 × 血怒 1.6 倍」推算到 478，2V2 里两人合法爆发不再被当作弊丢掉；⑨<b>过热与后坐分开</b>——轻机枪枪管热和后坐热不再共用一个值，过热提前、清空连坐的问题消失；⑩<b>等级做成圆环</b>——血条左边一个圆、中间是等级数字、外圈是「本级还差几杀」，屏幕中间的大字升级提示删掉；玩法说明补上经验表（S80/A60/B45/C30，胜利+20，升级需求 120+等级×80）</div>
+            <div><b style="color:#ffd34d">v2.9.52</b> · 等级圆环挪到角色血条旁：①等级不再放在左下角面板里（手机面板只有 130px 宽，圆环被挤成一个小点，等于看不见），改成画在每个角色<b>头顶血条左侧</b>，电脑手机同一处、跟着角色走；②圆环中间是等级数字，外圈是本级还差几杀的进度，Lv.4 满圈；自机金色、红队粉色、蓝队蓝色；③Lv.1 的对手画淡一半，十人混战不会人人一个亮圈；④升级改成圆环原地扩散一下 + 角色头顶飘 Lv.数字，不再弹屏；⑤左下角面板恢复原来的纯血条，不再被圆环挤窄</div>
+      <div><b style="color:#ffd34d">v2.9.51</b> · AI 会打人 + 人机不再消失 + 等级圆环：①<b>AI 射速不再翻倍</b>——主循环对所有单位扣一次冷却，updateAI 里又扣一次，实际间隔只有配置的一半，难度里的 0.92/1.02/1.45 全被抵消；现在只扣一次，实测射击间隔中位数 383ms（配置 347ms）；②<b>人机打着打着全没了</b>——绕侧战术用的 flankDir 没初始化，<code>p.flankDir*=-1</code> 变成 NaN，坐标一 NaN 就既不绘制也不开枪，整局变成「没人了、0:0」；已补初值并加坐标自愈兜底；③<b>AI 打不死 AI</b>——瞄准误差从固定 0.13 弧度改成按像素换算（普通 15px），并让 AI 点射时先站住，不再边跑边泼水；实测 60 秒 26 次 AI 对 AI 击杀、比分 12:14；④<b>武器平衡</b>——霰弹枪 130/378、战术散弹 126/321、双管 132/326 成为贴脸最强（持续 58/61/45），铆钉枪 67、步枪 47/912、手枪降到 40/958、轻机枪换弹 5 秒，步枪不再是中距离最差；⑤<b>爆炸枪标签</b>——破障/火箭筒改成「直击 DPS + 爆炸伤害」，不再显示成 12/15 的废枪；⑥<b>结算修好</b>——「你的最远击杀」只算你打死的（以前会显示你被打死的记录）、击杀热区同一位置合并成更大的点并标次数（17 次不再只画 1 个点）、败方 0 杀 0 伤害不再评「虽败犹荣」；⑦<b>难度分层</b>——简单档从站桩改成慢速横移（速度约普通一半），仍有明显误差但不像靶子；⑧<b>联机限伤</b>——每秒上限按「两个敌人 × 血怒 1.6 倍」推算到 478，2V2 里两人合法爆发不再被当作弊丢掉；⑨<b>过热与后坐分开</b>——轻机枪枪管热和后坐热不再共用一个值，过热提前、清空连坐的问题消失；⑩<b>等级做成圆环</b>——血条左边一个圆、中间是等级数字、外圈是「本级还差几杀」，屏幕中间的大字升级提示删掉；玩法说明补上经验表（S80/A60/B45/C30，胜利+20，升级需求 120+等级×80）</div>
       <div><b style="color:#ffd34d">v2.9.50</b> · 弹匣 UI / 人机房 / 名字库：①<b>弹匣独立 UI</b>——胶囊外壳 + 最多 10 格弹丸（30 发每格 3 发、3 发猎隼每格 1 发）+「剩余/上限」+「弹匣 / 快空了 / 换弹中」状态，剩 25% 以下整排变红；电脑端在右下与换弹盘同列，手机端挪到恢复键上方，实测与开火/恢复/换弹盘都不重叠；②<b>2V2 全加人机不再判挂机</b>——房里没有真人时不做到线判定（以前十几秒提示有人掉线、一分钟直接判胜，根本没法玩），实测 100 秒无提示、不结束；③<b>管理终端名字库修好</b>——本机登记表垫底 + 在线报到（每个客户端 25 秒广播一次，终端喊一声让在线玩家立刻报到）+ 每条中转各开一条只读连接，实测两页联调能读到在线玩家；删除改成对所有中转一起清保留消息并同步删本机记录，不会点完刷新又冒出来</div>
       <div><b style="color:#ffd34d">v2.9.49</b> · 平衡与联机一致性：①<b>狙击曲线</b>——猎隼改 72 伤 / 2.24 秒拉栓 / 射程 2278，DPS×射程从 163k 压到 73k，两发带走要 2.24 秒（和步枪 9 发同速），弹匣只有 3 发；电磁炮 69k、十字弩 57k、连发狙击 51k，远距离枪统一用射速、弹匣、换弹买单；②<b>零散布失效修好</b>——跑动惩罚从「乘基础散布」改成「加法 +0.055 弧度」，猎隼跑动散布 0 → 34.7 毫弧度（站定 2.5），边跑边瞬狙没了；③<b>联机伤害上限跟着武器表走</b>——不再写死单发 45，改成按角色×武器算出单发 194 / 每秒 218，猎隼线上不再被削成普通步枪；④<b>难度不只是手速</b>——简单站桩不横移、普通横移并绕侧、困难残血主动撤退找掩体，困难射速只快 8%；⑤<b>挂机门槛</b>——0 杀且伤害不足 60 才算挂机，蒙中一枪不再领奖励；⑥<b>手机不再整帧 ×0.62</b>——换弹 2.2 秒实测 2.21 秒真实时间（以前 3.5 秒），复活 2.0 秒实测 2.01 秒，双端同池同节奏；⑦<b>引导文案跟配置走</b>——阵亡 2 秒复活，不再写死「3 秒」；⑧<b>武器卡给数字</b>——选人页每把枪直接印 DPS · 射程，点选同步刷新底部数值行；⑨<b>同队阵容不重复</b>——5V5 / 2V2 洗牌取样，40 局实测 0 次同队撞角色</div>
       <div><b style="color:#ffd34d">v2.9.48</b> · 终端补上换弹速度：新增「换弹速度」卡片——全局倍率 0.3~3 倍一键缩放，或单独给某把枪指定换弹秒数（0.2~8 秒），带「写入/清除/应用」，点「同步全服」所有玩家跟着生效；卡片下方实时列出 22 把枪当前生效秒数，单独指定的标 *；玩法说明的武器表同步显示生效值，自检新增一条对应检查</div>
@@ -2177,7 +2161,7 @@ function makePlayer(team, idx, role0, name, isHuman){  const spawns = team==='re
     flash:0, muzzleT:0, recoil:0, walkT:0, respawnRing:0, // 动画：受击闪白/枪口闪光/后坐/行走摆动/复活环
     cooldown:0, respawn:0, invuln:0, skillCD:0,
     kills:0, deaths:0, dmgDealt:0, shots:0, hits:0, // 结算统计：总伤害 / 开火数 / 命中数
-    level:1, dmgBonus:1,                        // 对局等级：每 3 杀升一级（最高 4），不再靠临时补默认值
+    level:1, dmgBonus:1, lvPop:0,               // 对局等级：每 3 杀升一级（最高 4）；lvPop 是升级时的扩散环动画
     shield:0, shieldTimer:0, dashT:0, dashVX:0, dashVY:0, snipeReady:false, rageT:0,
     regenT:0, regenTick:0,
     recoverLeft:0, recoverTick:0, recoverCD:0,   // 通用恢复：剩余可回血量 / 结算计时 / 冷却
@@ -3549,12 +3533,8 @@ function killPlayer(victim,killer){
       killer.level++;
       killer.maxHp += 6; killer.hp = Math.min(killer.hp+6, killer.maxHp);
       killer.dmgBonus=Math.min(1.12,(killer.dmgBonus||1)*1.04);
-      if(killer.isHuman){
-        // 不再往屏幕中间糊一行大字（混战时太乱），等级只体现在血条左侧那个圆圈里
-        const bd=document.getElementById('lvBadge');
-        if(bd){ bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop'); }
-        addFloater(killer.x, killer.y-40, 'Lv.'+killer.level, '#ffd34d');
-      }
+      killer.lvPop=1;   // 画布上角色血条旁的等级圆环扩散一下
+      addFloater(killer.x, killer.y-40, 'Lv.'+killer.level, '#ffd34d');
     }
   }
   if(killer.isHuman || victim.isHuman) state.shake=6;
@@ -3689,6 +3669,7 @@ function update(dt, rawDt){
       p.detourDir=(isFinite(p.detourDir)?p.detourDir:1); p.holdT=0; p.detourT=0;
     }
     p.cooldown-=dt; p.invuln-=dt; p.skillCD-=dt;
+    if(p.lvPop>0) p.lvPop=Math.max(0,p.lvPop-dt*1.2);
     p.heatIdle=(p.heatIdle||0)+dt;
     // 枪管散热只对带过热机制的枪有效，且不再顺手把别人的后坐热一起清掉
     if(p.heatIdle>0.55 && p.heat>0 && p.weapon && p.weapon.overheat) p.heat=Math.max(0, p.heat - dt*0.5);
@@ -4427,8 +4408,34 @@ function drawPlayers(){
     const ratio=clamp(p.hp/(p.maxHp||CFG.maxHp),0,1);
     ctx2d.fillStyle='rgba(0,0,0,.55)'; ctx2d.fillRect(bx-1,by-1,bw+2,bh+2);
     ctx2d.fillStyle='hsl('+(120*ratio)+',85%,55%)'; ctx2d.fillRect(bx,by,bw*ratio,bh);
+    // 对局等级：贴在头顶血条左边的小圆环（中间数字=等级，外圈=本级还差几杀）。
+    // 之前放在左下角面板里，手机面板只有 130px 宽，圆环被挤成一个小点，等于看不见。
+    const lv=Math.max(1,Math.min(4,p.level||1));
+    const LR=7.0, LCX=bx-LR-3, LCY=by+bh/2;
+    const lvPrev=(lv-1)*3;
+    const lvProg=lv>=4?1:clamp(((p.kills||0)-lvPrev)/3,0,1);
+    // Lv.1 的对手画淡一点：十人混战人人一个圈会很花，升级过的人才需要抢眼
+    const lvDim = (lv<=1 && !p.isHuman);
+    ctx2d.globalAlpha = lvDim?0.55:1;
+    ctx2d.beginPath(); ctx2d.arc(LCX,LCY,LR,0,Math.PI*2);
+    ctx2d.fillStyle='rgba(6,14,24,.88)'; ctx2d.fill();
+    ctx2d.beginPath(); ctx2d.arc(LCX,LCY,LR,0,Math.PI*2);
+    ctx2d.strokeStyle='rgba(255,255,255,.22)'; ctx2d.lineWidth=1.5; ctx2d.stroke();
+    if(lvProg>0){
+      ctx2d.beginPath(); ctx2d.strokeStyle=p.isHuman?'#ffd34d':(p.team==='red'?'#ff8fa0':'#7cd4ff');
+      ctx2d.lineWidth=2.6; ctx2d.arc(LCX,LCY,LR,-Math.PI/2,-Math.PI/2+Math.PI*2*lvProg); ctx2d.stroke();
+    }
+    if(p.lvPop>0){
+      ctx2d.globalAlpha=p.lvPop; ctx2d.strokeStyle='#ffd34d'; ctx2d.lineWidth=2;
+      ctx2d.beginPath(); ctx2d.arc(LCX,LCY,LR+10*(1-p.lvPop),0,Math.PI*2); ctx2d.stroke();
+      ctx2d.globalAlpha=1;
+    }
+    ctx2d.font='900 9px system-ui,sans-serif'; ctx2d.textAlign='center'; ctx2d.textBaseline='middle';
+    ctx2d.fillStyle=p.isHuman?'#ffd34d':(p.team==='red'?'#ffc6cd':'#c4e8ff');
+    ctx2d.fillText(lv, LCX, LCY+0.5);
+    ctx2d.globalAlpha=1;
     // 名字：5V5 混战用兵种单字，一眼分得清队友是什么职业
-    ctx2d.font='bold 12px "Microsoft YaHei",sans-serif';
+    ctx2d.font='bold 12px "Microsoft YaHei",sans-serif'; ctx2d.textBaseline='alphabetic';
     const shortRole={assault:'突',tank:'重',sniper:'神',medic:'医',bulwark:'堡',engineer:'铁',jammer:'静',recon:'幽',demo:'炮',rivet:'铆',hunter:'鹰',guardian:'守',trapper:'捕',berserker:'狂',surgeon:'愈'}[p.role.id]||'';
     // 自机已经有「你」牌子，再画一遍昵称会叠在一起（手机竖屏尤其明显）
     if(isSelf && p.isHuman){ /* 只保留「你」 */ }
@@ -4723,18 +4730,6 @@ function hudTick(dt){
   __hudAcc=0;
   updateHUD();
 }
-/* 对局等级圆环：中间数字是等级，外圈是本级还差几杀的进度（每级 3 杀，最高 Lv.4） */
-function refreshLvBadge(boxId,numId,p){
-  const box=document.getElementById(boxId), num=document.getElementById(numId);
-  if(!box||!num||!p) return;
-  const lv=Math.max(1,Math.min(4,p.level||1));
-  const kills=p.kills||0;
-  const prev=(lv-1)*3, span=3;
-  const ratio=lv>=4?1:Math.max(0,Math.min(1,(kills-prev)/span));
-  if(num.textContent!==String(lv)) num.textContent=lv;
-  box.style.setProperty('--lvp', Math.round(ratio*360)+'deg');
-  box.classList.toggle('max', lv>=4);
-}
 function updateHUD(){
   updateSkillBtn();
   updateRecoverBtn();
@@ -4765,7 +4760,6 @@ function updateHUD(){
   const p1 = state.netMode ? netMe() : localP();
   if(p1){
     hpFill.style.width=clamp(p1.hp/(p1.maxHp||CFG.maxHp),0,1)*100+'%';
-    refreshLvBadge('lvBadge','lvBadgeNum', p1);
     p1Name.textContent=(currentNick().slice(0,6)||'你')+' · '+p1.role.icon+' '+p1.role.name;
     const _wp=p1.weapon||WEAPONS.rifle, _mag=(_wp.mag||30);
     p1Sub.textContent='击杀 '+p1.kills+' · 死亡 '+p1.deaths+(p1.shield>0?' · 护盾 '+Math.round(p1.shield):'')+
@@ -4777,7 +4771,6 @@ function updateHUD(){
   const p2 = state.netMode ? netFoe() : (state.mode==='1v1' ? state.players[1] : null);
   if(state.mode==='1v1' && p2){
     hpFill2.style.width=clamp(p2.hp/(p2.maxHp||CFG.maxHp),0,1)*100+'%';
-    refreshLvBadge('lvBadge2','lvBadge2Num', p2);
     const foeNick = (playerName(p2) || '对手').trim();
     p2Name.textContent=foeNick.slice(0,8)+' · '+p2.role.icon+' '+p2.role.name;
     p2Sub.textContent='击杀 '+p2.kills+' · 死亡 '+p2.deaths+(p2.shield>0?' · 护盾 '+Math.round(p2.shield):'');
@@ -6386,9 +6379,9 @@ function runSelfCheck(){
   ok('爆炸武器标签带爆炸伤害（破障/火箭筒不再只显示直击 DPS）', wpBlast('breaker')>0 && wpBlast('rocket')>0
     && wpDpsTag('breaker').indexOf('爆炸')>0 && wpDpsTag('rocket').indexOf('爆炸')>0);
   ok('联机每秒伤害上限容得下两人合法输出', netGuardCaps().per>=400 && netGuardCaps().hit>=100, 'per='+netGuardCaps().per);
-  ok('对局等级是血条左侧的圆环，不再往屏幕中间糊大字', !!document.getElementById('lvBadge')
-    && !!document.getElementById('lvBadgeNum') && String(refreshLvBadge).indexOf('--lvp')>0
-    && String(killPlayer).indexOf('lvBadge')>0 && String(killPlayer).indexOf('⬆ Lv.')<0);
+  ok('对局等级画在角色头顶血条左侧（电脑手机同一处）', String(drawPlayers).indexOf('LCX=bx-LR')>0
+    && String(drawPlayers).indexOf('lvProg')>0 && !document.getElementById('lvBadge')
+    && String(killPlayer).indexOf('⬆ Lv.')<0);
   ok('结算最远击杀只统计「你打死的」', String(renderEndHighlights).indexOf("x.k===meName")>0
     && String(renderEndHighlights).indexOf("x.v===meName")<0);
   ok('击杀热区同位置合并显示（不再 17 次只画 1 个点）', String(renderEndHighlights).indexOf('heat[key]')>0 && String(renderEndHighlights).indexOf('h.n>1')>0);
@@ -10871,7 +10864,7 @@ function buildHelp(){
     +'· <b>精度</b>：散布 = 基础散布 ×（1+跑动比例×1.2）×（1+后坐累积×2）+ 跑动附加 0.055 弧度。附加项是加法，所以<b>基础散布接近 0 的狙击跑起来一样飘</b>，站定才准；连续开火后坐会一直累积到停火。<br>'
     +'· <b>武器曲线</b>：DPS×射程 从近到远递增，但远距离枪用射速、弹匣、换弹、跑动散布买单——猎隼两发带走要 2.24 秒（和步枪 9 发同速）、只有 3 发弹匣 3.2 秒换弹；电磁炮 4 发、4.2 秒一发。没有一把枪能在自己射程外压住别的枪。<br>'
     +'· <b>节奏</b>：手机与电脑共用同一套时间轴（换弹、冷却、复活都按真实秒数），不再有「手机慢 38%」。<br>'
-    +'· <b>对局等级</b>：血条左边那个圆圈就是当前等级，数字是级别，外圈是「本级还差几杀」的进度。<b>每 3 杀升一级，最高 Lv.4</b>（3 杀 Lv.2、6 杀 Lv.3、9 杀 Lv.4）；每级 +6 最大生命、+4% 伤害，玩家与 AI 同一套规则，AI 也会升级。升级不再往屏幕中间弹大字，只让圆圈跳一下。<br>'
+    +'· <b>对局等级</b>：每个角色头顶血条左边那个小圆圈就是当前等级（电脑手机同一个位置，跟着人走），中间数字是级别，外圈是「本级还差几杀」的进度。<b>每 3 杀升一级，最高 Lv.4</b>（3 杀 Lv.2、6 杀 Lv.3、9 杀 Lv.4）；每级 +6 最大生命、+4% 伤害，玩家与 AI 同一套规则，AI 也会升级。升级不再往屏幕中间弹大字，只让圆圈跳一下。<br>'
     +'· <b>账号经验与等级</b>：每局按评级结算经验——S 80 / A 60 / B 45 / C 30，胜利额外 +20；挂机（0 杀且伤害不足 60）不给经验。升级需求逐级 +80：Lv.1→2 需 200、Lv.2→3 需 280、Lv.3→4 需 360……升到下一级统一是 <b>120 + 当前等级 × 80</b>（例：Lv.10→11 需 920）。等级只影响显示的称号（5 老兵 / 10 精英 / 15 王牌 / 20 传奇），每升到 5 的倍数额外给 200 荣誉点。<br>'
     +'· <b>恢复</b>：所有角色通用，一次回 40% 基础生命、冷却 38 秒（约 1 HP/s）；医疗兵 4、守护者 4.5、重装 5，支援位更强。<br>'
     +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀。<br>'
