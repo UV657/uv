@@ -846,7 +846,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.64</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.65</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1512,7 +1512,9 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div class="rowBtns" style="margin-bottom:8px">
           <button class="btn ghost netModeChip sel" id="netMode1v1" style="font-size:13px">1V1 单挑</button>
           <button class="btn ghost netModeChip" id="netMode2v2" style="font-size:13px">2V2 组队</button>
+          <button class="btn ghost netModeChip" id="netMode55" style="font-size:13px">5V5 团队</button>
         </div>
+        <div id="net55Info" class="hidden" style="width:100%;margin:0 0 8px;padding:10px 12px;border-radius:10px;background:rgba(77,195,255,.08);border:1px solid rgba(120,190,255,.22)"></div>
         <button class="btn primary" id="btnNetQuick" style="width:100%;margin-bottom:8px">快速匹配（自动找对手）</button>
         <div class="netRow">
           <button class="btn" id="btnNetHost">创建房间</button>
@@ -1630,7 +1632,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.64</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.65</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1698,6 +1700,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.65</b> · 5V5 联机 + 自建中转：①<b>5V5 可以联机了</b>——红蓝各 5 人、10 个槽位，房主固定红 1；快速匹配把同时在线的人塞进同一个匹配房，<b>人不够 10 个自动补人机直接开</b>，人机名字带「人机·」前缀。②<b>人机会真打</b>——补位人机也去抢点、守点、找人，不是站着看；联机里固定 2 人守点那套职责照旧生效。③<b>房主权威</b>——据点进度/据点分/比分/剩余时间由房主每 0.5s 广播一次，其它端只读，十个人看到同一个进度；伤害只发给被打的那一端，避免重复扣血。④<b>全部联机模式连自家服务器</b>——1V1 / 2V2 / 5V5 先连自建 WebSocket 中转（同端口 /ws，支持订阅/发布/保留消息/心跳），连不上才退回公共 MQTT，不再受 10 条/秒限流。⑤掉线、退出、结算都会广播，不会卡在等待界面。</div>
             <div><b style="color:#ffd34d">v2.9.64</b> · 镜头与据点：①<b>横屏也镜头跟随</b>——以前只有竖屏跟，横屏把整张 1280×800 铺满，十个人十几像素一个点；现在横竖屏都按玩家位置裁剪（横屏最多看到约 80% 地图宽、竖屏 72%），鼠标坐标换算跟着相机一起修正。②<b>据点不再永久冻结</b>——双方人数相等时以前既不推进也不回落，实测 0.13 卡住一分多钟；现在同人数以更慢速度回落，状态行写「互相顶住，进度回落」。③<b>据点 HUD 放大</b>——从固定 176×9、10px 字改成按画布和 DPR 自适应（最宽 460 CSS px、13px 字）+ 深色底板，1920 屏底部也读得清。④<b>低于 30 帧不再全局慢动作</b>——一帧拆成最多 8 个 ≤33ms 的物理子步（20fps 走 2 步、10fps 走 4 步、4fps 走 8 步），射速/移速/换弹在真实时间里不再一起变慢；实测 14 倍 CPU 降速：移速 272/280 px/s（改前 117）、换弹 2.13s/2.0s（改前 2.92s）。顺带修掉帧率读数——以前超过 120ms 的长帧被当成「切后台」直接忽略，掉到 7 帧时界面还显示 60 帧、降档也不触发。⑤自检 104 项，新增「子步补齐真实时长」「据点同人数会回落」「镜头跟随覆盖横屏」三条。</div>
             <div><b style="color:#ffd34d">v2.9.63</b> · 计时/视野/据点/联机/结算 8 处硬伤：①<b>低帧率不再让整局变慢</b>——以前 rawDt 只是 dt 的副本（钳在 33ms），20fps 时倒计时/复活/换弹/冷却整套慢 40%，而结算「用时」取真实时间，会出现「用时超过限时」；现在物理仍按 33ms 步长（防穿墙），计时全部走真实秒，对局时钟单独再放一档。②<b>帧率封顶改对</b>——注释写 60 帧、代码是 11.6ms（≈86 帧），90/120Hz 屏照旧跑 86 帧；改成 16.7ms 后实测反而掉到 31 帧（60Hz 每帧 16.66ms 被判成「不够」，隔一帧丢一帧），现在闸门取 16.1ms 并把超出部分带到下一帧，实测 60Hz 是 60 帧、高刷屏也只跑 60。③<b>子弹跟着视野藏</b>——以前能看见飞来的子弹却看不见开枪的人，现在开枪的人被视野藏住，他的子弹和鬼影子弹一起不画，只在雷达留火光点，观战队友同样生效。④<b>据点给了读数</b>——进度条上方「我方 x · 敌方 y / 5」，下方「圈内 3 对 2 · 人数相等，进度冻结」「被顶住（僵持 3s）」「圈内没人 · 进度回落」，不再让玩家猜是卡了还是被压住。⑤<b>联机加了接收端校验</b>——伤害包带开枪者位置/枪械，接收端核对位置连续性、该枪射程、掩体视线、该枪射速四项，对不上就丢；位置同步按「上次位置 + 时间 × 最大速度」夹住瞬移。⑥<b>真分池</b>——netPlat 以前恒返回 'c'（说明书写着分开、实际全在一起），现在手机/电脑各一池，联机页可勾「允许跨端同房」，双方都勾才同池。⑦<b>自检补状态机</b>——101 项，新增 6 条：20fps 下计时仍按真实秒、60 帧闸门、视野外子弹不画、据点状态文字、联机三道校验、挂机不计评级。⑧<b>结算口径统一</b>——挂机不再给「评级 C」、不记战绩、不算场次，右上角直接显示「挂机 · 不计评级、不计战绩」。</div>
             <div><b style="color:#ffd34d">v2.9.62</b> · 弹匣提示也能拖了：①布局编辑页（设置 →「调整按键 / 雷达 / 换弹提示位置」）多了一块「弹匣」，按住就能拖，坐标和摇杆/开火/技能/恢复/雷达/换弹提示一起存进 gunLayout，横竖屏都不跑位；②设置里新增「弹匣提示透明度」滑杆（30%~100%，默认 100% 保持原来的清晰度），和换弹提示透明度各管各的；③说明书「手机手感」下面补了「弹匣提示」一条；④自检 95 项，新增「弹匣提示可拖动 + 透明度独立可调」——真写坐标、真读元素 --lx/--ly 和 opacity。</div>
@@ -1855,7 +1858,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2964',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2965',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -3436,11 +3439,11 @@ function updateAI(p,dt){
     if(!seesPoint(p,q.x,q.y)) continue;   // 视野外/被墙挡住就不打：以前十个人隔着三堵墙互相精确点射
     if(d<bd){ bd=d; best=q; }
   }
-  const capDuty = !!p.capDuty && state.mode==='5v5' && !state.netMode;
+  const capDuty = !!p.capDuty && state.mode==='5v5' && (!state.netMode || !!NET55.on);
   if(!best){
     // 视野里没人：守点的直接回圈；其余压向最近一次发现敌人的位置，没线索就去对方出生点探点
     if(near && !capDuty){ p.huntX=near.q.x; p.huntY=near.q.y; }
-    const seekCap = (state.mode==='5v5' && !state.netMode && (capDuty || p.huntX==null));
+    const seekCap = (state.mode==='5v5' && (!state.netMode || !!NET55.on) && (capDuty || p.huntX==null));
     if(seekCap && inCapZone(p)){ movePlayer(p,0,0,aiMoveDt); return; }   // 站在据点里就不乱跑了
     const hx=capDuty?CAPTURE.x:((p.huntX!=null)?p.huntX:(seekCap?CAPTURE.x:(p.team==='red'?state.world.W-90:90)));
     const hy=capDuty?CAPTURE.y:((p.huntY!=null)?p.huntY:(seekCap?CAPTURE.y:state.world.H/2));
@@ -3742,6 +3745,15 @@ function killPlayer(victim,killer){
       setTimeout(function(){ try{ net22Send({m22:1,t:'died22',f:victim.netSlot,by:_by,k:_k,self:1}); }catch(e){} }, 600);
     }
   }catch(e){}
+  try{
+    if(state.netMode && NET55.on && victim.netSlot && (!victim.isRemote || (killer && !killer.isRemote && !killer.isHuman))){
+      if(!victim._netDied){ victim.diedK='d-'+victim.netSlot+'-'+Date.now()+'-'+Math.round(Math.random()*999); }
+      victim._netDied=0;
+      const _k=victim.diedK, _by=(killer&&killer.netSlot)||'';
+      net55Send({m55:1,t:'died55',f:victim.netSlot,by:_by,k:_k,self:1});
+      setTimeout(function(){ try{ net55Send({m55:1,t:'died55',f:victim.netSlot,by:_by,k:_k,self:1}); }catch(e){} }, 600);
+    }
+  }catch(e){}
   popChip(killer.team==='red'?scoreRed:scoreBlue); // 比分弹跳动画
   victim.streak=0; victim.level=victim.level||1; // 死亡清空连杀计数
   pushFeed(playerName(killer)+' 击败 '+playerName(victim), killer.team);
@@ -3787,7 +3799,7 @@ function killPlayer(victim,killer){
   checkWin();
 }
 /* ---- 据点逻辑 ---- */
-function capActive(){ return state.mode==='5v5' && !state.netMode && state.running && !state.ended; }
+function capActive(){ return state.mode==='5v5' && (!state.netMode || (NET55.on && NET55.host)) && state.running && !state.ended; }
 function inCapZone(p){ return !!p && p.alive && Math.hypot(p.x-CAPTURE.x, p.y-CAPTURE.y)<=CAPTURE.r; }
 function updateCapture(dt){
   if(!capActive()) return;
@@ -5589,8 +5601,12 @@ function applyDiffVars(diff){
   return d;
 }
 function startGame(){
+  // 单机开局要清掉上一局的联机状态：联机标记留着会让 netMe() 去按槽位找人，单机就找不到自己了
+  if(!state.netMode){ try{ NET55.on=false; NET55.started=false; NET55.want=false; NET22.on=false; NET22.want=false; }catch(e){} }
   // 防御：玩家还停在对局外的界面（登录/启动/设置/准备室）时，绝不偷偷开局
-  if(!/(autostart|debug)=/.test(location.search)){
+  // 联机开局是玩家在联机页亲手点的，启动/登录画面可能还在淡出，别被它拦下来
+  const netLaunch = !!state.netMode && (NET55.on || NET22.on);
+  if(!netLaunch && !/(autostart|debug)=/.test(location.search)){
     const blockers=['loginScreen','splashScreen','settingsScreen','prepScreen','adminGate'];
     const visibleInUI=el=>{
       if(!el) return false; // 元素已移除（例如启动画面淡出后）不算阻挡
@@ -5617,7 +5633,7 @@ function startGame(){
   // 应用 5V5 难度（1V1 无 AI，难度不影响对战）
   applyDiffVars(state.difficulty);
   // 胜利条件：击杀目标与限时可自定义（单机各模式各自记，联机以房主设定为准）
-  const capK = state.netMode ? ((state.mode==='2v2')?'net2':'net1') : state.mode;
+  const capK = state.netMode ? (state.mode==='5v5'?'5v5':((state.mode==='2v2')?'net2':'net1')) : state.mode;
   state.world = Object.assign({}, CFG.modes[state.mode], {
     scoreCap: (state.netMode && PREP.cap>0) ? Math.max(1,Math.min(500,Math.round(PREP.cap))) : capGet(capK),
     time: (state.netMode && typeof PREP.time==='number' && PREP.time>=0) ? PREP.time : timeGet(capK),
@@ -5950,6 +5966,9 @@ function endGradeOf(p1, idleRun){
   return gradeOf(state.winner==='red', p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
 }
 function endMatch(winner){
+  try{
+    if(NET55.on && NET55.host && !NET55.endSent){ NET55.endSent=1; net55Ctl({m55:1,t:'end55',w:winner||'red'}); }
+  }catch(e){}
   if(SC_RUN) return;   // 自检把临时战场打到 30 分时会误判成真结算，直接拦下
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
@@ -7732,6 +7751,59 @@ function netCloseAll(){
   NET.clients=[]; NET.client=null; NET.subs=[];
 }
 let NET_OPEN_P=null;   // 连接任务去重：多处同时调用只连一次，避免重复建连把公共中转顶满
+
+/* ---- 自建中转（Altare 上的 /ws，1V1 / 2V2 / 5V5 共用）----
+ * 和公共 MQTT 走同一套「主题发布/订阅」语义，所以战斗、昵称、公告板的逻辑一行都不用改。
+ * 顺序：先连自己的服务器；连不上再退回公共 MQTT，玩家侧无感。
+ * 好处：公共中转有 10 条/秒的限流，10 人 5V5 会被它掐；自己的服务器没有这个限制。 */
+const RELAY_CANDIDATES = (function(){
+  const out=[];
+  try{
+    if(!/github\.io$/.test(location.hostname) && /^https?:$/.test(location.protocol))
+      out.push((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+  }catch(e){}
+  out.push('wss://gunfight.go.altare.global/ws');
+  return out;
+})();
+let RELAY_URL_OK='';
+function relayConnect(){
+  return new Promise(function(resolve){
+    let i=0;
+    const next=function(){
+      if(i>=RELAY_CANDIDATES.length){ resolve(null); return; }
+      const url=RELAY_CANDIDATES[i++];
+      let ws=null, done=false;
+      try{ ws=new WebSocket(url); }catch(e){ next(); return; }
+      const to=setTimeout(function(){ if(done) return; done=true; try{ ws.close(); }catch(e){} next(); }, 4500);
+      ws.onopen=function(){
+        if(done) return; done=true; clearTimeout(to); RELAY_URL_OK=url;
+        const c={ connected:true, __ok:true, __tag:'自建', __url:url, __h:{},
+          subscribe:function(t){ try{ ws.send(JSON.stringify({op:'sub',topics:[t]})); }catch(e){} },
+          unsubscribe:function(t){ try{ ws.send(JSON.stringify({op:'unsub',topics:[t]})); }catch(e){} },
+          publish:function(t,data,o){ try{ ws.send(JSON.stringify({op:'pub',topic:t,data:String(data),retain:!!(o&&o.retain)})); }catch(e){} },
+          on:function(ev,cb){ (c.__h[ev]=c.__h[ev]||[]).push(cb); },
+          removeAllListeners:function(ev){ if(ev) c.__h[ev]=[]; else c.__h={}; },
+          end:function(){ try{ ws.close(); }catch(e){} } };
+        ws.onmessage=function(ev){
+          let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
+          if(m.op!=='msg') return;
+          (c.__h.message||[]).forEach(function(f){ try{ f(m.topic, m.data); }catch(e){} });
+        };
+        ws.onclose=function(){
+          c.connected=false; c.__ok=false;
+          (c.__h.close||[]).forEach(function(f){ try{ f(); }catch(e){} });
+          if(NET.want && NET.client===c) netStatus('服务器连接断开，正在重连…','#ff9f9f');
+          if(NET.want && NET.client===c) setTimeout(function(){ try{ netOpen(); }catch(e){} }, 1500);
+        };
+        ws.onerror=function(){};
+        resolve(c);
+      };
+      ws.onerror=function(){ if(done) return; done=true; clearTimeout(to); next(); };
+      ws.onclose=function(){ if(done) return; done=true; clearTimeout(to); next(); };
+    };
+    next();
+  });
+}
 function netOpen(){
   // 已经连着就直接用：以前每次调用都新建一条连接，反复点刷新会堆一串客户端，最后谁也连不上
   refreshClients();
@@ -7742,6 +7814,18 @@ function netOpen(){
 }
 function netOpenCore(){
   return new Promise(async (resolve)=>{
+    // 1) 先试自建服务器（同一台机器既发网页也做中转）
+    netStatus('正在连接服务器…','#8fa1bf');
+    let rc=null;
+    try{ rc=await relayConnect(); }catch(e){ rc=null; }
+    if(rc){
+      netCloseAll(); NET.clients=[rc]; NET.client=rc; NET.want=true;
+      netBind();
+      netStatus('已连接服务器（自建中转）','#5eead4');
+      resolve(true);
+      return;
+    }
+    // 2) 自建服务器不通就退回公共中转，保证老环境也能开局
     if(useMqtt()){
       netStatus('正在连接公共中转…','#8fa1bf');
       let mq;
@@ -8341,6 +8425,10 @@ function netHitTo(victim, v, slow){
   // 武器射程、掩体视线、射速表三方对账——改客户端也就只能在一个「合法窗口」里作弊。
   const sh=localP()||{};
   const pose={ x:Math.round(sh.x||0), y:Math.round(sh.y||0), w:(sh.weapon&&sh.weapon.id)||'rifle', a:+((sh.aim||0).toFixed(2)) };
+  if(NET55.on && victim && victim.netSlot){
+    net55HitTo(victim, v, slow);
+    return;
+  }
   if(NET22.on && victim && victim.netSlot){
     net22Pub(net22Topic(NET22.code,victim.netSlot), {m22:1,t:'dmg22',to:victim.netSlot,f:NET22.slot,v:v,s:slow||0,x:pose.x,y:pose.y,w:pose.w,a:pose.a});
     return;
@@ -8538,6 +8626,398 @@ function netIsDup(m){
   }
   return false;
 }
+/* ================= 5V5 十人联机（自建中转 · 10 槽位 + 人机补位） =================
+ * 槽位：xr1~xr5 红队、xb1~xb5 蓝队，房主固定坐 xr1。
+ * 同步：每人 5Hz 只发自己的位置/血量/开火；房主额外替所有人机发状态。
+ *       伤害发给被打的那一端；据点进度、据点分、比分、剩余时间由房主每 0.5 秒广播一次（meta55），
+ *       其它端只读不算，避免十个人各算一套。
+ * 匹配：快速匹配的人都在同一个「匹配房」里打招呼，1.5 秒报一次到；
+ *       4 秒后 tk 最小的那位当房主，房主等 6 秒收人，人不够就把空位补成人机直接开——
+ *       这就是「没人匹配也能打」的实现。人机名字统一「人机·XX」，铭牌和名单都会标出来。
+ */
+const NET55={ on:false, want:false, quick:false, slot:'', tk:'', code:'', host:false,
+  members:[], map:0, cap:0, time:-1, started:false, byTk:{}, lastSend:0, lastRcv:0,
+  botT:0, metaT:0, helloT:0, hostAt:0, startAt:0, hellos:{} };
+const NET55_SLOTS=['xr1','xr2','xr3','xr4','xr5','xb1','xb2','xb3','xb4','xb5'];
+const NET55_BOTS=['灰狼','铁壁','夜莺','猎手','回声','游隼','钉子','影子','油门'];
+const NET55_WAIT_HOST=4000;    // 报到后多久选房主
+const NET55_WAIT_JOIN=6000;    // 房主最多等多久真人
+function net55Team(sl){ return String(sl||'').charAt(1)==='r' ? 'red' : 'blue'; }
+function net55Idx(sl){ return Math.max(0, Math.min(4, Number(String(sl||'').slice(2))-1)); }
+function net55Topic(code,sl){ return 'gunfight9/'+netPlat()+'/'+code+'/m'+sl; }
+function net55Pub(topic,obj){
+  obj._k='k'+((NET.seq=((NET.seq||0)+1)))+'-'+Math.random().toString(36).slice(2,7);
+  return netPub(topic, JSON.stringify(obj), 1);
+}
+function net55Send(obj){ if(!NET55.code || !NET55.slot) return false; try{ obj.tg=NET.tag; }catch(e){} return net55Pub(net55Topic(NET55.code,NET55.slot), obj); }
+function net55Ctl(obj){ if(!NET55.code) return false; try{ obj.tg=NET.tag; }catch(e){} return net55Pub(net55Topic(NET55.code,'ctl'), obj); }
+function net55SubAll(){
+  if(!NET55.code) return;
+  netSub(net55Topic(NET55.code,'ctl'));
+  NET55_SLOTS.forEach(function(sl){ netSub(net55Topic(NET55.code,sl)); });
+}
+function net55PlayerBySlot(sl){
+  if(!state.players) return null;
+  return state.players.find(function(p){ return p.netSlot===sl; }) || null;
+}
+function net55FreeSlots(){
+  const mems=NET55.members||[];
+  return NET55_SLOTS.filter(function(sl){ return !mems.some(function(m){ return m.slot===sl; }); });
+}
+function net55BotCount(){ return (NET55.members||[]).filter(function(m){ return m && m.bot; }).length; }
+function net55HumanCount(){ return (NET55.members||[]).filter(function(m){ return m && !m.bot; }).length; }
+/* 人机补位：红蓝按现有空位轮流补，名字「人机·XX」，名单和场上铭牌都带得出来 */
+function net55FillBots(){
+  if(!NET55.host) return;
+  let n=net55BotCount();
+  while(net55FreeSlots().length && n<9){
+    const free=net55FreeSlots();
+    const sl=free[0];
+    const rid=ROLE_IDS[Math.floor(Math.random()*ROLE_IDS.length)] || 'assault';
+    const wid=WEAPON_IDS[Math.floor(Math.random()*WEAPON_IDS.length)] || 'rifle';
+    NET55.members.push({slot:sl, name:'人机·'+(NET55_BOTS[n%NET55_BOTS.length]||('B'+n)), role:rid, weapon:wid, bot:1, ready:1});
+    n++;
+  }
+  NET55.members.sort(function(a,b){ return NET55_SLOTS.indexOf(a.slot)-NET55_SLOTS.indexOf(b.slot); });
+  net55PushRoster();
+}
+function net55PushRoster(){ if(!NET55.host) return; net55Ctl({m55:1,t:'roster',members:NET55.members}); net55RenderMembers(); }
+function net55RenderMembers(){
+  const box=document.getElementById('net55Info'); if(!box) return;
+  if(!NET55.on){ box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  const mems=NET55.members||[];
+  const red=mems.filter(function(m){ return net55Team(m.slot)==='red'; }).length;
+  const blue=mems.filter(function(m){ return net55Team(m.slot)==='blue'; }).length;
+  const humans=net55HumanCount();
+  box.innerHTML='<div style="font-size:12px;color:#cfe0ff;line-height:1.7">'
+    +'<b style="color:#ffd34d">5V5 房间 '+esc(NET55.code||'')+'</b>　红 '+red+' 人 · 蓝 '+blue+' 人'
+    +(humans>1?('　真人 '+humans):'　只有你')
+    +'<br><span style="color:#9fb2d0;font-size:11.5px">'
+    +(NET55.host?'你是房主：人不够会自动补人机（名字带「人机」标），点下面的按钮就能开':'等房主开局…')
+    +'</span></div>'
+    +(NET55.host?'<button class="btn primary" id="btn55Start" style="width:100%;margin-top:8px">补人机并开战（'+humans+' 真人）</button>':'');
+  const b=document.getElementById('btn55Start');
+  if(b) b.onclick=function(){ sClick(); net55HostStart(); };
+}
+function net55BotSlotName(sl){
+  const m=(NET55.members||[]).find(function(x){ return x.slot===sl; });
+  return m?m.name:('人机·'+(NET55_BOTS[0]));
+}
+/* ---- 进入 5V5 联机（quick=快速匹配，否则用给定房间码建房/加入） ---- */
+async function net55Enter(quick, code, asHost){
+  if(!NET.client || !NET.client.connected){ const ok=await netOpen(); if(!ok){ netStatus('连不上服务器，检查网络后重试','#ff9f9f'); return; } }
+  if(NET22.on || NET22.want){ NET22.on=false; NET22.want=false; }
+  NET55.on=true; NET55.want=true; NET55.quick=!!quick; NET55.started=false; NET55.members=[];
+  NET55.tk='t'+Math.random().toString(36).slice(2,9);
+  NET55.hellos={};
+  NET55.code=quick?('QK55'+(netPlat()==='t'?'T':(netPlat()==='c'?'C':'X'))):code;
+  NET55.host=!!asHost && !quick;
+  NET55.byTk={}; NET55.hostAt=0; NET55.startAt=0; NET55.lastSend=0; NET55.lastRcv=performance.now();
+  NET.role='a'; NET.isHost=true; NET.code=NET55.code;
+  net55SubAll();
+  if(NET55.host){
+    NET55.slot='xr1';
+    NET55.members=[{slot:'xr1', name:currentNick(), role:PREP.myRole||'assault', weapon:PREP.myWeapon||'rifle', ready:1}];
+    net55PushRoster(); net55RenderMembers();
+    document.getElementById('net55Info') && document.getElementById('net55Info').classList.remove('hidden');
+    netStatus('5V5 房间已建：房间码 '+NET55.code+'，把码发给队友；人不够就补人机','#5eead4');
+    return;
+  }
+  netStatus(quick?'正在匹配：先到的当房主，4 秒内没人就当房主补人机…':'正在敲门，等房主分配位置…','#8fa1bf');
+  net55Hello();
+  if(NET55.helloTimer) clearInterval(NET55.helloTimer);
+  NET55.helloTimer=setInterval(function(){
+    if(!NET55.on || NET55.started || state.netMode){ clearInterval(NET55.helloTimer); NET55.helloTimer=null; return; }
+    net55Hello();
+  }, 1500);
+  if(NET55.quick && NET55.decideTimer) clearTimeout(NET55.decideTimer);
+  if(NET55.quick){
+    NET55.decideTimer=setTimeout(function(){
+      if(!NET55.on || NET55.started || NET55.slot) return;
+      const others=Object.keys(NET55.hellos).filter(function(k){ return k!==NET55.tk; });
+      const minTk=others.concat([NET55.tk]).sort()[0];
+      if(minTk===NET55.tk){ net55ClaimHost(); }
+      else netStatus('已找到房间，等房主开局…','#5eead4');
+    }, NET55_WAIT_HOST);
+  }
+  net55RenderMembers();
+}
+function net55Hello(){
+  if(!NET55.code) return;
+  net55Ctl({m55:1,t:'hello',tk:NET55.tk,name:currentNick(),
+    role:ROLES[PREP.myRole]?PREP.myRole:'assault', weapon:WEAPONS[PREP.myWeapon]?PREP.myWeapon:'rifle', quick:NET55.quick?1:0});
+}
+function net55ClaimHost(){
+  NET55.host=true; NET55.slot='xr1'; NET55.byTk[NET55.tk]='xr1';
+  NET55.members=[{slot:'xr1', name:currentNick(), role:PREP.myRole||'assault', weapon:PREP.myWeapon||'rifle', ready:1}];
+  // 把已经报到的人排进红蓝空位
+  const arr=Object.keys(NET55.hellos||{}).filter(function(k){ return k!==NET55.tk; }).sort();
+  for(const tk of arr){
+    const h=NET55.hellos[tk]; if(!h) continue;
+    const free=net55FreeSlots(); if(!free.length) break;
+    const sl=free[0];
+    NET55.members.push({slot:sl, name:h.name||'玩家', role:h.role||'assault', weapon:h.weapon||'rifle', ready:1});
+    NET55.byTk[tk]=sl;
+  }
+  net55Ctl({m55:1,t:'host',tk:NET55.tk,code:NET55.code,map:NET55.map|0,cap:NET55.cap|0});
+  net55PushRoster(); net55RenderMembers();
+  netStatus('你是房主，'+(NET55_WAIT_JOIN/1000)+' 秒后开战（不够的人机补）','#5eead4');
+  NET55.startAt=performance.now()+NET55_WAIT_JOIN;
+  // 匹配房里还没开局，游戏主循环不跑，net55Tick 不会触发，所以房主用定时器兜住开局
+  if(NET55.startTimer) clearTimeout(NET55.startTimer);
+  NET55.startTimer=setTimeout(function(){
+    NET55.startTimer=null;
+    if(NET55.on && NET55.host && !NET55.started) net55HostStart();
+  }, NET55_WAIT_JOIN+200);
+}
+function net55HostStart(){
+  if(!NET55.host) return;
+  net55FillBots();
+  Object.keys(NET55.byTk||{}).forEach(function(tk){
+    net55Pub(net55Topic(NET55.code,NET55.byTk[tk]), {m55:1,t:'you',tk:tk,slot:NET55.byTk[tk],members:NET55.members});
+  });
+  const msg={m55:1,t:'go55', members:NET55.members, map:NET55.map|0, cap:NET55.cap|0, time:NET55.time, slots:NET55.byTk};
+  net55Ctl(msg); net55Pub(net55Topic(NET55.code,'ctl'), msg);
+  startNet55Match();
+}
+function net55Leave(){
+  NET55.on=false; NET55.want=false; NET55.started=false; NET55.slot=''; NET55.host=false;
+  if(NET55.helloTimer){ clearInterval(NET55.helloTimer); NET55.helloTimer=null; }
+  if(NET55.decideTimer){ clearTimeout(NET55.decideTimer); NET55.decideTimer=null; }
+  const box=document.getElementById('net55Info'); if(box) box.classList.add('hidden');
+}
+/* 开战：按房主下发的名单重建 10 个玩家 */
+function startNet55Match(){
+  if(state.running && !state.ended) return;
+  NET55.started=true;
+  try{ lobbyClear(); }catch(e){}
+  NET.prepEntered=false; PREP.started=true; PREP.ready=false;
+  if(PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; }
+  document.querySelectorAll('.overlay').forEach(e=>e.classList.add('hidden'));
+  state.netMode=true; NET55.on=true;
+  state.mode='5v5';
+  state.mapIdx=(MAPS['5v5'][NET55.map]?NET55.map:0);
+  NET.myTeam=net55Team(NET55.slot);
+  NET.role=(NET.myTeam==='red')?'a':'b';
+  // 5V5 联机用 5V5 自己的击杀上限/限时，别继承上一局 1V1 准备室里留下的 5 杀
+  PREP.cap = (NET55.cap>0 ? NET55.cap : capGet('5v5'));
+  PREP.time = (typeof NET55.time==='number' && NET55.time>=0 ? NET55.time : timeGet('5v5'));
+  startGame();
+  const mems=NET55.members||[];
+  for(const p of state.players){ p.isHuman=false; p.isRemote=false; p.netSlot=null; }
+  for(const sl of NET55_SLOTS){
+    const mem=mems.find(function(x){ return x.slot===sl; });
+    const team=net55Team(sl), idx=net55Idx(sl);
+    const p=state.players.find(function(x){ return x.team===team && x.idx===idx; });
+    if(!p) continue;
+    p.netSlot=sl;
+    const roleId=(mem && ROLES[mem.role]) ? mem.role : state.roleP1;
+    p.role=ROLES[roleId]||ROLES.assault;
+    p.weapon=WEAPONS[(mem&&mem.weapon)||'rifle']||WEAPONS.rifle;
+    p.mag=p.weapon.mag; p.reloadT=0;
+    // 人机名字一定要带「人机」二字：名单、场上铭牌、击杀播报都读这一个字段
+    p.name=(mem&&mem.name)||('人机·'+NET55_BOTS[NET55_SLOTS.indexOf(sl)%NET55_BOTS.length]);
+    if(mem && mem.bot && p.name.indexOf('人机')<0) p.name='人机·'+p.name;
+    const sp=(team==='red'?state.world.redSpawn:state.world.blueSpawn)[idx%5];
+    p.x=sp.x; p.y=sp.y; p.hp=p.maxHp=CFG.maxHp; p.alive=true; p.netInit=false;
+    p.isHuman=(sl===NET55.slot);
+    p.isRemote=(sl!==NET55.slot) && !(mem && mem.bot && NET55.host);
+    if(p.isHuman) p.name=currentNick();
+    p.cooldown=0; p.skillCD=0; p.kills=0; p.deaths=0; p.dmgDealt=0; p.shots=0; p.hits=0; p.netTX=undefined;
+  }
+  state.scores={red:0,blue:0}; state.capScore={red:0,blue:0}; state.spectate=null;
+  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
+  setupModeHUD(); updateHUD();
+  state.running=true; state.lastT=performance.now();
+  try{ runMarkSave(true); }catch(e){}
+  NET55.lastSend=0; NET55.lastRcv=performance.now(); NET55.botT=0; NET55.metaT=0; NET55.endSent=0;
+  NET.lastRcv=performance.now(); NET.peerWarn=false; NET.lastSend=0; window.__dropped=false;
+  NET.startedAt=performance.now(); NET.pingT=0; NET.selfWarn=false;
+  const bots=net55BotCount(), humans=net55HumanCount();
+  toastMsg('5V5 联机开始 · '+humans+' 真人'+(bots?(' + '+bots+' 人机补位'):''));
+}
+function net55HasRemoteHuman(){
+  return (NET55.members||[]).some(function(m){ return m && m.slot!==NET55.slot && !m.bot; });
+}
+function net55Tick(dt){
+  if(!state.netMode || !NET55.on || !NET.client) return;
+  if(NET55.host && !NET55.started && NET55.startAt && performance.now()>=NET55.startAt){ net55HostStart(); return; }
+  const me=netMe(); if(!me) return;
+  NET55.pingT=(NET55.pingT||0)+dt;
+  if(NET55.pingT>=3){ NET55.pingT=0; net55Send({m55:1,t:'ping55',f:NET55.slot}); }
+  if(state.running && !state.ended && !window.__dropped && net55HasRemoteHuman()){
+    const gap=performance.now()-(NET.lastRcv||NET.startedAt||performance.now());
+    if(gap>12000 && !NET.slowWarn){ NET.slowWarn=true; toastMsg('有玩家网络有点慢，再等等'); }
+  }
+  // 房主替人机发状态 + 广播据点/比分
+  if(NET55.host){
+    NET55.botT=(NET55.botT||0)+dt;
+    if(NET55.botT>=0.25){
+      NET55.botT=0;
+      for(const bp of state.players){
+        if(bp.netSlot && bp.netSlot!==NET55.slot && !bp.isRemote && !bp.isHuman){
+          const bs=(bp.pendingShots && bp.pendingShots.length)?bp.pendingShots.splice(0,4):null;
+          net55Send({m55:1,t:'st55',f:bp.netSlot,
+            x:Math.round(bp.x), y:Math.round(bp.y), aim:+bp.aim.toFixed(2),
+            hp:Math.round(bp.hp), alive:bp.alive, shield:bp.shield||0, sh:bp.shield>0, s:bs});
+        }
+      }
+    }
+    NET55.metaT=(NET55.metaT||0)+dt;
+    if(NET55.metaT>=0.5){
+      NET55.metaT=0;
+      const cap=state.cap||{};
+      net55Ctl({m55:1,t:'meta55',
+        sc:[state.scores.red|0, state.scores.blue|0],
+        cs:[(state.capScore&&state.capScore.red)|0, (state.capScore&&state.capScore.blue)|0],
+        cp:+(cap.p||0).toFixed(3), cd:+(cap.cd||0).toFixed(2), hold:+(cap.hold||0).toFixed(2),
+        r:cap.r|0, b:cap.b|0, tl:+((state.timeLeft||0).toFixed(1))});
+    }
+  }
+  NET55.lastSend+=dt;
+  if(NET55.lastSend<0.2) return;
+  NET55.lastSend=0;
+  const shots=(me.pendingShots && me.pendingShots.length) ? me.pendingShots.splice(0,6) : null;
+  net55Send({m55:1,t:'st55',f:NET55.slot,
+    x:Math.round(me.x), y:Math.round(me.y), aim:+me.aim.toFixed(2),
+    hp:Math.round(me.hp), alive:me.alive, shield:me.shield||0, sh:me.shield>0, s:shots});
+}
+function net55ApplyState(m){
+  const p=net55PlayerBySlot(m.f); if(!p || p===netMe()) return;
+  if(m.s && m.s.length){
+    for(const it of m.s){
+      const ang=(typeof it==='number') ? it : it.a;
+      const w=(typeof it==='number') ? 'rifle' : (it.w||'rifle');
+      net22GhostShot(p, ang, w);
+    }
+  }
+  p.netTX=m.x; p.netTY=m.y; p.netAim=m.aim;
+  p.hp=m.hp; p.alive=!!m.alive; p.shield=m.sh||0;
+  if(!p.netInit){ p.netInit=true; p.x=m.x; p.y=m.y; p.aim=m.aim; }
+  NET.lastRcv=performance.now(); NET.peerOnline=true; NET55.lastRcv=NET.lastRcv;
+}
+function net55HitTo(victim, v, slow){
+  if(!NET55.on || !victim || !victim.netSlot) return;
+  const sh=localP()||{};
+  const pose={ x:Math.round(sh.x||0), y:Math.round(sh.y||0), w:(sh.weapon&&sh.weapon.id)||'rifle', a:+((sh.aim||0).toFixed(2)) };
+  net55Pub(net55Topic(NET55.code,victim.netSlot), {m55:1,t:'dmg55',to:victim.netSlot,f:NET55.slot,v:v,s:slow||0,x:pose.x,y:pose.y,w:pose.w,a:pose.a});
+}
+function net55TakeHit(m){
+  const me=netMe(); if(!me || !me.alive) return;
+  const sender=net55PlayerBySlot(m.f);
+  if(sender){
+    const sx=(typeof m.x==='number')?m.x:sender.x, sy=(typeof m.y==='number')?m.y:sender.y;
+    if(isFinite(sx)&&isFinite(sy)){
+      if(Math.hypot(sx-sender.x, sy-sender.y)>280) return;          // 上报的枪口离他本人太远 = 伪造
+      if(!netShotRangeOk(m.w, sx, sy, me.x, me.y)) return;           // 超出该枪射程
+      if(!hasLOS(sx, sy, me.x, me.y)) return;                        // 隔着掩体
+      if(!netRateOk(m.w, sender.role)) return;                       // 射速超了
+    }
+  }
+  const v=netDmgGuard(m.v); if(v<=0) return;
+  if(m.s) me.slowT=Math.max(me.slowT||0, m.s);
+  me.hp-=v;
+  addFloater(me.x,me.y-16,'-'+Math.round(v),'#ff5b6e');
+  if(me.hp<=0){
+    me.hp=0;
+    const killer=sender||null;
+    me.diedK=NET55.slot+'-'+Date.now()+'-'+(me.deaths||0);
+    killPlayer(me, killer);
+  }
+}
+function net55BotHit(bp, m){
+  if(!bp || !bp.alive) return;
+  const v=netDmgGuard(m.v); if(v<=0) return;
+  if(m.s) bp.slowT=Math.max(bp.slowT||0, m.s);
+  bp.hp-=v;
+  addFloater(bp.x, bp.y-16, '-'+Math.round(v), '#ff5b6e');
+  if(bp.hp<=0){ bp.hp=0; killPlayer(bp, net55PlayerBySlot(m.f)||null); }
+}
+function net55RemoteDied(m){
+  const victim=net55PlayerBySlot(m.f), killer=net55PlayerBySlot(m.by);
+  if(!victim) return;
+  if(m.k && victim.diedK===m.k) return;
+  if(m.k) victim.diedK=m.k;
+  if(victim.alive){ victim._netDied=1; killPlayer(victim, killer||null); }
+  else {
+    const kt=net55Team(m.by);
+    state.scores[kt]=(state.scores[kt]||0)+1;
+    if(killer) pushFeed(playerName(killer)+' 击败 '+playerName(victim), kt);
+    checkWin();
+  }
+  victim.alive=false;
+}
+function net55OnMsg(m){
+  if(m.t==='chat'){ chatRecv(m); return; }
+  if(m.f===NET55.slot && m.t!=='died55') return;
+  NET55.lastRcv=Date.now(); NET.slowWarn=false;
+  if(m.t==='hello'){
+    if(m.tk===NET55.tk) return;
+    NET55.hellos[m.tk]={name:m.name, role:m.role, weapon:m.weapon, at:Date.now()};
+    if(NET55.host && !NET55.started){
+      if(NET55.byTk[m.tk]){
+        // 订阅建立比第一条 hello 慢时会丢掉 you 包，所以每次 hello 都重发一次槽位
+        net55Pub(net55Topic(NET55.code,NET55.byTk[m.tk]), {m55:1,t:'you',tk:m.tk,slot:NET55.byTk[m.tk],members:NET55.members});
+      } else {
+        const free=net55FreeSlots();
+        if(free.length){
+          const sl=free[0];
+          NET55.members.push({slot:sl, name:m.name||'玩家', role:m.role||'assault', weapon:m.weapon||'rifle', ready:1});
+          NET55.byTk[m.tk]=sl;
+          net55Pub(net55Topic(NET55.code,sl), {m55:1,t:'you',tk:m.tk,slot:sl,members:NET55.members});
+          net55PushRoster();
+        }
+      }
+    }
+    return;
+  }
+  // 只认写着我自己 tk 的那条 you 包，否则别人也会被改槽位
+  if(m.t==='you'){ if(!m.tk || m.tk!==NET55.tk) return; NET55.slot=m.slot; if(m.members) NET55.members=m.members; net55RenderMembers(); return; }
+  if(m.t==='host'){
+    if(NET55.started) return;
+    if(!NET55.tk) return;
+    if(String(m.tk) < String(NET55.tk)){
+      NET55.detectedHost=m.tk; NET55.code=m.code||NET55.code;
+      if(NET55.decideTimer){ clearTimeout(NET55.decideTimer); NET55.decideTimer=null; }
+      netStatus('已进房，等房主开局…','#5eead4');
+    }
+    return;
+  }
+  if(m.t==='roster'){ if(m.members) { NET55.members=m.members; net55RenderMembers(); } return; }
+  if(m.t==='go55'){
+    if(NET55.started) return;
+    if(m.members) NET55.members=m.members;
+    if(typeof m.map==='number') NET55.map=m.map;
+    if(!NET55.slot){
+      if(m.slots && m.slots[NET55.tk]) NET55.slot=m.slots[NET55.tk];   // 房主给的对照表，直接认领
+      else { const free=net55FreeSlots(); NET55.slot=free.length?free[0]:'xr2'; }
+    }
+    startNet55Match();
+    return;
+  }
+  if(m.t==='st55'){ net55ApplyState(m); return; }
+  if(m.t==='dmg55'){
+    if(m.to===NET55.slot) net55TakeHit(m);
+    else if(NET55.host){ const bp=net55PlayerBySlot(m.to); if(bp && !bp.isRemote && !bp.isHuman) net55BotHit(bp,m); }
+    return;
+  }
+  if(m.t==='died55'){ net55RemoteDied(m); return; }
+  if(m.t==='meta55'){
+    if(NET55.host) return;                      // 房主自己算的才是准的，别被回环覆盖
+    if(m.sc) state.scores={red:m.sc[0]|0, blue:m.sc[1]|0};
+    if(m.cs) state.capScore={red:m.cs[0]|0, blue:m.cs[1]|0};
+    if(state.cap){ state.cap.p=m.cp||0; state.cap.cd=m.cd||0; state.cap.hold=m.hold||0; state.cap.r=m.r||0; state.cap.b=m.b||0; }
+    if(typeof m.tl==='number' && m.tl>0 && state.timeLeft>m.tl+1.5) state.timeLeft=m.tl;
+    return;
+  }
+  if(m.t==='end55'){ if(state.running && !state.ended && !NET55.host) endMatch(m.w||'red'); return; }
+}
+/* 5V5 快速匹配：直接进匹配房 */
+function net55Quick(){ NET55.quick=true; net55Enter(true, '', false); }
+function net55HostCode(){ NET55.quick=false; net55Enter(false, genRoomCode(), true); }
+function net55JoinCode(code){ NET55.quick=false; net55Enter(false, code, false); }
+
 function netOnMsg(m){
   if(netIsDup(m)) return;
   /* 发送方校验：中转是公共的，任何订阅了这个房间主题的人都能往主题里塞一条 {t:'dmg'}。
@@ -8555,6 +9035,7 @@ function netOnMsg(m){
   if(m && m.tg===NET.tag && (m.t==='ping'||m.t==='state'||m.t==='state22'||m.t==='died22')) return;
   NET.lastRcv=performance.now(); NET.slowWarn=false; NET.dropProbe=0; NET.selfWarn=false;
   if(m && m.m22){ try{ net22OnMsg(m); }catch(e){ console.warn('[2v2] 消息处理失败', e); } return; }
+  if(m && m.m55){ try{ net55OnMsg(m); }catch(e){ console.warn('[5v5] 消息处理失败', e); } return; }
   if(m && m.t==='chat'){ chatRecv(m); return; }
   if(m && m.t==='ping'){ return; }
     if(m.t==='room'){ NET.code=m.code; NET.role='a'; NET.isHost=true; netShowCode(m.code,'把房间码发给好友，等他进来'); }
@@ -8886,6 +9367,7 @@ function netMyTeam(){
 }
 function netMe(){
   if(!state.players) return null;
+  if(NET55.on && NET55.slot) return state.players.find(function(p){ return p.netSlot===NET55.slot; }) || null;
   if(NET22.on) return state.players.find(p=>p.netSlot===NET22.slot) || null;   // 同队有两人，必须按槽位取自己
   return state.players.find(p=>p.team===netMyTeam());
 }
@@ -8920,6 +9402,7 @@ document.addEventListener('visibilitychange', function(){
   try{ if(NET22.on){ net22Send({m22:1,t:'ping',f:NET22.slot}); } else { netSend({t:'ping'},1); } }catch(e){}
 });
 function netTick(dt){
+  if(NET55.on){ net55Tick(dt); return; }
   if(NET22.on){ net22Tick(dt); return; }
   if(!state.netMode || (!NET.ws && !NET.client)) return;
   const me=netMe(); if(!me) return;
@@ -10907,19 +11390,27 @@ function renderProfile(){
       '<span class="prT">'+fmtAgo(r.t)+'</span></div>';
   }).join('');
 }
-/* 联机页：1V1 / 2V2 模式切换 */
+/* 联机页：1V1 / 2V2 / 5V5 模式切换 */
 (function(){
-  const a=document.getElementById('netMode1v1'), b=document.getElementById('netMode2v2');
+  const a=document.getElementById('netMode1v1'), b=document.getElementById('netMode2v2'), c=document.getElementById('netMode55');
   if(!a || !b) return;
-  const pick=(is22)=>{
-    NET22.want=is22;
-    a.classList.toggle('sel', !is22); b.classList.toggle('sel', is22);
-    const q=document.getElementById('btnNetQuick');
-    if(q){ q.style.display=is22?'none':''; }   // 快速匹配只服务 1V1
-    netStatus(is22?'2V2 组队：房主建房，最多 4 人（红蓝各 2）':'1V1 单挑：建房或快速匹配一个对手','#8fa1bf');
+  const pick=(mode)=>{
+    NET22.want=(mode==='2v2'); NET55.want=(mode==='5v5');
+    a.classList.toggle('sel', mode==='1v1'); b.classList.toggle('sel', mode==='2v2');
+    if(c) c.classList.toggle('sel', mode==='5v5');
+    const q=document.getElementById('btnNetQuick'), h=document.getElementById('btnNetHost');
+    if(q){ q.style.display = (mode==='2v2')?'none':''; q.textContent = mode==='5v5' ? '快速匹配 5V5（人不够补人机）' : '快速匹配（自动找对手）'; }
+    if(h){ h.textContent = mode==='5v5' ? '创建 5V5 房间' : '创建房间'; }
+    const box=document.getElementById('net55Info');
+    if(box && mode!=='5v5') box.classList.add('hidden');
+    if(mode!=='5v5' && NET55.on) net55Leave();
+    netStatus(mode==='5v5'?'5V5 十人团队：匹配不到人会用人机补位，名字带「人机」标'
+      :(mode==='2v2'?'2V2 组队：房主建房，最多 4 人（红蓝各 2）':'1V1 单挑：建房或快速匹配一个对手'),'#8fa1bf');
+    NET.mode55=(mode==='5v5');
   };
-  a.addEventListener('click', ()=>{ sClick(); pick(false); });
-  b.addEventListener('click', ()=>{ sClick(); pick(true); });
+  a.addEventListener('click', ()=>{ sClick(); pick('1v1'); });
+  b.addEventListener('click', ()=>{ sClick(); pick('2v2'); });
+  if(c) c.addEventListener('click', ()=>{ sClick(); pick('5v5'); });
 })();
 /* 联机入口：主菜单上的「联机对战」模式卡（原来的底部按钮已并进模式卡） */
 function bindNetEntry(){
@@ -10958,6 +11449,7 @@ function bindNetEntry(){
 bindNetEntry();
 document.getElementById('btnNetHost').addEventListener('click', async ()=>{
   sClick();
+  if(NET.mode55){ net55HostCode(); return; }
   if(useMqtt()){
     if(!NET.client || !NET.client.connected){ if(!await netOpen()) return; }
     document.getElementById('netJoinBox').classList.add('hidden');
@@ -10979,7 +11471,7 @@ document.getElementById('btnNetHost').addEventListener('click', async ()=>{
   if(!NET.ws){ if(!await netOpen()) return; }
   netSend({t:'create'});
 });
-document.getElementById('btnNetQuick').addEventListener('click', ()=>{ sClick(); netQuickMatch(); });
+document.getElementById('btnNetQuick').addEventListener('click', ()=>{ sClick(); if(NET.mode55){ net55Quick(); return; } netQuickMatch(); });
 document.getElementById('btnNetJoinMode').addEventListener('click', ()=>{
   sClick();
   document.getElementById('netStatus').classList.add('hidden');      // 两块不能同时挂着，否则叠在一起
@@ -10991,6 +11483,7 @@ document.getElementById('btnNetJoin').addEventListener('click', async ()=>{
   sClick();
   const code=(document.getElementById('netCode').value||'').toUpperCase().trim();
   if(code.length!==5){ netStatus('房间码是 5 位字母或数字','#ff9f9f'); return; }
+  if(NET.mode55){ net55JoinCode(code); return; }
   if(useMqtt()){
     if(!NET.client){ if(!await netOpen()) return; }
     if(NET22.want){
@@ -11023,6 +11516,7 @@ document.getElementById('btnPrepCopy').addEventListener('click', ()=>{ sClick();
 });
 document.getElementById('btnNetBack').addEventListener('click', ()=>{
   sClick();
+  try{ net55Leave(); }catch(e){}
   try{ lobbyClear(); }catch(e){}
   NET.want=false;
   if(NET.client){ try{ NET.client.end(true); }catch(e){} }
@@ -11984,6 +12478,8 @@ function buildHelp(){
     '<div><b>1V1 单挑</b>：你单人对战一名 AI 对手，每人 100 血，默认先到 5 杀（可改 1–500），或限时到点（默认 2 分钟）击杀多者胜；开局前可选角色、地图、击杀目标与限时。<span class="pc-only">操作与 5V5 相同，鼠标瞄准、左键开火。</span><span class="mobile-only">操作与 5V5 相同，左摇杆移动、右下开火键射击。</span></div>'+
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
     '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，2V2 是 4 人（红蓝各 2）满员后房主点准备才开局。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。</div>'+
+    '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房，<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
+    '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
     '<h4>二、角色与技能</h4>'+
     (window.innerWidth<=620 ? roleCards : '<div class="tblWrap"><table><tr><th>角色</th><th>移速</th><th>单发伤害</th><th>射速</th><th>技能（冷却）</th><th>说明</th></tr>'+rows+'</table></div>')+
     '<h4>三、战场地图</h4>'+
@@ -12175,7 +12671,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.64 · 1V1 全键盘对战 · 视野/据点/守点岗');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.65 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
