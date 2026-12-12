@@ -838,7 +838,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.58</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.59</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1616,7 +1616,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.58</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.59</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1682,6 +1682,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.59</b> · 雷达改成王者式视野：①<b>不再是硬圆圈</b>——去掉那圈抢眼的虚线，改成中间亮、边缘化开的一片光，且<b>全部裁在雷达面板里</b>，视野再大也不会画到雷达外面。②<b>掩体背面看不见</b>——每个掩体从你这里向后拉出一道阴影，墙后的人就算在亮圈里也不算「看见」，亮区跟着你移动。③亮区外的敌人点变淡，橙色火光点仍会闪，用来提示「有人在那开枪」。自检 88 项全绿。</div>
             <div><b style="color:#ffd34d">v2.9.58</b> · 雷达看得懂 + AI 真抢点：①<b>雷达视野圈</b>——自己周围一圈是亮的，圈外压暗，敌人点进圈才算「看见」；视野外有人开火，雷达上会闪一个橙色火光点，被狙击不再「不知道人从哪来」。②<b>AI 守点岗</b>——5V5 每队固定 2 人守据点 A，没敌人就回圈、圈里有敌人也不追出去，A 圈不再一直空着。③<b>占点节奏</b>——占满一次从 4.5 秒放慢到单人 12 秒 / 双人 9 秒，冷却 6 秒，占满 3 次获胜；实测一局 110 秒由据点决出（击杀 21:27，30 杀还没到），据点成了主线。④<b>挂机判定</b>——参与度去掉「存活 10%」（活满 90 秒也不再白拿），改成伤害 50%+击杀 30%+守点 20%，并且要同时满足「0 杀、守点不足 2 秒、伤害 <200、参与度 <12%」才算挂机。⑤<b>倍镜收敛</b>——猎隼 +560（原 +900）、电磁炮 +520，不再一眼看掉大半张图。<b>⑥ 引导文案</b>——不再写「原地复活」，改成回出生点、并讲清据点。⑦<b>出生保护</b> 1.5→2.5 秒。⑧<b>联机不再默认自动瞄准</b>（触屏有辅助、键鼠没有，双端同池就是单方面优势）。自检 88 项全绿。</div>
             <div><b style="color:#ffd34d">v2.9.57</b> · 自检不再吵 + 说明书补全：①<b>自检的副作用全静音</b>——以前点自检，右上角会弹「自检red3 击败 自检blue0」、比分卡跳一下、还可能把正在打的对局判成结算；现在自检期间击杀播报、浮动提示、音效、结算全部关掉，结束后只留下真实战况（比分/击杀/播报原样不动）；②<b>说明书修好了</b>——上一版更新记录插进帮助文案的字符串拼接里，导致「武器射程」往后整段没显示（射程、爆发、爆炸枪、恢复、参与度全丢了）；已补回并新增「武器视野」和「参与者与挂机」两段；③<b>选枪卡加「视野」</b>——带倍镜的枪直接写清楚能看多远（猎隼 1340、电磁炮 1300、连发狙击 960…），不再只写 DPS 和射程；④自检 76 → 80 项：新增「说明书写了死亡递增/据点 3 次/参与度权重/倍镜视野」四条，以后改玩法忘改说明会直接报红</div>
             <div><b style="color:#ffd34d">v2.9.56</b> · 阵亡体验 / 据点落点 / 口径统一：①<b>阵亡不再冻屏</b>——上一版 visSelf() 里调了一个不存在的 visTeam()，自己一死 render 每帧抛异常、画面停在死亡瞬间；现在改成读全队情报，并在自检里加了一条「本地玩家阵亡时渲染一帧」的快速验证；②<b>阵亡面板</b>——顶部倒计时（王者式）、进度条、镜头自动切到活着队友，可点「切换队友」挨个观战；<b>复活时间随死亡次数递增</b>（3.0s 起，每次 +0.35s，封顶 6s）；③<b>据点按地图自动找空地</b>——以前写死 (640,186)，10 张 5V5 图里 5 张把它压在掩体里；现在按当前地图掩体扫描空位（自检逐图验证）；④<b>据点分与击杀分拆开</b>——占点记独立的「据点分」，占满 3 次直接获胜，不再假装成击杀、也不再播击杀音；⑤<b>倍镜视野</b>——狙击/精确类枪自带更远可识别距离（猎隼 +900、电磁炮 +860、连发狙击 +520…），射程不再被 440 视野废掉；⑥<b>AI 枪池</b>——按角色给枪，22 把枪在敌阵里也读得出来；⑦<b>参与度替代二值挂机判定</b>——伤害 45%+击杀 25%+守点 20%+存活 10%，低于 10% 才算挂机，其余按 35%~100% 发奖励；⑧<b>结算收进一屏</b>——高度不足时整体压缩、内容超出才出现「下滑查看」提示，不再把按钮切在屏幕外；败方无战绩改成同尺寸占位卡；⑨<b>版本口径统一</b>——角标/控制台/rulesetId 全部 2.9.56，规则集进联机握手，双方不一致直接拦下</div>
@@ -1833,7 +1834,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2958',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2959',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -4201,22 +4202,62 @@ function drawRadar(){
     const o=obs[i];
     ctx2d.fillRect(x+o.x*sx, y+o.y*sy, Math.max(1.5*dpr,o.w*sx), Math.max(1.5*dpr,o.h*sy));
   }
-  // 视野圈：圈内亮、圈外压暗——"我到底能看见哪"一眼可读，而不是满屏都是点
+  // 视野：照着王者小地图的做法——整块压暗，只有自己看得见的地方是亮的，
+  // 掩体后面会拉出阴影（看不见背面），而且全部裁在雷达面板里，不会漏到雷达外面。
   const me=(typeof localP==='function'&&localP()&&localP().alive)?localP()
           :(typeof spectateP==='function'?spectateP():null);
   let vcx=null, vcy=null, vr=0;
   if(me && me.alive!==false){
     vcx=x+me.x*sx; vcy=y+me.y*sy;
-    vr=Math.max(16*dpr, visionRange(me)*sx);
-    // 圈内补一层淡光：雷达底色本来就暗，只压暗圈外的话「看得见」读不出来
-    ctx2d.fillStyle='rgba(175,215,255,.24)';
-    ctx2d.beginPath(); ctx2d.arc(vcx,vcy,vr,0,Math.PI*2); ctx2d.fill();
+    vr=Math.max(14*dpr, visionRange(me)*sx);
     ctx2d.save();
     ctx2d.beginPath();
-    ctx2d.rect(x+0.5*dpr, y+0.5*dpr, rw-1*dpr, rh-1*dpr);
-    ctx2d.arc(vcx, vcy, vr, 0, Math.PI*2, true);   // even-odd 挖出视野圆
-    ctx2d.fillStyle='rgba(1,3,8,.80)';
-    ctx2d.fill('evenodd');
+    if(ctx2d.roundRect) ctx2d.roundRect(x,y,rw,rh,6*dpr); else ctx2d.rect(x,y,rw,rh);
+    ctx2d.clip();                                  // 关键：视野再大也只画在雷达里
+    ctx2d.fillStyle='rgba(1,3,8,.82)';
+    ctx2d.fillRect(x,y,rw,rh);
+    // 亮区：中间亮、边缘化开，不是一圈硬线
+    const vg=ctx2d.createRadialGradient(vcx,vcy,vr*0.12,vcx,vcy,vr);
+    vg.addColorStop(0,'rgba(224,240,255,.50)');
+    vg.addColorStop(0.55,'rgba(196,224,255,.28)');
+    vg.addColorStop(1,'rgba(175,208,255,0)');
+    ctx2d.fillStyle=vg;
+    ctx2d.beginPath(); ctx2d.arc(vcx,vcy,vr,0,Math.PI*2); ctx2d.fill();
+    // 掩体背面：墙挡住的方向没有视野（凸多边形从视点看过去必然只有两个轮廓角）
+    const obv=state.world.obs||[];
+    ctx2d.fillStyle='rgba(2,6,14,.78)';
+    for(let i=0;i<obv.length;i++){
+      const o=obv[i];
+      const ox=x+o.x*sx, oy=y+o.y*sy, ow=Math.max(1.2,o.w*sx), oh=Math.max(1.2,o.h*sy);
+      const c=[[ox,oy],[ox+ow,oy],[ox+ow,oy+oh],[ox,oy+oh]];
+      const sil=[];
+      for(let k=0;k<4;k++){
+        const dx=c[k][0]-vcx, dy=c[k][1]-vcy;
+        if(Math.hypot(dx,dy)<1.5) continue;
+        let pos=0, neg=0;
+        for(let j=0;j<4;j++){
+          if(j===k) continue;
+          const cr=dx*(c[j][1]-vcy)-dy*(c[j][0]-vcx);
+          if(cr>0.001) pos++; else if(cr<-0.001) neg++;
+        }
+        if(pos===0 || neg===0) sil.push(k);
+      }
+      if(sil.length>=2){
+        const far=(rw+rh)*1.8;
+        const A=sil[0], B=sil[sil.length-1];
+        const da=Math.hypot(c[A][0]-vcx,c[A][1]-vcy)||1;
+        const db=Math.hypot(c[B][0]-vcx,c[B][1]-vcy)||1;
+        ctx2d.beginPath();
+        ctx2d.moveTo(c[A][0],c[A][1]);
+        ctx2d.lineTo(vcx+(c[A][0]-vcx)/da*far, vcy+(c[A][1]-vcy)/da*far);
+        ctx2d.lineTo(vcx+(c[B][0]-vcx)/db*far, vcy+(c[B][1]-vcy)/db*far);
+        ctx2d.lineTo(c[B][0],c[B][1]);
+        ctx2d.closePath(); ctx2d.fill();
+      }
+    }
+    // 边缘只留一条很淡的线，别再画那个抢眼的大虚线圈
+    ctx2d.strokeStyle='rgba(196,222,255,.30)'; ctx2d.lineWidth=1*dpr;
+    ctx2d.beginPath(); ctx2d.arc(vcx,vcy,vr,0,Math.PI*2); ctx2d.stroke();
     ctx2d.restore();
   }
   // 枪口火光：视野外的敌人只要开火，雷达上就会亮一个点——被狙击时不再"不知道人从哪来"
@@ -4251,12 +4292,8 @@ function drawRadar(){
     ctx2d.fill();
   }
   ctx2d.globalAlpha=1;
-  // 视野圆描边：自己站在圆心上
+  // 自己站在视野中心：只留一个小亮点
   if(vcx!=null){
-    ctx2d.strokeStyle='rgba(210,232,255,.85)'; ctx2d.lineWidth=1.1*dpr;
-    ctx2d.setLineDash([3*dpr,3*dpr]);
-    ctx2d.beginPath(); ctx2d.arc(vcx,vcy,vr,0,Math.PI*2); ctx2d.stroke();
-    ctx2d.setLineDash([]);
     ctx2d.fillStyle='#ffcb57';
     ctx2d.beginPath(); ctx2d.arc(vcx,vcy,2.6*dpr,0,Math.PI*2); ctx2d.fill();
   }
@@ -11573,7 +11610,7 @@ function buildHelp(){
     '<h5>五、规则说明</h5>'+
     '<div>· 每人 100 点血量，阵亡后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。复活等待从 '+CFG.respawnTime.toFixed(1)+' 秒起，<b>每多死一次 +0.35 秒，最多 6 秒</b>；阵亡时顶部显示倒计时，镜头自动切到活着的队友，点「切换队友」可以挨个看。<br>'
     +'· <b>视野</b>：只看得见 '+VISION.range+'px 以内、中间没有掩体的敌人（<b>带倍镜的枪看得更远</b>：猎隼 +560、电磁炮 +520、连发狙击 +360、十字弩 +300、精确步枪 +260、左轮 +140；倍镜只扩视野，不放宽射程）；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，但雷达上的点<b>不透视墙</b>——画面上还是得自己看见才画得出来。所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
-    +'· <b>雷达怎么看</b>：雷达上自己周围有一圈<b>亮区</b>，那就是你的视野（带倍镜会更大），亮区之外的整块雷达会压暗——圈外的点只是情报（队友视野、被打中的标记），不代表你看得见人。<b>视野外有人开火</b>时，雷达上会闪一个橙色火光点，所以被远处的狙击手打中，也能顺着头顶的火光找到方向。<br>'
+    +'· <b>雷达怎么看</b>：像王者的小地图——<b>亮的地方才是你看得见的地方</b>（带倍镜范围更大），其余整块压暗；<b>掩体背后会拉出阴影</b>，也就是说墙后面的人即便在亮圈范围内你其实也看不到。亮区跟着你移动。亮区外的点只是情报（队友看到的、被打中暴露的、以及敌人开火的橙色火光），不代表你看得见人。<br>'
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     '· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
     +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 12 秒、双人约 9 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
@@ -11731,7 +11768,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.58 · 1V1 全键盘对战 · 视野/据点/守点岗');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.59 · 1V1 全键盘对战 · 视野/据点/守点岗');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
