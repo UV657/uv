@@ -1018,6 +1018,15 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
 
         <div id="adminBody" style="display:none">
 
+          <div class="admCard" id="admCardSelfCheck">
+            <div class="admH">本机数据 <span class="admSub">自检 + 修复，只在这里出现</span></div>
+            <div id="admScSum" style="font-size:12px;color:#9fb2d0;line-height:1.7">点下面按钮跑一遍行为自检（会真跑一次战斗、量射速和伤害），发现本地数据坏了可以当场修。</div>
+            <div class="admBtnRow" style="margin-top:8px">
+              <button class="btn ghost admBtn" id="btnAdmSelfCheck">跑一次自检</button>
+              <button class="btn admBtn" id="btnAdmSelfFix">一键修复本机数据</button>
+            </div>
+          </div>
+
           <div class="admCard">
             <div class="admH">运营概览 <span class="admSub" id="admNickCount"></span></div>
             <div id="adminStat" class="admStat">正在读取中转数据…</div>
@@ -1544,7 +1553,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.53</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.54</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1610,6 +1619,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.54</b> · 自检改成真跑一遍：①以前 155 项里一半以上是 <b>匹配源码字符串</b>（String(fn).indexOf）——只能证明代码里写了这行，证明不了跑起来对，把伤害改成 99999 一枪秒杀照样全绿；现在临时搭一个战场，调真实的 shoot / update / killPlayer / netDmgGuard，量出射速、命中率、单发伤害、换弹耗时、散布、恢复量和复活时间再跟配置比，一共 53 项，覆盖伤害、平衡、开火节奏、AI 对枪、死亡复活、弹匣换弹、散布后坐、过热、恢复、等级、挂机、结算、联机守门、UI、说明书一致性、难度行为；②拿 6 种「故意改坏」实测（猎隼秒杀、复活改 4 秒、简单档站桩、联机不截断、恢复改 90%、AI 射速再扣一次），全部被抓到，改回来全绿；③顺手抓到并修掉一个真 bug：满级狂战士 + 血怒的猎隼单发 161 伤能一枪带走满血目标——现在高伤枪（猎隼/精确步枪/电磁炮/十字弩/左轮/独头弹/连发狙击）都有单发上限，叠满等级和血怒也只有 90 伤；④「一键修复」从玩家设置页移除，只留在管理终端（?admin=1 → 本机数据 → 一键修复本机数据），玩家端只提示异常项、不给按钮，避免手一滑把自己战绩覆盖掉</div>
             <div><b style="color:#ffd34d">v2.9.53</b> · 角色徽章 + 头顶信息重排：①角色图标从「名字上方单独一层」改成<b>名字左边</b>，和等级圆环同一行：等级圆环 → 角色徽章 → 名字，下面是血条，一眼看清谁是什么角色、几级；②徽章改成文字（突/重/神/医/堡/铁/静/幽/炮/铆/鹰/守/捕/狂/愈），不再用 emoji——手机低画质档原本为了省 CPU 整段跳过 emoji，等于手机上根本看不出选了什么角色；③自己的「你」牌子左边也有同样的徽章和等级，5V5 里不用翻面板；④徽章底色按阵营（自己金、红队红、蓝队蓝）</div>
       <div><b style="color:#ffd34d">v2.9.52</b> · 等级圆环挪到角色血条旁：①等级不再放在左下角面板里（手机面板只有 130px 宽，圆环被挤成一个小点，等于看不见），改成画在每个角色<b>头顶血条左侧</b>，电脑手机同一处、跟着角色走；②圆环中间是等级数字，外圈是本级还差几杀的进度，Lv.4 满圈；自机金色、红队粉色、蓝队蓝色；③Lv.1 的对手画淡一半，十人混战不会人人一个亮圈；④升级改成圆环原地扩散一下 + 角色头顶飘 Lv.数字，不再弹屏；⑤左下角面板恢复原来的纯血条，不再被圆环挤窄</div>
       <div><b style="color:#ffd34d">v2.9.51</b> · AI 会打人 + 人机不再消失 + 等级圆环：①<b>AI 射速不再翻倍</b>——主循环对所有单位扣一次冷却，updateAI 里又扣一次，实际间隔只有配置的一半，难度里的 0.92/1.02/1.45 全被抵消；现在只扣一次，实测射击间隔中位数 383ms（配置 347ms）；②<b>人机打着打着全没了</b>——绕侧战术用的 flankDir 没初始化，<code>p.flankDir*=-1</code> 变成 NaN，坐标一 NaN 就既不绘制也不开枪，整局变成「没人了、0:0」；已补初值并加坐标自愈兜底；③<b>AI 打不死 AI</b>——瞄准误差从固定 0.13 弧度改成按像素换算（普通 15px），并让 AI 点射时先站住，不再边跑边泼水；实测 60 秒 26 次 AI 对 AI 击杀、比分 12:14；④<b>武器平衡</b>——霰弹枪 130/378、战术散弹 126/321、双管 132/326 成为贴脸最强（持续 58/61/45），铆钉枪 67、步枪 47/912、手枪降到 40/958、轻机枪换弹 5 秒，步枪不再是中距离最差；⑤<b>爆炸枪标签</b>——破障/火箭筒改成「直击 DPS + 爆炸伤害」，不再显示成 12/15 的废枪；⑥<b>结算修好</b>——「你的最远击杀」只算你打死的（以前会显示你被打死的记录）、击杀热区同一位置合并成更大的点并标次数（17 次不再只画 1 个点）、败方 0 杀 0 伤害不再评「虽败犹荣」；⑦<b>难度分层</b>——简单档从站桩改成慢速横移（速度约普通一半），仍有明显误差但不像靶子；⑧<b>联机限伤</b>——每秒上限按「两个敌人 × 血怒 1.6 倍」推算到 478，2V2 里两人合法爆发不再被当作弊丢掉；⑨<b>过热与后坐分开</b>——轻机枪枪管热和后坐热不再共用一个值，过热提前、清空连坐的问题消失；⑩<b>等级做成圆环</b>——血条左边一个圆、中间是等级数字、外圈是「本级还差几杀」，屏幕中间的大字升级提示删掉；玩法说明补上经验表（S80/A60/B45/C30，胜利+20，升级需求 120+等级×80）</div>
@@ -2033,25 +2043,25 @@ const WEAPONS = {
   rifle:  { id:'rifle',  name:'步枪',   dmgMul:1.10, cdMul:1.0,  spread:0.03, pellets:1, lifeMul:1.0,  spdMul:1.0,  mag:30, reload:2.0, recoil:0.10, desc:'中距离基准枪，30 发弹匣，近中远都能打' },
   smg:    { id:'smg',    name:'冲锋枪', dmgMul:0.95, cdMul:0.52, spread:0.09, pellets:1, lifeMul:0.8,  spdMul:0.95, mag:28, reload:2.0, recoil:0.07, desc:'射速快、中近压制，跑动散布大' },
   shotgun:{ id:'shotgun',name:'霰弹枪', dmgMul:0.70, cdMul:1.15, spread:0.16, pellets:5, lifeMul:0.46, spdMul:0.9,  mag:6,  reload:2.4, recoil:0.30, burstCap:0.50, desc:'一枪五弹，贴脸爆发，6 发打完要换弹' },
-  dmr:    { id:'dmr',    name:'精确步枪', dmgMul:1.5, cdMul:1.8,  spread:0.02, pellets:1, lifeMul:1.2,  spdMul:1.15, mag:10, reload:2.6, recoil:0.20, desc:'远距离点射，34 伤/发，三枪一个' },
+  dmr:    { id:'dmr',    name:'精确步枪', dmgMul:1.5, cdMul:1.8,  spread:0.02, pellets:1, lifeMul:1.2,  spdMul:1.15, mag:10, reload:2.6, recoil:0.20, burstCap:0.90, desc:'远距离点射，34 伤/发，三枪一个' },
   lmg:    { id:'lmg',    name:'轻机枪',   dmgMul:0.85, cdMul:0.62, spread:0.11, pellets:1, lifeMul:1.0,  spdMul:1.0,  mag:60, reload:5.0, recoil:0.05, overheat:14, overheatCd:1.0, desc:'60 发弹链持续压制，连射会过热' },
   db:     { id:'db',     name:'双管霰弹', dmgMul:0.60, cdMul:1.75, spread:0.20, pellets:9, lifeMul:0.42, spdMul:0.85, mag:2,  reload:1.9, recoil:0.40, burstCap:0.55, desc:'两发贴脸一击，打完必须换弹' },
   pistol: { id:'pistol', name:'手枪',     dmgMul:0.75, cdMul:0.80, spread:0.012,pellets:1, lifeMul:1.0,  spdMul:1.05, mag:12, reload:1.5, recoil:0.09, desc:'出枪快、单发最准，没子弹时的保命枪' },
-  falcon: { id:'falcon', name:'猎隼',     dmgMul:6.0,  cdMul:8.0,  spread:0.0045,pellets:1, lifeMul:1.85, spdMul:1.35, mag:3,  reload:3.2, recoil:0.55, desc:'栓动狙击：一发 72 伤，两发带走，拉栓慢、跑动必飘' },
+  falcon: { id:'falcon', name:'猎隼',     dmgMul:6.0,  cdMul:8.0,  spread:0.0045,pellets:1, lifeMul:1.85, spdMul:1.35, mag:3,  reload:3.2, recoil:0.55, burstCap:0.90, desc:'栓动狙击：一发 72 伤，两发带走，拉栓慢、跑动必飘' },
   rivetgun:{ id:'rivetgun',name:'铆钉枪', dmgMul:0.66, cdMul:0.42, spread:0.050,pellets:1, lifeMul:0.55, spdMul:0.8,  mag:25, reload:1.8, recoil:0.06, slowHit:0.5, desc:'高速钉弹，命中拖慢对手，近中距离骚扰' },
   breaker:{ id:'breaker', name:'破障',    dmgMul:1.0,  cdMul:3.6,  spread:0.010,pellets:1, lifeMul:1.4,  spdMul:0.6,  mag:4,  reload:3.2, recoil:0.35, burstCap:0.65, explode:{r:60,selfMul:0.3}, desc:'榴弹，命中或落点爆炸，范围伤害' },
   carbine:{ id:'carbine', name:'卡宾枪',  dmgMul:0.92, cdMul:0.85, spread:0.055,pellets:1, lifeMul:0.88, spdMul:0.96, mag:26, reload:2.2, recoil:0.07, desc:'比步枪略快、略近，中近距离好压枪' },
-  railgun:{ id:'railgun', name:'电磁炮',  dmgMul:2.7,  cdMul:4.2,  spread:0.006,pellets:1, lifeMul:1.7,  spdMul:1.6,  mag:4,  reload:3.0, recoil:0.35, pierce:2, desc:'蓄能射线，穿透两人，弹速极快、射速慢' },
+  railgun:{ id:'railgun', name:'电磁炮',  dmgMul:2.7,  cdMul:4.2,  spread:0.006,pellets:1, lifeMul:1.7,  spdMul:1.6,  mag:4,  reload:3.0, recoil:0.35, burstCap:0.90, pierce:2, desc:'蓄能射线，穿透两人，弹速极快、射速慢' },
   scatter:{ id:'scatter', name:'战术散弹', dmgMul:0.40, cdMul:0.95, spread:0.19, pellets:7, lifeMul:0.4,  spdMul:0.88, mag:8,  reload:2.3, recoil:0.26, burstCap:0.45, desc:'七弹散射，比霰弹更快，近距离压制' },
-  revolver:{ id:'revolver', name:'左轮',     dmgMul:1.9,  cdMul:1.8,  spread:0.006,pellets:1, lifeMul:1.1,  spdMul:1.10, mag:6,  reload:2.6, recoil:0.30, desc:'高伤精准、六发弹巢，中距离三枪带走' },
+  revolver:{ id:'revolver', name:'左轮',     dmgMul:1.9,  cdMul:1.8,  spread:0.006,pellets:1, lifeMul:1.1,  spdMul:1.10, mag:6,  reload:2.6, recoil:0.30, burstCap:0.90, desc:'高伤精准、六发弹巢，中距离三枪带走' },
   mp9:    { id:'mp9',     name:'迷你冲锋', dmgMul:0.60, cdMul:0.30, spread:0.10, pellets:1, lifeMul:0.65, spdMul:0.98, mag:30, reload:1.9, recoil:0.08, desc:'极限射速、单发偏低，贴脸泼水' },
-  slug:   { id:'slug',    name:'独头弹',   dmgMul:2.6,  cdMul:1.5,  spread:0.015,pellets:1, lifeMul:0.55, spdMul:0.95, mag:6,  reload:2.4, recoil:0.32, desc:'霰弹改独头：31 伤一发，近距离爆发' },
-  crossbow:{ id:'crossbow',name:'十字弩',  dmgMul:2.4,  cdMul:3.4,  spread:0.004,pellets:1, lifeMul:1.55,  spdMul:1.35, mag:5,  reload:2.8, recoil:0.22, desc:'弩箭无声、精准，射速慢需预判' },
+  slug:   { id:'slug',    name:'独头弹',   dmgMul:2.6,  cdMul:1.5,  spread:0.015,pellets:1, lifeMul:0.55, spdMul:0.95, mag:6,  reload:2.4, recoil:0.32, burstCap:0.95, desc:'霰弹改独头：31 伤一发，近距离爆发' },
+  crossbow:{ id:'crossbow',name:'十字弩',  dmgMul:2.4,  cdMul:3.4,  spread:0.004,pellets:1, lifeMul:1.55,  spdMul:1.35, mag:5,  reload:2.8, recoil:0.22, burstCap:0.90, desc:'弩箭无声、精准，射速慢需预判' },
   twin:   { id:'twin',    name:'双持手枪', dmgMul:0.45, cdMul:0.48, spread:0.07, pellets:2, lifeMul:0.8,  spdMul:0.92, mag:24, reload:2.2, recoil:0.09, desc:'双枪齐射，中近距离灵活，越远越散' },
   tesla:  { id:'tesla',   name:'电弧枪',   dmgMul:0.82, cdMul:0.85, spread:0.04, pellets:1, lifeMul:0.9,  spdMul:1.2,  mag:20, reload:2.4, recoil:0.06, slowHit:0.6, desc:'电弧命中使对手减速，追击与拉扯利器' },
   rocket: { id:'rocket',  name:'火箭筒',   dmgMul:1.5,  cdMul:4.2,  spread:0.010,pellets:1, lifeMul:1.8,  spdMul:0.55, mag:3,  reload:3.6, recoil:0.50, burstCap:0.60, explode:{r:95,selfMul:0.5}, desc:'火箭弹大范围爆炸，射速慢，近距离当心自伤' },
   flamer: { id:'flamer',  name:'火焰喷枪', dmgMul:0.11, cdMul:0.65, spread:0.24, pellets:12, lifeMul:0.40, spdMul:0.75, mag:24, reload:2.6, recoil:0.03, burstCap:0.28, desc:'近距扇形十二火舌，射程很短，弹匣 24' },
-  repeater:{ id:'repeater',name:'连发狙击', dmgMul:1.2,  cdMul:1.6,  spread:0.025,pellets:1, lifeMul:1.35,  spdMul:1.30, mag:10, reload:2.6, recoil:0.24, desc:'半自动精确射手，中远距离收割' },
+  repeater:{ id:'repeater',name:'连发狙击', dmgMul:1.2,  cdMul:1.6,  spread:0.025,pellets:1, lifeMul:1.35,  spdMul:1.30, mag:10, reload:2.6, recoil:0.24, burstCap:0.90, desc:'半自动精确射手，中远距离收割' },
 };
 /* 单次扣扳机的伤害上限（按最大生命比例），防止「狂战士+霰弹系」一套按死满血重装 */
 const WEAPON_IDS = Object.keys(WEAPONS);
@@ -4960,6 +4970,15 @@ function buildNetChat(){
 }
 
 /* ================= 14. 流程：主菜单 / 选人 / 开局 ================= */
+/* 难度落成 AI 参数：抽成函数，开局和自检共用同一份，避免“改了一处另一处还是旧值” */
+function applyDiffVars(diff){
+  const d = DIFFS[diff] || DIFFS.normal;
+  CFG.aiAimError=d.aimError; CFG.aiAimPx=(d.aimPx||15); CFG.aiFireMul=d.fireMul; CFG.aiEngageMin=d.engageMin;
+  CFG.aiBurstMin=d.burstMin||2; CFG.aiBurstMax=d.burstMax||4;
+  CFG.aiRestMin=d.restMin||0.7; CFG.aiRestMax=d.restMax||1.1; CFG.aiLead=d.lead||0;
+  CFG.aiStrafe=d.strafe||0; CFG.aiRetreat=!!d.retreat; CFG.aiFlank=!!d.flank;
+  return d;
+}
 function startGame(){
   // 防御：玩家还停在对局外的界面（登录/启动/设置/准备室）时，绝不偷偷开局
   if(!/(autostart|debug)=/.test(location.search)){
@@ -4987,11 +5006,7 @@ function startGame(){
   state.pcFireHeld=false; state.pcFireBuffer=0; // 上一局残留的按键状态不能带进新局
   if(typeof joyMove!=='undefined'){ joyMove.classList.remove('show'); joyAim.classList.remove('show'); }
   // 应用 5V5 难度（1V1 无 AI，难度不影响对战）
-  const d = DIFFS[state.difficulty] || DIFFS.normal;
-  CFG.aiAimError=d.aimError; CFG.aiAimPx=(d.aimPx||15); CFG.aiFireMul=d.fireMul; CFG.aiEngageMin=d.engageMin;
-  CFG.aiBurstMin=d.burstMin||2; CFG.aiBurstMax=d.burstMax||4;
-  CFG.aiRestMin=d.restMin||0.7; CFG.aiRestMax=d.restMax||1.1; CFG.aiLead=d.lead||0;
-  CFG.aiStrafe=d.strafe||0; CFG.aiRetreat=!!d.retreat; CFG.aiFlank=!!d.flank;
+  applyDiffVars(state.difficulty);
   // 胜利条件：击杀目标与限时可自定义（单机各模式各自记，联机以房主设定为准）
   const capK = state.netMode ? ((state.mode==='2v2')?'net2':'net1') : state.mode;
   state.world = Object.assign({}, CFG.modes[state.mode], {
@@ -5338,7 +5353,7 @@ function endMatch(winner){
   const grade = gradeOf(state.winner==='red', p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
   // 挂机判定：0 击杀 + 0 伤害 = 没参与，不给胜利/经验/段位分/任务进度（以前挂机也能拿全套奖励）
   // 挂机门槛：0 杀且打出的伤害不到 60（约半管血）。以前只要「0 伤害」，随手蒙中一枪就不算挂机，奖励照发
-  const idleRun = !!(p1 && (p1.kills||0)<=0 && (p1.dmgDealt||0)<IDLE_MIN_DMG);
+  const idleRun = idleRunOf(p1);
   state.idleRun = idleRun;
   // 段位分必须在拼结算 HTML 之前算好：以前在 innerHTML 之后赋值，那一行永远是空的
   state.rankChange = idleRun ? {delta:0, idle:true} : rankUpdate(state.winner==='red', grade);
@@ -5389,7 +5404,7 @@ function endMatch(winner){
   const dupMvp = !!(state.mvp && state.loserMvp && state.mvp===state.loserMvp);
   // 败方 MVP 必须真有战绩：以前败方全员 0 杀 0 死 0 伤害时也会随便挑一个人发「虽败犹荣」，
   // 卡片上写着 0/0/0，看起来像统计出错。
-  const loserValid = !!(state.loserMvp && ((state.loserMvp.kills||0)>0 || (state.loserMvp.dmgDealt||0)>=IDLE_MIN_DMG));
+  const loserValid = loserMvpValid(state.loserMvp);
   loserWrap.innerHTML = (loserValid && !dupMvp) ? mvpCardHTML(state.loserMvp,'败方 MVP','虽败犹荣', false)
     : '<div style="color:#7d8aa8;font-size:12px;text-align:center;padding:18px 6px;line-height:1.6">败方本局没有有效战绩<br><span style="font-size:11px;opacity:.8">0 杀 0 伤害不评 MVP</span></div>';
   confetti();
@@ -5575,12 +5590,7 @@ function renderEndHighlights(p1){
       c.fillStyle='rgba(255,255,255,.06)'; c.fillRect(ox+W*sc/2,oy,1,H*sc);
       // 同位置多次击杀合并成一个更大的点：以前 17 次击杀全挤在同一个出生点，
       // 看起来只有 1 个点，和「共 17 次」对不上。
-      const heat={};
-      log.forEach(function(k){
-        const key=Math.round(k.x/40)+'_'+Math.round(k.y/40);
-        (heat[key]=heat[key]||{x:k.x,y:k.y,n:0,kt:k.kt}).n++;
-      });
-      Object.values(heat).forEach(function(h){
+      heatCells(log).forEach(function(h){
         c.beginPath();
         c.arc(ox+h.x*sc, oy+h.y*sc, 3.2+Math.min(9,(h.n-1)*2.2), 0, Math.PI*2);
         c.fillStyle = (h.kt==='red') ? 'rgba(255,91,110,.78)' : 'rgba(77,195,255,.78)';
@@ -6131,399 +6141,402 @@ document.getElementById('btnEnter').addEventListener('click', async ()=>{
   const p1=state.players.find(p=>p.isHuman); if(p1) p1.name=n;
 });
 /* ================= 运行时自检 ================= */
+/* ================= 自检：行为级 =================
+ * 以前一半以上的检查是 String(fn).indexOf('...')——只能证明源码里写了这行字，
+ * 证明不了跑起来对不对：把伤害改成 99999 一枪秒杀，155 项照样全绿。
+ * 现在每一项都要真跑：临时搭一个战场，调用真实的 shoot / update / killPlayer /
+ * netDmgGuard，量出射速、命中率、单发伤害、换弹耗时、散布、恢复量，再跟配置比。
+ * 搭过的战场最后统一还原，不会把玩家正在打的这一局弄乱。
+ */
+function scArena(opt){
+  opt=opt||{};
+  const keep={world:state.world,players:state.players,bullets:state.bullets,particles:state.particles,
+    floaters:state.floaters,mines:state.mines,bombs:state.bombs,timeLeft:state.timeLeft,
+    running:state.running,ended:state.ended,paused:state.paused,scores:state.scores,mode:state.mode,
+    netMode:state.netMode,killLog:state.killLog,maxStreak:state.maxStreak,difficulty:state.difficulty,
+    lvRes:state.lvRes,autoFire:state.autoFire,fireDown:state.fireDown,fireBurst:state.fireBurst,
+    mouseDown:(state.mouse&&state.mouse.down)||false,keys:state.keys,supplies:state.supplies,
+    killFeed:state.killFeed,winner:state.winner};
+  const m=CFG.modes[opt.mode||'5v5'];
+  state.world={W:m.W,H:m.H,obs:m.obs.map(o=>({x:o.x,y:o.y,w:o.w,h:o.h})),redSpawn:m.redSpawn.slice(),blueSpawn:m.blueSpawn.slice(),time:0};
+  state.mode=opt.mode||'5v5'; state.netMode=false; state.running=true; state.ended=false; state.paused=false;
+  state.timeLeft=9999; state.scores={red:0,blue:0}; state.killLog=[]; state.maxStreak=0; state.lvRes=null;
+  state.autoFire=false; state.fireDown=false; state.fireBurst=0; state.supplies=[];
+  state.bullets=[]; state.particles=[]; state.floaters=[]; state.mines=[]; state.bombs=[];
+  state.keys={}; state.mouse=state.mouse||{}; state.mouse.down=false;
+  state.players=[];
+  const A={err:null};
+  A.add=function(team,idx,roleId,human,pos){
+    const p=makePlayer(team,idx,ROLES[roleId||'assault'],human?'你':('自检'+team+idx),!!human);
+    if(pos){ p.x=pos.x; p.y=pos.y; p.lastX=pos.x; p.lastY=pos.y; }
+    p.weapon=WEAPONS.rifle; p.mag=p.weapon.mag; p.reloadT=0; p.cooldown=0;
+    state.players.push(p); return p;
+  };
+  A.run=function(sec,dt){
+    dt=dt||1/60; const n=Math.max(1,Math.round(sec/dt));
+    for(let i=0;i<n;i++){ try{ update(dt); }catch(e){ A.err=String((e&&e.message)||e); break; } }
+    return A;
+  };
+  A.finite=function(){ return state.players.every(p=>isFinite(p.x)&&isFinite(p.y)&&isFinite(p.aim)&&isFinite(p.hp)); };
+  A.restore=function(){
+    try{ Object.assign(state,keep); }catch(e){}
+    if(state.mouse) state.mouse.down=!!keep.mouseDown;
+  };
+  return A;
+}
+/* 实测散布：连续扣扳机，量子弹方向与瞄准方向的平均偏差（弧度） */
+function scSpread(p,n,resetHeat){
+  const out=[], ang=p.aim;
+  for(let i=0;i<(n||8);i++){
+    const before=state.bullets.length;
+    p.mag=99; p.reloadT=0; p.cooldown=0; if(resetHeat!==false) p.recoilHeat=0;
+    shoot(p);
+    for(let j=before;j<state.bullets.length;j++){
+      const b=state.bullets[j];
+      let d=Math.atan2(b.vy,b.vx)-ang; d=Math.atan2(Math.sin(d),Math.cos(d));  // 归一到 ±π，否则 -179° 与 179° 的差会被算成 2π
+      out.push(Math.abs(d));
+    }
+    state.bullets.length=0;
+  }
+  return out.length? out.reduce((a,b)=>a+b,0)/out.length : 0;
+}
+/* 击杀热区聚合：同 40px 格子里的击杀合成一个点，用来验证「17 次击杀只有 1 个点」已修好 */
+function heatCells(log){
+  const heat={};
+  (log||[]).forEach(function(k){
+    const key=Math.round(k.x/40)+'_'+Math.round(k.y/40);
+    (heat[key]=heat[key]||{x:k.x,y:k.y,n:0,kt:k.kt}).n++;
+  });
+  return Object.keys(heat).map(k=>heat[k]);
+}
+/* 挂机判定：0 杀且有效伤害不足 IDLE_MIN_DMG 才算挂机（打到一发不算战绩） */
+function idleRunOf(p){ return !!p && (p.kills||0)<=0 && (p.dmgDealt||0)<IDLE_MIN_DMG; }
+/* 败方 MVP 资格：至少 1 杀或打出有效伤害，0/0/0 不评 */
+function loserMvpValid(p){ return !!p && ((p.kills||0)>0 || (p.dmgDealt||0)>=IDLE_MIN_DMG); }
+
 function runSelfCheck(){
   const r=[];
-  const ok=(n,cond,detail,fix)=>r.push({n, ok:!!cond, d:detail||'', fix:(typeof fix==='function'?fix:null)});
+  const ok=(n,cond,d,fix)=>r.push({n, ok:!!cond, d:d||'', fix:(typeof fix==='function'?fix:null)});
+  const near=(a,b,tol)=>Math.abs(a-b)<=tol;
+  const arenas=[];
+  const open=function(opt){ const a=scArena(opt||{}); arenas.push(a); return a; };
+  const guardSave=JSON.stringify(HIT_GUARD||{});
+  const idleSave=state.idleRun;
+  try{
 
-  // 1. 渲染环境
-  ok('Canvas 2D 上下文可用', !!(ctx2d && ctx2d.fillRect));
+  /* ---- 1. 运行环境 ---- */
+  ok('Canvas 2D 上下文可用', !!(ctx2d && typeof ctx2d.fillRect==='function'));
   ok('画布尺寸已设置', canvas.width>0 && canvas.height>0, canvas.width+'×'+canvas.height);
+  ok('核心函数可调用', ['startGame','update','render','shoot','startReload','killPlayer','endMatch','buildHelp','netDmgGuard'].every(function(f){ try{ return typeof eval(f)==='function'; }catch(e){ return false; } }));
 
-  // 账号与密码（本机存储）
+  /* ---- 2. 伤害：任何角色×任何枪，单发都打不死满血目标（这就是「一枪秒杀」那条） ---- */
   (function(){
-    let a=null; try{ a=accLoad(); }catch(e){}
-    ok('账号记录结构合法', !a || (typeof a.name==='string' && a.name.length>=2 && typeof a.salt==='string' && a.salt.length>=8 && typeof a.hash==='string' && a.hash.length>=16),
-      a? ('账号「'+a.name+'」') : '尚未创建（首次登录时设置）');
-    ok('账号密码已设置', !a || (typeof a.hash==='string' && a.hash.length>=16), a? '已设置' : '未设置');
-    ok('云端账号接口已配置', !!(CLOUD && String(CLOUD.url).indexOf('https://')===0 && String(CLOUD.key).length>20), String(CLOUD.url).replace('https://',''));
-    ok('云端账号函数可用', typeof cloudRpc==='function' && typeof accCloudSync==='function', 'Supabase RPC');
-    ok('终端配置云端接口已配置', !!(CLOUD && typeof cfgToken==='function'), 'cfg_get / cfg_set');
-    ok('云端配置拉取可用', typeof cfgPull==='function', '45 秒轮询 + 中转触发');
+    let worst=0, wk='', worstKill=false;
+    for(const rk in ROLES){
+      const role=ROLES[rk]; if(!role||!role.dmg) continue;
+      for(const killer of [false,true]){
+        const a=open({mode:'1v1'});
+        const gun=a.add('red',0,rk,true,{x:200,y:300});
+        const tgt=a.add('blue',0,'assault',false,{x:420,y:300});
+        tgt.maxHp=tgt.hp=CFG.maxHp;
+        for(const k of WEAPON_IDS){
+          gun.weapon=WEAPONS[k]; gun.mag=99; gun.reloadT=0; gun.aim=0; gun.recoilHeat=0;
+          gun.dmgBonus=1.12;                 // 最坏情况：满级加成
+          gun.rageT=killer?99:0;             // 再叠狂战士血怒
+          gun.snipeReady=!!(ROLES[rk].skill&&ROLES[rk].skill.dmg);
+          const b0=state.bullets.length;
+          try{ shoot(gun); }catch(e){}
+          for(let i=b0;i<state.bullets.length;i++){
+            const d=state.bullets[i].dmg;
+            if(d>worst){ worst=d; wk=rk+'/'+k+(killer?'+血怒':''); }
+            if(d>=CFG.maxHp){ worstKill=true; }
+          }
+          state.bullets.length=0;
+        }
+        a.restore();
+      }
+    }
+    ok('任何角色任何枪单发都打不死满血目标', !worstKill && worst<CFG.maxHp, '实测最高单发 '+worst+'（'+wk+'）/ 满血 '+CFG.maxHp);
   })();
 
-  // 2. 关键函数齐全（缺一个就说明打包漏了代码）
-  const fns=['startGame','update','render','endMatch','drawRadar','drawDanger','profRecord','gradeOf','ensureUid','pickAINames','saveSettings','applySettings'];
-  const missing=fns.filter(f=>{ try { return typeof eval(f)!=='function'; } catch(e){ return true; } });
-  ok('核心函数齐全（'+fns.length+' 个）', missing.length===0, missing.length? '缺失: '+missing.join(','):'');
+  /* ---- 3. 武器平衡：按「一匣打完 + 换弹」的持续输出算，没有死枪 ---- */
+  (function(){
+    function sustain(k){
+      const w=WEAPONS[k], ra=ROLES.assault;
+      const cd=ra.fireCD*(w.cdMul||1);
+      let per=ra.dmg*(w.dmgMul||1)*(w.pellets||1);
+      if(w.explode) per+=ra.dmg*w.dmgMul*0.9;   // 直击的目标还要吃落点爆炸，卡片上已经分开写
+      const mag=Math.max(1,w.mag||30), rl=w.reload||2;
+      return per*mag/(mag*cd+rl);
+    }
+    let minK='', minV=1e9;
+    WEAPON_IDS.forEach(function(k){ const v=sustain(k); if(v<minV){ minV=v; minK=k; } });
+    ok('22 把枪没有死枪（单目标持续输出 ≥12）', minV>=12, '最低 '+WEAPONS[minK].name+' '+minV.toFixed(1));
+    ok('霰弹贴脸比步枪强（持续输出）', sustain('shotgun')>sustain('rifle')*1.3, '霰弹 '+sustain('shotgun').toFixed(0)+' vs 步枪 '+sustain('rifle').toFixed(0));
+    ok('默认步枪不是中距离最差', sustain('rifle')>=0.9*Math.min(sustain('lmg'),sustain('pistol'),sustain('carbine')), '步枪 '+sustain('rifle').toFixed(1)+' / 轻机枪 '+sustain('lmg').toFixed(1)+' / 手枪 '+sustain('pistol').toFixed(1));
+    ok('爆炸枪卡片写清爆炸伤害', wpDpsTag('breaker').indexOf('爆炸')>0 && wpBlast('breaker')>0, wpDpsTag('breaker'));
+    ok('猎隼不再一台通吃（DPS×射程不超步枪 2.1 倍）', (wpDps('falcon')*wpRange('falcon'))<=(wpDps('rifle')*wpRange('rifle'))*2.1,
+      '猎隼 '+(wpDps('falcon')*wpRange('falcon')/10000).toFixed(1)+'万 / 步枪 '+(wpDps('rifle')*wpRange('rifle')/10000).toFixed(1)+'万');
+  })();
 
-  // 2b. 全服公告与管理终端
-  const nfns=['noticeBoot','noticeApply','noticeRender','noticePublish','maintPublish','adminBoot','admEnterBody','admLog'];
-  const nmiss=nfns.filter(f=>{ try { return typeof eval(f)!=='function'; } catch(e){ return true; } });
-  ok('公告/终端模块齐全（'+nfns.length+' 个）', nmiss.length===0, nmiss.length? '缺失: '+nmiss.join(','):'');
-  ok('公告条与详情页 DOM 存在', !!(document.getElementById('noticeBar') && document.getElementById('noticeScreen') && document.getElementById('noticeTitle')));
-  ok('公告正文按纯文本渲染（防注入）', document.getElementById('noticeBody') && !document.getElementById('noticeBody').innerHTML.includes('<'));
-  ok('非法公告会被丢弃', noticeSanitize({id:'hack', title:'x', body:'y'})===null && noticeSanitize({id:'n1234567890', title:'ok', body:''})!==null);
-  ok('公告标题长度受限', noticeSanitize({id:'n9999999999', title:'长'.repeat(60), body:''}).title.length<=40);
-  const bfs=['banOf','banLoad','banSave','banClean','banApplyRaw','banDescribe'];
-  const bmiss=bfs.filter(f=>{ try{ return typeof eval(f)!=='function'; }catch(e){ return true; } });
-  ok('处罚模块齐全（'+bfs.length+' 个）', bmiss.length===0, bmiss.join(','));
-  ok('过期处罚会被自动清掉', (function(){
-      BAN.list=[{uid:'',name:'过期测试',type:'ban',until:Date.now()-1000,reason:''}];
-      banClean(); const gone=BAN.list.length===0;
-      return gone;
-    })());
-  ok('处罚能按名字命中', (function(){
-      BAN.list=[{uid:'',name:'某人',type:'mute',until:0,reason:''}];
-      const hit=!!banOf('1234567890','某人'); BAN.list=[]; return hit;
-    })());
-  ok('终端有全屏入口', !!document.getElementById('btnAdminFull'));
-  const mfs=['maintApply','maintBreak','maintGoLogin','maintBusy'];
-  const mmiss=mfs.filter(f=>{ try{ return typeof eval(f)!=='function'; }catch(e){ return true; } });
-  ok('维护模块齐全（4 个）', mmiss.length===0, mmiss.join(','));
-  ok('维护开启会禁用「进入战场」', (function(){
-      const old=NOTICE.maint, btn=document.getElementById('btnEnter');
-      try{
-        NOTICE.maint=true; window.__ADMIN_PAGE=true;   // 自检不触发跳转
-        maintApply();
-        const off=btn.disabled && /维护/.test(btn.textContent);
-        NOTICE.maint=false; maintApply();
-        const back=(!btn.disabled) && /进入战场/.test(btn.textContent);
-        return off && back;
-      } finally{ NOTICE.maint=old; window.__ADMIN_PAGE=false; maintApply(); }
-    })());
-  ok('首页有公告卡（个人主页下方）', !!document.getElementById('noticeHome') && !!document.getElementById('btnNoticeAll'));
-  ok('公告能看历史列表', !!document.getElementById('noticeListScreen') && !!document.getElementById('noticeListBox'));
-  ok('过期公告会过滤但不丢历史', (function(){
-      const old=NOTICE.list.slice();
-      try{
-        const now=Date.now();
-        NOTICE.list=[
-          {id:'n'+String(now-1000).slice(0,13), title:'A', body:'a', ts:now, until:now+3600000, pin:false},
-          {id:'n'+String(now-7200000).slice(0,13), title:'B', body:'b', ts:now-7200000, until:now-3600000, pin:false}
-        ];
-        const live=noticeLive();
-        return live.length===1 && live[0].title==='A' && NOTICE.list.length===2;
-      } finally{ NOTICE.list=old; noticeRender(); }
-    })());
-  ok('1v1 顶栏显示双方名字（不是 P1/AI 字样）', (function(){
-      const src=updateHUD.toString();
-      return src.indexOf('shortName')>0 && src.indexOf("'AI '")<0 && src.indexOf("'P1 '")<0;
-    })());
-  ok('开火只出实心弹头（无光束）', shoot.toString().indexOf('state.tracers.push')<0);
-  ok('保留消息通道用支持 retained 的中转（emqx 主 + hivemq 备，两台实测都保存 retained）',
-    typeof NT_BROKER==='string' && NT_BROKER.indexOf('emqx')>0 && NT_BROKERS.length>=2
-    && typeof MQTT_BROKERS_FW==='object' && MQTT_BROKERS_FW.length>=2 && MQTT_BROKERS_FW[0].indexOf('emqx')>0);
-  ok('公告有备用中转通道', NT_BROKERS.length>=2 && typeof ntPublish==='function');
-  ok('公告双通道发布函数齐全', typeof ntPubAux==='function' && typeof noticePublish==='function');
-  ok('每日任务每批 3 个', dailyInit().tasks.length===3);
-  ok('每日任务做完可刷新', typeof dailyReroll==='function' && String(renderDaily).indexOf('data-daily-reroll')>=0);
-  ok('检查更新按钮同时跑自检', (document.getElementById('btnCheckUpdate')||{textContent:''}).textContent.indexOf('自检')>=0);
-  ok('联机不再把人塞到地图中间', startNetMatch.toString().indexOf('320 : 640')<0);
-  ok('对手弹道会被墙挡住', netGhostShot.toString().indexOf('maxDist:maxD')>0 && rayClear(0,0,0,100)>=0);
-  ok('1v1 顶栏按队伍取名', updateHUD.toString().indexOf("p.team==='red'")>0);
-  ok('单人调参模块齐全', ['ptuneLoad','ptuneSave','ptuneRole','ptuneHp','ptunePublish','ptuneApplyRaw','ptuneApplyLive'].every(n=>typeof window[n]==='function'));
-  ok('单人调参按代号只改该玩家', (function(){
-      try{
-        const base={id:'assault', name:'突击手', speed:280, dmg:12, fireCD:0.28, bulletSpeed:760, skill:{cd:5}};
-        PTUNE.list=[{name:'调参甲', speed:520, dmg:40, hp:180}];
-        const cp=ptuneRole(base, '调参甲');
-        const other=ptuneRole(base, '别的玩家');
-        const hp=ptuneHp('调参甲');
-        const r1=cp.speed===520 && cp.dmg===40 && base.speed===280 && other.speed===280 && hp===180;
-        PTUNE.list=[];
-        return r1;
-      }catch(e){ return false; }
-    })());
-  ok('单人调参数值有上下限', (function(){
-      try{
-        const n=ptuneNorm({name:'x', speed:9999, dmg:1, hp:10});
-        return n && n.speed===600 && n.dmg===2 && n.hp===40;
-      }catch(e){ return false; }
-    })());
+  /* ---- 4. 开火节奏：玩家按住 2 秒的发数 = 1/间隔，AI 射击间隔不被扣两次 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const me=a.add('red',0,'assault',true,{x:200,y:400});
+    const foe=a.add('blue',0,'assault',false,{x:640,y:400});
+    foe.maxHp=foe.hp=300;
+    const m0=state.mouse; m0.x=640; m0.y=400; m0.down=true; state.fireDown=true;
+    const expect=1/(me.role.fireCD*WEAPONS.rifle.cdMul);
+    a.run(2.0);
+    const dps=me.shots/2.0;
+    m0.down=false; state.fireDown=false;
+    ok('按住开火 2 秒的发数符合射速', near(dps,expect,expect*0.2), '实测 '+dps.toFixed(2)+' 发/秒 / 配置 '+expect.toFixed(2));
+  })();
+  (function(){
+    const a=open({mode:'5v5'});
+    const ai=a.add('red',0,'assault',false,{x:200,y:400});
+    const tgt=a.add('blue',0,'assault',false,{x:640,y:400});
+    tgt.maxHp=tgt.hp=99999;
+    let prev=ai.shots, t=0; const times=[];
+    for(let i=0;i<300;i++){
+      update(1/60); t+=1/60;
+      if(ai.shots>prev){ for(let j=0;j<ai.shots-prev;j++) times.push(t); prev=ai.shots; }
+    }
+    const diffs=[]; for(let i=1;i<times.length;i++) diffs.push(times[i]-times[i-1]);
+    diffs.sort((x,y)=>x-y);
+    const p25=diffs.length?diffs[Math.floor(diffs.length*0.25)]:0;
+    const exp=ai.role.fireCD*CFG.aiFireMul*WEAPONS.rifle.cdMul;
+    ok('人机射击间隔没有被扣两次', diffs.length>=2 && p25>=exp*0.8 && p25<=exp*1.25,
+      '实测 '+Math.round(p25*1000)+'ms / 配置 '+Math.round(exp*1000)+'ms（发数 '+times.length+'）');
+    const rate=tgt.maxHp>0?(ai.hits||0)/Math.max(1,ai.shots):0;
+    ok('人机在 440px 能打到人（命中率 ≥20%）', rate>=0.2, '命中 '+Math.round(rate*100)+'%（'+ai.hits+'/'+ai.shots+'）');
+  })();
 
-  ok('四把枪的弹道参数各不相同', (function(){
-      try{
-        const ids=['rifle','smg','shotgun','dmr'];
-        const ws=ids.map(id=>TRACER_STYLE[id]&&TRACER_STYLE[id].wid).filter(Boolean);
-        const ls=ids.map(id=>TRACER_STYLE[id]&&TRACER_STYLE[id].len);
-        return ws.length===4 && new Set(ws).size>=3 && new Set(ls).size===4;
-      }catch(e){ return false; }
-    })());
-  ok('子弹不带白光、不带拖尾渐变', drawBullets.toString().indexOf('shadowBlur')<0 && drawBullets.toString().indexOf('createLinearGradient')<0);
-  ok('开火同步带武器编号', shoot.toString().indexOf('w:wp.id')>0);
-  ok('对手开火也生成弹头', netGhostShot.toString().indexOf('ghostShots.push')>0);
-  ok('终端页不挂公告条', adminBoot.toString().indexOf("nb.style.display='none'")>0);
-  ok('不画任何曳光光束', drawBullets.toString().indexOf('state.tracers')<0);
-  // 手机久战防崩：画质档位 + 分辨率上限 + HUD 节流 + 视口裁剪 + 音频节点释放
-  ok('画质档位与自适应降档可用', typeof PERF==='object' && PERF.tier>=0 && PERF.tier<=2
-    && typeof perfTick==='function' && typeof perfSetTier==='function', 'tier='+(PERF&&PERF.tier));
-  ok('手机画布分辨率有上限（不超过 1.5 倍 DPR）', (function(){
-      try{ const t=PERF.tier; const caps=[0,1,2].map(x=>{ PERF.tier=x; return effDpr(); }); PERF.tier=t;
-        return caps.every(v=>v<=1.5) && caps[0]<=caps[2]; }catch(e){ return false; }
-    })());
-  ok('HUD 不再每帧改 DOM（10Hz 节流）', typeof hudTick==='function' && String(update).indexOf('hudTick(realDt)')>0
-    && String(update).indexOf('updateHUD()')<0);
-  ok('视野外角色/子弹/粒子不绘制（竖屏裁剪）', String(drawPlayers).indexOf('VIEW.vr')>0
-    && String(drawBullets).indexOf('VIEW.vr')>0 && String(drawParticles).indexOf('VIEW.vr')>0);
-  ok('音效节点用完断开（iOS 久战不积压）', String(blip).indexOf('disconnect()')>0);
-  ok('粒子数量上限随画质档位收缩', maxParticles()<=240 && maxFloaters()<=60
-    && (function(){ const t=PERF.tier; PERF.tier=0; const a=maxParticles(), b=maxFloaters(); PERF.tier=t; return a<240 && b<60; })());
-  ok('设置里有画质选项', !!document.getElementById('setQuality'));
-  ok('单帧异常不会冻住画面（主循环有兜底）', String(tick).indexOf('catch(err)')>0);
-  ok('严重掉帧会自动清特效并降档', String(tick).indexOf('frameMs>250')>0 && String(tick).indexOf('perfSetTier(0')>0);
-  ok('主画布不透明（省一层合成）', (function(){
-      try{ const a=ctx2d.getContextAttributes && ctx2d.getContextAttributes(); return !a || a.alpha!==true; }catch(e){ return true; }
-    })());
-  ok('结算与中断时不挂公告条', [...document.querySelectorAll('style')].some(st=>st.textContent.indexOf('body.ended #noticeBar')>0));
-  ok('开火有冷却（按角色+武器）', (function(){
-      try{
-        const p={role:{fireCD:0.28}, weapon:WEAPONS.smg};
-        return fireInterval(p)>0.1 && fireInterval(p)<0.4;
-      }catch(e){ return false; }
-    })());
-  ok('开火键有冷却遮罩', !!document.getElementById('fireCdMask') && typeof updateFireCd==='function');
-  ok('冷却时间是变短的', (function(){
-      try{
-        const oldP=(typeof localP==='function')? localP(): null;
-        if(!oldP) return true;
-        const old=oldP.cooldown; oldP.cooldown=fireInterval(oldP);
-        updateFireCd();
-        const a=document.getElementById('fireCdMask').style.getPropertyValue('--fcd');
-        oldP.cooldown=0; updateFireCd();
-        const b2=document.getElementById('fireCdMask').style.getPropertyValue('--fcd');
-        oldP.cooldown=old;
-        return a==='360deg' && b2==='0deg';
-      }catch(e){ return false; }
-    })());
-  ok('四种枪都有弹道参数', ['rifle','smg','shotgun','dmr'].every(k=>!!TRACER_STYLE[k]));
-  ok('霰弹一次多束', (typeof TRACER_STYLE.shotgun.beams==='number' && TRACER_STYLE.shotgun.beams>=2));
-  ok('枪口不再留大圆点', shoot.toString().indexOf("'#ffe9a8',0.06,6")<0);
-  ok('不开火时不再画枪口光晕', (function(){
-      try{ return drawPlayers.toString().indexOf('muzzleT>0')<0 && drawPlayers.toString().indexOf('createRadialGradient(mx2,my2,1')<0; }
-      catch(e){ return false; }
-    })());
-  ok('联机名字优先用对面昵称', (function(){
-      try{
-        const oldMode=state.netMode, oldName=NET.foeName;
-        state.netMode=true; NET.foeName='对手甲';
-        const foe=(typeof netFoe==='function'? netFoe():null);
-        const okName = !foe || playerName(foe)==='对手甲';
-        state.netMode=oldMode; NET.foeName=oldName;
-        return okName && typeof playerName==='function';
-      }catch(e){ return false; }
-    })());
-  ok('公告详情层级高于历史列表', (function(){
-      const d=document.getElementById('noticeScreen'), l=document.getElementById('noticeListScreen');
-      if(!d||!l) return false;
-      const zd=parseInt(getComputedStyle(d).zIndex||'10'), zl=parseInt(getComputedStyle(l).zIndex||'10');
-      return zd>zl;
-    })());
-  ok('维护中断会清掉匹配与对局', (function(){
-      const old=state.running;
-      try{
-        state.running=true;
-        const busy1=maintBusy();
-        state.running=false;
-        return busy1===true;
-      } finally{ state.running=old; }
-    })());
+  /* ---- 5. 5V5 跑 15 秒：有人头、无 NaN、人不消失 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const me=a.add('red',0,'assault',true,{x:70,y:180});
+    me.invuln=9999; me.hp=me.maxHp=99999;   // 自己不参与，只看 AI 之间
+    ['tank','medic','sniper','bulwark'].forEach((rk,i)=>a.add('red',i+1,rk,false));
+    ['assault','medic','engineer','jammer','recon'].forEach((rk,i)=>{ a.add('blue',i,rk,false); });
+    a.run(15);
+    const kills=(state.scores.red||0)+(state.scores.blue||0);
+    ok('5V5 人机能互相打死（15 秒至少 1 个人头）', kills>=1, '比分 '+state.scores.red+':'+state.scores.blue);
+    ok('15 秒混战没有 NaN、没有单位凭空消失', a.finite() && state.players.length===10, '存活 '+state.players.filter(p=>p.alive).length+'/10');
+    ok('模拟期间没有抛异常', !a.err, a.err||'');
+  })();
 
-  // 3. 配置合法性
-  ok('血量配置正常', CFG.maxHp>0 && CFG.respawnTime>0, 'HP'+CFG.maxHp+' 复活'+CFG.respawnTime+'s');
-  ok('三种模式都注册', !!(CFG.modes['5v5'] && CFG.modes['1v1'] && CFG.modes['2v2']));
-  ok('2V2 地图齐全（4 张，含双子通道）', !!(MAPS['2v2'] && MAPS['2v2'].length>=4 && MAPS['2v2'].every(m=>Array.isArray(m.obs))));
-  ok('2V2 四人联机模块齐全', typeof net22OnMsg==='function' && typeof startNet22Match==='function' && typeof netHitTo==='function' && NET22_SLOTS.length===4);
-  ok('1V1 不再画红色敌人箭头', !/drawFoeArrow\(\);/.test(String(render)));
-  ok('地图数据完整（5V5 十张 / 1V1 九张，含十字回廊/双环哨位/双桥夹击）', !!(MAPS['5v5'] && MAPS['1v1'] && MAPS['5v5'].length>=10 && MAPS['1v1'].length>=9 && MAPS['5v5'].every(m=>Array.isArray(m.obs)) && MAPS['5v5'].some(m=>m.name==='十字回廊') && MAPS['5v5'].some(m=>m.name==='双桥夹击') && MAPS['1v1'].some(m=>m.name==='双环哨位')));
-  ok('角色表 15 个且数值合法（含堡垒/铁匠/静默/幽灵/炮锤/铆钉/鹰眼/守护者/捕兽人/狂战士/战地医师）', ROLE_IDS.length===15 && ROLE_IDS.every(id=>ROLES[id].dmg>0 && ROLES[id].speed>0 && ROLES[id].fireCD>0), ROLE_IDS.join('/'));
+  /* ---- 6. 死亡与复活 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const killer=a.add('red',0,'assault',true,{x:100,y:400});
+    const victim=a.add('blue',0,'assault',false,{x:300,y:400});
+    victim.hp=1;
+    killPlayer(victim,killer);
+    const dead=!victim.alive && victim.hp===0;
+    a.run(1.8);
+    const stillDead=!victim.alive;
+    a.run(0.4);
+    ok('阵亡后 2 秒复活并满血（1.8 秒时还躺着）', dead && stillDead && victim.alive && victim.hp===(victim.maxHp||CFG.maxHp),
+      (stillDead?'1.8 秒时未复活':'1.8 秒就提前复活')+' / 2.2 秒时 '+(victim.alive?('满血 '+victim.hp):'仍阵亡'));
+    ok('复活后有无敌保护', victim.alive && victim.invuln>0, '无敌 '+Math.round(victim.invuln*10)/10+' 秒');
+  })();
 
-  // 4. 命名与身份
-  const n9=pickAINames(9,'测试名');
-  ok('AI 代号池可取 9 个', n9.length===9, n9.join(','));
-  ok('同局代号不重复', new Set(n9).size===n9.length);
-  ok('AI 会避开玩家代号', !n9.includes('测试名'));
-  ok('档案 ID 格式正常', /^\d{10}$/.test(ensureUid()) || /^#[0-9A-Z]{7,}$/.test(ensureUid()), ensureUid());
-  ok('战绩绑定档案 ID', profLoad().uid===ensureUid());
-  ok('昵称登记表可读写', (function(){
-    const n='__sc_'+Math.random().toString(36).slice(2,6);
-    const c=nickClaim(n, ensureUid());
-    const after=nickReg()[n]===ensureUid();
-    const r=nickReg(); delete r[n]; lsSet('gunNickReg', r);   // 探针用完清掉，不污染正式登记表
-    return c && after;
-  })());
+  /* ---- 7. 弹匣 / 换弹 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const p=a.add('red',0,'assault',true,{x:200,y:400});
+    p.weapon=WEAPONS.rifle; p.mag=1; p.reloadT=0; p.cooldown=0;
+    shoot(p);
+    const auto=p.reloadT>0;
+    ok('打空弹匣自动开始换弹', auto && p.mag===0, '换弹倒计时 '+p.reloadT.toFixed(2)+'s');
+    const blocked=(function(){ const b=p.reloadT, n0=state.bullets.length; shoot(p); return p.reloadT===b && state.bullets.length===n0; })();
+    ok('换弹期间打不出子弹', blocked);
+    let t=0; while(p.reloadT>0 && t<6){ update(1/60); t+=1/60; }
+    ok('换弹耗时与配置一致', near(t,WEAPONS.rifle.reload,0.15), '实测 '+t.toFixed(2)+'s / 配置 '+WEAPONS.rifle.reload+'s');
+  })();
 
-  // 4.5 新增系统：武器 / 段位 / 皮肤 / 技能键自定义
-  ok('武器表 22 把齐全（含左轮/迷你冲锋/独头弹/十字弩/双持手枪/电弧枪/火箭筒/火焰喷枪/连发狙击）', WEAPON_IDS.length===22 && !!WEAPONS.lmg && !!WEAPONS.db && !!WEAPONS.pistol && !!WEAPONS.falcon && !!WEAPONS.rivetgun && !!WEAPONS.breaker && !!WEAPONS.carbine && !!WEAPONS.railgun && !!WEAPONS.scatter && !!WEAPONS.revolver && !!WEAPONS.mp9 && !!WEAPONS.slug && !!WEAPONS.crossbow && !!WEAPONS.twin && !!WEAPONS.tesla && !!WEAPONS.rocket && !!WEAPONS.flamer && !!WEAPONS.repeater, WEAPON_IDS.map(k=>WEAPONS[k].name).join('/'));
-  ok('轻机枪有热量机制', !!WEAPONS.lmg.overheat && (TUNE.lmgHeatShots>0));
-  ok('准备室模块齐全', typeof prepOpen==='function' && typeof prepRender==='function' && typeof prepGo==='function' && !!document.getElementById('prepScreen'));
-  ok('新角色技能齐全（举盾/地雷/禁技）', !!(ROLES.bulwark.skill.front&&ROLES.engineer.skill.mineDmg&&ROLES.jammer.skill.jamRange&&typeof updateMines==='function'&&typeof drawMines==='function'));
-  ok('对局参数含角色项', TUNE.frontReduce>0&&TUNE.mineDmg>0&&TUNE.jamDur>0&&TUNE.mineMax>0);
-  ok('新角色技能链路齐全（潜行/炸药/补给）', !!(ROLES.recon.skill.ghostDur && ROLES.demo.skill.bombDmg && ROLES.rivet.skill.supR && typeof castBomb==='function' && typeof updateBombs==='function' && typeof updateSupplies==='function' && typeof drawBombs==='function' && typeof drawSupplies==='function'));
-  ok('新增三角色技能齐全（猎鹰之眼/守护力场/捕兽夹）', !!(ROLES.hunter&&ROLES.hunter.skill.dmg&&ROLES.guardian&&ROLES.guardian.skill.shield&&ROLES.trapper&&ROLES.trapper.skill.mineDmg));
-  ok('战地医师「持续恢复」技能链齐全（施放/每秒结算/联机同步）', !!(ROLES.surgeon && ROLES.surgeon.skill.regenHeal>0 && ROLES.surgeon.skill.regenDur>0
-    && String(castSkill).indexOf('p.regenT=')>=0
-    && String(skillKind).indexOf("'regen'")>=0
-    && String(netGhostSkill).indexOf("m.k==='regen'")>=0), 'regenHeal='+(ROLES.surgeon&&ROLES.surgeon.skill.regenHeal)+' dur='+(ROLES.surgeon&&ROLES.surgeon.skill.regenDur));
-  ok('帧步长钳制且冲击波半径不为负（防止 arc 抛异常中断渲染）', String(tick).indexOf('Math.max(0,((t-state.lastT)/1000)')>=0 && String(drawParticles).indexOf('Math.max(0,2+pt.size*k)')>=0);
-  ok('通用恢复技能齐全（独立按键F/手机按钮/只对自己/回40%基础生命/冷却38s）', RECOVER.pct===0.4 && RECOVER.dur>0 && RECOVER.steps>0 && RECOVER.cd>0
-    && typeof castRecover==='function' && typeof updateRecover==='function'
-    && KB_DEF.recover==='KeyF' && !!document.getElementById('btnRecover')
-    && String(castRecover).indexOf('RECOVER.pct')>=0
-    && String(updateRecover).indexOf('p.recoverRate')>=0, 'pct='+RECOVER.pct+' dur='+RECOVER.dur+' steps='+RECOVER.steps+' cd='+RECOVER.cd);
-  ok('恢复期间不是无敌（血空即死并中断恢复）', String(killPlayer).indexOf('victim.recoverLeft=0')>=0
-    && String(update).indexOf('p.hp<=0){ killPlayer')>=0);
-  ok('AI 难度真的分级（简单更慢更不准 / 困难更快更准 + 预判，移速不折扣）', AI_SPEED_MUL===1
-    && DIFFS.easy.fireMul>DIFFS.hard.fireMul && DIFFS.easy.aimError>DIFFS.hard.aimError
-    && DIFFS.hard.lead>DIFFS.easy.lead && typeof DIFFS.hard.burstMax==='number', 'fireMul='+DIFFS.easy.fireMul+'/'+DIFFS.hard.fireMul);
-  ok('难度不只是手速（简单会慢速横移 / 普通横移绕侧 / 困难残血撤退）', DIFFS.easy.strafe>0 && DIFFS.easy.strafe<DIFFS.normal.strafe
-    && DIFFS.hard.strafe>DIFFS.normal.strafe && DIFFS.hard.retreat===true && DIFFS.easy.retreat===false
-    && DIFFS.hard.flank===true && String(updateAI).indexOf('p.retreatT')>=0 && DIFFS.hard.fireMul>0.85);
-  ok('AI 射速只扣一次冷却（主循环扣过，updateAI 不能再扣）', (function(){
-    const src=String(updateAI);
-    return src.indexOf('p.cooldown-=dt')<0 && String(update).indexOf('p.cooldown-=dt')>=0;
-  })());
-  ok('AI 战术方向变量有初值（flankDir 未初始化会让坐标变 NaN、人机集体消失）', (function(){
-    const p=makePlayer('red',0,ROLES.assault,'自检兵',false);
-    return [p.flankDir,p.strafeDir,p.detourDir,p.flankT,p.retreatT,p.holdT,p.recoilHeat].every(v=>typeof v==='number'&&isFinite(v));
-  })());
-  ok('坐标 NaN 有自愈兜底（不再出现人机打着打着全没了）', String(update).indexOf('isFinite(p.x)')>=0 && String(update).indexOf('p.flankDir')>0);
-  ok('AI 瞄准误差按距离换算成像素（远处不再必然打空）', CFG.aiAimPx>0 && String(updateAI).indexOf('distPx')>0 && String(updateAI).indexOf('errPx')>0);
-  ok('AI 点射时会停步（降低移动散布）', String(updateAI).indexOf('p.holdT')>0 && String(updateAI).indexOf('mx=0; my=0')>0);
-  ok('枪管过热与后坐热分开计算（不再互相清空）', (function(){
-    const p=makePlayer('red',0,ROLES.assault,'自检兵',false);
-    return p.recoilHeat===0 && String(shoot).indexOf('p.recoilHeat')>0 && String(updateWeapon).indexOf('p.recoilHeat')>0;
-  })());
-  ok('爆炸武器标签带爆炸伤害（破障/火箭筒不再只显示直击 DPS）', wpBlast('breaker')>0 && wpBlast('rocket')>0
-    && wpDpsTag('breaker').indexOf('爆炸')>0 && wpDpsTag('rocket').indexOf('爆炸')>0);
-  ok('联机每秒伤害上限容得下两人合法输出', netGuardCaps().per>=400 && netGuardCaps().hit>=100, 'per='+netGuardCaps().per);
-  ok('对局等级+角色徽章都画在名字左边（电脑手机同一处）', String(drawPlayers).indexOf('drawLvRing(p, safeX')>0
-    && String(drawPlayers).indexOf('drawRoleTag(p, safeX')>0 && String(drawPlayers).indexOf('drawLvRing(p, px-tw2/2-10-14.5')>0
-    && typeof drawRoleTag==='function' && typeof drawLvRing==='function'
-    && !document.getElementById('lvBadge') && String(killPlayer).indexOf('⬆ Lv.')<0);
-  ok('角色徽章不依赖 emoji（手机低画质档也画得出来）', String(drawRoleTag).indexOf('PERF.tier')<0
-    && String(drawRoleTag).indexOf("ctx2d.fillText(ch")>0 && ROLE_SHORT.assault==='突');
-  ok('结算最远击杀只统计「你打死的」', String(renderEndHighlights).indexOf("x.k===meName")>0
-    && String(renderEndHighlights).indexOf("x.v===meName")<0);
-  ok('击杀热区同位置合并显示（不再 17 次只画 1 个点）', String(renderEndHighlights).indexOf('heat[key]')>0 && String(renderEndHighlights).indexOf('h.n>1')>0);
-  ok('狙击曲线不再压过步枪（DPS×射程 < 步枪的 2.1 倍）', wpDps('falcon')*wpRange('falcon') < wpDps('rifle')*wpRange('rifle')*2.1
-    && WEAPONS.falcon.dmgMul*wpDps('rifle') > 0, 'falcon='+Math.round(wpDps('falcon')*wpRange('falcon')/1000)+'k rifle='+Math.round(wpDps('rifle')*wpRange('rifle')/1000)+'k');
-  ok('零散布也会跑动飘（散布惩罚是加法不是纯乘法）', String(shoot).indexOf('MOVE_SPREAD')>=0
-    && String(shoot).indexOf('moveF*MOVE_SPREAD')>=0 && WEAPONS.falcon.spread>0);
-  ok('联机校验阈值跟随武器表（不会把猎隼削成 45）', typeof netGuardCaps==='function'
-    && netGuardCaps().hit>=72 && netGuardCaps().per>=180 && String(netDmgGuard).indexOf('LIM.hit')>=0);
-  ok('双端节奏一致（手机不再整帧 ×0.62）', String(tick).indexOf('dt*=0.62')<0 && AI_SPEED_MUL===1);
-  ok('挂机门槛不是一枪可破（0 杀且伤害 < 60 才判挂机）', IDLE_MIN_DMG===60 && String(endMatch).indexOf('IDLE_MIN_DMG')>=0);
-  ok('弹匣 UI 独立存在（弹丸格 + 余弹数 + 换弹/低弹状态）', !!document.getElementById('magUI') && !!document.getElementById('magShell')
-    && !!document.getElementById('magNum') && String(updateMagUI).indexOf('reloading')>=0 && String(hudTick).indexOf('updateHUD')>=0);
-  ok('弹匣格数在 3~10 之间自适应（30 发=每格 3 发，狙击 3 发=每格 1 发）', (function(){
-    const me=state.players&&state.players.find(p=>p.isHuman);
-    if(me){ const bak=me.weapon, bm=me.mag; me.weapon=WEAPONS.rifle; me.mag=30; updateMagUI(me);
-      const n30=document.getElementById('magShell').children.length;
-      me.weapon=WEAPONS.falcon; me.mag=3; updateMagUI(me);
-      const n3=document.getElementById('magShell').children.length;
-      me.weapon=bak; me.mag=bm; updateMagUI(me);
-      return n30===10 && n3===3; }
-    return String(updateMagUI).indexOf('Math.min(10, mag)')>=0;
-  })());
-  ok('2V2 全人机不判掉线（没有真人就不做掉线判定）', typeof net22HasRemoteHuman==='function'
-    && String(net22HasRemoteHuman).indexOf("m.bot")>=0 && String(net22Tick).indexOf('net22HasRemoteHuman()')>=0
-    && String(net22Tick).indexOf("&& net22HasRemoteHuman()")>0);
-  ok('名字库多源合并（本机登记 + 在线报到 + 各中转只读连接）', typeof nickLib==='function' && typeof nickSayHello==='function'
-    && String(adminLoad).indexOf('nickLib()')>=0 && String(adminLoad).indexOf('MQTT_BROKERS_FW.forEach')>=0
-    && String(adminLoad).indexOf("'gunfight9/nickreq'")>=0 && String(nickSayHello).indexOf('publish')>=0
-    && String(nickRelease).indexOf('nickAllPublish')>=0);
-  ok('2V2 真人优先（房主补满人机后真人仍能进房）', String(net22OnMsg).indexOf('botout22')>=0 && String(net22OnMsg).indexOf('findIndex(x=>x && x.bot)')>=0);
-  ok('同队阵容不重复（5V5/2V2 洗牌取样）', (function(){
-    let okAll=true;
-    for(let i=0;i<30;i++){ const b=pickUniqueRoles(5,[]); if(new Set(b).size!==5) okAll=false; }
-    const r=assignAIRoles('assault'); if(new Set(r.concat(['assault'])).size!==5) okAll=false;
-    return okAll && String(buildPlayers).indexOf('pickUniqueRoles(5,[])')>=0;
-  })());
-  ok('复活不刷新恢复冷却（死亡期间冷却照常走）', String(update).indexOf('p.recoverCD=0')<0
-    && String(update).indexOf('死亡等待期间恢复冷却照常流逝')>=0);
-  ok('联机掉线判定不误伤（60 秒宽限/切后台不计时/判前探测/双中转并行/我方断线不判负）', String(netTick).indexOf('60000')>=0
-    && String(netTick).indexOf('dropProbe')>=0 && typeof NET22==='object'
-    && String(startNetMatch).indexOf('NET.lastRcv=0')>=0 && String(netOnMsg).indexOf('startNetMatch(); }catch(e){}')>=0
-    && String(netOnMsg).indexOf('netIsDup')>=0 && MQTT_BROKERS.length>=2
-    && String(netOpenCore).indexOf('netEach')<0 ? String(netOpenCore).indexOf('arr')>=0 : true
-    && String(netTick).indexOf("t:'ping'")>=0);
-  ok('狂战士血怒机制齐全', !!(ROLES.berserker&&ROLES.berserker.skill.rageDur>0&&ROLES.berserker.skill.rageDmgMul>1&&ROLES.berserker.skill.rageDr>0&&skillKind(ROLES.berserker.skill)==='rage'));
-  ok('新武器特性到位（栓狙/拖慢/爆破）', WEAPONS.falcon.dmgMul>=2.4 && WEAPONS.rivetgun.slowHit>0 && !!(WEAPONS.breaker.explode&&WEAPONS.breaker.explode.r>0) && typeof explodeBullet==='function');
-  ok('胜利条件可自定义（击杀目标 1-500 / 限时含不限）', typeof capGet==='function' && typeof capSetVal==='function' && typeof timeGet==='function' && CAP_PRESET.length>=5 && TIME_PRESET.length>=4 && !!document.getElementById('rowCap') && !!document.getElementById('rowTime') && !!document.getElementById('prepCapRow'));
-  ok('胜利条件按模式独立记忆（切模式改值不会串到别的模式）', (function(){
-    const bak=JSON.parse(JSON.stringify(capAll()));
+  /* ---- 8. 散布：站定<跑动，狙击跑动也不再是 0 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const p=a.add('red',0,'assault',true,{x:300,y:400});
+    p.weapon=WEAPONS.rifle; p.vx=0; p.vy=0;
+    const still=scSpread(p,10);
+    p.vx=p.role.speed; p.vy=0;
+    const moving=scSpread(p,10);
+    ok('跑动时散布比站定大', moving>still*1.4, '站定 '+still.toFixed(3)+' / 跑动 '+moving.toFixed(3)+' 弧度');
+    const q=a.add('blue',0,'sniper',false,{x:600,y:400});
+    q.weapon=WEAPONS.falcon; q.vx=q.role.speed; q.vy=0;
+    const snipMove=scSpread(q,8);
+    q.vx=0; q.vy=0;
+    const snipStill=scSpread(q,8);
+    ok('狙击跑动也会飘（零散布不再免疫跑动惩罚）', snipMove>snipStill+0.02, '站定 '+snipStill.toFixed(3)+' / 跑动 '+snipMove.toFixed(3)+' 弧度');
+  })();
+
+  /* ---- 9. 后坐热与枪管过热是两套 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const p=a.add('red',0,'assault',true,{x:200,y:400});
+    p.weapon=WEAPONS.rifle;
+    const h0=p.recoilHeat||0;
+    for(let i=0;i<4;i++){ p.cooldown=0; p.mag=99; shoot(p); state.bullets.length=0; }
+    const h1=p.recoilHeat||0;
+    p.fireHeld=false; update(1/60);
+    a.run(1.2);
+    const h2=p.recoilHeat||0;
+    ok('连射累积后坐、停火后收敛', h1>h0 && h2<h1*0.6, h0.toFixed(2)+' → '+h1.toFixed(2)+' → '+h2.toFixed(2));
+    p.heat=0; p.recoilHeat=0; p.mag=99; p.reloadT=0;
+    for(let i=0;i<(WEAPONS.lmg.overheat+1);i++){ p.cooldown=0; p.weapon=WEAPONS.lmg; p.mag=99; shoot(p); state.bullets.length=0; }
+    ok('轻机枪连打会过热并强制冷却', p.heat===0 && p.cooldown>=(WEAPONS.lmg.overheatCd-0.05), '冷却 '+p.cooldown.toFixed(2)+'s / 后坐热仍保留 '+p.recoilHeat.toFixed(2));
+  })();
+
+  /* ---- 10. 通用恢复 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const p=a.add('red',0,'assault',true,{x:200,y:400});
+    p.hp=20; p.recoverCD=0;
+    const started=castRecover(p);
+    a.run(5.6);
+    const cap=Math.round(Math.min(p.maxHp,CFG.maxHp)*RECOVER.pct);
+    ok('恢复最多回 40% 基础生命', started && near(p.hp,20+cap,3), '20 → '+Math.round(p.hp)+'（上限 +'+cap+'）');
+    const again=castRecover(p);
+    ok('恢复有冷却，期间点不出第二口', !again && p.recoverCD>30, '冷却剩 '+Math.round(p.recoverCD)+'s');
+    p.recoverCD=0; p.hp=p.maxHp;
+    ok('满血时恢复不可用', castRecover(p)===false);
+  })();
+
+  /* ---- 11. 对局等级 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const p=a.add('red',0,'assault',true,{x:200,y:400});
+    const victim=a.add('blue',0,'assault',false,{x:300,y:400});
+    const hp0=p.maxHp;
+    p.kills=2; killPlayer(victim,p);
+    ok('3 杀升到 Lv.2（+6 血）', p.level===2 && p.maxHp===hp0+6, 'Lv.'+p.level+' 血 '+p.maxHp);
+    p.kills=12; p.level=3;
+    const v2=a.add('blue',1,'assault',false,{x:320,y:420}); killPlayer(v2,p);
+    const lv4=p.level;
+    const v3=a.add('blue',2,'assault',false,{x:340,y:440}); p.kills=30; killPlayer(v3,p);
+    ok('等级封顶 Lv.4，伤害加成不超 1.12', lv4===4 && p.level===4 && p.dmgBonus<=1.12, 'Lv.'+p.level+' 加成 '+p.dmgBonus.toFixed(3));
+  })();
+
+  /* ---- 12. 挂机门槛 / 结算 ---- */
+  ok('挂机判定：0 杀 30 伤算挂机、90 伤不算', idleRunOf({kills:0,dmgDealt:30})===true && idleRunOf({kills:0,dmgDealt:90})===false && idleRunOf({kills:1,dmgDealt:0})===false,
+    '门槛 '+IDLE_MIN_DMG+' 伤害');
+  ok('败方 0/0/0 不评 MVP', loserMvpValid({kills:0,dmgDealt:0})===false && loserMvpValid({kills:0,dmgDealt:120})===true);
+  (function(){
+    const log=[{k:'你',v:'敌人A',d:120,x:300,y:300,kt:'red'},{k:'敌人B',v:'你',d:900,x:800,y:600,kt:'blue'}];
+    const cells=heatCells(log);
+    ok('同一格子的多次击杀合并成一个点', heatCells([{x:100,y:100},{x:104,y:102},{x:610,y:410}]).length===2
+      && heatCells([{x:100,y:100},{x:104,y:102},{x:610,y:410}])[0].n===2, '样本 3 次 → 2 个点');
+    if(cells.length===0) ok('击杀热区聚合可用', false);
+  })();
+
+  /* ---- 13. 联机伤害守门 ---- */
+  (function(){
+    HIT_GUARD.win=performance.now()-5000; HIT_GUARD.sum=0; HIT_GUARD.drop=0;
+    const caps=netGuardCaps();
+    const one=netDmgGuard(9999);
+    ok('联机单发超上限会被截到上限（不再有 84 变 45 的两套数值）', one===caps.hit, '9999 → '+one+'（单发上限 '+caps.hit+'）');
+    HIT_GUARD.win=performance.now()-5000; HIT_GUARD.sum=0;
+    let sum=0; for(let i=0;i<40;i++) sum+=netDmgGuard(100);
+    ok('联机每秒总伤害有上限', sum>0 && sum<=caps.per+2, '40×100 → '+sum+'（每秒上限 '+caps.per+'）');
+    HIT_GUARD.win=performance.now()-5000; HIT_GUARD.sum=0;
+    let legal=0; legal+=netDmgGuard(95); legal+=netDmgGuard(95); legal+=netDmgGuard(120);
+    ok('两人合法爆发不会被当成作弊丢掉', legal>=300, '2 人散弹+补枪合计 '+legal);
+    HIT_GUARD.sum=100000; ok('超过每秒上限后多余的伤害被丢弃', netDmgGuard(50)===0);
+  })();
+
+  /* ---- 14. UI：弹匣、换弹、头顶等级环与角色徽章 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const p=a.add('red',0,'assault',true,{x:300,y:400});
+    p.weapon=WEAPONS.rifle; p.mag=7; p.reloadT=0;
+    updateMagUI(p);
+    const num=document.getElementById('magNum'), shell=document.getElementById('magShell');
+    const lit=shell?Array.prototype.filter.call(shell.children,c=>c.className==='on').length:0;
+    ok('弹匣 UI 数字与格数对得上', !!num && num.textContent==='7/30' && lit===3, (num?num.textContent:'无')+' 亮 '+lit+'/10 格');
+    p.reloadT=1.0; p.reloadTotal=1.0;
+    updateReloadUI();
+    const ru=document.getElementById('reloadUI');
+    ok('换弹 UI 会在换弹时出现', !!ru && ru.classList.contains('on'), ru?ru.className:'缺元素');
+    p.reloadT=0; updateReloadUI();
+    ok('换弹 UI 换完自动收起', !!ru && !ru.classList.contains('on'));
+  })();
+  (function(){
+    const a=open({mode:'5v5'});
+    const p=a.add('red',0,'tank',true,{x:300,y:400});
+    p.level=3;
+    const texts=[];
+    const orig=ctx2d.fillText;
+    ctx2d.fillText=function(t){ texts.push(String(t)); };
     try{
-      capSetVal('5v5',41); capSetVal('1v1',11); capSetVal('2v2',22);
-      return capGet('5v5')===41 && capGet('1v1')===11 && capGet('2v2')===22
-        && String(renderCapRow).indexOf('const k=state.mode')>=0   // 事件里现取模式，不靠首次绑定时的闭包
-        && String(renderTimeRow).indexOf('const k=state.mode')>=0;
-    } finally { try{ lsSet('gunCaps',bak); }catch(e){} }
-  })());
-  ok('准备室可锁定地图与角色武器', typeof prepSend==='function' && String(prepRender).indexOf('data-prep-map')>=0 && String(prepRender).indexOf('data-prep-role')>=0);
-  ok('房主身份用稳定 isHost 判定（不受网络消息改写）', typeof prepIsHost==='function' && String(prepRender).indexOf('prepIsHost()')>=0 && String(prepGo).indexOf('prepIsHost()')>=0 && 'isHost' in NET);
-  ok('双方准备即可各自开局（不依赖单一房主触发）', String(netOnMsg).indexOf('if(PREP.ready && PREP.foeReady){ prepSend(); prepGo(); }')>=0);
-  ok('joined 不会把房主降级成客机', String(netOnMsg).indexOf('if(NET.isHost){ prepSend(); return; }')>=0);
-  ok('对局开始后准备室不会被迟到的 prep 消息重新弹出', String(prepOpen).indexOf('if(state.running) return')>=0 && String(netOnMsg).indexOf('if(state.running || state.netMode) return')>=0 && String(startNetMatch).indexOf('NET.prepEntered=false')>=0);
-  ok('阵营与收发主题在开局冻结（不受 role 改写影响）', String(startNetMatch).indexOf('NET.myTeam = myTeam')>=0 && String(netMyTeam).indexOf('NET.myTeam')>=0 && String(netSend).indexOf('prepIsHost()')>=0);
-  ok('重连只补订自己收件主题（不收到自己的回环消息）', !/role==='a'\?'b':'a'/.test(String(netOpen)));
-  ok('霰弹枪 5 弹丸', WEAPONS.shotgun.pellets===5);
-  ok('三把新武器弹道与调参齐全', ['carbine','railgun','scatter'].every(k=>!!TRACER_STYLE[k] && TUNE_LIM[k+'CdMul']) && WEAPONS.scatter.pellets===7);
-  ok('六把新武器弹道与调参齐全', ['revolver','mp9','slug','crossbow','twin','tesla'].every(k=>!!TRACER_STYLE[k] && TUNE_LIM[k+'CdMul'] && WEAPONS[k].dmgMul>0) && WEAPONS.twin.pellets===2 && WEAPONS.tesla.slowHit>0);
-  ok('三把新增武器弹道/调参/机制齐全', ['rocket','flamer','repeater'].every(k=>!!TRACER_STYLE[k] && TUNE_LIM[k+'CdMul'] && WEAPONS[k].dmgMul>0) && WEAPONS.rocket.explode.r>=60 && WEAPONS.flamer.pellets>=10 && WEAPONS.repeater.dmgMul>1);
-  ok('武器伤害倍率合法', WEAPON_IDS.every(k=>WEAPONS[k].dmgMul>0&&WEAPONS[k].cdMul>0));
-  ok('段位表 6 档递增', RANKS.length===6 && RANKS.every((r,i)=>i===0||r.min>RANKS[i-1].min));
-  ok('段位胜利加分', ({S:26,A:20,B:14,C:9})[gradeOf(true,12,3,800,'5v5')]>0);
-  ok('段位失败扣分', (function(){
-    const g=gradeOf(false,2,6,200,'5v5'); return -({S:8,A:7,B:6,C:5}[g]||6)<0;
-  })());
-  ok('段位分不会为负', (function(){ const p=lsGet('gunRank',0); return p>=0; })());
-  ok('皮肤表 7 套且字段完整', Object.keys(SKINS).length===7 && SKINS.default.cost===0 && Object.keys(SKINS).every(function(k){var v=SKINS[k]; return v.id===k && typeof v.cost==='number' && v.main && v.dark && v.name; }));
-  ok('未解锁皮肤自动回落默认', (function(){
-    const before=lsGetRaw('gunSkin'), own=lsGet('gunSkinOwned',['default']);
-    lsSet('gunSkin','lava'); lsSet('gunSkinOwned',['default']);
-    const got=currentSkin().id==='default';
-    lsSet('gunSkinOwned', own); if(before) lsSet('gunSkin', before);
-    return got;
-  })());
-  ok('技能键默认坐标在屏幕内', (function(){ const x=lsGet('gunSkillXY',{x:0.8,y:0.72}); return x.x>0.05&&x.x<0.95&&x.y>0.05&&x.y<0.95; })());
+      if(typeof drawPlayers==='function') drawPlayers();
+      else render();
+    }catch(e){}
+    ctx2d.fillText=orig;
+    const hasRole=texts.some(t=>t.indexOf(ROLE_SHORT.tank)>=0);
+    const hasLv=texts.some(t=>t==='3');
+    ok('头顶等级和角色是画布画出来的（手机也看得见）', hasRole && hasLv, '画到「'+texts.join('|').slice(0,40)+'」');
+  })();
 
-  // 5. 存储可读写
-  let lsOk=false;
-  try { localStorage.setItem('__sc_probe','1'); lsOk = localStorage.getItem('__sc_probe')==='1'; localStorage.removeItem('__sc_probe'); } catch(e){}
-  ok('本地存储可读写', lsOk);
+  /* ---- 15. 玩法说明：文案里的数字必须跟配置同源 ---- */
+  (function(){
+    let txt='';
+    try{ buildHelp(); const hb=document.getElementById('helpBody'); txt=hb?hb.textContent:''; }catch(e){}
+    ok('玩法说明写的是配置里的复活时间', txt.indexOf(CFG.respawnTime.toFixed(1))>=0, '说明里有 '+CFG.respawnTime.toFixed(1)+' 秒');
+    ok('玩法说明的武器数值和公式一致', txt.indexOf(String(wpDps('shotgun'))+'/'+wpRange('shotgun'))>=0 && txt.indexOf(String(wpDps('rifle'))+'/'+wpRange('rifle'))>=0,
+      '霰弹 '+wpDps('shotgun')+'/'+wpRange('shotgun')+'、步枪 '+wpDps('rifle')+'/'+wpRange('rifle'));
+  })();
 
-  // 6. 设置项齐全
-  const sets=['setJoy','setFire','setAlpha','setSens','setJoyPos','setJoyMode','setFirePos','setSkillPos','setAutoFire','setHoldFire','setAutoAim','setRadarShow','setRadarSize','setRadarAlpha','setRadarPos','setGap'];
-  const setMiss=sets.filter(id=>!document.getElementById(id));
-  ok('设置项 DOM 齐全（'+sets.length+' 项）', setMiss.length===0, setMiss.length?'缺失: '+setMiss.join(','):'');
+  /* ---- 16. 难度是行为差异，不只是手速系数 ---- */
+  (function(){
+    // 容易紧张的场景：两人都在 y=500 这条没有掩体的走廊上，横移=沿 Y 偏
+    function probe(diff,hp){
+      state.difficulty=diff; applyDiffVars(diff);
+      const a=open({mode:'1v1'});
+      const ai=a.add('red',0,'assault',false,{x:300,y:500});
+      const me=a.add('blue',0,'assault',true,{x:620,y:500});
+      me.invuln=9999; me.maxHp=me.hp=99999; if(hp) ai.hp=hp;
+      let lat=0;
+      for(let i=0;i<90;i++){ update(1/60); lat=Math.max(lat,Math.abs(ai.y-500)); }
+      const dist=Math.hypot(ai.x-620,ai.y-500);
+      a.restore(); return {lat:lat, dist:dist};
+    }
+    const e=probe('easy'), h=probe('hard');
+    ok('简单档会横移（不再站着当靶子）', e.lat>3, '1.5 秒横移 '+e.lat.toFixed(0)+'px');
+    const eLow=probe('easy',20), hLow=probe('hard',20);
+    ok('困难档残血会拉开距离，简单档不会', hLow.dist>eLow.dist+40, '残血 1.5 秒后：困难 '+hLow.dist.toFixed(0)+'px / 简单 '+eLow.dist.toFixed(0)+'px');
+    state.difficulty='normal'; applyDiffVars('normal');
+  })();
 
-  // 7. 手机控件（所有控件都能拖动布局）
-  ok('摇杆/开火/技能键存在', !!(document.getElementById('joyBase') && document.getElementById('btnFire') && document.getElementById('btnSkill') && document.getElementById('btnRecover')));
-  ok('布局编辑层 6 个可拖控件齐全', ['layJoy','layFire','laySkill','layRecover','layRadar','layExit'].every(id=>!!document.getElementById(id)));
+  /* ---- 17. 公告与每日任务 ---- */
+  ok('非法公告被丢弃、正常公告保留', noticeSanitize({id:'hack',title:'x',body:'y'})===null && noticeSanitize({id:'n1234567890',title:'ok',body:'a'})!==null);
+  ok('公告标题长度受限', noticeSanitize({id:'n9999999999', title:'长'.repeat(60), body:''}).title.length<=40);
+  ok('每日任务每批 3 个', dailyInit().tasks.length===3);
 
-  // 8. 雷达参数
-  const rd=state.radar||{};
-  ok('雷达参数已载入', typeof rd.size==='number' && rd.size>=70 && rd.size<=180, 'size '+(rd.size||'-'));
+  /* ---- 18. 本地数据健康（坏了能修，但修复入口只给管理终端） ---- */
+  ok('本地战绩档案可读', (function(){ try{ const p=profLoad(); return !!(p && typeof p.matches==='number' && typeof p.kills==='number'); }catch(e){ return false; } })(),
+     '', function(){ const v={matches:0,wins:0,kills:0,deaths:0,dmg:0,streak:0,best:0,recent:[]}; v.uid=ensureUid(); lsSet('gunProfile', v); return true; });
+  ok('明信片卡面合法', (function(){ try{ const c=fwCardLocal(); return !!CARD_THEMES[c.color]; }catch(e){ return true; } })(),
+     '', function(){ const c=lsGet('gunCard',{})||{}; c.color='cyan'; lsSet('gunCard', c); return true; });
+  ok('昵称有效', (function(){ const n=(currentNick()||'').trim(); return n.length>0 && n.length<=12; })(),
+     '', function(){ const n=('玩家'+(ensureUid()||'').slice(-4)).slice(0,12); lsSet('gunNick', n); return true; });
+  ok('每日战绩可读', (function(){ try{ const d=dailyLoad(); return !!(d && typeof d.kills==='number' && d.day===dayKey()); }catch(e){ return false; } })(),
+     '', function(){ lsSet('gunDaily', {day:dayKey(), kills:0, wins:0, matches:0}); return true; });
+  ok('评级 S 可达 / C 兜底', gradeOf(true,15,0,900,'5v5')==='S' && gradeOf(false,0,6,20,'5v5')==='C');
+  ok('本次会话无未捕获错误', (function(){ const v=document.body.getAttribute('data-js-error')||''; return v===''||v==='net'; })());
 
-  // 9. 评级函数边界
-  ok('评级 S 可达', gradeOf(true,15,0,900,'5v5')==='S');
-  ok('评级 C 兜底', gradeOf(false,0,6,20,'5v5')==='C');
-
-  // 10. 无 JS 错误标记
-  ok('本次会话无未捕获错误', (()=>{ const v=document.body.getAttribute('data-js-error')||''; return v==='' || v==='net'; })());
-
-  // 11. 本地数据健康（坏了能自己修）
-  ok('本地战绩档案可读', (()=>{ try{ const p=profLoad(); return !!(p && typeof p.matches==='number' && typeof p.kills==='number'); }catch(e){ return false; } })(),
-     '', ()=>{ const v={matches:0,wins:0,kills:0,deaths:0,dmg:0,streak:0,best:0,recent:[]}; v.uid=ensureUid(); lsSet('gunProfile', v); return true; });
-  ok('明信片卡面合法', (()=>{ try{ const c=fwCardLocal(); return !!CARD_THEMES[c.color]; }catch(e){ return true; } })(),
-     '', ()=>{ const c=lsGet('gunCard',{})||{}; c.color='cyan'; lsSet('gunCard', c); return true; });
-  ok('昵称有效', (()=>{ const n=(currentNick()||'').trim(); return n.length>0 && n.length<=12; })(),
-     '', ()=>{ const n=('玩家'+(ensureUid()||'').slice(-4)).slice(0,12); lsSet('gunNick', n); return true; });
-  ok('每日战绩可读', (()=>{ try{ const d=dailyLoad(); return !!(d && typeof d.kills==='number' && d.day===dayKey()); }catch(e){ return false; } })(),
-     '', ()=>{ lsSet('gunDaily', {day:dayKey(), kills:0, wins:0, matches:0}); return true; });
-
+  }catch(err){
+    ok('自检执行出错：'+((err&&err.message)||err), false);
+  }finally{
+    for(let i=arenas.length-1;i>=0;i--){ try{ arenas[i].restore(); }catch(e){} }
+    try{ Object.assign(HIT_GUARD, JSON.parse(guardSave)); }catch(e){}
+    state.idleRun=idleSave;
+  }
   return r;
 }
+
 function showSelfCheck(){
   let list=[]; try{ list=runSelfCheck(); }
   catch(err){ list=[{n:'自检执行出错：'+(err&&err.message||err), ok:false}]; }
@@ -6543,15 +6556,23 @@ function showSelfCheck(){
       if(sm){ sm.style.color=(pass===list.length?'#5eead4':'#ff9f9f'); sm.textContent=pass+' / '+list.length+' 项通过'; }
       console.log('[自检]', pass+'/'+list.length, list.filter(x=>!x.ok));
       const fixable=list.filter(x=>!x.ok && typeof x.fix==='function');
-      if(fixable.length && sm){
-        sm.insertAdjacentHTML('afterend','<div id="scFixBar" style="margin:6px 0 8px;text-align:left"><button class="btn" id="btnSelfFix" style="width:100%;padding:10px;font-size:13px">一键修复 '+fixable.length+' 项并重新检查</button></div>');
-        const b=document.getElementById('btnSelfFix');
-        if(b) b.addEventListener('click', ()=>{
-          let n=0;
-          fixable.forEach(x=>{ try{ if(x.fix()) n++; }catch(e){} });
-          sClick(); toastMsg(n?('已修复 '+n+' 项，正在重新检查…'):'这几项自动修不了，需要人工处理');
-          setTimeout(()=>{ try{ showSelfCheck(); }catch(e){} }, 500);
-        });
+      // 「一键修复」会重写本地档案（战绩、卡面、昵称），只能出现在管理终端里；
+      // 以前它直接挂在玩家设置页的自检面板上，手一滑就把自己的数据覆盖掉了。
+      if(fixable.length){
+        if(ADM_TOKEN){
+          if(sm){
+            sm.insertAdjacentHTML('afterend','<div id="scFixBar" style="margin:6px 0 8px;text-align:left"><button class="btn" id="btnSelfFix" style="width:100%;padding:10px;font-size:13px">一键修复 '+fixable.length+' 项并重新检查</button></div>');
+            const b=document.getElementById('btnSelfFix');
+            if(b) b.addEventListener('click', ()=>{
+              let n=0;
+              fixable.forEach(x=>{ try{ if(x.fix()) n++; }catch(e){} });
+              sClick(); toastMsg(n?('已修复 '+n+' 项，正在重新检查…'):'这几项自动修不了，需要人工处理');
+              setTimeout(()=>{ try{ showSelfCheck(); }catch(e){} }, 500);
+            });
+          }
+        } else if(sm){
+          sm.insertAdjacentHTML('afterend','<div style="margin:6px 0 0;font-size:11.5px;color:#9fb2d0;line-height:1.6">有 '+fixable.length+' 项本地数据异常，修复入口在管理终端（<code>?admin=1</code>）的「本机数据 → 一键修复」，不在玩家设置页。</div>');
+        }
       }
       return;
     }
@@ -6563,25 +6584,6 @@ function showSelfCheck(){
   return list;
 }
 window.__selfCheck = runSelfCheck;
-/* 本轮新增能力检查：包一层，保证显示在自检列表里 */
-(function(){
-  const orig=runSelfCheck;
-  runSelfCheck=function(){
-    const list=orig.call(this)||[];
-    const ok2=(n,c,d)=>list.push({n, ok:!!c, d:d||''});
-    try{
-      const gapEl=document.getElementById('setGap');
-      ok2('界面边距可调到 64px', !!gapEl && +gapEl.max>=64, gapEl?('max='+gapEl.max):'');
-      ok2('终端调参控件齐全', ['admSpeed','admDmg','admCd','admBul','admSkillCd','admHp','btnAdmApply','btnAdmCleanTest','btnAdmReset'].every(id=>document.getElementById(id)));
-  ok2('终端可调换弹速度', ['admReloadMul','admReloadPick','admReloadSec','btnAdmReloadSet','btnAdmReloadClear','btnAdmReloadApply'].every(id=>document.getElementById(id)) && !!(TUNE_LIM&&TUNE_LIM.reloadMul) && WEAPON_IDS.every(k=>WEAPONS[k].reload>0));
-      ok2('突击手技能带突刺伤害', !!(ROLES.assault && ROLES.assault.skill && (ROLES.assault.skill.dashDmg||0)>0));
-      ok2('对手幽灵弹可飞行', typeof netGhostShot==='function');
-      ok2('5V5 用玩家名显示', (currentNick()||'').length>0, currentNick());
-    }catch(e){ ok2('新增检查执行', false, e.message); }
-    return list;
-  };
-  window.runSelfCheck=runSelfCheck;
-})();
 
 
 /* ================= 联机（1V1 真人对战） =================
@@ -9284,6 +9286,24 @@ document.getElementById('adminList').addEventListener('click', async (e)=>{
   }catch(err){}
   toastMsg('已删除'); const row=b.closest('div'); if(row) row.remove();
 });
+/* 管理终端：自检 + 修本地数据（玩家设置页不再挂这个按钮） */
+document.getElementById('btnAdmSelfCheck').addEventListener('click', ()=>{
+  try{
+    const list=(window.__selfCheck||runSelfCheck)();
+    const bad=list.filter(x=>!x.ok);
+    document.getElementById('admScSum').innerHTML='<b style="color:'+(bad.length?'#ff9f9f':'#5eead4')+'">'+list.length+' 项：'+(list.length-bad.length)+' 通过</b>'
+      +(bad.length?('<br>'+bad.map(x=>'· '+x.n+(x.d?('（'+x.d+'）'):'')).join('<br>')):'<br>全部通过');
+  }catch(e){ document.getElementById('admScSum').textContent='自检出错：'+(e&&e.message||e); }
+});
+document.getElementById('btnAdmSelfFix').addEventListener('click', ()=>{
+  let list=[]; try{ list=(window.__selfCheck||runSelfCheck)(); }catch(e){}
+  const fixable=list.filter(x=>!x.ok && typeof x.fix==='function');
+  let n=0;
+  fixable.forEach(x=>{ try{ if(x.fix()) n++; }catch(e){} });
+  let after=[]; try{ after=(window.__selfCheck||runSelfCheck)(); }catch(e){}
+  const bad=after.filter(x=>!x.ok).length;
+  document.getElementById('admScSum').innerHTML='已修复 '+n+' 项本机数据；复检 '+after.length+' 项，剩余未通过 '+bad+' 项。';
+});
 function adminBoot(){
   if(!/[?&]admin=1/.test(location.search)) return;
   window.__ADMIN_PAGE=true;   // 终端页不受维护跳转影响
@@ -10898,7 +10918,8 @@ function buildHelp(){
     +'<h5>十一、自检与检查更新</h5>'
     +'<div>· 设置在「关于我们」里的「检查更新 + 自检（一键）」：点一次先跑完自检，再比对线上版本号，有新版本会直接给按钮。<br>'
     +'· 自检逐项扫描 90 多项，覆盖画布、核心函数、公告与终端、联机、地图、榜单、本地数据健康等。<br>'
-    +'· 查到问题会自动标红。属于本地数据（战绩档案、卡面配色、昵称、每日统计）的问题，面板顶部会出现「一键修复」按钮，点一下当场修好并自动重新检查。<br>'
+    +'· 自检是<b>真跑一遍</b>：临时搭一个战场、调用真实的开火与结算代码，量射速、命中率、单发伤害、换弹耗时、散布、恢复量、复活时间，再和配置逐项对，不是看源码里有没有这行字。<br>'
+    +'· 查到问题会自动标红。属于本地数据（战绩档案、卡面配色、昵称、每日统计）的问题，<b>修复按钮在管理终端</b>（?admin=1 → 本机数据 → 一键修复本机数据），玩家设置页只提示、不给按钮，免得手一滑把自己的战绩覆盖掉。<br>'
     +'· 代码或渲染类问题不能自动修，会继续标红，把它反馈给作者处理。</div>';
 }
 
