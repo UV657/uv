@@ -4455,9 +4455,9 @@ function seesPoint(viewer,x,y){
 function visSelf(q){
   if(!q) return true;
   const me=localP();
-  if(!me || !me.alive) return visTeam(q);
+  if(!me || !me.alive) return visToLocal(q);   // 自己阵亡：退回全队情报，不然就是一整屏黑
   if(q.team===me.team) return true;
-  if((q.spottedT||0)>0) return true;
+  // 中弹标记只上雷达，不透视：画面上仍然要「距离 + 视线」都成立才画得出来
   return seesPoint(me, q.x, q.y);
 }
 /* 本机这一队能不能看见这个单位（雷达口径：队友的视野也算情报） */
@@ -6329,7 +6329,7 @@ function scArena(opt){
   state.mode=opt.mode||'5v5'; state.netMode=false; state.running=true; state.ended=false; state.paused=false;
   state.timeLeft=9999; state.scores={red:0,blue:0}; state.cap={p:0,cd:0,hold:0}; state.killLog=[]; state.maxStreak=0; state.lvRes=null;
   state.autoFire=false; state.fireDown=false; state.fireBurst=0; state.supplies=[]; state.cap={p:0,cd:0,hold:0,r:0,b:0};
-  state.bullets=[]; state.particles=[]; state.floaters=[]; state.mines=[]; state.bombs=[];
+  state.bullets=[]; state.particles=[]; state.floaters=[]; state.mines=[]; state.bombs=[]; state.killFeed=[];
   state.keys={}; state.mouse=state.mouse||{}; state.mouse.down=false;
   state.players=[];
   const A={err:null};
@@ -6347,6 +6347,8 @@ function scArena(opt){
   A.finite=function(){ return state.players.every(p=>isFinite(p.x)&&isFinite(p.y)&&isFinite(p.aim)&&isFinite(p.hp)); };
   A.restore=function(){
     try{ Object.assign(state,keep); }catch(e){}
+    // 自检里打出来的击杀播报是假名字（自检red3 击败 自检blue0），回菜单前擦掉，别让玩家看见
+    try{ [...killfeed.children].forEach(el=>{ if((el.textContent||'').indexOf('自检')>=0) el.remove(); }); }catch(e){}
     if(state.mouse) state.mouse.down=!!keep.mouseDown;
   };
   return A;
@@ -6676,6 +6678,18 @@ function runSelfCheck(){
     const behind=b.add('blue',0,'assault',false,{x:770,y:355});   // 中间隔着 (540,300,160,110) 的掩体
     ok('隔着掩体看不见（卡视角才有用）', hasLOS(470,355,770,355)===false && visToLocal(behind)===false);
     b.restore();
+    const c=open({mode:'5v5'});
+    const me3=c.add('red',0,'assault',true,{x:200,y:400});
+    const mm=c.add('red',1,'tank',false,{x:760,y:400});
+    const spy=c.add('blue',0,'assault',false,{x:1120,y:400});
+    spy.spottedT=VISION.spotT;
+    ok('中弹标记只上雷达，不会隔墙把人画出来', visSelf(spy)===false && visToLocal(spy)===true, '画面不透视、雷达亮');
+    me3.alive=false; me3.hp=0;
+    let deadOk=true, deadSee=false;
+    try{ deadSee=(visSelf(spy)===true && visSelf(mm)===true); }catch(e){ deadOk=false; }
+    ok('自己阵亡时画面不报错、能看全队情报', deadOk && deadSee);
+    me3.alive=true; me3.hp=CFG.maxHp;
+    c.restore();
   })();
   (function(){
     const sp=CFG.modes['5v5'].redSpawn, bp=CFG.modes['5v5'].blueSpawn;
@@ -11091,7 +11105,8 @@ function buildHelp(){
     '<tr><td>退出</td><td>左上角 ✕</td></tr></table></div>'+
     '<h5>五、规则说明</h5>'+
     '<div>· 每人 100 点血量，阵亡 '+CFG.respawnTime.toFixed(1)+' 秒后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。<br>'
-    +'· <b>视野</b>：只看得见 '+VISION.range+'px 以内、中间没有掩体的敌人；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
+    +'· <b>视野</b>：只看得见 '+VISION.range+'px 以内、中间没有掩体的敌人；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，但雷达上的点<b>不透视墙</b>——画面上还是得自己看见才画得出来。所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
+    +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     +'· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
     +'· <b>据点 A（5V5 人机局）</b>：地图上方中央的虚线圈，圈内人多的一方推进进度条（约 5 秒占满），占满给本队 +1 分并进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
