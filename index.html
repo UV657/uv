@@ -846,7 +846,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.65</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.66</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1632,7 +1632,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.65</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.66</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1700,6 +1700,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.66</b> · 联机进房修复：①<b>1V1 进房后场上没人</b>——联机开局的拦截守卫只放行了 5V5/2V2，1V1 走到 startGame 时被「还停在启动/准备界面」挡回来，结果进了房、比分为 0、场上 0 人；现在所有联机开局都放行。②<b>快速匹配不再各开一间房</b>——两端点匹配的时间差一点，先挂上去的人就抓不到，两人各自当房主；现在匹配前连读 3 轮公告板、进房请求补发 2 次、房主每 1.4 秒复查一次挂牌，实测错峰 700ms 也能进同一间房（同房 W3KVV、红蓝分边、走位同步 70→235px）。③1V1/2V2/5V5 全部走自建中转实测：1V1 两端同房对枪、2V2 四人（2 真人 + 2 人机）同步、5V5 十人（2 真人 + 8 人机）同步。</div>
             <div><b style="color:#ffd34d">v2.9.65</b> · 5V5 联机 + 自建中转：①<b>5V5 可以联机了</b>——红蓝各 5 人、10 个槽位，房主固定红 1；快速匹配把同时在线的人塞进同一个匹配房，<b>人不够 10 个自动补人机直接开</b>，人机名字带「人机·」前缀。②<b>人机会真打</b>——补位人机也去抢点、守点、找人，不是站着看；联机里固定 2 人守点那套职责照旧生效。③<b>房主权威</b>——据点进度/据点分/比分/剩余时间由房主每 0.5s 广播一次，其它端只读，十个人看到同一个进度；伤害只发给被打的那一端，避免重复扣血。④<b>全部联机模式连自家服务器</b>——1V1 / 2V2 / 5V5 先连自建 WebSocket 中转（同端口 /ws，支持订阅/发布/保留消息/心跳），连不上才退回公共 MQTT，不再受 10 条/秒限流。⑤掉线、退出、结算都会广播，不会卡在等待界面。</div>
             <div><b style="color:#ffd34d">v2.9.64</b> · 镜头与据点：①<b>横屏也镜头跟随</b>——以前只有竖屏跟，横屏把整张 1280×800 铺满，十个人十几像素一个点；现在横竖屏都按玩家位置裁剪（横屏最多看到约 80% 地图宽、竖屏 72%），鼠标坐标换算跟着相机一起修正。②<b>据点不再永久冻结</b>——双方人数相等时以前既不推进也不回落，实测 0.13 卡住一分多钟；现在同人数以更慢速度回落，状态行写「互相顶住，进度回落」。③<b>据点 HUD 放大</b>——从固定 176×9、10px 字改成按画布和 DPR 自适应（最宽 460 CSS px、13px 字）+ 深色底板，1920 屏底部也读得清。④<b>低于 30 帧不再全局慢动作</b>——一帧拆成最多 8 个 ≤33ms 的物理子步（20fps 走 2 步、10fps 走 4 步、4fps 走 8 步），射速/移速/换弹在真实时间里不再一起变慢；实测 14 倍 CPU 降速：移速 272/280 px/s（改前 117）、换弹 2.13s/2.0s（改前 2.92s）。顺带修掉帧率读数——以前超过 120ms 的长帧被当成「切后台」直接忽略，掉到 7 帧时界面还显示 60 帧、降档也不触发。⑤自检 104 项，新增「子步补齐真实时长」「据点同人数会回落」「镜头跟随覆盖横屏」三条。</div>
             <div><b style="color:#ffd34d">v2.9.63</b> · 计时/视野/据点/联机/结算 8 处硬伤：①<b>低帧率不再让整局变慢</b>——以前 rawDt 只是 dt 的副本（钳在 33ms），20fps 时倒计时/复活/换弹/冷却整套慢 40%，而结算「用时」取真实时间，会出现「用时超过限时」；现在物理仍按 33ms 步长（防穿墙），计时全部走真实秒，对局时钟单独再放一档。②<b>帧率封顶改对</b>——注释写 60 帧、代码是 11.6ms（≈86 帧），90/120Hz 屏照旧跑 86 帧；改成 16.7ms 后实测反而掉到 31 帧（60Hz 每帧 16.66ms 被判成「不够」，隔一帧丢一帧），现在闸门取 16.1ms 并把超出部分带到下一帧，实测 60Hz 是 60 帧、高刷屏也只跑 60。③<b>子弹跟着视野藏</b>——以前能看见飞来的子弹却看不见开枪的人，现在开枪的人被视野藏住，他的子弹和鬼影子弹一起不画，只在雷达留火光点，观战队友同样生效。④<b>据点给了读数</b>——进度条上方「我方 x · 敌方 y / 5」，下方「圈内 3 对 2 · 人数相等，进度冻结」「被顶住（僵持 3s）」「圈内没人 · 进度回落」，不再让玩家猜是卡了还是被压住。⑤<b>联机加了接收端校验</b>——伤害包带开枪者位置/枪械，接收端核对位置连续性、该枪射程、掩体视线、该枪射速四项，对不上就丢；位置同步按「上次位置 + 时间 × 最大速度」夹住瞬移。⑥<b>真分池</b>——netPlat 以前恒返回 'c'（说明书写着分开、实际全在一起），现在手机/电脑各一池，联机页可勾「允许跨端同房」，双方都勾才同池。⑦<b>自检补状态机</b>——101 项，新增 6 条：20fps 下计时仍按真实秒、60 帧闸门、视野外子弹不画、据点状态文字、联机三道校验、挂机不计评级。⑧<b>结算口径统一</b>——挂机不再给「评级 C」、不记战绩、不算场次，右上角直接显示「挂机 · 不计评级、不计战绩」。</div>
@@ -1858,7 +1859,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2965',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2966',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -5605,7 +5606,7 @@ function startGame(){
   if(!state.netMode){ try{ NET55.on=false; NET55.started=false; NET55.want=false; NET22.on=false; NET22.want=false; }catch(e){} }
   // 防御：玩家还停在对局外的界面（登录/启动/设置/准备室）时，绝不偷偷开局
   // 联机开局是玩家在联机页亲手点的，启动/登录画面可能还在淡出，别被它拦下来
-  const netLaunch = !!state.netMode && (NET55.on || NET22.on);
+  const netLaunch = !!state.netMode && (NET55.on || NET22.on || !!NET.code);
   if(!netLaunch && !/(autostart|debug)=/.test(location.search)){
     const blockers=['loginScreen','splashScreen','settingsScreen','prepScreen','adminGate'];
     const visibleInUI=el=>{
@@ -9226,19 +9227,30 @@ function parkAsHost(){
     startGame();
   }, 12000);
   // 两边同时点匹配会互相看见对方的挂牌：按房间码大小定唯一房主，避免两边都让位结果都是客机、谁都不开局
-  setTimeout(async ()=>{
+  // 只查一次容易漏（对方的挂牌可能晚到自己这边的那次检查之后），改成每隔 1.4 秒复查，最长约 8 秒
+  let dedupeLeft=6;
+  const dedupe=async ()=>{
     if(state.netMode || !prepIsHost() || !NET.code) return;
     const other=await readLobbyBoard(myUid, NET.code);
-    if(!other || state.netMode || !prepIsHost()) return;
-    // 房间码字典序大的一方让位当客机，小的一方保持房主；两边算出的结果一致，不会出现双客机或双房主
-    if(String(other.code) < String(NET.code)){ lobbyClear(); netJoinByLobby(other); }
-    else lobbyClear();   // 我方保持房主，清掉对方残留挂牌即可
-  }, 1700);
+    if(state.netMode || !prepIsHost() || !NET.code) return;
+    if(other){
+      // 房间码字典序大的一方让位当客机，小的一方保持房主；两边算出的结果一致，不会出现双客机或双房主
+      if(String(other.code) < String(NET.code)){ lobbyClear(); netJoinByLobby(other); return; }
+      lobbyClear();   // 我方保持房主，清掉对方残留挂牌即可
+    }
+    if(--dedupeLeft>0 && !state.netMode && prepIsHost()) setTimeout(dedupe, 1400);
+  };
+  setTimeout(dedupe, 1700);
 }
 function netJoinByLobby(hit){
   NET.role='b'; NET.isHost=false; NET.code=hit.code;
   try{ netSub(netTopic(hit.code,'b')); }catch(e){}
   try{ netPub(netTopic(hit.code,'a'), JSON.stringify({t:'join', name:currentNick(), role:state.roleP1, uid:ensureUid()}), 1); }catch(e){}
+  // 进房请求补发两次：自建中转偶发丢首包时，客机会误判「没人回应」退回自己开房，两边就此各自成房
+  [700,1500].forEach(function(d){ setTimeout(function(){
+    if(state.netMode || NET.prepEntered || NET.code!==hit.code) return;
+    try{ netPub(netTopic(hit.code,'a'), JSON.stringify({t:'join', name:currentNick(), role:state.roleP1, uid:ensureUid()}), 1); }catch(e){}
+  }, d); });
   netShowCode(hit.code, '已匹配到 '+hit.nick+'，正在进房…');
   setTimeout(()=>{
     if(state.netMode || NET.prepEntered) return;   // 已经进了准备室就别再自己开房
@@ -9265,7 +9277,10 @@ function netQuickMatch(){
     NET.role='a'; NET.isHost=true; NET.quit=false;   // 先假定房主；命中公告板改客机时 netJoinByLobby 会把 isHost 置回 false
     netStatus('正在找对手…','#8fa1bf');
     const myUid=fwKey(FW.uid||ensureUid());
-    const hit=await readLobbyBoard(myUid, null);
+    // 多读几轮公告板：两端网络快慢不同，先挂上去的人 1.2 秒内不一定被抓到，
+    // 只读一次就会出现「两人同时点匹配却各自开房」。
+    let hit=null;
+    for(let i=0;i<3 && !hit;i++) hit=await readLobbyBoard(myUid, null);
     if(hit){ netJoinByLobby(hit); resolve(true); return; }
     parkAsHost();
     resolve(true);
@@ -12480,6 +12495,8 @@ function buildHelp(){
     '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，2V2 是 4 人（红蓝各 2）满员后房主点准备才开局。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。</div>'+
     '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房，<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
     '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
+    '<div><b>1V1 / 2V2 怎么匹配</b>：1V1 点「快速匹配」会先盯 3 轮公告板（约 4 秒）看看有没有人也在等，找到就直接进对方的房，找不到才自己开房挂上去等人；两个人前后脚点匹配也会被认成同一间房，不会各开一间各等各的。2V2 点「创建房间」拿到 5 位房间码，队友输码进房，人不够就在准备室点「一键补满」加人机，然后各自点「准备」开局。</div>'+
+    '<div><b>联机进房后先确认场上有人</b>：进对局后如果比分是 0:0 且屏幕上一个角色都没有，说明这一局没开起来，退出房间重连一次即可（v2.9.66 已修掉这个拦截）。</div>'+
     '<h4>二、角色与技能</h4>'+
     (window.innerWidth<=620 ? roleCards : '<div class="tblWrap"><table><tr><th>角色</th><th>移速</th><th>单发伤害</th><th>射速</th><th>技能（冷却）</th><th>说明</th></tr>'+rows+'</table></div>')+
     '<h4>三、战场地图</h4>'+
@@ -12671,7 +12688,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.65 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.66 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
