@@ -3342,7 +3342,10 @@ function runMarkCheck(){
   if(!(gap>0 && gap<180000)) return;
   try{ if(PERF.mode==='auto'){ perfSetTier(0); PERF.lockTier=0; } }catch(e){}
   PERF.crashHold=1;
-  PERF.capMs=19;      // 上次被系统中断过：这次直接跑 ~52 帧，进一步压低发热和显存压力
+  // 上次被系统中断过：再压一格负载（渲染分辨率 0.9 + 只在 90/120Hz 屏上减半帧率，
+  // 60Hz 屏保持满 60 帧，不然会掉到 30 帧反而更卡）
+  PERF.capMs=15.5; PERF.resMul=Math.min(PERF.resMul||1,0.9);
+  try{ resize(); }catch(e){}
   const info='上次对局被系统中断 · '+(m.mode||'对局')+' · '+(m.fps?m.fps+'帧':'')+(m.heap?' · 内存 '+m.heap+'MB':'');
   setTimeout(function(){ try{ toastMsg(info+'；已自动切流畅画质'); }catch(e){} }, 1600);
 }
