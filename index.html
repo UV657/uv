@@ -622,6 +622,7 @@ body.is-touch.in-game:not(.has-overlay) #ammoTag{display:block}
 .endGrade.gA{color:#7dd3fc;border-color:rgba(125,211,252,.5);background:rgba(125,211,252,.12)}
 .endGrade.gB{color:#5eead4;border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.10)}
 .endGrade.gC{color:#94a3b8;border-color:rgba(148,163,184,.35);background:rgba(148,163,184,.08)}
+.endGrade.gIdle{color:#ffb020;border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.1)}
 /* ===== 段位条 ===== */
 .rankBarWrap{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .rkTop{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px}
@@ -845,7 +846,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.62</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.63</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1521,7 +1522,11 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <input id="netCode" maxlength="5" placeholder="输入 5 位房间码"
             style="width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8eefc;font-size:16px;text-align:center;letter-spacing:3px;text-transform:uppercase;outline:none">
           <button class="btn primary" id="btnNetJoin" style="width:100%;margin-top:8px">进入房间</button>
-          <div style="font-size:11px;color:#8fa1bf;margin-top:10px;line-height:1.6">电脑和手机分开匹配：电脑只能和电脑连，手机只能和手机连。<br>房间码通用，但不同设备输入同一个码也进不去。</div>
+          <div style="font-size:11px;color:#8fa1bf;margin-top:10px;line-height:1.6">默认真分池：电脑只和电脑连，手机只和手机连（房间码也分池，输同一个码进不去）。<br>要和朋友跨端打，双方都勾上下面这项。</div>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#cfe0ff;justify-content:center">
+            <input type="checkbox" id="setNetCross" style="width:16px;height:16px">
+            允许手机和电脑同房（跨端对战）
+          </label>
         </div>
         <div id="netStatus" class="netStatus hidden">
           <div class="netCode" id="netCodeShow">----</div>
@@ -1625,7 +1630,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.62</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.63</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1693,6 +1698,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.63</b> · 计时/视野/据点/联机/结算 8 处硬伤：①<b>低帧率不再让整局变慢</b>——以前 rawDt 只是 dt 的副本（钳在 33ms），20fps 时倒计时/复活/换弹/冷却整套慢 40%，而结算「用时」取真实时间，会出现「用时超过限时」；现在物理仍按 33ms 步长（防穿墙），计时全部走真实秒，对局时钟单独再放一档。②<b>帧率封顶改对</b>——注释写 60 帧、代码是 11.6ms（≈86 帧），90/120Hz 屏照旧跑 86 帧；改成 16.7ms 后实测反而掉到 31 帧（60Hz 每帧 16.66ms 被判成「不够」，隔一帧丢一帧），现在闸门取 16.1ms 并把超出部分带到下一帧，实测 60Hz 是 60 帧、高刷屏也只跑 60。③<b>子弹跟着视野藏</b>——以前能看见飞来的子弹却看不见开枪的人，现在开枪的人被视野藏住，他的子弹和鬼影子弹一起不画，只在雷达留火光点，观战队友同样生效。④<b>据点给了读数</b>——进度条上方「我方 x · 敌方 y / 5」，下方「圈内 3 对 2 · 人数相等，进度冻结」「被顶住（僵持 3s）」「圈内没人 · 进度回落」，不再让玩家猜是卡了还是被压住。⑤<b>联机加了接收端校验</b>——伤害包带开枪者位置/枪械，接收端核对位置连续性、该枪射程、掩体视线、该枪射速四项，对不上就丢；位置同步按「上次位置 + 时间 × 最大速度」夹住瞬移。⑥<b>真分池</b>——netPlat 以前恒返回 'c'（说明书写着分开、实际全在一起），现在手机/电脑各一池，联机页可勾「允许跨端同房」，双方都勾才同池。⑦<b>自检补状态机</b>——101 项，新增 6 条：20fps 下计时仍按真实秒、60 帧闸门、视野外子弹不画、据点状态文字、联机三道校验、挂机不计评级。⑧<b>结算口径统一</b>——挂机不再给「评级 C」、不记战绩、不算场次，右上角直接显示「挂机 · 不计评级、不计战绩」。</div>
             <div><b style="color:#ffd34d">v2.9.62</b> · 弹匣提示也能拖了：①布局编辑页（设置 →「调整按键 / 雷达 / 换弹提示位置」）多了一块「弹匣」，按住就能拖，坐标和摇杆/开火/技能/恢复/雷达/换弹提示一起存进 gunLayout，横竖屏都不跑位；②设置里新增「弹匣提示透明度」滑杆（30%~100%，默认 100% 保持原来的清晰度），和换弹提示透明度各管各的；③说明书「手机手感」下面补了「弹匣提示」一条；④自检 95 项，新增「弹匣提示可拖动 + 透明度独立可调」——真写坐标、真读元素 --lx/--ly 和 opacity。</div>
             <div><b style="color:#ffd34d">v2.9.61</b> · 换弹提示可拖 + 透明度：①设置 →「调整按键 / 雷达 / 换弹提示位置」里多了「换弹」这一块，按住就能拖，坐标和摇杆/开火/技能/恢复/雷达一起存进 gunLayout（屏幕百分比，横竖屏都不跑位）；②设置里新增「换弹提示透明度」滑杆（30%~100%，电脑手机都有），嫌它挡视线可以调淡；③自检 94 项，新增「换弹提示可拖动 + 透明度生效」一条（真的写设置、真的读元素 opacity 和 --lx/--ly，不是查源码）。</div>
             <div><b style="color:#ffd34d">v2.9.60</b> · 占点与 30 杀同场竞争 + 射程说真话：①<b>据点改 5 次</b>——占点速度同时放慢（单人约 14 秒、双人约 11 秒占满，冷却 7 秒）；实测一局 123 秒由 30 杀决出（24:30），据点才到 3/5，两条胜利线第一次真的在同一条时间轴上赛跑。②<b>卡片射程 = min(弹道射程, 视野)</b>——看不见就打不着，步枪 912 弹道实际只有 440 有效；带倍镜的狙击再多一行「有效射程 1000（弹道 2278，超出视野看不见）」，说明书武器表也改成有效射程。③<b>挂机只剩一套阈值</b>——结算直接调 idleRunOf（0 杀 + 守点不足 2 秒 + 伤害 <200 + 参与度 <12%），删掉 endMatch 里另写的 part&lt;0.10。④<b>说明书修好</b>——“参与者与挂机”那行漏了一个加号，导致后面「六、账号与名字」到「十、数值与规则」整段变成不会执行的孤立字符串（正文从 9541 字缩到 4507 字）；已补回，并加了一条「末节都在」的自检，下次再断会直接报红。⑤联机说明改成与代码一致：手机电脑可以同房、联机内自动瞄准一律关闭。自检 93 项全绿。</div>
@@ -1848,7 +1854,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2962',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2963',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -2691,13 +2697,14 @@ function startReload(p){
   if(p.isHuman){ sClick(); }
   return true;
 }
-function updateWeapon(p,dt){
+function updateWeapon(p,dt,realDt){
   if(!p.alive) return;
+  const rd=(typeof realDt==='number')?realDt:dt;
   const wp=p.weapon||WEAPONS.rifle;
   const mag=wp.mag||30;
   if(p.mag==null) p.mag=mag;
   if(p.reloadT>0){
-    p.reloadT=Math.max(0,p.reloadT-dt);
+    p.reloadT=Math.max(0,p.reloadT-rd);   // 换弹按真实秒数：2.0 秒就是 2.0 秒，不受帧率影响
     if(p.reloadT===0){ p.mag=mag; if(p.isHuman) sClick(); }
   }
   // 后坐恢复：连射越久散布越大，停火 0.4 秒后快速收敛
@@ -3777,6 +3784,8 @@ function updateCapture(dt){
   cap.r=r; cap.b=b;
   for(const p of state.players){ if(inCapZone(p)) p.capT=(p.capT||0)+dt; }   // 守点也算参与度
   const diff=r-b;
+  // 僵持计时：圈里双方都有人、进度不动，UI 要明说「被顶住」，别让玩家猜是卡了还是被对面压
+  if(diff===0 && r>0 && b>0) cap.hold=(cap.hold||0)+dt; else cap.hold=0;
   if(diff>0) cap.p=Math.min(1, cap.p+dt*CAPTURE.rate*(1+0.35*(diff-1)));
   else if(diff<0) cap.p=Math.max(-1, cap.p-dt*CAPTURE.rate*(1+0.35*(-diff-1)));
   // 没人占：慢慢回落到中立，占过的进度不会一直留着给下一波白拿
@@ -3821,12 +3830,30 @@ function drawCapZone(){
   ctx2d.textAlign='center'; ctx2d.textBaseline='middle'; ctx2d.fillText('A', x, y+1);
   ctx2d.restore();
 }
+/* 据点状态一行字：圈内双方人数 + 为什么不动（纯函数，自检直接断言这里）
+   - 圈里只有我方：正在推进
+   - 圈里双方都有：被顶住（progress 不动）
+   - 圈里只有敌方：被反推
+   - 圈里没人：没人占，进度回落 */
+function capStatusText(cap, score){
+  cap=cap||state.cap||{};
+  const r=cap.r||0, b=cap.b||0, cs=score||state.capScore||{red:0,blue:0};
+  let why;
+  if(r===0 && b===0) why='圈内没人 · 进度回落';
+  else if(r>0 && b===0) why='圈内我方 '+r+' 人 · 推进中';
+  else if(b>0 && r===0) why='圈内敌方 '+b+' 人 · 被反推';
+  else if(r>b) why='圈内 '+r+' 对 '+b+' · 我方占优';
+  else if(b>r) why='圈内 '+r+' 对 '+b+' · 被顶住';
+  else why='圈内 '+r+' 对 '+b+' · 人数相等，进度冻结';
+  if((cap.hold||0)>=2 && r>0 && b>0) why+='（僵持 '+Math.floor(cap.hold||0)+'s）';
+  return why;
+}
 /* 顶部据点进度条（跟计时器同一行下方） */
 function drawCapBar(){
   if(state.mode!=='5v5' || state.ended) return;
   const cap=state.cap||{p:0};
   // 放屏幕底部居中：顶部中间是计时器，压上去会互相打架
-  const w=Math.min(176, canvas.width*0.34), h=9, x=(canvas.width-w)/2, y=canvas.height-26*(VIEW.dpr||1);
+  const w=Math.min(196, canvas.width*0.36), h=9, x=(canvas.width-w)/2, y=canvas.height-42*(VIEW.dpr||1);
   ctx2d.save();
   ctx2d.setTransform(1,0,0,1,0,0);
   ctx2d.fillStyle='rgba(6,12,22,.72)';
@@ -3840,10 +3867,17 @@ function drawCapBar(){
   ctx2d.strokeStyle='rgba(160,200,255,.45)'; ctx2d.lineWidth=1;
   ctx2d.strokeRect(x+0.5,y+0.5,w-1,h-1);
   ctx2d.beginPath(); ctx2d.moveTo(x+half,y-1); ctx2d.lineTo(x+half,y+h+1); ctx2d.stroke();
-  ctx2d.fillStyle='rgba(200,220,255,.85)'; ctx2d.font='700 10px system-ui,sans-serif';
+  ctx2d.fillStyle='rgba(230,240,255,.95)'; ctx2d.font='800 11.5px system-ui,sans-serif';
   ctx2d.textAlign='center'; ctx2d.textBaseline='bottom';
   const csx=state.capScore||{red:0,blue:0};
-  ctx2d.fillText('据点 A '+(csx.red||0)+':'+(csx.blue||0)+' / '+CAPTURE_WIN+(cap.cd>0?('  '+Math.ceil(cap.cd)+'s'):''), x+half, y-4);
+  ctx2d.fillText('据点 A 我方 '+(csx.red||0)+' · 敌方 '+(csx.blue||0)+' / '+CAPTURE_WIN+(cap.cd>0?('  '+Math.ceil(cap.cd)+'s'):''), x+half, y-4);
+  // 第二行：圈内双方人数 + 僵持原因（视野会藏住圈里的敌人，这里给数字，不泄露位置）
+  const why=capStatusText(cap, csx);
+  ctx2d.font='800 11.5px system-ui,sans-serif';
+  ctx2d.textAlign='center'; ctx2d.textBaseline='top';
+  const stall=(cap.hold||0)>=2;
+  ctx2d.fillStyle = stall ? 'rgba(255,211,77,.98)' : 'rgba(206,226,250,.92)';
+  ctx2d.fillText(why, x+half, y+h+7);
   ctx2d.restore();
 }
 
@@ -3881,15 +3915,32 @@ function tick(t){
   if(document.hidden) return;                                  // 切后台别空转，省电也少被杀
   // 帧率上限：90/120Hz 屏上 rAF 每秒给 90~120 帧，等于显卡/CPU 双倍负载与发热，
   // 手机长时间对局发烫后被系统限频或直接回收，表现就是「玩着玩着卡退」。这里按 60 帧封顶。
-  if(state.lastT && (t-state.lastT) < (PERF.capMs||11.6)) return;
+  // 60 帧封顶：闸门略低于 16.7ms，否则 60Hz 屏上每帧 16.66ms 会被判成「不够」，
+  // 直接隔一帧丢一帧（实测掉到 31 帧）。高刷屏靠下面 carry 把多余时间带到下一帧，
+  // 90Hz 是 11.1/22.2 交替、120Hz 是 8.3/16.6 交替，长期平均都稳在 60。
+  const capMs = PERF.capMs||16.7;
+  if(state.lastT && (t-state.lastT) < capMs-0.6) return;
   // 时间戳可能回退（切标签页/系统休眠/CDP 干预），dt 必须钳在 [0, 0.033]：
   // 否则负 dt 会让粒子寿命反向增长、半径变负，arc() 抛异常直接中断整帧渲染（画面卡死）
-  const frameMs=((t-state.lastT)/1000)*1000;
-  let dt=Math.min(0.033, Math.max(0,((t-state.lastT)/1000)||0.016));
-  const rawDt=dt; // 真实时间：复活等待、UI 计时不该被节奏缩放拉长
+  // 真实帧间隔：从「上一个真正处理过的帧」算起（被闸门丢掉的帧也算进去），
+  // 不能拿闸门用的虚拟 lastT 去算，否则 carry 会被重复计时，倒计时比墙上时钟还快
+  const frameSec=Math.max(0,(t-(state.lastRealT||t))/1000)||0.016;
+  const frameMs=frameSec*1000;
+  // 物理步长仍然钳在 33ms：低帧率时移动/弹道一次最多推进 33ms，避免穿墙和抖动
+  const dt=Math.min(0.033, frameSec);
+  // 计时走真实时间：复活、换弹、冷却、对局倒计时都按墙上时钟。
+  // 以前 rawDt 只是 dt 的副本，20fps 时整套计时慢 40%，而结算「用时」取 performance.now，
+  // 于是会出现「用时 3:20 > 限时 3:00」这种自相矛盾。
+  const rawDt=Math.min(0.5, frameSec);
+  // 对局时钟单独再放一档：极端停顿（系统休眠/GC 卡住）也不能让实际用时超过限时
+  const clockDt=Math.min(5, frameSec);
   // 以前手机整帧 dt 乘 0.62：所有计时（换弹、技能冷却、复活）在真实时间上慢 38%，
   // 2.2 秒的换弹在手机上要 3.5 秒，而两端还共用同一个房间池。现在双端节奏完全一致。
-  state.lastT=t;
+  // 把超过闸门的时间带到下一帧（负值说明这帧来早了，按 0 处理），
+  // 高刷屏才不会因为「整数倍取整」掉到 45 帧
+  const carry=Math.max(0, Math.min((t-state.lastT)-capMs, capMs));
+  state.lastRealT=t;          // 真实时间轴：计时/dp/帧率统计都用它
+  state.lastT=t-carry;        // 闸门时间轴：只决定下一帧什么时候允许处理
   perfTick(frameMs);            // 帧率监控：掉帧就自动降画质，别等系统把页面杀掉
   // 卡死兜底：连续两帧耗时超过 0.25 秒（严重掉帧/GC 停顿），立刻清特效并降到流畅档
   if(frameMs>250){ PERF.freezeN=(PERF.freezeN||0)+1; if(PERF.freezeN>=2){ PERF.freezeN=0; state.particles.length=0; state.floaters.length=0; try{ perfSetTier(0,true); }catch(e){} } }
@@ -3897,7 +3948,7 @@ function tick(t){
   memGuard();
   // 单帧异常不该让画面永久冻住：记录一次，后面继续跑（否则一次除零就会卡到玩家退出）
   try{
-    update(dt, rawDt);
+    update(dt, rawDt, clockDt);
     netTick(rawDt);
     render();
   }catch(err){
@@ -3927,7 +3978,7 @@ function runMarkCheck(){
   PERF.crashHold=1;
   // 上次被系统中断过：再压一格负载（渲染分辨率 0.9 + 只在 90/120Hz 屏上减半帧率，
   // 60Hz 屏保持满 60 帧，不然会掉到 30 帧反而更卡）
-  PERF.capMs=15.5; PERF.resMul=Math.min(PERF.resMul||1,0.9);
+  PERF.capMs=16.7; PERF.resMul=Math.min(PERF.resMul||1,0.9);   // 60 帧封顶，别再放到 86 帧
   try{ resize(); }catch(e){}
   const info='上次对局被系统中断 · '+(m.mode||'对局')+' · '+(m.fps?m.fps+'帧':'')+(m.heap?' · 内存 '+m.heap+'MB':'');
   setTimeout(function(){ try{ toastMsg(info+'；已自动切流畅画质'); }catch(e){} }, 1600);
@@ -3952,10 +4003,11 @@ function memGuard(){
   } else if(m.usedJSHeapSize < SOFT*1024*1024){ PERF.memHold=0; }
 }
 
-function update(dt, rawDt){
+function update(dt, rawDt, clockDt){
   const realDt = rawDt || dt;
+  const clock = (typeof clockDt==='number')?clockDt:realDt;   // 对局倒计时：按真实秒数走
   if(state.world && state.world.time>0){
-    state.timeLeft-=dt;
+    state.timeLeft-=clock;
     if(state.timeLeft<=0){ state.timeLeft=0; endMatch(null); return; }
   }
   if(state.fireBurst>0) state.fireBurst-=dt; // 开火点射窗口倒计时
@@ -3973,7 +4025,7 @@ function update(dt, rawDt){
       p.flankDir=(isFinite(p.flankDir)?p.flankDir:1); p.strafeDir=(isFinite(p.strafeDir)?p.strafeDir:1);
       p.detourDir=(isFinite(p.detourDir)?p.detourDir:1); p.holdT=0; p.detourT=0;
     }
-    p.cooldown-=dt; p.invuln-=dt; p.skillCD-=dt;
+    p.cooldown-=realDt; p.invuln-=realDt; p.skillCD-=realDt;   // 射速/无敌/技能冷却都按真实秒数，低帧率不会变慢
     if(p.lvPop>0) p.lvPop=Math.max(0,p.lvPop-dt*1.2);
     p.heatIdle=(p.heatIdle||0)+dt;
     // 枪管散热只对带过热机制的枪有效，且不再顺手把别人的后坐热一起清掉
@@ -4017,8 +4069,8 @@ function update(dt, rawDt){
       continue;
     }
     if(p.hp<=0){ killPlayer(p, p.lastHitter||null); continue; } // 兜底：异常血量不留活口
-    updateWeapon(p,dt); // 换弹计时 + 后坐恢复
-    updateRecover(p,dt); // 通用恢复：每秒回血、累计封顶、冷却递减
+    updateWeapon(p,dt,realDt); // 换弹计时（真实秒）+ 后坐恢复（按步长）
+    updateRecover(p,realDt); // 通用恢复：每秒回血、累计封顶、冷却递减（真实秒）
     updateDash(p,dt); // 冲刺位移
     if(p.isHuman){
       // 触屏设备一律走摇杆（红蓝都算）：之前只给红队，加入方是蓝队，手机上根本动不了
@@ -4975,12 +5027,24 @@ function rayClear(x,y,ang,dist){
   }
   return dist;
 }
+/* 子弹可见性：子弹跟着「开枪的人」藏，否则看不见人却看得见子弹飞过来，等于免费测向
+   观战（自己阵亡看队友）走 visSelf 的观战分支，和人物一致。 */
+function bulletVisibleFor(b){
+  if(!b) return true;
+  const o=b.owner;
+  if(!o) return true;
+  const me=localP();
+  if(me && o===me) return true;                       // 自己的子弹永远画
+  if(me && o.team===me.team) return true;             // 队友的子弹也画（队友位置本来就可见）
+  return visSelf(o);
+}
 function drawBullets(){
   ctx2d.lineCap='round';
   const vr=VIEW.vr;
   /* 只画子弹本体：实心小队色弹头，不带光束、拖尾、白热或任何发光 */
   for(const b of state.bullets){
     if(vr && (b.x<vr.x0||b.x>vr.x1||b.y<vr.y0||b.y>vr.y1)) continue;   // 视野外的子弹不画（竖屏只看到四分之一地图）
+    if(!bulletVisibleFor(b)) continue;                                 // 开枪的人看不见 → 子弹也不露
     const rgb = b.team==='red' ? '255,91,110' : '77,195,255';
     ctx2d.fillStyle='rgb('+rgb+')';
     ctx2d.beginPath(); ctx2d.arc(b.x,b.y, Math.max(3, b.r||3), 0, Math.PI*2); ctx2d.fill();
@@ -4990,6 +5054,7 @@ function drawBullets(){
   if(state.ghostShots && state.ghostShots.length){
     state.ghostShots=state.ghostShots.filter(g=>now-g.t0 < g.life*1000);
     for(const g of state.ghostShots){
+      if(!bulletVisibleFor(g)) continue;                               // 对手被视野藏住时，他的鬼影子弹同样不画
       const t=(now-g.t0)/1000;
       const trav=g.spd*t;
       if(typeof g.maxDist==='number' && trav>g.maxDist) continue;   // 已经打到墙，这一帧就不再画
@@ -5829,6 +5894,11 @@ function gradeOf(win,k,d,dmg,mode){
   if(win && k>=cap*0.6) sc+=5;
   return sc>=85?'S':sc>=70?'A':sc>=50?'B':'C';
 }
+/* 结算评级：挂机返回 'I'（不计评级），否则按战绩算。抽成函数是为了自检能断言「挂机不给评级」 */
+function endGradeOf(p1, idleRun){
+  if(idleRun) return 'I';
+  return gradeOf(state.winner==='red', p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
+}
 function endMatch(winner){
   if(SC_RUN) return;   // 自检把临时战场打到 30 分时会误判成真结算，直接拦下
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
@@ -5849,11 +5919,13 @@ function endMatch(winner){
   // 用时取实际对局时长（以前取配置时长，115 秒结束也显示 3:00）
   const _elapsed=Math.max(0, Math.round((performance.now()-(state.matchT0||performance.now()))/1000));
   const min=Math.floor(_elapsed/60), sec=_elapsed%60;
-  const grade = gradeOf(state.winner==='red', p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
   // 挂机判定只有一套口径：结算直接调用 idleRunOf（0 杀 + 守点不足 2 秒 + 伤害 < IDLE_MIN_DMG + 参与度 < 12%）。
   // 以前这里另立过一个「参与度低于一成」的独立阈值，和 idleRunOf 两套口径，自检测的和实际发奖的不是同一段代码。
   const part = participationOf(p1);
   const idleRun = idleRunOf(p1);
+  // 挂机就不再评级：以前同一页写着「挂机 · 无奖励」，右上角却照给「评级 C」，
+  // 战绩也照记一场败仗，等于挂机也算打了一局。挂机就是没打，评级直接显示「挂机」。
+  const grade = endGradeOf(p1, idleRun);
   const rMul = idleRun ? 0 : rewardMulOf(part);
   state.idleRun = idleRun; state.part = part;
   // 段位分必须在拼结算 HTML 之前算好：以前在 innerHTML 之后赋值，那一行永远是空的
@@ -5867,7 +5939,7 @@ function endMatch(winner){
   endStats.innerHTML =
     '<span>'+(state.mode==='1v1'?'P1 击杀':'我方击杀')+'</span><span class="v">'+state.scores.red+'</span><span></span>'+
     '<span>'+(state.mode==='1v1'?'P2 击杀':'敌方击杀')+'</span><span class="v">'+state.scores.blue+'</span><span></span>'+
-    '<span>'+(state.mode==='1v1'?'P1 战绩':'你的战绩')+'</span><span class="v">'+p1k+' / '+p1d+'</span><span></span>'+
+    '<span>'+(state.mode==='1v1'?'P1 战绩':(idleRun?'本局战绩（不计入档案）':'你的战绩'))+'</span><span class="v">'+p1k+' / '+p1d+'</span><span></span>'+
     (state.mode==='1v1' ?
       '<span>P1 伤害</span><span class="v">'+p1dm+'</span><span></span>'+
       '<span>P2 伤害</span><span class="v">'+p2dm+'</span><span></span>'
@@ -5921,7 +5993,10 @@ function endMatch(winner){
     }catch(e){}
   });
   const gEl=document.getElementById('endGrade');
-  if(gEl){ gEl.textContent='评级 '+grade; gEl.className='endGrade g'+grade; }
+  if(gEl){
+    if(idleRun){ gEl.textContent='挂机 · 不计评级、不计战绩'; gEl.className='endGrade gIdle'; }
+    else { gEl.textContent='评级 '+grade; gEl.className='endGrade g'+grade; }
+  }
   // 经验：评级 + 胜负给分，跨局累计（每级所需 120+lv*80）
   const expBase = (grade==='S'?80:grade==='A'?60:grade==='B'?45:30) + (state.winner==='red'?20:0);
   const expGain = idleRun ? 0 : Math.max(3, Math.round(expBase*rMul));   // 参与度低就少拿，不再是「过线即全额」
@@ -5943,7 +6018,7 @@ function endMatch(winner){
   // 段位分已在前面算好（见 idleRun 处）
   if(state.winner==='red' && !idleRun) dailyProgress('win', 1);
   if(p1dm>0) dailyProgress('dmg', p1dm);
-  dailyProgress('matches', 1);   // 场次任务
+  if(!idleRun) dailyProgress('matches', 1);   // 场次任务：挂机不算场次（和「不计战绩」保持同一口径）
   const lw=document.getElementById('netLikeWrap');
   if(lw){
     const real=state.netMode && NET.foeUid && fwKey(NET.foeUid)!==fwKey(ensureUid());
@@ -7345,6 +7420,76 @@ function runSelfCheck(){
   ok('评级 S 可达 / C 兜底', gradeOf(true,15,0,900,'5v5')==='S' && gradeOf(false,0,6,20,'5v5')==='C');
   ok('本次会话无未捕获错误', (function(){ const v=document.body.getAttribute('data-js-error')||''; return v===''||v==='net'; })());
 
+  /* ---- 17. 状态机与「低帧率/视野/据点/联机校验/结算口径」：这些以前一条都没覆盖 ---- */
+  (function(){
+    // 17.1 20fps：物理按 33ms 步长走，但计时按真实 50ms 走（以前 rawDt 是 dt 的副本，整套计时慢 40%）
+    const a=open({mode:'5v5'});
+    const me=a.add('red',0,'assault',true,{x:300,y:400});
+    const dead=a.add('blue',0,'assault',false,{x:900,y:400});
+    dead.alive=false; dead.respawn=2.0;
+    me.mag=0; me.reloadT=2.0; me.weapon=WEAPONS.rifle;
+    state.timeLeft=100; state.world.time=CFG.modes['5v5'].time;   // 对局时钟开启（arena 默认 time=0 不跑倒计时）
+    const t0=state.timeLeft, r0=dead.respawn, l0=me.reloadT;
+    for(let i=0;i<20;i++){ try{ update(0.033, 0.05, 0.05); }catch(e){} }   // 20 帧 × 50ms = 真实 1 秒
+    const dTime=t0-state.timeLeft, dResp=r0-dead.respawn, dRel=l0-me.reloadT;
+    ok('低帧率（20fps）计时仍按真实秒走：倒计时/复活/换弹 1 秒就是 1 秒',
+      near(dTime,1,0.06) && near(dResp,1,0.06) && near(dRel,1,0.06),
+      '真实 1 秒 → 倒计时 '+dTime.toFixed(2)+'s、复活 '+dResp.toFixed(2)+'s、换弹 '+dRel.toFixed(2)+'s（物理仍按 33ms 钳）');
+    a.restore();
+  })();
+  (function(){
+    // 17.2 帧率封顶：60 帧 ≈ 16.7ms 闸门（以前默认 11.6ms = 86 帧）
+    const cap=PERF.capMs||16.7;
+    const fps=1000/cap;
+    ok('帧率封顶按 60 帧算（16.7ms 闸门），不是 86 帧', cap>=16.0 && fps<=62.5, '闸门 '+cap.toFixed(1)+'ms ≈ '+fps.toFixed(0)+' 帧');
+  })();
+  (function(){
+    // 17.3 子弹跟着视野藏：看不见开枪的人，就不该看得见他的子弹
+    const a=open({mode:'5v5'});
+    const me=a.add('red',0,'assault',true,{x:200,y:400});
+    const far=a.add('blue',0,'assault',false,{x:1150,y:400});   // 远超视野 440
+    const mate=a.add('red',1,'assault',false,{x:260,y:400});
+    const bFar={owner:far, team:'blue'}, bMate={owner:mate, team:'red'}, bMe={owner:me, team:'red'};
+    const hiddenOk = bulletVisibleFor(bFar)===false;
+    const mateOk = bulletVisibleFor(bMate)===true && bulletVisibleFor(bMe)===true;
+    a.restore();
+    ok('视野外的敌人开火：他的子弹也不画（不白送测向）', hiddenOk && mateOk,
+      '远处敌人子弹 visible='+hiddenOk+' → 已隐藏；队友/自己的子弹仍可见='+mateOk);
+  })();
+  (function(){
+    // 17.4 据点状态文字：圈内人数与「被顶住」必须能读出来
+    const s1=capStatusText({r:0,b:0,hold:0},{red:0,blue:0});
+    const s2=capStatusText({r:2,b:2,hold:3},{red:1,blue:1});
+    const s3=capStatusText({r:3,b:1,hold:0},{red:1,blue:1});
+    const okAll = s1.indexOf('没人')>=0 && s2.indexOf('2 对 2')>=0 && s2.indexOf('僵持')>=0 && s3.indexOf('我方占优')>=0;
+    ok('据点停滞时给出圈内人数与原因（被顶住/占优/没人）', okAll, '「'+s1+'」「'+s2+'」「'+s3+'」');
+  })();
+  (function(){
+    // 17.5 联机三项校验：射程 / 位置跳变 / 射速
+    const inRange=netShotRangeOk('rifle', 300,400, 300+wpRange('rifle')*0.9,400);
+    const outRange=netShotRangeOk('rifle', 300,400, 300+wpRange('rifle')*2.4,400);
+    const jumpOk=netPoseJumpOk(300,400,340,400,0.1);
+    const jumpBad=netPoseJumpOk(300,400,900,400,0.05);
+    NET.dmgWin={t:0,n:0};
+    let burst=0; for(let i=0;i<8;i++){ if(netRateOk('falcon', ROLES.sniper)) burst++; }   // 猎隼 2.24 秒一发，8 包同一秒必须被拦
+    ok('联机伤害包过射程/瞬移/射速三道校验',
+      inRange && !outRange && jumpOk && !jumpBad && burst<=2,
+      '射程内 '+inRange+'、超程丢弃 '+(!outRange)+'；瞬移拦下 '+(!jumpBad)+'；猎隼 1 秒内 '+burst+'/8 包被判合法');
+    NET.dmgWin={t:0,n:0};
+  })();
+  (function(){
+    // 17.6 挂机不给评级（同一页不能再出现「挂机 · 无奖励」+「评级 C」）
+    const a=open({mode:'5v5'});
+    const me=a.add('red',0,'assault',true,{x:200,y:400});
+    me.kills=0; me.deaths=3; me.dmgDealt=0; me.capT=0;
+    const idle=idleRunOf(me);
+    const gIdle=endGradeOf(me, true);
+    const gNormal=endGradeOf(me, false);
+    ok('挂机不计评级（返回 I，不再给 C），正常局仍有评级', idle && gIdle==='I' && gNormal!=='I',
+      '挂机判定 '+idle+'、评级 '+gIdle+'；同一战绩正常局评级 '+gNormal);
+    a.restore();
+  })();
+
   }catch(err){
     ok('自检执行出错：'+((err&&err.message)||err), false);
   }finally{
@@ -7440,7 +7585,12 @@ function useMqtt(){ return !netUrl(); }
 /* 端类型：触屏=手机(m)，键鼠=电脑(p)。两端用不同主题前缀，房间码互不相通 */
 /* 跨端互通：手机/电脑不再分成两套主题（原来 m/p 分开，手机和电脑永远进不了同一个房间）。
    统一成 'c'，手机、电脑、平板进同一个房间池与匹配池 */
-function netPlat(){ return 'c'; }
+/* 平台池：手机和电脑默认分开（输入精度、帧率、自动瞄准辅助都不一样，混池不公平）。
+   想和朋友跨端打，就在联机页勾「允许手机和电脑同房」，两端都勾才进同一个主题池。
+   以前这里恒返回 'c'，等于双端同池，说明书写着分开、实际全在一起。 */
+function netCross(){ try{ return lsGet('gunCross',0)===1; }catch(e){ return false; } }
+function netPlat(){ return netCross() ? 'x' : (isTouch ? 't' : 'c'); }
+function netPlatName(){ return netCross() ? '跨端池' : (isTouch ? '手机池' : '电脑池'); }
 function netTopic(code, to){ return 'gunfight9/'+netPlat()+'/'+code+'/to-'+to; }
 function genRoomCode(){
   const C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -8104,13 +8254,59 @@ function netDmgGuard(v){
   return Math.round(cap);
 }
 function netHitTo(victim, v, slow){
+  // 伤害包里带上开枪者的位姿与枪：接收端才有东西可校验。
+  // 没有权威服务器时，这份位姿仍由攻击方上报，但接收端会和自己看到的对手位置、
+  // 武器射程、掩体视线、射速表三方对账——改客户端也就只能在一个「合法窗口」里作弊。
+  const sh=localP()||{};
+  const pose={ x:Math.round(sh.x||0), y:Math.round(sh.y||0), w:(sh.weapon&&sh.weapon.id)||'rifle', a:+((sh.aim||0).toFixed(2)) };
   if(NET22.on && victim && victim.netSlot){
-    net22Pub(net22Topic(NET22.code,victim.netSlot), {m22:1,t:'dmg22',to:victim.netSlot,f:NET22.slot,v:v,s:slow||0});
+    net22Pub(net22Topic(NET22.code,victim.netSlot), {m22:1,t:'dmg22',to:victim.netSlot,f:NET22.slot,v:v,s:slow||0,x:pose.x,y:pose.y,w:pose.w,a:pose.a});
     return;
   }
-  netSend({t:'dmg', v:v, s:slow}, 1);
+  netSend({t:'dmg', v:v, s:slow, x:pose.x, y:pose.y, w:pose.w, a:pose.a}, 1);
 }
-function netTakeHit22(v0, slow, bySlot){
+/* 射程校验：攻击点必须落在该枪的有效弹道射程内（多留 15% 余量给同步抖动） */
+function netShotRangeOk(wid, sx, sy, tx, ty){
+  const wp=WEAPONS[wid];
+  const maxR=(wp?wpRange(wid):2400)*1.15+80;
+  return Math.hypot(tx-sx,ty-sy) <= maxR;
+}
+/* 位置校验：一次同步最多能移动多少（角色最快约 400px/s，留 2 倍余量给丢包/抖动） */
+function netPoseJumpOk(px, py, nx, ny, dtSec){
+  if(!isFinite(px)||!isFinite(py)) return true;
+  const lim=Math.min(1600, 1100*Math.max(0.05, dtSec));
+  return Math.hypot(nx-px, ny-py) <= lim;
+}
+/* 射速校验：同一把枪每秒最多能产生多少「伤害包」（霰弹一枪多颗弹丸，按 pellets 放宽） */
+function netRateOk(wid, role){
+  const wp=WEAPONS[wid]||WEAPONS.rifle;
+  const baseCD=((role&&role.fireCD)||0.2)*(wp.cdMul||1);
+  const pellets=wp.pellets||1;
+  const maxPerSec=Math.ceil((1/Math.max(0.04,baseCD))*pellets*1.5)+1;
+  const now=performance.now();
+  NET.dmgWin=NET.dmgWin||{t:0,n:0};
+  if(now-NET.dmgWin.t>1000){ NET.dmgWin={t:now,n:0}; }
+  NET.dmgWin.n++;
+  return NET.dmgWin.n<=maxPerSec;
+}
+/* 一颗伤害包是否可信：来源身份（netOnMsg 已挡）+ 位置连续 + 射程 + 掩体视线 + 射速 */
+function netDmgPlausible(m){
+  const me=netMe(); if(!me||!me.alive) return false;
+  const foe=netFoe(); if(!foe||!foe.alive) return false;
+  const sx=(typeof m.x==='number')?m.x:foe.x, sy=(typeof m.y==='number')?m.y:foe.y;
+  if(!isFinite(sx)||!isFinite(sy)) return false;
+  // 1) 上报的开枪点必须贴近我们已知的对手位置（瞬移到脸上打人 = 丢）
+  if(Math.hypot(sx-foe.x, sy-foe.y) > 260) return false;
+  // 2) 射程：看不见的距离打不到
+  if(!netShotRangeOk(m.w, sx, sy, me.x, me.y)) return false;
+  // 3) 视线：中间隔着掩体就是伪造（hasLOS 与画面用的是同一套碰撞）
+  if(!hasLOS(sx, sy, me.x, me.y)) return false;
+  // 4) 射速：按武器表算每秒能出几个包
+  if(!netRateOk(m.w, foe.role)) return false;
+  return true;
+}
+function netTakeHit22(v0, slow, bySlot, m){
+  if(m && !netDmgPlausible(m)){ NET.badDmg=(NET.badDmg||0)+1; return; }
   const v=netDmgGuard(v0); if(v<=0) return;
   const me=netMe(); if(!me || !me.alive) return;
   if(slow) me.slowT=Math.max(me.slowT||0, slow);
@@ -8233,10 +8429,10 @@ function net22OnMsg(m){
   if(m.t==='ping'){ return; }
   if(m.t==='state22'){ net22ApplyState(m); return; }
   if(m.t==='dmg22'){
-    if(m.to===NET22.slot){ netTakeHit22(m.v, m.s, m.f); return; }
+    if(m.to===NET22.slot){ netTakeHit22(m.v, m.s, m.f, m); return; }
     if(NET22.host){                                  // 打给人机的伤害由房主端的人机来吃
       const bp=net22PlayerBySlot(m.to);
-      if(bp && !bp.isRemote && !bp.isHuman){ netBotHit22(bp, m.v, m.s, m.f); }
+      if(bp && !bp.isRemote && !bp.isHuman && netDmgPlausible(m)){ netBotHit22(bp, m.v, m.s, m.f); }
     }
     return;
   }
@@ -8314,7 +8510,7 @@ function netOnMsg(m){
       }
       netApplyState(m);
     }
-    else if(m.t==='dmg'){ netTakeHit(m.v, m.s); }
+    else if(m.t==='dmg'){ netTakeHit(m.v, m.s, m); }
     else if(m.t==='died'){ netRemoteDied(); }
     else if(m.t==='shot'){ netGhostShot(m); }
     else if(m.t==='skill'){ netGhostSkill(m); }
@@ -8689,13 +8885,30 @@ function netApplyState(m){
       else netGhostShot({x:foe.x, y:foe.y, ang:it.a, w:it.w});
     }
   }
+  // 位置校验：改客户端可以直接瞬移，这里按「上一次位置 + 时间 × 最大速度」夹一次，
+  // 不让对手一帧从出生点飘到背后（合法的高速冲刺仍有余量，夹的是离谱跨度）
+  {
+    const nowMs=performance.now();
+    const lp=NET.lastPose;
+    if(lp){
+      const dtp=(nowMs-lp.t)/1000;
+      if(!netPoseJumpOk(lp.x, lp.y, m.x, m.y, dtp)){
+        const dx=m.x-lp.x, dy=m.y-lp.y, d=Math.hypot(dx,dy)||1;
+        const lim=Math.min(1600, 1100*Math.max(0.05,dtp));
+        m.x=lp.x+dx/d*lim; m.y=lp.y+dy/d*lim;
+        NET.badPose=(NET.badPose||0)+1;
+      }
+    }
+    NET.lastPose={x:m.x,y:m.y,t:nowMs};
+  }
   foe.netTX=m.x; foe.netTY=m.y; foe.netAim=m.aim;
   foe.hp=m.hp; foe.alive=m.alive; foe.shield=m.sh||0;
   if(!foe.netInit){ foe.netInit=true; foe.x=m.x; foe.y=m.y; foe.aim=m.aim; }
   if(m.alive && !foe.alive) foe.alive=true;      // 对手复活
   NET.peerOnline=true; NET.lastPeer=Date.now();
 }
-function netTakeHit(v0, slow){
+function netTakeHit(v0, slow, m){
+  if(m && !netDmgPlausible(m)){ NET.badDmg=(NET.badDmg||0)+1; try{ console.warn('[联机] 丢弃不可信的伤害包', m.w, m.x, m.y); }catch(e){} return; }
   const v=netDmgGuard(v0); if(v<=0) return;
   const me=netMe(); if(!me || !me.alive) return;
   if(slow) me.slowT=Math.max(me.slowT||0, slow);
@@ -8720,7 +8933,7 @@ function netGhostShot(m){
     const gx=x+Math.cos(a3)*(CFG.playerRadius+6), gy=y+Math.sin(a3)*(CFG.playerRadius+6);
     // 打墙就停：预先把这条射线撞到障碍物的距离算出来，避免子弹视觉穿墙
     const maxD=(typeof rayClear==='function') ? rayClear(gx,gy,a3,spd*1.0) : spd*1.0;
-    state.ghostShots.push({ x:gx, y:gy, ang:a3, spd, t0:now, life:1.0, team, w:m.w||'rifle', maxDist:maxD });
+    state.ghostShots.push({ x:gx, y:gy, ang:a3, spd, t0:now, life:1.0, team, w:m.w||'rifle', maxDist:maxD, owner:foe });
   }
   if(state.ghostShots.length>80) state.ghostShots.splice(0, state.ghostShots.length-80);
   foe.muzzleT=0.12;
@@ -10634,7 +10847,18 @@ function bindNetEntry(){
   document.querySelectorAll('.overlay').forEach(e=>e.classList.add('hidden'));
   document.getElementById('netScreen').classList.remove('hidden');
   if(useMqtt() && !window.mqtt) loadMqttLib().catch(()=>{});   // 后台预加载，减少点“创建房间”后的等待
+  { const cb=document.getElementById('setNetCross');
+    if(cb && !cb.__bound){ cb.__bound=1;
+      cb.addEventListener('change', ()=>{
+        lsSet('gunCross', cb.checked?1:0);
+        toastMsg(cb.checked?'已切到跨端池：手机和电脑可以同房（对方也要勾）':'已切回单端池：只和同设备匹配');
+        const nh=document.getElementById('netHint'); if(nh) nh.textContent='和真人对枪 · 公共中转，无需服务器 · 当前'+netPlatName();
+      });
+    }
+  }
   document.getElementById('netJoinBox').classList.add('hidden');
+  { const cb=document.getElementById('setNetCross'); if(cb) cb.checked=netCross(); }
+  { const nh=document.getElementById('netHint'); if(nh) nh.textContent='和真人对枪 · 公共中转，无需服务器 · 当前'+netPlatName(); }
   if(NET.code && NET.role==='a'){                              // 房间一直有效，回来就别让人以为没了
     netShowCode(NET.code, '房间还在，把房间码发给好友');
   } else if(NET.code && NET.role==='b'){
@@ -11709,10 +11933,12 @@ function buildHelp(){
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     '· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
     +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 14 秒、双人约 11 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
+    '· <b>据点读数</b>：进度条上方写「我方 x · 敌方 y / '+CAPTURE_WIN+'」，下方写圈内实况——「圈内我方 3 人 · 推进中」「圈内 2 对 2 · 人数相等，进度冻结」「圈内敌方 2 人 · 被反推」「圈内没人 · 进度回落」，僵持超过 2 秒还会标出僵持秒数。视野会藏住圈里的敌人，这里只给人数，不给位置。<br>'+
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（步枪 30、冲锋枪 28、霰弹 6、轻机枪 60、猎隼 3……），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
     '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
-    '· <b>武器视野</b>：选枪卡上的「视野」= 拿这把枪能识别敌人的距离（基础 '+VISION.range+'px + 倍镜）。带倍镜的枪看得更远，但同样要视线不被掩体挡住。<br>'+
+    '· <b>武器视野</b>：选枪卡上的「视野」= 拿这把枪能识别敌人的距离（基础 '+VISION.range+'px + 倍镜）。带倍镜的枪看得更远，但同样要视线不被掩体挡住。视野外的人不画，<b>他打出来的子弹也不画</b>——只会在雷达上亮一个火光点，不再出现「看不见人却看得见弹道」的白送测向。<br>'
+    +'· <b>计时口径</b>：倒计时、复活等待、换弹、技能冷却都按真实秒数走，低帧率设备也不会变慢；结算「用时」也是真实时间，不会再出现「用时超过限时」。物理步长仍钳在 33ms，掉帧时移动不会穿墙。<br>'+
     '· <b>武器射程</b>：近战枪伤害高但打不远（霰弹枪 130/378、战术散弹 126/321、双管 132/326、火焰喷枪 87/274，都是「一秒内打光弹匣」的爆发口径），中距离靠冲锋枪(78/693)、迷你冲锋(86/581)、卡宾(46/770)、步枪(47/912)，远距离用精确步枪(36/1259)、猎隼(一发 72 伤/2278)、电磁炮(28/2481，可贯穿两人)。<br>'+
     '· <b>爆发 ≠ 持续</b>：把换弹时间算进去的持续输出是霰弹枪 58、战术散弹 61、双管 45、冲锋枪 53、步枪 38、轻机枪 40、手枪 26；霰弹强在贴脸一秒，打空弹匣后就是最弱的时候。<br>'+
     '· <b>爆炸枪的真实伤害</b>：破障、火箭筒卡片上写的是「直击 DPS + 爆炸伤害」——炮弹落点半径内还有 0.5~0.9 倍弹体伤害，直击数字低不代表枪废。<br>'+
@@ -11772,16 +11998,17 @@ function buildHelp(){
     +'· <b>账号经验与等级</b>：每局按评级结算经验——S 80 / A 60 / B 45 / C 30，胜利额外 +20；挂机（同时满足 0 击杀、守点不足 2 秒、伤害 <b>'+IDLE_MIN_DMG+'</b>、参与度 <b>12%</b>）不给经验。升级需求逐级 +80：Lv.1→2 需 200、Lv.2→3 需 280、Lv.3→4 需 360……升到下一级统一是 <b>120 + 当前等级 × 80</b>（例：Lv.10→11 需 920）。等级只影响显示的称号（5 老兵 / 10 精英 / 15 王牌 / 20 传奇），每升到 5 的倍数额外给 200 荣誉点。<br>'
     +'· <b>恢复</b>：所有角色通用，一次回 40% 基础生命、冷却 38 秒（约 1 HP/s）；医疗兵 4、守护者 4.5、重装 5，支援位更强。<br>'
     +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀。<br>'
-    +'· <b>挂机</b>：四个条件<b>同时</b>成立才算——0 击杀、没在据点待够 2 秒、伤害不足 '+IDLE_MIN_DMG+'、参与度低于 12%；结算标「挂机 · 无奖励」，不给经验、段位分和任务进度。守点不杀人、或者打出 '+IDLE_MIN_DMG+'+ 伤害都不算挂机（这就是为什么把「存活时长」从参与度里删掉了）。<br>'
+    +'· <b>挂机</b>：四个条件<b>同时</b>成立才算——0 击杀、没在据点待够 2 秒、伤害不足 '+IDLE_MIN_DMG+'、参与度低于 12%；结算标「挂机 · 不计评级、不计战绩」，不给经验、段位分和任务进度，也不会记一场败仗（以前同一页写着「无奖励」却照给「评级 C」、战绩照记）。守点不杀人、或者打出 '+IDLE_MIN_DMG+'+ 伤害都不算挂机（这就是为什么把「存活时长」从参与度里删掉了）。<br>'
     +'· <b>排行榜数据</b>：由玩家自己的明信片实时互通——进榜时向在线玩家要一次数据、卡片每 20 秒广播一次，并缓存最近 30 天；所以榜上是你和最近在线/玩过的玩家，长期不上线的人可能不在榜上。<br>'
     +'· <b>2V2 人机房</b>：房里除了你全是人机时不做掉线判定——以前没人发状态包，十几秒就提示有人掉线、一分钟直接判胜，等于没法打。<br>'
-    +'· <b>联机公平</b>：联机时手机与电脑节奏完全一致，手机自动瞄准在联机中关闭；收到的伤害按当前武器表推算的上限校验（单发 ≤'+netGuardCaps().hit+'、每秒 ≤'+netGuardCaps().per+'），既能挡掉控制台伪造的一发秒人，也不会把猎隼这种高伤枪削成普通步枪。<br>'
+    +'· <b>联机公平</b>：联机时手机与电脑节奏完全一致，手机自动瞄准在联机中关闭；收到的伤害按当前武器表推算的上限校验（单发 ≤'+netGuardCaps().hit+'、每秒 ≤'+netGuardCaps().per+'），既能挡掉控制台伪造的一发秒人，也不会把猎隼这种高伤枪削成普通步枪。伤害包还带开枪者的位置、朝向和枪械，接收端会对着「自己看到的对手位置 + 该枪射程 + 掩体视线 + 该枪射速」四项核对，对不上直接丢；位置同步也会按「上次位置 + 时间 × 最大速度」夹一次，改客户端瞬移到背后会被拽回可信范围。没有权威服务器，锁血这类自己改自己血量的作弊只能靠单发/每秒上限和结算数据兜着。<br>'
+    +'· <b>匹配池</b>：手机和电脑默认分开匹配（房间码也是分池的，输同一个码进不去），联机页勾「允许手机和电脑同房」且双方都勾，才会进同一个跨端池。<br>'
     +'· <b>名字库读取</b>：终端会同时读「本机登记表」和「在线报到」——每个开着的客户端每 25 秒广播一次自己的名字，终端再喊一声让在线的人立刻报到，所以列表里一定有在玩的人；公共中转的保留消息并不可靠（实测新写的读不回来），所以标「本机」的是这台设备注册过的，标「全网」的是刚收到的在线名字。<br>'
     +'· <b>AI 难度</b>：不是只改手速。简单档会慢速横移（速度只有普通的一半）但瞄准误差大、不预判；普通档正常横移、看不见目标会绕侧；困难档残血会主动脱离找掩体、绕侧更快、会预判位移（射速只比普通快约 10%，不靠加特林取胜）。三档都会「停步点射」，不会边跑边泼水。<br>'
     +'· <b>阵容</b>：5V5 / 2V2 每队内部角色不重复，敌方阵容不会出现两个甚至三个同角色，选人页选什么就能读到对面会缺什么。</div>'
     +'<h5>十一、自检与检查更新</h5>'
     +'<div>· 设置在「关于我们」里的「检查更新 + 自检（一键）」：点一次先跑完自检，再比对线上版本号，有新版本会直接给按钮。<br>'
-    +'· 自检逐项扫描 90 多项，覆盖画布、核心函数、公告与终端、联机、地图、榜单、本地数据健康等。<br>'
+    +'· 自检逐项扫描 100 多项，覆盖画布、核心函数、公告与终端、联机、地图、榜单、本地数据健康等。<br>'
     +'· 自检是<b>真跑一遍</b>：临时搭一个战场、调用真实的开火与结算代码，量射速、命中率、单发伤害、换弹耗时、散布、恢复量、复活时间，再和配置逐项对，不是看源码里有没有这行字。<br>'
     +'· 查到问题会自动标红。属于本地数据（战绩档案、卡面配色、昵称、每日统计）的问题，<b>修复按钮在管理终端</b>（?admin=1 → 本机数据 → 一键修复本机数据），玩家设置页只提示、不给按钮，免得手一滑把自己的战绩覆盖掉。<br>'
     +'· 代码或渲染类问题不能自动修，会继续标红，把它反馈给作者处理。</div>';
@@ -11865,7 +12092,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.62 · 1V1 全键盘对战 · 视野/据点/守点岗');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.63 · 1V1 全键盘对战 · 视野/据点/守点岗');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
