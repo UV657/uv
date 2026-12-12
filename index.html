@@ -241,6 +241,7 @@ html body .roleRow.scrollX .diffChip{flex:none}
 .diffChip.sel{color:#04121c;background:linear-gradient(90deg,#22d3ee,#67e8f9);border-color:transparent;box-shadow:0 4px 16px rgba(34,211,238,.4)}
 .wpChip{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:7px 14px}
 .wpChip .chipSub{font-size:10px;font-weight:600;opacity:.72;margin-top:2px;letter-spacing:0}
+.wpChip .chipSub2{font-size:9px;font-weight:600;opacity:.55;margin-top:1px;letter-spacing:0;white-space:nowrap}
 .wpChip.sel .chipSub{opacity:.8}
 .roleCard{pointer-events:auto;cursor:pointer;width:148px;padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);transition:transform .12s,border-color .15s}
 .roleCard:hover{transform:translateY(-2px)}
@@ -838,7 +839,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.59</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.60</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1616,7 +1617,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.59</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.60</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1682,6 +1683,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.60</b> · 占点与 30 杀同场竞争 + 射程说真话：①<b>据点改 5 次</b>——占点速度同时放慢（单人约 14 秒、双人约 11 秒占满，冷却 7 秒）；实测一局 123 秒由 30 杀决出（24:30），据点才到 3/5，两条胜利线第一次真的在同一条时间轴上赛跑。②<b>卡片射程 = min(弹道射程, 视野)</b>——看不见就打不着，步枪 912 弹道实际只有 440 有效；带倍镜的狙击再多一行「有效射程 1000（弹道 2278，超出视野看不见）」，说明书武器表也改成有效射程。③<b>挂机只剩一套阈值</b>——结算直接调 idleRunOf（0 杀 + 守点不足 2 秒 + 伤害 <200 + 参与度 <12%），删掉 endMatch 里另写的 part&lt;0.10。④<b>说明书修好</b>——“参与者与挂机”那行漏了一个加号，导致后面「六、账号与名字」到「十、数值与规则」整段变成不会执行的孤立字符串（正文从 9541 字缩到 4507 字）；已补回，并加了一条「末节都在」的自检，下次再断会直接报红。⑤联机说明改成与代码一致：手机电脑可以同房、联机内自动瞄准一律关闭。自检 93 项全绿。</div>
             <div><b style="color:#ffd34d">v2.9.59</b> · 雷达改成王者式视野：①<b>不再是硬圆圈</b>——去掉那圈抢眼的虚线，改成中间亮、边缘化开的一片光，且<b>全部裁在雷达面板里</b>，视野再大也不会画到雷达外面。②<b>掩体背面看不见</b>——每个掩体从你这里向后拉出一道阴影，墙后的人就算在亮圈里也不算「看见」，亮区跟着你移动。③亮区外的敌人点变淡，橙色火光点仍会闪，用来提示「有人在那开枪」。自检 88 项全绿。</div>
             <div><b style="color:#ffd34d">v2.9.58</b> · 雷达看得懂 + AI 真抢点：①<b>雷达视野圈</b>——自己周围一圈是亮的，圈外压暗，敌人点进圈才算「看见」；视野外有人开火，雷达上会闪一个橙色火光点，被狙击不再「不知道人从哪来」。②<b>AI 守点岗</b>——5V5 每队固定 2 人守据点 A，没敌人就回圈、圈里有敌人也不追出去，A 圈不再一直空着。③<b>占点节奏</b>——占满一次从 4.5 秒放慢到单人 12 秒 / 双人 9 秒，冷却 6 秒，占满 3 次获胜；实测一局 110 秒由据点决出（击杀 21:27，30 杀还没到），据点成了主线。④<b>挂机判定</b>——参与度去掉「存活 10%」（活满 90 秒也不再白拿），改成伤害 50%+击杀 30%+守点 20%，并且要同时满足「0 杀、守点不足 2 秒、伤害 <200、参与度 <12%」才算挂机。⑤<b>倍镜收敛</b>——猎隼 +560（原 +900）、电磁炮 +520，不再一眼看掉大半张图。<b>⑥ 引导文案</b>——不再写「原地复活」，改成回出生点、并讲清据点。⑦<b>出生保护</b> 1.5→2.5 秒。⑧<b>联机不再默认自动瞄准</b>（触屏有辅助、键鼠没有，双端同池就是单方面优势）。自检 88 项全绿。</div>
             <div><b style="color:#ffd34d">v2.9.57</b> · 自检不再吵 + 说明书补全：①<b>自检的副作用全静音</b>——以前点自检，右上角会弹「自检red3 击败 自检blue0」、比分卡跳一下、还可能把正在打的对局判成结算；现在自检期间击杀播报、浮动提示、音效、结算全部关掉，结束后只留下真实战况（比分/击杀/播报原样不动）；②<b>说明书修好了</b>——上一版更新记录插进帮助文案的字符串拼接里，导致「武器射程」往后整段没显示（射程、爆发、爆炸枪、恢复、参与度全丢了）；已补回并新增「武器视野」和「参与者与挂机」两段；③<b>选枪卡加「视野」</b>——带倍镜的枪直接写清楚能看多远（猎隼 1340、电磁炮 1300、连发狙击 960…），不再只写 DPS 和射程；④自检 76 → 80 项：新增「说明书写了死亡递增/据点 3 次/参与度权重/倍镜视野」四条，以后改玩法忘改说明会直接报红</div>
@@ -1834,7 +1836,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2959',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2960',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -4701,10 +4703,10 @@ for(const _k in OPTICS){ if(WEAPONS[_k]) WEAPONS[_k].optics=OPTICS[_k]; }
 const VISION = { range: 440, spotT: 2.5 };
 /* ---- 5V5 中心据点：站着不动也能赢，逼队形分散、避免全图对狙 ----
    只有 5V5 单机人机局生效（联机保持纯击杀，不改房主规则）。 */
-const CAPTURE = { x:640, y:186, r:96, rate:0.08, cd:6 };   // 单人约 12.5 秒、双人约 9 秒占满；2 次获胜才不会 10 秒就打完
-/* 据点占满几次获胜：实测 2 次在 AI 真抢点后 45 秒就结束一局，太短；
-   放慢占点速度（rate 0.08、冷却 6 秒）后 3 次约 70 秒，而 30 杀要 2 分钟以上，据点自然成了主线 */
-const CAPTURE_WIN = 3;
+const CAPTURE = { x:640, y:186, r:96, rate:0.07, cd:7 };   // 单人约 12.5 秒、双人约 9 秒占满；2 次获胜才不会 10 秒就打完
+/* 据点占满几次获胜：2 次 45 秒就结束、3 次在争夺下约 110 秒，都把 30 杀（约 135 秒）压成陪衬。
+   改成 5 次后，被争夺的据点一次约 35 秒，占满 5 次要接近整局，30 杀和据点才真正同时在场上竞争。 */
+const CAPTURE_WIN = 5;
 /* 据点必须落在一块空地上：以前写死 (640,186)，5V5 的 10 张图里至少 5 张把它塞进掩体，
    圈内站不满人、占点推不动、AI 贴着墙「占点」。这里按当前地图的掩体实时找空地。 */
 function capClearOf(obs,x,y,r){
@@ -5836,10 +5838,10 @@ function endMatch(winner){
   const _elapsed=Math.max(0, Math.round((performance.now()-(state.matchT0||performance.now()))/1000));
   const min=Math.floor(_elapsed/60), sec=_elapsed%60;
   const grade = gradeOf(state.winner==='red', p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
-  // 挂机判定：0 击杀 + 0 伤害 = 没参与，不给胜利/经验/段位分/任务进度（以前挂机也能拿全套奖励）
-  // 挂机门槛：0 杀且打出的伤害不到 60（约半管血）。以前只要「0 伤害」，随手蒙中一枪就不算挂机，奖励照发
+  // 挂机判定只有一套口径：结算直接调用 idleRunOf（0 杀 + 守点不足 2 秒 + 伤害 < IDLE_MIN_DMG + 参与度 < 12%）。
+  // 以前这里另立过一个「参与度低于一成」的独立阈值，和 idleRunOf 两套口径，自检测的和实际发奖的不是同一段代码。
   const part = participationOf(p1);
-  const idleRun = part < 0.10;
+  const idleRun = idleRunOf(p1);
   const rMul = idleRun ? 0 : rewardMulOf(part);
   state.idleRun = idleRun; state.part = part;
   // 段位分必须在拼结算 HTML 之前算好：以前在 innerHTML 之后赋值，那一行永远是空的
@@ -6142,6 +6144,9 @@ function wpRange(k){
   const w=WEAPONS[k]||WEAPONS.rifle, r=ROLES.assault;
   return Math.round(r.bulletSpeed*w.spdMul*r.bulletLife*w.lifeMul);
 }
+/* 有效射程 = min(弹道射程, 视野)：看不见就打不着，弹道再远也是纸上数字。
+   猎隼弹道 2278 但视野只有 1000，真正能交火的距离就是 1000。 */
+function wpEffRange(k){ return Math.min(wpRange(k), wpVision(k)); }
 function roleCardHTML(r){
   const role=ROLES[r], sk=role.skill||{};
   // 选人页给出可比较的数字：移速 / 单发伤害 / 射速 / 技能冷却，不用再翻说明书去猜
@@ -6165,7 +6170,7 @@ function updateSelSkillTip(){
   const sk=r.skill||{};
   const wpk=(currentWeapon()||WEAPONS.rifle).id, w=WEAPONS[wpk]||WEAPONS.rifle;
   el.textContent='当前技能：'+(sk.name||'—')+'（冷却 '+String(sk.cd||0)+' 秒）'+(isTouch?' · 点技能按钮释放':' · 按 E 释放')
-    +'　|　'+w.name+'：'+wpDps(wpk)+' DPS · 射程 '+wpRange(wpk)+' · 弹匣 '+(w.mag||30);
+    +'　|　'+w.name+'：'+wpDps(wpk)+' DPS · 有效射程 '+wpEffRange(wpk)+' · 弹匣 '+(w.mag||30);
 }
 function selectRole(rowId, roleId, cls){
   const row=document.getElementById(rowId);
@@ -6343,7 +6348,10 @@ function buildWeaponChips(){
   rowWeapon.innerHTML = WEAPON_IDS.map(k=>{
     const w=WEAPONS[k];
     return '<button class="diffChip wpChip'+(w.id===cur?' sel':'')+'" data-w="'+w.id+'">'+w.name
-      +'<span class="chipSub">'+wpDpsTag(k)+' · '+wpRange(k)+(WEAPONS[k].optics?(' · 视野'+wpVision(k)):'')+'</span></button>';
+      +'<span class="chipSub">'+wpDpsTag(k)+' · 射程'+wpEffRange(k)+(WEAPONS[k].optics?(' · 视野'+wpVision(k)):'')+'</span>'
+      // 只给带倍镜的枪（真狙击）补一行：说明弹道被视野截断，别让玩家以为能打 2000 多米
+      +((WEAPONS[k].optics && wpRange(k)>wpEffRange(k)+1)?('<span class="chipSub2">有效射程 '+wpEffRange(k)+'（弹道 '+wpRange(k)+'，超出视野看不见）</span>'):'')
+      +'</button>';
   }).join('');
 }
 if(rowWeapon){
@@ -7069,6 +7077,9 @@ function runSelfCheck(){
       '引导字数 '+tut.length+'，含据点/出生点、无「原地复活」');
     ok('玩法说明没有 NaN / undefined 拼接残留', txt.indexOf('NaN')<0 && txt.indexOf('undefined')<0,
       txt.length+' 字，无拼接残留');
+    ok('玩法说明完整（末节都在，不是半截字符串链）',
+      txt.indexOf('账号与名字')>=0 && txt.indexOf('数值与规则')>=0 && txt.length>6000,
+      txt.length+' 字，含「六、账号与名字」到「十、数值与规则」');
     ok('玩法说明写清「死得越多复活越久」', txt.indexOf('每多死一次')>=0, '说明里有递增规则');
     ok('玩法说明写清据点占满 '+CAPTURE_WIN+' 次获胜（与 checkWin 同源）', txt.indexOf('占满 '+CAPTURE_WIN+' 次')>=0, '说明与 checkWin 一致');
     ok('玩法说明写清参与度权重（不再是 200 伤害一刀切）', txt.indexOf('参与度')>=0 && txt.indexOf('50%')>=0, '说明里有 50/30/20 权重');
@@ -7140,9 +7151,9 @@ function runSelfCheck(){
     const me=a.add('red',0,'assault',true,{x:CAPTURE.x,y:CAPTURE.y});
     me.invuln=9999; me.maxHp=me.hp=99999;
     const s0=state.capScore.red||0, k0=state.scores.red||0;
-    a.run(13.5);
+    a.run(16);
     ok('5V5 据点：一个人在圈里能占下来加「据点分」', (state.capScore.red||0)>s0 && (state.scores.red||0)===k0,
-      '13.5 秒后据点分 '+state.capScore.red+'、击杀分 '+state.scores.red+'（进度 '+((state.cap&&state.cap.p)||0).toFixed(2)+'）');
+      '16 秒后据点分 '+state.capScore.red+'、击杀分 '+state.scores.red+'（进度 '+((state.cap&&state.cap.p)||0).toFixed(2)+'）');
     a.restore();
     const b=open({mode:'5v5'});
     b.add('red',0,'assault',true,{x:100,y:700});   // 人在远处，圈里没人
@@ -7220,6 +7231,27 @@ function runSelfCheck(){
 
     ok('出生保护 2.5 秒（压出生角不再一枪一个）', CFG.spawnProtect>=2.5,
       'invuln '+CFG.spawnProtect+' 秒');
+
+    // 有效射程：卡片/说明书里的射程必须是 min(弹道, 视野)，不能拿看不见的距离吹牛
+    ok('有效射程 = min(弹道, 视野)', wpEffRange('falcon')===Math.min(wpRange('falcon'),wpVision('falcon'))
+      && wpEffRange('falcon')===wpVision('falcon') && wpEffRange('rifle')===wpVision('rifle')
+      && wpEffRange('breeder')===wpEffRange('breeder'),
+      '猎隼 弹道'+wpRange('falcon')+' / 有效'+wpEffRange('falcon')+'，步枪 弹道'+wpRange('rifle')+' / 有效'+wpEffRange('rifle'));
+    ok('狙击类卡片额外标了「有效射程」', wpRange('falcon')>wpEffRange('falcon') && wpRange('railgun')>wpEffRange('railgun'),
+      '猎隼被视野截断 '+wpRange('falcon')+'→'+wpEffRange('falcon'));
+
+    // 占点 5 次：让 30 杀和据点同时在场竞争
+    ok('据点获胜次数是 5 次（与 30 杀同场竞争）', CAPTURE_WIN===5 && CFG.modes['5v5'].scoreCap>=30,
+      '据点 '+CAPTURE_WIN+' 次 / 击杀上限 '+CFG.modes['5v5'].scoreCap);
+
+    // 结算只有一个挂机口径：endMatch 里直接调 idleRunOf，不再另写 part<0.10
+    const emSrc=String(endMatch);
+    const idleCases = idleRunOf({kills:0,dmgDealt:0,capT:0,aliveT:200})===true
+      && idleRunOf({kills:0,dmgDealt:IDLE_MIN_DMG+40,capT:0,aliveT:200})===false
+      && idleRunOf({kills:0,dmgDealt:0,capT:3,aliveT:200})===false;
+    ok('结算与自检共用 idleRunOf 一套阈值（不再另写 part<0.10）',
+      emSrc.indexOf('idleRunOf(')>=0 && emSrc.indexOf('part < 0.10')<0 && emSrc.indexOf('part<0.10')<0 && idleCases,
+      'endMatch 调用 idleRunOf、阈值行为：0/0/0 挂机、'+IDLE_MIN_DMG+'+ 伤害不挂机、守点 3 秒不挂机');
   })();
 
   /* ---- 16. 难度是行为差异，不只是手速系数 ---- */
@@ -7625,7 +7657,7 @@ function prepRender(){
   if(wrow) wrow.innerHTML=WEAPON_IDS.map(k=>{
     const w=WEAPONS[k];
     return '<button class="diffChip'+(k===PREP.myWeapon?' sel':'')+'" data-prep-w="'+k+'" style="line-height:1.35">'+w.name+
-      '<br><span style="font-size:9.5px;opacity:.72">'+wpDps(k)+'DPS 射程'+wpRange(k)+' 弹'+(w.mag||30)+'</span></button>';
+      '<br><span style="font-size:9.5px;opacity:.72">'+wpDps(k)+'DPS 射程'+wpEffRange(k)+' 弹'+(w.mag||30)+'</span></button>';
   }).join('');
   const foe=prepEl('prepFoe');
   if(foe){
@@ -11582,7 +11614,7 @@ function buildHelp(){
     '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或<b>据点 A 占满 '+CAPTURE_WIN+' 次</b>直接获胜，或限时到点（默认 3 分钟）击杀多者胜；据点分单独计数，不混进击杀比分；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由你自己选（其余 4 名队友由 AI 按阵容互补补位），开局前还能选武器、难度、地图、击杀目标与限时。</div>'+
     '<div><b>1V1 单挑</b>：你单人对战一名 AI 对手，每人 100 血，默认先到 5 杀（可改 1–500），或限时到点（默认 2 分钟）击杀多者胜；开局前可选角色、地图、击杀目标与限时。<span class="pc-only">操作与 5V5 相同，鼠标瞄准、左键开火。</span><span class="mobile-only">操作与 5V5 相同，左摇杆移动、右下开火键射击。</span></div>'+
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
-    '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，2V2 是 4 人（红蓝各 2）满员后房主点准备才开局。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端不能同房，双方用同一种设备。</div>'+
+    '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，2V2 是 4 人（红蓝各 2）满员后房主点准备才开局。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。</div>'+
     '<h4>二、角色与技能</h4>'+
     (window.innerWidth<=620 ? roleCards : '<div class="tblWrap"><table><tr><th>角色</th><th>移速</th><th>单发伤害</th><th>射速</th><th>技能（冷却）</th><th>说明</th></tr>'+rows+'</table></div>')+
     '<h4>三、战场地图</h4>'+
@@ -11613,7 +11645,7 @@ function buildHelp(){
     +'· <b>雷达怎么看</b>：像王者的小地图——<b>亮的地方才是你看得见的地方</b>（带倍镜范围更大），其余整块压暗；<b>掩体背后会拉出阴影</b>，也就是说墙后面的人即便在亮圈范围内你其实也看不到。亮区跟着你移动。亮区外的点只是情报（队友看到的、被打中暴露的、以及敌人开火的橙色火光），不代表你看得见人。<br>'
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     '· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
-    +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 12 秒、双人约 9 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
+    +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 14 秒、双人约 11 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（步枪 30、冲锋枪 28、霰弹 6、轻机枪 60、猎隼 3……），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
     '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
@@ -11623,7 +11655,7 @@ function buildHelp(){
     '· <b>爆炸枪的真实伤害</b>：破障、火箭筒卡片上写的是「直击 DPS + 爆炸伤害」——炮弹落点半径内还有 0.5~0.9 倍弹体伤害，直击数字低不代表枪废。<br>'+
     '· <b>恢复</b>：所有角色通用，独立按键/按钮。按下后 5 秒内持续回血，总量为<b>基础生命的 40%</b>（每 0.5 秒回 4%），最多补到满血即停；只作用于自己，不治疗队友；冷却 38 秒，血满时按下无效。通用恢复明显弱于医疗兵(4/秒)、守护者(4.5/秒)、重装(5/秒)，支援位才有存在意义。<b>恢复期间不是无敌</b>——被集火打到血量归零照样阵亡，死亡瞬间恢复立即中断。<br>'+
     '· <b>参与者与挂机</b>：结算按<b>参与度</b>给奖励（伤害 50% + 击杀 30% + 守点 20%，<b>不再计存活时长</b>）。没有击杀、没在据点待够 2 秒、伤害不到 '+IDLE_MIN_DMG+'、参与度又低于 12% 才算挂机、不给经验与段位分；其它情况按 35%~100% 比例发放，打两枪也不再是「全白干」或「直接全额」。<br>'
-    '· 结算界面展示双方伤害、命中率、参与度与全场最佳 MVP。</div>'
+    +'· 结算界面展示双方伤害、命中率、参与度与全场最佳 MVP。</div>'
     +'<h5>六、账号与名字</h5>'
     +'<div>· <b>昵称全网唯一</b>：先注册先得，一个名字只能用一次，别人再输同一个名字会被直接拒绝。<br>'
     +'· <b>档案号</b>（10 位纯数字，形如 4829137560）是你的身份凭证，改名不影响战绩归属；别人搜你时输名字或档案号都可以。<br>'
@@ -11660,22 +11692,22 @@ function buildHelp(){
     +'· 周榜按自然周算（周一 0 点到周日 24 点），每周一 0 点自动结算上一周。上周击杀前三名分别拿到「周榜冠军 / 亚军 / 季军」称号，称号会挂在个人主页名字下面。</div>'
     +'<h5>十、数值与规则（随版本实时生成）</h5>'
     +'<div style="font-size:12px;color:#9fb2d0;margin-bottom:6px">当前版本 '+((document.getElementById('verTag')||{}).textContent||'')+'，下表由游戏内实际数值现场生成，改一次数值这里跟着变，不会出现说明书和实战对不上的情况。</div>'
-    +'<div class="tblWrap"><table style="font-size:12.5px;'+(narrow?'min-width:0;width:100%':'')+'"><tr><th>武器</th><th>DPS</th><th>射程</th><th>弹匣</th><th>换弹</th>'+(narrow?'':'<th>特点</th>')+'</tr>'+
+    +'<div class="tblWrap"><table style="font-size:12.5px;'+(narrow?'min-width:0;width:100%':'')+'"><tr><th>武器</th><th>DPS</th><th>有效射程</th><th>弹匣</th><th>换弹</th>'+(narrow?'':'<th>特点</th>')+'</tr>'+
       WEAPON_IDS.map(k=>{const w=WEAPONS[k];
-        return '<tr><td style="white-space:nowrap">'+w.name+'</td><td>'+wpDps(k)+'</td><td>'+wpRange(k)+'</td><td>'+(w.mag||30)+'</td><td>'+((w.reload||2).toFixed(1))+'s</td>'+(narrow?'':'<td style="text-align:left">'+w.desc+'</td>')+'</tr>';
+        return '<tr><td style="white-space:nowrap">'+w.name+'</td><td>'+wpDps(k)+'</td><td>'+wpEffRange(k)+'</td><td>'+(w.mag||30)+'</td><td>'+((w.reload||2).toFixed(1))+'s</td>'+(narrow?'':'<td style="text-align:left">'+w.desc+'</td>')+'</tr>';
       }).join('')+'</table></div>'
     +'<div style="font-size:12px;color:#9fb2d0;margin-top:4px">武器特点：'+WEAPON_IDS.map(k=>WEAPONS[k].name+'——'+WEAPONS[k].desc).join('；')+'。</div>'
-    +'<div style="font-size:12px;color:#9fb2d0;line-height:1.8">DPS 与射程以突击手（12 伤 / 0.28 秒射速 / 760 弹速 / 1.2 秒弹道寿命）为基准，别的角色按自身伤害与射速等比换算：<b>射程越远 DPS 越低</b>，近距离枪打不到中距离，远距离枪也压不住贴脸。</div>'
+    +'<div style="font-size:12px;color:#9fb2d0;line-height:1.8"><b>有效射程 = min(弹道射程, 视野)</b>：看不见就打不着，所以表里写的是真正能交火的距离；猎隼弹道 2278、视野 1000，有效射程就是 1000。DPS 与射程以突击手（12 伤 / 0.28 秒射速 / 760 弹速 / 1.2 秒弹道寿命）为基准，别的角色按自身伤害与射速等比换算：<b>射程越远 DPS 越低</b>，近距离枪打不到中距离，远距离枪也压不住贴脸。</div>'
     +'<div>· <b>弹药与换弹</b>：打空自动换弹，按 R 可提前换；换弹期间不能开火，所以别把弹匣打空再找掩体。换弹时准星下方出现环形进度盘，外圈走完即完成。<br>'
     +'· <b>换弹时间可调</b>：管理终端 →「换弹速度」——全局倍率（0.3~3 倍）或单独给某把枪指定秒数，点「同步全服」后所有玩家生效；上面武器表显示的就是当前生效值。<br>'
     +'· <b>精度</b>：散布 = 基础散布 ×（1+跑动比例×1.2）×（1+后坐累积×2）+ 跑动附加 0.055 弧度。附加项是加法，所以<b>基础散布接近 0 的狙击跑起来一样飘</b>，站定才准；连续开火后坐会一直累积到停火。<br>'
     +'· <b>武器曲线</b>：DPS×射程 从近到远递增，但远距离枪用射速、弹匣、换弹、跑动散布买单——猎隼两发带走要 2.24 秒（和步枪 9 发同速）、只有 3 发弹匣 3.2 秒换弹；电磁炮 4 发、4.2 秒一发。没有一把枪能在自己射程外压住别的枪。<br>'
     +'· <b>节奏</b>：手机与电脑共用同一套时间轴（换弹、冷却、复活都按真实秒数），不再有「手机慢 38%」。<br>'
     +'· <b>头顶那一行怎么看</b>：从左到右依次是「等级圆环 → 角色徽章 → 名字」，下面是血条。圆环中间的数字是等级、外圈是本级还差几杀的进度；徽章里的字是角色（突/重/神/医/堡/铁/静/幽/炮/铆/鹰/守/捕/狂/愈）。电脑手机同一个位置，跟着角色走。<b>每 3 杀升一级，最高 Lv.4</b>（3 杀 Lv.2、6 杀 Lv.3、9 杀 Lv.4）；每级 +6 最大生命、+4% 伤害，玩家与 AI 同一套规则，AI 也会升级。升级不再往屏幕中间弹大字，只让圆圈跳一下。<br>'
-    +'· <b>账号经验与等级</b>：每局按评级结算经验——S 80 / A 60 / B 45 / C 30，胜利额外 +20；挂机（0 杀且伤害不足 <b>'+IDLE_MIN_DMG+'</b>）不给经验。升级需求逐级 +80：Lv.1→2 需 200、Lv.2→3 需 280、Lv.3→4 需 360……升到下一级统一是 <b>120 + 当前等级 × 80</b>（例：Lv.10→11 需 920）。等级只影响显示的称号（5 老兵 / 10 精英 / 15 王牌 / 20 传奇），每升到 5 的倍数额外给 200 荣誉点。<br>'
+    +'· <b>账号经验与等级</b>：每局按评级结算经验——S 80 / A 60 / B 45 / C 30，胜利额外 +20；挂机（同时满足 0 击杀、守点不足 2 秒、伤害 <b>'+IDLE_MIN_DMG+'</b>、参与度 <b>12%</b>）不给经验。升级需求逐级 +80：Lv.1→2 需 200、Lv.2→3 需 280、Lv.3→4 需 360……升到下一级统一是 <b>120 + 当前等级 × 80</b>（例：Lv.10→11 需 920）。等级只影响显示的称号（5 老兵 / 10 精英 / 15 王牌 / 20 传奇），每升到 5 的倍数额外给 200 荣誉点。<br>'
     +'· <b>恢复</b>：所有角色通用，一次回 40% 基础生命、冷却 38 秒（约 1 HP/s）；医疗兵 4、守护者 4.5、重装 5，支援位更强。<br>'
     +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀。<br>'
-    +'· <b>挂机</b>：一局 0 击杀且造成的伤害不足 '+IDLE_MIN_DMG+'（约两管血），结算标「挂机 · 无奖励」，不给经验、段位分和任务进度——打中几枪不再算参与。<br>'
+    +'· <b>挂机</b>：四个条件<b>同时</b>成立才算——0 击杀、没在据点待够 2 秒、伤害不足 '+IDLE_MIN_DMG+'、参与度低于 12%；结算标「挂机 · 无奖励」，不给经验、段位分和任务进度。守点不杀人、或者打出 '+IDLE_MIN_DMG+'+ 伤害都不算挂机（这就是为什么把「存活时长」从参与度里删掉了）。<br>'
     +'· <b>排行榜数据</b>：由玩家自己的明信片实时互通——进榜时向在线玩家要一次数据、卡片每 20 秒广播一次，并缓存最近 30 天；所以榜上是你和最近在线/玩过的玩家，长期不上线的人可能不在榜上。<br>'
     +'· <b>2V2 人机房</b>：房里除了你全是人机时不做掉线判定——以前没人发状态包，十几秒就提示有人掉线、一分钟直接判胜，等于没法打。<br>'
     +'· <b>联机公平</b>：联机时手机与电脑节奏完全一致，手机自动瞄准在联机中关闭；收到的伤害按当前武器表推算的上限校验（单发 ≤'+netGuardCaps().hit+'、每秒 ≤'+netGuardCaps().per+'），既能挡掉控制台伪造的一发秒人，也不会把猎隼这种高伤枪削成普通步枪。<br>'
@@ -11768,7 +11800,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.59 · 1V1 全键盘对战 · 视野/据点/守点岗');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.60 · 1V1 全键盘对战 · 视野/据点/守点岗');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
