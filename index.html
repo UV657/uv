@@ -180,6 +180,7 @@ body:has(#profileScreen:not(.hidden)) #stage>:not(.overlay),
 body:has(#loginScreen:not(.hidden)) #stage>:not(.overlay){visibility:hidden}
 /* 弹药与操作提示只在真正对局里出现（手机上曾经在封面留一个「30/30」） */
 body:not(.in-game) #ammoTag{display:none!important}
+#ammoTag.reloading{opacity:.5}
 /* 右下角键位提示从画面上撤掉，改由玩法说明「四、操作键位」统一说明 */
 #hintBar{display:none!important}
   /* 暂停是唯一需要看见冻结战场的界面：单独留一层半透明，其余菜单一律实底 */
@@ -510,6 +511,22 @@ body:has(.overlay:not(.hidden)) #mapName{display:none !important}
   #endScreen .rowBtns{margin-top:8px !important;gap:8px !important}
   #endScreen .btn{font-size:13px !important;padding:9px 20px !important}
 }
+/* 换弹独立 UI：弹匣环形进度 + 剩余秒数，画在准星下方；弹药数字只在右下角显示，不再挤在一起 */
+#reloadUI{position:fixed;left:50%;top:50%;transform:translate(-50%,54px);display:none;align-items:center;gap:9px;
+  z-index:44;pointer-events:none;padding:6px 13px 6px 7px;border-radius:999px;
+  background:rgba(6,12,24,.74);border:1px solid rgba(103,232,249,.34);box-shadow:0 6px 22px rgba(0,0,0,.45)}
+#reloadUI.on{display:flex}
+.rlDial{position:relative;width:38px;height:38px;border-radius:50%;flex:none;
+  background:conic-gradient(#67e8f9 calc(var(--p,0)*1%), rgba(255,255,255,.13) 0);
+  display:flex;align-items:center;justify-content:center}
+.rlDial::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#08111f}
+.rlDial span{position:relative;font-size:11px;font-weight:800;color:#9fe8ff}
+.rlInfo{display:flex;flex-direction:column;line-height:1.18;text-align:left}
+.rlInfo b{font-size:12.5px;font-weight:800;color:#e8f6ff;letter-spacing:.5px}
+.rlInfo span{font-size:11px;color:#9fb2d0}
+body.is-touch #reloadUI{transform:translate(-50%,-46px);top:auto;bottom:calc(230px + var(--uiGap,10px))}
+body:not(.in-game) #reloadUI{display:none!important}
+body.ended #reloadUI{display:none!important}
 #ammoTag{display:none;position:fixed;right:calc(18px + var(--uiGap,10px) * .4);bottom:calc(150px + var(--uiGap,10px));
   z-index:55;font-family:Consolas,monospace;font-weight:800;font-size:14px;color:#cfe6ff;text-shadow:0 2px 6px #000;pointer-events:none}
 body.is-touch.in-game:not(.has-overlay) #ammoTag{display:block}
@@ -787,6 +804,10 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
     <div id="btnRecover"><span id="recLabel">恢</span><div id="recRing"></div><span id="recNum"></span></div>
     <button id="btnFire"><span id="fireLabel">开火</span><div id="fireCdMask"></div></button>
     <div id="ammoTag">30/30</div>
+    <div id="reloadUI" aria-hidden="true">
+      <div class="rlDial" id="rlDial"><span id="rlPct">0</span></div>
+      <div class="rlInfo"><b>换弹中</b><span id="rlLeft">0.0s</span></div>
+    </div>
     <div id="joyBase"><div class="knob"></div></div>
     <div id="touchTip">左摇杆移动 · 自动瞄准 · 右下开火按钮射击</div>
     <div id="pcTip" class="pc-only">W A S D 移动 · 鼠标瞄准 · 左键开火 · E 技能 · F 恢复</div>
@@ -1474,7 +1495,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.46</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.47</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1540,7 +1561,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.46</b> · 修复与清理：①<b>「进不去游戏 / 管理终端一片黑」已修好</b>——上一版隐藏战场时把整块 #stage 都藏了，而登录页、主菜单、排行榜、管理终端都在 #stage 里面，现在只隐藏画布和 HUD，菜单照常显示；②<b>技能键跟着改键走</b>——电脑端改成 K/G 之后，游戏里技能框和恢复提示显示的就是 K/G，不再写死 E/F，改完不用重开对局；③<b>右下角键位提示从画面撤掉</b>，键位表改到玩法说明「四、操作键位」并按你当前的键实时生成；④<b>手机封面那个「30/30」</b>改成只在真正对局里出现；⑤<b>管理终端有入口了</b>——设置 → 关于我们 → 管理终端（作者专用），终端页也不再卡在启动动画上</div>
+            <div><b style="color:#ffd34d">v2.9.47</b> · 换弹独立 UI：准星下方新增一颗环形进度盘——外圈走完就是换弹完成，中间显示进度百分比，右侧写剩余秒数；弹药数字只管显示「当前 / 弹匣上限」，换弹期间变暗，不再和换弹文字挤在一个角标里；原来画面中间弹的「换弹 2.2s」文字去掉</div>
+      <div><b style="color:#ffd34d">v2.9.46</b> · 修复与清理：①<b>「进不去游戏 / 管理终端一片黑」已修好</b>——上一版隐藏战场时把整块 #stage 都藏了，而登录页、主菜单、排行榜、管理终端都在 #stage 里面，现在只隐藏画布和 HUD，菜单照常显示；②<b>技能键跟着改键走</b>——电脑端改成 K/G 之后，游戏里技能框和恢复提示显示的就是 K/G，不再写死 E/F，改完不用重开对局；③<b>右下角键位提示从画面撤掉</b>，键位表改到玩法说明「四、操作键位」并按你当前的键实时生成；④<b>手机封面那个「30/30」</b>改成只在真正对局里出现；⑤<b>管理终端有入口了</b>——设置 → 关于我们 → 管理终端（作者专用），终端页也不再卡在启动动画上</div>
       <div><b style="color:#ffd34d">v2.9.45</b> · 补漏：选人页、准备室、设置、个人主页、登录页也同样不再透出战场画面（只有对局内和暂停才显示画布）；好友/排行榜备用中转改成主通道 6 秒没连上才启用，控制台不再出现一条必失败的 WebSocket 报错</div>
       <div><b style="color:#ffd34d">v2.9.44</b> · 界面与说明书：①修掉「打开排行榜/选人/设置背后透出上一局战场画面」——遮罩改成实底渐变，不在对局中时直接隐藏战场画布，暂停/结算仍能看到冻结战场；②界面上的解释性小字继续收进玩法说明（首页模式卡副标题、榜单空态长句、榜单调试计数、暂停说明），界面上只留能点的东西；③玩法说明新增「十、数值与规则（随版本实时生成）」：21 把武器的 DPS/射程/弹匣/换弹由游戏实际数值现场生成，附升级、恢复、弹药、结算、挂机、排行榜数据来源、联机公平的完整规则；更新记录与本页版本号自动跟随当前版本，不会再和实战对不上</div>
       <div><b style="color:#ffd34d">v2.9.43</b> · 平衡与联机公平专项：①<b>武器 DPS 与射程互换</b>——近战枪（火焰喷枪 87 伤/秒但射程只有 274、战术散弹 95/321、双管霰弹 99/326）再也打不到中距离，中距离卡宾降到 46/771、步枪 43/912，远距离精确步枪 36/1363、猎隼一发 84 伤但 3 发弹匣、电磁炮 39/2772；②<b>新增弹药与换弹</b>：每把枪都有弹匣和换弹时间（步枪 30 发 2.2 秒、猎隼 3 发 3.2 秒、轻机枪 60 发 4.2 秒），打空自动换弹、按 R 提前换，换弹期间不能开火；③<b>移动与连射惩罚</b>：跑动时散布最多放大 2.2 倍，连射会累积后坐，站定点射才准；④<b>升级双方共享</b>：每 3 杀升一级、最高 Lv.4，每级 +6 血 +4% 伤害（AI 同样升级，不再是玩家 200 血打 100 血 AI）；⑤<b>通用恢复下调</b>：40% 基础生命 / 38 秒冷却（约 1 HP/s），医疗兵 4、守护者 4.5、重装 5 的支援位重新有意义，升级也不会再放大回血量；⑥<b>挂机不发奖</b>：0 杀 0 伤害结算直接标「挂机 · 无奖励」，不给经验/段位分/任务进度；⑦<b>联机公平</b>：手机端不再整体慢 38%（联机与电脑 1:1），联机禁用手机自动瞄准；收到伤害按「单发 ≤45、每秒 ≤260」校验，挡掉控制台一发秒人；⑧<b>结算修好</b>：用时取真实时长、段位分行不再空白、双 MVP 改并排一屏放下、高光只算你自己的击杀；⑨<b>选人页给数字</b>：每个角色显示移速/伤害/射速/技能冷却，每把枪显示 DPS/射程/弹匣；⑩<b>视觉分层</b>：掩体加阴影+顶面高光+亮描边，地面噪点压低，角色脚下加影子，十人混战也读得清；⑪<b>AI 难度真分级</b>：射速、点射长度、停顿、预判一起调，简单更慢更不准、困难更快会预判；⑫<b>排行榜修好</b>：转接主通道换成支持实时收发的 emqx + 保留消息双通，进榜会互相「报到」，卡片本地缓存 30 天，默认昵称不再全叫「玩家」</div>
@@ -2408,7 +2430,8 @@ function startReload(p){
   if((p.mag==null?mag:p.mag)>=mag) return false;
   p.reloadT = wp.reload||2.0;
   p.reloadTotal = p.reloadT;
-  if(p.isHuman){ toastMsg('换弹 '+p.reloadT.toFixed(1)+'s'); }
+  // 换弹提示交给独立的换弹 UI（环形进度 + 剩余秒数），不再在画面中间弹文字
+  if(p.isHuman){ sClick(); }
   return true;
 }
 function updateWeapon(p,dt){
@@ -4387,9 +4410,26 @@ function updateFireCd(){
   const at=document.getElementById('ammoTag');
   if(at){
     const wp=p.weapon||WEAPONS.rifle, mag=wp.mag||30;
-    at.textContent = p.reloadT>0 ? '换弹 '+p.reloadT.toFixed(1)+'s' : ((p.mag==null?mag:p.mag)+' / '+mag);
-    at.style.color = (p.reloadT>0) ? '#ffd34d' : (p.mag<=Math.ceil(mag*0.25)?'#ff8fa0':'#cfe6ff');
+    const cur=(p.mag==null?mag:p.mag);
+    at.textContent = cur+' / '+mag;
+    at.style.color = (p.reloadT>0) ? '#8fa5c8' : (cur<=Math.ceil(mag*0.25)?'#ff8fa0':'#cfe6ff');
+    at.classList.toggle('reloading', p.reloadT>0);
   }
+}
+/* 换弹 UI：环形进度 + 剩余秒数，只在本地玩家换弹时出现 */
+let __rlOn=false;
+function updateReloadUI(){
+  const el=document.getElementById('reloadUI'); if(!el) return;
+  const p=(state.players && localP()) || null;
+  const on=!!(p && p.isHuman && p.alive && p.reloadT>0 && state.running && !state.ended && !state.paused);
+  if(on!==__rlOn){ el.classList.toggle('on', on); __rlOn=on; }
+  if(!on) return;
+  const tot=p.reloadTotal>0?p.reloadTotal:1;
+  const done=Math.max(0,Math.min(1,1-p.reloadT/tot));
+  const dial=document.getElementById('rlDial');
+  if(dial) dial.style.setProperty('--p',(done*100).toFixed(1));
+  const pct=document.getElementById('rlPct'); if(pct) pct.textContent=Math.round(done*100);
+  const left=document.getElementById('rlLeft'); if(left) left.textContent=p.reloadT.toFixed(1)+'s';
 }
 function updateSkillBtn(){
   const btn=document.getElementById('btnSkill'), ring=document.getElementById('skillRing'), num=document.getElementById('skillCdNum');
@@ -4464,6 +4504,7 @@ function updateRecoverHint(){
    5V5 十人混战时是手机上最贵的一笔开销）。10Hz 视觉上完全够用，低画质档再降到 6Hz。 */
 let __hudAcc=0;
 function hudTick(dt){
+  try{ updateReloadUI(); }catch(e){}
   __hudAcc+=dt;
   const step=PERF.tier===0?0.16:0.1;
   if(__hudAcc<step) return;
@@ -4503,7 +4544,7 @@ function updateHUD(){
     p1Name.textContent=(currentNick().slice(0,6)||'你')+' · '+p1.role.icon+' '+p1.role.name;
     const _wp=p1.weapon||WEAPONS.rifle, _mag=(_wp.mag||30);
     p1Sub.textContent='击杀 '+p1.kills+' · 死亡 '+p1.deaths+(p1.shield>0?' · 护盾 '+Math.round(p1.shield):'')+
-      ' · 弹 '+(p1.reloadT>0?'换弹中':((p1.mag==null?_mag:p1.mag)+'/'+_mag));
+      ' · 弹 '+((p1.mag==null?_mag:p1.mag)+'/'+_mag);
     p1Icon.textContent=p1.role.icon;
     refreshSkillBox(panelP1.querySelector('.skillBox'), p1);
     vignette.classList.toggle('low', p1.alive && p1.hp<35);
