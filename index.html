@@ -261,6 +261,31 @@ html body .roleRow.scrollX .diffChip{flex:none}
 /* 宽屏下结算三块（MVP双卡 / 数字列 / 高光卡）以前宽度各算各的：MVP居中、数字列贴左、高光卡只有 360px，
    看起来像散架。现在统一 520px 一列，全部居中，热图图例也不再被卡片下沿切掉 */
 #endScreen .statGrid{max-width:520px;width:100%;justify-content:center}
+/* 败方无战绩时的占位：给成同尺寸卡片，别在宽屏里变成 MVP 卡右边的一列孤行 */
+.mvpCard.loser.empty{background:rgba(255,255,255,.03);border:1px dashed rgba(157,180,255,.4);box-shadow:none;
+  padding:16px 20px;min-width:210px;justify-content:center;animation:none}
+/* 结算一屏：内容比视口高时允许滚动，并且给一条明确的「下滑」提示，而不是把按钮切在屏幕外 */
+#endScreen{overflow-y:auto;overscroll-behavior:contain}
+#endScreen .endScrollHint{display:none;font-size:12px;color:#9fb2d0;letter-spacing:1px;margin-top:4px;animation:dpBlink 1.6s infinite}
+#endScreen.scrollable .endScrollHint{display:block}
+/* 高度不够时整体压缩（1080p 以下的笔记本、1920×993 的网页视口都吃这条） */
+@media (max-height:1040px){
+  #endScreen{padding:10px 12px 12px !important;gap:6px !important;justify-content:flex-start !important}
+  #endScreen .result{font-size:clamp(26px,5.4vh,44px) !important;letter-spacing:2px !important}
+  #endScreen .mvpCard{padding:9px 20px 8px !important;gap:2px !important}
+  #endScreen .mvpCard.loser{padding:7px 16px 6px !important}
+  #endScreen .mvpIcon{font-size:clamp(18px,3.2vh,26px) !important;animation:none}
+  #endScreen .mvpBadge{font-size:clamp(17px,2.9vh,24px) !important;letter-spacing:2px !important}
+  #endScreen .mvpCard.loser .mvpBadge{font-size:clamp(14px,2.2vh,18px) !important}
+  #endScreen .mvpName{font-size:clamp(12px,1.8vh,15px) !important}
+  #endScreen .mvpStats{font-size:11px !important}
+  #endScreen .mvpTag{font-size:9px !important;padding:2px 9px !important}
+  #endScreen .statGrid{font-size:11.5px !important;gap:3px 16px !important}
+  #endScreen #endHighlights{padding:8px 10px 9px !important}
+  #endScreen .rowBtns{margin-top:6px !important;gap:8px !important}
+  #endScreen .btn{font-size:13px !important;padding:8px 18px !important}
+  #endScreen #endHighlights canvas{max-height:170px !important}
+}
 #endScreen #endHighlights{max-width:520px!important;width:100%!important;box-sizing:border-box;overflow:visible;margin-bottom:2px}
 .mvpCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 26px 12px;border-radius:16px;
   background:linear-gradient(160deg,rgba(255,211,77,.16),rgba(255,159,67,.06));
@@ -520,6 +545,28 @@ body:has(.overlay:not(.hidden)) #mapName{display:none !important}
   #endScreen .rowBtns{margin-top:8px !important;gap:8px !important}
   #endScreen .btn{font-size:13px !important;padding:9px 20px !important}
 }
+/* 阵亡面板：倒计时 + 观战队友。放在顶部比分下方，不挡准星；手机端跟着安全区下移 */
+#deathPanel{position:fixed;left:50%;top:calc(64px + var(--uiGap,10px));transform:translateX(-50%);z-index:56;
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 16px 10px;border-radius:14px;
+  background:rgba(9,14,26,.82);border:1px solid rgba(255,91,110,.42);box-shadow:0 10px 30px rgba(0,0,0,.55);
+  backdrop-filter:blur(6px);pointer-events:none;min-width:188px;text-align:center}
+#deathPanel.hidden{display:none}
+#deathPanel .dpTop{display:flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:2px;color:#ffb3bd;font-weight:800}
+#deathPanel .dpDot{width:7px;height:7px;border-radius:50%;background:#ff5b6e;box-shadow:0 0 10px #ff5b6e;animation:dpBlink 1s infinite}
+@keyframes dpBlink{0%,100%{opacity:1}50%{opacity:.25}}
+#deathPanel .dpSub{font-size:10px;letter-spacing:0;font-weight:400;color:#8fa1bf}
+#deathPanel .dpTime{display:flex;align-items:baseline;gap:5px;color:#e8f6ff}
+#deathPanel .dpTime b{font-size:26px;line-height:1;font-family:Consolas,monospace;color:#fff}
+#deathPanel .dpTime span{font-size:11px;color:#9fb2d0}
+#deathPanel .dpSpec{display:flex;align-items:center;gap:8px;font-size:11px;color:#a9bcd8;pointer-events:auto}
+#deathPanel .dpSpec.hide{display:none}
+#deathPanel #btnSpec{font-size:11px;padding:3px 9px;border-radius:8px;cursor:pointer;color:#9fe8ff;
+  border:1px solid rgba(103,232,249,.38);background:rgba(103,232,249,.12)}
+#deathPanel .dpBar{width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#deathPanel .dpBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5b6e,#ffb020);transform-origin:left}
+body.is-touch #deathPanel{top:calc(78px + var(--uiGap,10px));min-width:168px;padding:8px 13px 9px}
+body:not(.in-game) #deathPanel,body.ended #deathPanel{display:none!important}
+
 /* 换弹独立 UI：弹匣环形进度 + 剩余秒数，画在准星下方；弹药数字只在右下角显示，不再挤在一起 */
 #reloadUI{position:fixed;left:50%;top:50%;transform:translate(-50%,54px);display:none;align-items:center;gap:9px;
   z-index:44;pointer-events:none;padding:6px 13px 6px 7px;border-radius:999px;
@@ -791,7 +838,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v3.0</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.56</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1495,6 +1542,17 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
 
+    <!-- 阵亡：倒计时 + 观战队友（王者式，死了不黑屏也不干等） -->
+    <div id="deathPanel" class="hidden">
+      <div class="dpTop"><span class="dpDot"></span><b>阵 亡</b><span class="dpSub" id="dpSub">回到出生点复活</span></div>
+      <div class="dpTime"><b id="dpSec">3.0</b><span>秒后复活</span></div>
+      <div class="dpSpec" id="dpSpecWrap">
+        <span id="dpSpec">观战：—</span>
+        <button id="btnSpec">切换队友 ›</button>
+      </div>
+      <div class="dpBar"><i id="dpBar"></i></div>
+    </div>
+
     <!-- 结算 -->
     <div class="overlay hidden" id="endScreen">
       <div class="result" id="endResult">胜利</div>
@@ -1515,6 +1573,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
 
         <button class="btn ghost" id="btnMenu">返回主菜单</button>
       </div>
+      <div class="endScrollHint" id="endScrollHint">⌄ 下滑查看完整战绩</div>
     </div>
 
     <!-- 玩法说明书 -->
@@ -1557,7 +1616,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.55</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.56</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1623,6 +1682,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.56</b> · 阵亡体验 / 据点落点 / 口径统一：①<b>阵亡不再冻屏</b>——上一版 visSelf() 里调了一个不存在的 visTeam()，自己一死 render 每帧抛异常、画面停在死亡瞬间；现在改成读全队情报，并在自检里加了一条「本地玩家阵亡时渲染一帧」的快速验证；②<b>阵亡面板</b>——顶部倒计时（王者式）、进度条、镜头自动切到活着队友，可点「切换队友」挨个观战；<b>复活时间随死亡次数递增</b>（3.0s 起，每次 +0.35s，封顶 6s）；③<b>据点按地图自动找空地</b>——以前写死 (640,186)，10 张 5V5 图里 5 张把它压在掩体里；现在按当前地图掩体扫描空位（自检逐图验证）；④<b>据点分与击杀分拆开</b>——占点记独立的「据点分」，占满 3 次直接获胜，不再假装成击杀、也不再播击杀音；⑤<b>倍镜视野</b>——狙击/精确类枪自带更远可识别距离（猎隼 +900、电磁炮 +860、连发狙击 +520…），射程不再被 440 视野废掉；⑥<b>AI 枪池</b>——按角色给枪，22 把枪在敌阵里也读得出来；⑦<b>参与度替代二值挂机判定</b>——伤害 45%+击杀 25%+守点 20%+存活 10%，低于 10% 才算挂机，其余按 35%~100% 发奖励；⑧<b>结算收进一屏</b>——高度不足时整体压缩、内容超出才出现「下滑查看」提示，不再把按钮切在屏幕外；败方无战绩改成同尺寸占位卡；⑨<b>版本口径统一</b>——角标/控制台/rulesetId 全部 2.9.56，规则集进联机握手，双方不一致直接拦下</div>
             <div><b style="color:#ffd34d">v2.9.55</b> · 信息战 + 节奏：①<b>视野</b>——只看得见 440px 以内、中间没有掩体的敌人；画面上只认你自己的视野，队友看到的只是雷达上的点；<b>被打中的人在雷达上亮 2.5 秒</b>（减速/持续伤害的枪因此能当探点）；自己脚下有虚线标出视野边界。绕后、卡墙、探点这才成立；②<b>5V5 据点 A</b>——地图上方中央虚线圈，圈内人多的一方推进（约 5 秒占满），占满 +1 分并冷却 3 秒，没人时进度回落；人机会去踩点，不再全图对狙；③<b>出生点摊开</b>——5 个出生点沿自己那一整条边排开，压角连环收割不成立；<b>复活 2 秒 → 3 秒</b>，死亡开始有代价；④<b>一枪秒杀复查</b>——满级 + 血怒的猎隼实测最高单发 90（&lt;100），7 把高伤枪都有单发上限，自检里永久卡着；⑤<b>联机不再谁都能塞伤害包</b>——握手时记住对方页面 tag，之后只认这个 tag 的战斗消息，伪造来源直接丢弃；⑥<b>挂机门槛 60 → 200 伤害</b>；⑦<b>联机手机自动瞄准降级</b>——准星本来就对着对手 ±20° 才吸附、不预判；⑧「原地复活」改成「回到出生点复活」；⑨<b>结算页</b>——MVP 双卡/数字列/高光卡统一 520px 一列居中，热图最大 420px、图例不再被裁；⑩<b>爆炸枪加强</b>——破障 1.7 倍、半径 74；火箭筒 2.4 倍、半径 110；卡片改成「直击 X·Y 爆炸」</div>
             <div><b style="color:#ffd34d">v2.9.54</b> · 自检改成真跑一遍：①以前 155 项里一半以上是 <b>匹配源码字符串</b>（String(fn).indexOf）——只能证明代码里写了这行，证明不了跑起来对，把伤害改成 99999 一枪秒杀照样全绿；现在临时搭一个战场，调真实的 shoot / update / killPlayer / netDmgGuard，量出射速、命中率、单发伤害、换弹耗时、散布、恢复量和复活时间再跟配置比，一共 53 项，覆盖伤害、平衡、开火节奏、AI 对枪、死亡复活、弹匣换弹、散布后坐、过热、恢复、等级、挂机、结算、联机守门、UI、说明书一致性、难度行为；②拿 6 种「故意改坏」实测（猎隼秒杀、复活改 4 秒、简单档站桩、联机不截断、恢复改 90%、AI 射速再扣一次），全部被抓到，改回来全绿；③顺手抓到并修掉一个真 bug：满级狂战士 + 血怒的猎隼单发 161 伤能一枪带走满血目标——现在高伤枪（猎隼/精确步枪/电磁炮/十字弩/左轮/独头弹/连发狙击）都有单发上限，叠满等级和血怒也只有 90 伤；④「一键修复」从玩家设置页移除，只留在管理终端（?admin=1 → 本机数据 → 一键修复本机数据），玩家端只提示异常项、不给按钮，避免手一滑把自己战绩覆盖掉</div>
             <div><b style="color:#ffd34d">v2.9.53</b> · 角色徽章 + 头顶信息重排：①角色图标从「名字上方单独一层」改成<b>名字左边</b>，和等级圆环同一行：等级圆环 → 角色徽章 → 名字，下面是血条，一眼看清谁是什么角色、几级；②徽章改成文字（突/重/神/医/堡/铁/静/幽/炮/铆/鹰/守/捕/狂/愈），不再用 emoji——手机低画质档原本为了省 CPU 整段跳过 emoji，等于手机上根本看不出选了什么角色；③自己的「你」牌子左边也有同样的徽章和等级，5V5 里不用翻面板；④徽章底色按阵营（自己金、红队红、蓝队蓝）</div>
@@ -1771,7 +1831,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-v3',       // v3：1V1 全键盘对战（去鼠标）+ 战斗动画全面增强
+  rulesetId: 'rs-gunfight-2956',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -2104,7 +2164,7 @@ const state = {
   mode:'5v5', world:null, difficulty:'normal', mapIdx:0,
   roleP1:'assault', roleP2:'tank',
   players:[], bullets:[], particles:[], floaters:[], mines:[],
-  scores:{red:0,blue:0}, timeLeft:180,
+  scores:{red:0,blue:0}, capScore:{red:0,blue:0}, spectate:null, timeLeft:180,
   running:false, paused:false, ended:false, winner:null,
   mvp:null, loserMvp:null,
   lastT:0, shake:0,
@@ -2188,7 +2248,32 @@ function makePlayer(team, idx, role0, name, isHuman){  const spawns = team==='re
     stuckT:0, detourT:0, detourDir:1,  // AI 避障：卡住计时 / 绕行剩余时间 / 绕行方向
     flankT:0, flankDir:1, retreatT:0, retreatCD:0, noLosT:0, holdT:0, // AI 战术：绕侧/撤退/失去视野/停步点射
     recoilHeat:0,                      // 后坐热（和枪管过热分开：过热清枪管，不该把后坐也一起清）
+    aliveT:0, capT:0,                  // 参与度：活着的时长 / 站在据点圈里的时长（守点也算参与）
   };
+}
+/* AI 枪池：以前狙击手永远精确步枪、突击手永远冲锋枪、其余全步枪，22 把武器只对玩家成立。
+   现在按角色给 3~6 把的池子，同一局里敌方阵容的武器能看出差别。 */
+const AI_GUNS={
+  sniper:['dmr','repeater','falcon','crossbow','railgun','revolver'],
+  recon:['dmr','repeater','carbine','revolver','crossbow'],
+  hunter:['falcon','dmr','crossbow','repeater'],
+  trapper:['crossbow','revolver','slug','carbine'],
+  assault:['smg','carbine','rifle','mp9','slug'],
+  berserker:['shotgun','db','scatter','smg','twin'],
+  tank:['lmg','rifle','breaker','shotgun'],
+  bulwark:['lmg','breaker','rocket','rifle'],
+  demo:['breaker','rocket','scatter','slug'],
+  engineer:['lmg','breaker','carbine','rifle'],
+  rivet:['rivetgun','mp9','tesla','carbine'],
+  jammer:['tesla','smg','mp9','carbine'],
+  medic:['carbine','rifle','pistol','smg'],
+  surgeon:['smg','carbine','pistol','twin'],
+  guardian:['lmg','rifle','tesla','carbine'],
+};
+function aiWeaponFor(role){
+  const pool=AI_GUNS[(role&&role.id)||''] || ['rifle','carbine','smg','lmg'];
+  const id=pool[Math.floor(rng()*pool.length)];
+  return WEAPONS[id]||WEAPONS.rifle;
 }
 /* AI 角色分配：每队尽量不重复 */
 /* 同一队不重复角色：以前 4 个 AI 独立随机，蓝方 5 人也独立随机，一局里可能出现 3 个医疗兵，
@@ -2418,8 +2503,9 @@ function rankInfo(pts){
           need: next? Math.max(0,next.min-pts) : 0, prog };
 }
 /* 结算调一次：返回本局加减的分数（0 表示没变化） */
-function rankUpdate(win, grade){
-  const delta = win ? ({S:26,A:20,B:14,C:9}[grade]||12) : -({S:8,A:7,B:6,C:5}[grade]||6);
+function rankUpdate(win, grade, mul){
+  let delta = win ? ({S:26,A:20,B:14,C:9}[grade]||12) : -({S:8,A:7,B:6,C:5}[grade]||6);
+  if(mul!=null) delta = Math.round(delta*mul);   // 参与度低 → 段位分按比例缩水，不是一刀切 0
   const before = rankPts();
   const after = Math.max(0, before + delta);
   lsSet('gunRank', after);
@@ -2540,7 +2626,7 @@ function buildPlayers(){
     // 人类玩家用手选的武器；AI 按角色分配（狙击手拿精确步枪、突击手拿冲锋枪）
     if(!p.weapon){
       if(p.isHuman) p.weapon=wpPick;
-      else p.weapon = p.role.id==='sniper' ? WEAPONS.dmr : (p.role.id==='assault' ? WEAPONS.smg : WEAPONS.rifle);
+      else p.weapon = aiWeaponFor(p.role);   // 按角色给一个枪池，22 把枪在敌阵里也读得出来
     }
   }
 }
@@ -3502,9 +3588,64 @@ function playKillFx(team,streak){
   stage.appendChild(banner);
   setTimeout(()=>banner.remove(),1100);
 }
+/* 死亡代价随死亡次数增加：第一次 3.0 秒，之后每死一次多 0.35 秒，最多 6 秒。
+   一直白送 3 秒的话，压制方压住出生点就能无限收割。 */
+function respawnDelay(p){
+  const d=Math.max(1, (p && p.deaths) || 1);
+  return Math.min(6, CFG.respawnTime + (d-1)*0.35);
+}
+/* 观战：自己阵亡时镜头跟一个活着的队友（王者式的「死了看队友」），没有队友就停在自己阵亡处 */
+function spectateP(){
+  if(!state.running || state.ended) return null;
+  const me=localP(); if(!me || me.alive) return null;
+  const s=state.spectate;
+  if(s && s.alive && s.team===me.team && s!==me) return s;
+  state.spectate=pickSpectate();
+  return state.spectate;
+}
+function pickSpectate(){
+  const me=localP(); if(!me) return null;
+  const mates=state.players.filter(q=>q!==me && q.team===me.team && q.alive);
+  return mates[0] || null;
+}
+function spectateNext(){
+  const me=localP(); if(!me) return;
+  const mates=state.players.filter(q=>q!==me && q.team===me.team && q.alive);
+  if(!mates.length){ state.spectate=null; return; }
+  const i=mates.indexOf(state.spectate);
+  state.spectate=mates[(i+1)%mates.length];
+  syncDeathPanel(true);
+}
+/* 阵亡面板：只在本地玩家倒下时显示，一秒刷新约 12 次文本，不每帧写 DOM */
+let _dpLast=-1, _dpSpecName='';
+function syncDeathPanel(force){
+  const el=document.getElementById('deathPanel');
+  if(!el) return;
+  const me=localP();
+  const show=!!(state.running && !state.ended && me && !me.alive);
+  if(!show){ if(!el.classList.contains('hidden')) el.classList.add('hidden'); _dpLast=-1; return; }
+  el.classList.remove('hidden');
+  const secEl=document.getElementById('dpSec'), bar=document.getElementById('dpBar');
+  const total=Math.max(0.1, respawnDelay(me));
+  const left=Math.max(0, me.respawn||0);
+  if(force || Math.abs(left-_dpLast)>0.08){
+    _dpLast=left;
+    if(secEl) secEl.textContent=left.toFixed(1);
+    if(bar) bar.style.transform='scaleX('+Math.max(0,Math.min(1,left/total))+')';
+  }
+  const sp=spectateP();
+  const wrap=document.getElementById('dpSpecWrap');
+  const txt=document.getElementById('dpSpec');
+  if(wrap) wrap.classList.toggle('hide', !(state.players.filter(q=>q!==me && q.team===me.team).length));
+  if(txt){
+    const nm=sp? playerName(sp) : '—';
+    if(nm!==_dpSpecName){ _dpSpecName=nm; txt.textContent='观战：'+nm; }
+  }
+}
 function killPlayer(victim,killer){
   if(!victim.alive) return; // 同帧多颗子弹命中，只结算一次
-  victim.alive=false; victim.hp=0; victim.respawn=CFG.respawnTime; victim.deaths++;
+  victim.alive=false; victim.hp=0; victim.deaths++;
+  victim.respawn=respawnDelay(victim);   // 死得越多等得越久（3.0s 起，每次 +0.35s，封顶 6s）
   // 恢复不是免死金牌：血被打空的这一瞬间，正在进行的恢复立即中断（不会躺着继续回血）
   victim.recoverLeft=0; victim.recoverTick=0;
   if(!killer || killer.team===victim.team) return; // 无击杀者/友伤：不计分不崩
@@ -3590,6 +3731,7 @@ function updateCapture(dt){
   let r=0,b=0;
   for(const p of state.players){ if(!inCapZone(p)) continue; if(p.team==='red') r++; else b++; }
   cap.r=r; cap.b=b;
+  for(const p of state.players){ if(inCapZone(p)) p.capT=(p.capT||0)+dt; }   // 守点也算参与度
   const diff=r-b;
   if(diff>0) cap.p=Math.min(1, cap.p+dt*CAPTURE.rate*(1+0.35*(diff-1)));
   else if(diff<0) cap.p=Math.max(-1, cap.p-dt*CAPTURE.rate*(1+0.35*(-diff-1)));
@@ -3597,11 +3739,12 @@ function updateCapture(dt){
   else if(r===0) cap.p += (cap.p>0?-1:1)*Math.min(Math.abs(cap.p), dt*0.10);
   if(cap.p>=1 || cap.p<=-1){
     const t=cap.p>=1?'red':'blue';
-    state.scores[t]=(state.scores[t]||0)+1;
+    state.capScore=state.capScore||{red:0,blue:0};
+    state.capScore[t]=(state.capScore[t]||0)+1;   // 据点分单独记：以前直接塞进 30 杀计数器，结算两行就成了「我方击杀」骗人
     cap.p=0; cap.cd=CAPTURE.cd;
-    addFloater(CAPTURE.x, CAPTURE.y-70, (t==='red'?'我方':'敌方')+'占领据点 +1','#ffd34d');
+    addFloater(CAPTURE.x, CAPTURE.y-70, (t==='red'?'我方':'敌方')+'占领据点（'+state.capScore[t]+'/3）','#ffd34d');
     spawnRing(CAPTURE.x,CAPTURE.y, t==='red'?'#ff5b6e':'#4dc3ff', CAPTURE.r*1.3);
-    if(localP() && localP().team===t && localP().isHuman) sKill();
+    if(localP() && localP().team===t && localP().isHuman) sCap();
     checkWin();
   }
 }
@@ -3660,6 +3803,11 @@ function drawCapBar(){
 }
 
 function checkWin(){
+  const cs=state.capScore||{red:0,blue:0};
+  if(state.mode==='5v5'){
+    if((cs.red||0)>=3) return endMatch('red');
+    if((cs.blue||0)>=3) return endMatch('blue');
+  }
   if(state.scores.red>=state.world.scoreCap) endMatch('red');
   else if(state.scores.blue>=state.world.scoreCap) endMatch('blue');
 }
@@ -3788,6 +3936,7 @@ function update(dt, rawDt){
     if(p.frontT>0) p.frontT-=dt;
     if(p.skillBlockT>0) p.skillBlockT-=dt;
     if(p.slowT>0) p.slowT-=dt;
+    if(p.alive) p.aliveT=(p.aliveT||0)+dt;                    // 参与度：存活时长
     if(p.spottedT>0) p.spottedT=Math.max(0,p.spottedT-dt);   // 中弹暴露倒计时
     if(p.ghostT>0) p.ghostT-=dt;
     if(p.rageT>0) p.rageT-=dt;
@@ -4055,7 +4204,7 @@ function render(){
   } else if(VIEW.cam){
     // 竖屏镜头跟随：视野小于全图时贴住玩家，超出部分居中
     const vw=canvas.width/VIEW.scale, vh=canvas.height/VIEW.scale;
-    const hero=localP() && localP().alive ? localP() : null;
+    const hero=(localP() && localP().alive) ? localP() : (spectateP() || null);
     let tx = (hero && vw<W) ? clamp(hero.x, vw/2, W-vw/2) : W/2;
     let ty = (hero && vh<H) ? clamp(hero.y, vh/2, H-vh/2) : H/2;
     // 玩家死亡期间镜头停在原地（不要滑回地图中心，复活会瞬移回来）
@@ -4079,6 +4228,7 @@ function render(){
   drawStaticBackground(); drawCapZone(); drawMines(); drawBombs(); drawSupplies(); drawPlayers(); drawFrontArcs(); drawBullets(); drawParticles(); drawFloaters();
   drawDanger();
   drawRadar(); drawCapBar();
+  syncDeathPanel();
   // 屏幕边缘的敌人红色三角箭头已按玩家要求整块移除：1V1 里那是最显眼的红色标记
 }
 /* 当前画面能看到的世界坐标范围（外扩一圈，避免边缘刚体的角色/特效闪断）。
@@ -4431,6 +4581,11 @@ function playerGrad(main,dark){
    手机低画质档（PERF.tier=0 会跳过 emoji）也能看清自己/队友/敌人是什么角色。 */
 const ROLE_SHORT={assault:'突',tank:'重',sniper:'神',medic:'医',bulwark:'堡',engineer:'铁',jammer:'静',recon:'幽',demo:'炮',rivet:'铆',hunter:'鹰',guardian:'守',trapper:'捕',berserker:'狂',surgeon:'愈'};
 
+/* 倍镜：狙击/精确类的枪自带更远「可识别视野」，不然 440px 视野一压，射程 900~2400 的枪
+   只剩精度差，"狙击"这个身份根本不存在。数值取各枪基础射程的一部分，近战枪为 0。 */
+const OPTICS = { falcon:900, railgun:860, repeater:520, crossbow:430, dmr:380, revolver:180, slug:110, breaker:60, rocket:60 };
+for(const _k in OPTICS){ if(WEAPONS[_k]) WEAPONS[_k].optics=OPTICS[_k]; }
+
 /* ---- 视野：默认只能看见 560px 内、且中间没有掩体的敌人 ----
    以前 1280×800 的图在电脑上整张铺满，十个人全在画面上，绕后/卡视角/探点都不存在，
    只剩“谁先把准星挪过去”。现在对手要进视野才画得出、才上雷达；
@@ -4438,16 +4593,50 @@ const ROLE_SHORT={assault:'突',tank:'重',sniper:'神',medic:'医',bulwark:'堡
 const VISION = { range: 440, spotT: 2.5 };
 /* ---- 5V5 中心据点：站着不动也能赢，逼队形分散、避免全图对狙 ----
    只有 5V5 单机人机局生效（联机保持纯击杀，不改房主规则）。 */
-const CAPTURE = { x:640, y:186, r:104, rate:0.22, cd:3 };
+const CAPTURE = { x:640, y:186, r:96, rate:0.22, cd:3 };
+/* 据点必须落在一块空地上：以前写死 (640,186)，5V5 的 10 张图里至少 5 张把它塞进掩体，
+   圈内站不满人、占点推不动、AI 贴着墙「占点」。这里按当前地图的掩体实时找空地。 */
+function capClearOf(obs,x,y,r){
+  for(let i=0;i<obs.length;i++){
+    const o=obs[i];
+    const nx=Math.max(o.x, Math.min(x, o.x+o.w));
+    const ny=Math.max(o.y, Math.min(y, o.y+o.h));
+    const dx=x-nx, dy=y-ny;
+    if(dx*dx+dy*dy < r*r) return false;
+  }
+  return true;
+}
+function pickCapture(obs,W,H,r){
+  // 候选起点：地图中线上方（据点要在中路附近才有争夺价值），再退到正中
+  const anchors=[[W/2,H*0.26],[W/2,H*0.34],[W/2,H*0.5],[W/2,H*0.66],[W*0.4,H*0.45],[W*0.6,H*0.45]];
+  for(const a of anchors){
+    for(let rad=0;rad<=Math.max(W,H)*0.5;rad+=14){
+      let best=null;
+      const steps=Math.max(10,Math.round(rad/14)*10);
+      for(let k=0;k<steps;k++){
+        const ang=(k/steps)*Math.PI*2;
+        const x=Math.round(clamp(a[0]+Math.cos(ang)*rad, r+16, W-r-16));
+        const y=Math.round(clamp(a[1]+Math.sin(ang)*rad, r+16, H-r-16));
+        if(!capClearOf(obs,x,y,r)) continue;
+        const d=Math.hypot(x-a[0],y-a[1]);
+        if(!best || d<best.d) best={x,y,d};
+      }
+      if(best) return {x:best.x,y:best.y};
+    }
+  }
+  return {x:Math.round(W/2), y:Math.round(H*0.45)};
+}
 function visionTeam(){
   const me=localP();
   if(me) return me.team;
   return state.netMode ? netMyTeam() : 'red';
 }
+function visionRange(p){ return VISION.range + ((p && p.weapon && p.weapon.optics) || 0); }
 function seesPoint(viewer,x,y){
   if(!viewer || !viewer.alive) return false;
   const dx=x-viewer.x, dy=y-viewer.y;
-  if(dx*dx+dy*dy > VISION.range*VISION.range) return false;
+  const R=visionRange(viewer);
+  if(dx*dx+dy*dy > R*R) return false;
   return hasLOS(viewer.x, viewer.y, x, y);
 }
 /* 画面上只认「我自己」的视野：队友看到的人只会出现在雷达上，不会替你在屏幕里点亮位置。
@@ -4455,7 +4644,17 @@ function seesPoint(viewer,x,y){
 function visSelf(q){
   if(!q) return true;
   const me=localP();
-  if(!me || !me.alive) return visToLocal(q);   // 自己阵亡：退回全队情报，不然就是一整屏黑
+  if(!me || !me.alive){
+    // 自己阵亡：只借「正在观战的那名队友」的眼睛，而不是全队情报——
+    // 否则死一次就能把全场敌人看完，等于用命换透视。没有可观的队友才退回全队。
+    const sp=(state.spectate && state.spectate.alive && state.spectate.team===me.team) ? state.spectate : null;
+    if(sp){
+      if(q.team===me.team) return true;
+      if((q.spottedT||0)>0) return true;
+      return seesPoint(sp, q.x, q.y);
+    }
+    return visToLocal(q);
+  }
   if(q.team===me.team) return true;
   // 中弹标记只上雷达，不透视：画面上仍然要「距离 + 视线」都成立才画得出来
   return seesPoint(me, q.x, q.y);
@@ -4531,7 +4730,7 @@ function drawPlayers(){
       ctx2d.save();
       ctx2d.strokeStyle='rgba(103,232,249,.10)'; ctx2d.lineWidth=1.2;
       ctx2d.setLineDash([7,9]);
-      ctx2d.beginPath(); ctx2d.arc(px,py,VISION.range,0,Math.PI*2); ctx2d.stroke();
+      ctx2d.beginPath(); ctx2d.arc(px,py,visionRange(p),0,Math.PI*2); ctx2d.stroke();
       ctx2d.setLineDash([]);
       ctx2d.restore();
       const tnow=performance.now()/1000;
@@ -5025,6 +5224,7 @@ function vibe(ms){
 }
 function sShoot(){ if(!gameplaySfxOn()) return; blip(480+Math.random()*160,.07,'square',.045,-260); }
 function sHit(){ if(!gameplaySfxOn()) return; blip(320,.05,'triangle',.07,-140); }
+function sCap(){ if(!gameplaySfxOn()) return; blip(700,.10,'sine',.06,120); setTimeout(()=>{ if(gameplaySfxOn()) blip(988,.14,'sine',.05,150); },95); }
 function sKill(){ if(!gameplaySfxOn()) return; blip(660,.09,'square',.07,-120); setTimeout(()=>{ if(gameplaySfxOn()) blip(880,.12,'square',.06,-160); },80); }
 function sDie(){ if(!gameplaySfxOn()) return; blip(220,.3,'sawtooth',.08,-140); }
 function sDash(){ if(!gameplaySfxOn()) return; blip(700,.12,'sawtooth',.05,-500); }
@@ -5192,7 +5392,10 @@ function startGame(){
   state.bullets=[]; state.particles=[]; state.floaters=[]; killfeed.innerHTML='';
   state.ghostShots=[]; state.mines=[]; state.bombs=[]; state.supplies=[];
   state.scores={red:0,blue:0};
+  state.capScore={red:0,blue:0};
+  state.spectate=null;
   state.cap={p:0,cd:0,hold:0};
+  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
   state.ended=false; state.running=false; state.paused=false; window.__dropped=false; state.winner=null; state.shake=0;
   state.mvp=null; state.loserMvp=null;
   document.querySelectorAll('.confetti').forEach(e=>e.remove()); // 新局清掉上一局的彩带
@@ -5518,10 +5721,12 @@ function endMatch(winner){
   const grade = gradeOf(state.winner==='red', p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
   // 挂机判定：0 击杀 + 0 伤害 = 没参与，不给胜利/经验/段位分/任务进度（以前挂机也能拿全套奖励）
   // 挂机门槛：0 杀且打出的伤害不到 60（约半管血）。以前只要「0 伤害」，随手蒙中一枪就不算挂机，奖励照发
-  const idleRun = idleRunOf(p1);
-  state.idleRun = idleRun;
+  const part = participationOf(p1);
+  const idleRun = part < 0.10;
+  const rMul = idleRun ? 0 : rewardMulOf(part);
+  state.idleRun = idleRun; state.part = part;
   // 段位分必须在拼结算 HTML 之前算好：以前在 innerHTML 之后赋值，那一行永远是空的
-  state.rankChange = idleRun ? {delta:0, idle:true} : rankUpdate(state.winner==='red', grade);
+  state.rankChange = idleRun ? {delta:0, idle:true} : rankUpdate(state.winner==='red', grade, rMul);
   // 平局没有胜负方：不要出现「MVP·胜方 / 败方 MVP」这种自相矛盾的卡片
   if(state.winner==='draw') state.loserMvp=null;
   const hitRate = q => (q&&q.shots>0) ? Math.round(q.hits/q.shots*100)+'%' : '—';
@@ -5539,7 +5744,10 @@ function endMatch(winner){
       '<span>你的伤害</span><span class="v">'+p1dm+'</span><span></span>'+
       '<span>命中率</span><span class="v">'+hitRate(p1)+'</span><span></span>')+
     '<span>用时</span><span class="v">'+min+':'+String(sec).padStart(2,'0')+'</span><span></span>'+
-    (idleRun ? '<span style="color:#ffb020">挂机</span><span class="v" style="color:#ffb020">无奖励</span><span></span>' : '')+
+    (state.mode==='5v5' && ((state.capScore&&(state.capScore.red||state.capScore.blue))>0) ?
+      '<span>据点 A</span><span class="v">我方 '+(state.capScore.red||0)+' · 敌方 '+(state.capScore.blue||0)+'</span><span></span>' : '')+
+    (idleRun ? '<span style="color:#ffb020">挂机</span><span class="v" style="color:#ffb020">无奖励</span><span></span>'
+             : '<span>参与度</span><span class="v" style="color:'+(part>=0.6?'#86efac':part>=0.35?'#ffd34d':'#ffb020')+'">'+Math.round(part*100)+'%</span><span></span>')+
     (state.rankChange && !state.rankChange.idle ? '<span>段位分</span><span class="v" style="color:'+((state.rankChange.delta>=0)?'#86efac':'#ff8fa0')+'">'+((state.rankChange.delta>=0?'+':'')+state.rankChange.delta)+'</span><span></span>' : '');
   if(state.winner==='red'){ endResult.textContent=state.mode==='1v1'?(state.netMode?'你 赢 了':'P1 胜 利'):'胜 利'; endResult.className='result win'; sWin(); }
   else if(state.winner==='blue'){
@@ -5571,13 +5779,21 @@ function endMatch(winner){
   // 卡片上写着 0/0/0，看起来像统计出错。
   const loserValid = loserMvpValid(state.loserMvp);
   loserWrap.innerHTML = (loserValid && !dupMvp) ? mvpCardHTML(state.loserMvp,'败方 MVP','虽败犹荣', false)
-    : '<div style="color:#7d8aa8;font-size:12px;text-align:center;padding:18px 6px;line-height:1.6">败方本局没有有效战绩<br><span style="font-size:11px;opacity:.8">0 杀 0 伤害不评 MVP</span></div>';
+    : '<div class="mvpCard loser empty"><div style="color:#8fa1bf;font-size:12px;text-align:center;line-height:1.6">败方本局没有有效战绩<br><span style="font-size:10.5px;opacity:.8">0 杀 0 伤害不评 MVP</span></div></div>';
   confetti();
   document.querySelectorAll('.recordBadge').forEach(e=>e.remove());
+  // 结算内容比视口高时给出「下滑」提示，别让按钮静默躺在屏幕外
+  requestAnimationFrame(()=>{
+    try{
+      const es=document.getElementById('endScreen');
+      es.classList.toggle('scrollable', es.scrollHeight > es.clientHeight + 2);
+    }catch(e){}
+  });
   const gEl=document.getElementById('endGrade');
   if(gEl){ gEl.textContent='评级 '+grade; gEl.className='endGrade g'+grade; }
   // 经验：评级 + 胜负给分，跨局累计（每级所需 120+lv*80）
-  const expGain = idleRun ? 0 : ((grade==='S'?80:grade==='A'?60:grade==='B'?45:30) + (state.winner==='red'?20:0));
+  const expBase = (grade==='S'?80:grade==='A'?60:grade==='B'?45:30) + (state.winner==='red'?20:0);
+  const expGain = idleRun ? 0 : Math.max(3, Math.round(expBase*rMul));   // 参与度低就少拿，不再是「过线即全额」
   const lvRes=lvAdd(expGain); state.lvRes=lvRes;
   renderLvChip();
   if(lvRes.up>0) setTimeout(()=>toastMsg('升级！Lv.'+lvRes.lv+' '+lvTitle(lvRes.lv)+(lvRes.reward?('　奖励 '+lvRes.reward+' 荣誉点，可去设置买皮肤'):'')), 900);
@@ -6327,8 +6543,9 @@ function scArena(opt){
   const m=CFG.modes[opt.mode||'5v5'];
   state.world={W:m.W,H:m.H,obs:m.obs.map(o=>({x:o.x,y:o.y,w:o.w,h:o.h})),redSpawn:m.redSpawn.slice(),blueSpawn:m.blueSpawn.slice(),time:0};
   state.mode=opt.mode||'5v5'; state.netMode=false; state.running=true; state.ended=false; state.paused=false;
-  state.timeLeft=9999; state.scores={red:0,blue:0}; state.cap={p:0,cd:0,hold:0}; state.killLog=[]; state.maxStreak=0; state.lvRes=null;
+  state.timeLeft=9999; state.scores={red:0,blue:0}; state.capScore={red:0,blue:0}; state.spectate=null; state.cap={p:0,cd:0,hold:0}; state.killLog=[]; state.maxStreak=0; state.lvRes=null;
   state.autoFire=false; state.fireDown=false; state.fireBurst=0; state.supplies=[]; state.cap={p:0,cd:0,hold:0,r:0,b:0};
+  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
   state.bullets=[]; state.particles=[]; state.floaters=[]; state.mines=[]; state.bombs=[]; state.killFeed=[];
   state.keys={}; state.mouse=state.mouse||{}; state.mouse.down=false;
   state.players=[];
@@ -6378,8 +6595,25 @@ function heatCells(log){
   });
   return Object.keys(heat).map(k=>heat[k]);
 }
-/* 挂机判定：0 杀且有效伤害不足 IDLE_MIN_DMG 才算挂机（打到一发不算战绩） */
-function idleRunOf(p){ return !!p && (p.kills||0)<=0 && (p.dmgDealt||0)<IDLE_MIN_DMG; }
+/* 参与度（0~1）：伤害 45% + 击杀 25% + 守点 20% + 存活 10%。
+   以前是「伤害 < 200 一律 0 奖励」的二值判定：打两枪不过线全白干，打满 200 立刻全额；
+   守点不杀人的玩法反而被判挂机。现在按参与度给 35%~100% 的奖励，梯度连续。 */
+function participationOf(p){
+  if(!p) return 1;
+  const dmg=Math.min(1,(p.dmgDealt||0)/400);
+  const k=Math.min(1,(p.kills||0)/6);
+  const capT=Math.min(1,(p.capT||0)/8);
+  const live=Math.min(1,(p.aliveT||0)/90);
+  return clamp(0.45*dmg + 0.25*k + 0.20*capT + 0.10*live, 0, 1);
+}
+function rewardMulOf(part){ return 0.35 + 0.65*clamp(part,0,1); }
+/* 挂机判定：参与度低于 10%，且没有击杀、没有在据点待够 2 秒，才算挂机 */
+function idleRunOf(p){
+  if(!p) return false;
+  if((p.kills||0)>0) return false;
+  if((p.capT||0)>=2) return false;
+  return participationOf(p) < 0.10;
+}
 /* 败方 MVP 资格：至少 1 杀或打出有效伤害，0/0/0 不评 */
 function loserMvpValid(p){ return !!p && ((p.kills||0)>0 || (p.dmgDealt||0)>=IDLE_MIN_DMG); }
 
@@ -6591,9 +6825,9 @@ function runSelfCheck(){
   })();
 
   /* ---- 12. 挂机门槛 / 结算 ---- */
-  ok('挂机判定：0 杀、伤害不到门槛才算，打几枪不算参与', idleRunOf({kills:0,dmgDealt:IDLE_MIN_DMG-20})===true
-    && idleRunOf({kills:0,dmgDealt:IDLE_MIN_DMG+20})===false && idleRunOf({kills:1,dmgDealt:0})===false,
-    '门槛 '+IDLE_MIN_DMG+' 伤害');
+  ok('挂机判定：参与度低于 10% 才算挂机', idleRunOf({kills:0,dmgDealt:0,aliveT:0,capT:0})===true
+    && idleRunOf({kills:0,dmgDealt:IDLE_MIN_DMG+20,aliveT:30,capT:0})===false && idleRunOf({kills:1,dmgDealt:0,aliveT:20})===false,
+    '参与度门槛 10%（伤害仍按 '+IDLE_MIN_DMG+' 折算满分）');
   ok('败方 0/0/0 不评 MVP', loserMvpValid({kills:0,dmgDealt:0})===false && loserMvpValid({kills:0,dmgDealt:IDLE_MIN_DMG+20})===true);
   (function(){
     const log=[{k:'你',v:'敌人A',d:120,x:300,y:300,kt:'red'},{k:'敌人B',v:'你',d:900,x:800,y:600,kt:'blue'}];
@@ -6649,6 +6883,51 @@ function runSelfCheck(){
     const hasRole=texts.some(t=>t.indexOf(ROLE_SHORT.tank)>=0);
     const hasLv=texts.some(t=>t==='3');
     ok('头顶等级和角色是画布画出来的（手机也看得见）', hasRole && hasLv, '画到「'+texts.join('|').slice(0,40)+'」');
+  })();
+
+  /* ---- 14c. 阵亡渲染 / 据点落点 / 比分口径 / 参与度 / 倍镜 ---- */
+  (function(){
+    const a=open({mode:'5v5'});
+    const me=a.add('red',0,'assault',true,{x:200,y:400});
+    const mate=a.add('red',1,'medic',false,{x:300,y:420});
+    a.add('blue',0,'assault',false,{x:700,y:400});
+    me.hp=0; me.alive=false; me.respawn=2.4; me.deaths=1;
+    let rOk=true, rErr='';
+    try{ render(); }catch(e){ rOk=false; rErr=String((e&&e.message)||e); }
+    ok('本地玩家阵亡时能渲染一帧（不再 ReferenceError）', rOk, rOk?'渲染正常':'异常：'+rErr);
+    ok('首次阵亡按配置的复活时间等待', Math.abs(respawnDelay(me)-CFG.respawnTime)<0.01, respawnDelay(me).toFixed(2)+'s');
+    me.deaths=5;
+    ok('死得越多等得越久（封顶 6 秒）', respawnDelay(me)>CFG.respawnTime && respawnDelay(me)<=6, '第 5 次 '+respawnDelay(me).toFixed(2)+'s');
+    ok('阵亡时镜头能跟到活着的队友', spectateP()===mate);
+    me.alive=true; me.hp=CFG.maxHp; me.deaths=0; a.restore();
+
+    const badCap=[];
+    for(const m of (MAPS['5v5']||[])){
+      const cp=pickCapture(m.obs, CFG.modes['5v5'].W, CFG.modes['5v5'].H, CAPTURE.r);
+      if(!capClearOf(m.obs, cp.x, cp.y, CAPTURE.r)) badCap.push(m.name);
+    }
+    ok('每张 5V5 图的据点都落在空地上', badCap.length===0, badCap.length?('压在掩体里：'+badCap.join('、')):((MAPS['5v5']||[]).length+' 张全部通过'));
+
+    const b=open({mode:'5v5'});
+    b.add('red',0,'assault',true,{x:CAPTURE.x,y:CAPTURE.y});
+    state.cap={p:0.99,cd:0}; state.scores={red:0,blue:0}; state.capScore={red:0,blue:0};
+    updateCapture(0.2);
+    ok('占点只加据点分，不改击杀比分', state.capScore.red===1 && state.scores.red===0,
+      '据点分 '+state.capScore.red+'、击杀分 '+state.scores.red);
+    b.restore();
+
+    const fake=(dmg,k,capT,live)=>({dmgDealt:dmg,kills:k,capT:capT,aliveT:live});
+    const q0=fake(0,0,0,0), q1=fake(120,0,0,20), q2=fake(600,4,10,90), q3=fake(0,0,9,60);
+    ok('参与度是连续的（不是过线就满分）', participationOf(q0)===0 && participationOf(q1)>0 && participationOf(q1)<0.4 && participationOf(q2)>0.8,
+      '0 伤害 '+participationOf(q0).toFixed(2)+'、打两枪 '+participationOf(q1).toFixed(2)+'、打满 '+participationOf(q2).toFixed(2));
+    ok('守点不杀人也算参与', participationOf(q3)>0.25, '守点 60 秒 '+Math.round(participationOf(q3)*100)+'%');
+    ok('挂机判定按参与度而不是固定伤害', idleRunOf(q0)===true && idleRunOf(q1)===false && idleRunOf(q3)===false);
+
+    const seen={};
+    ['sniper','assault','tank','medic','demo','recon'].forEach(r=>{ for(let i=0;i<10;i++) seen[aiWeaponFor({id:r}).id]=1; });
+    ok('AI 枪池覆盖多种枪（不再只有三把）', Object.keys(seen).length>=8, Object.keys(seen).length+' 种：'+Object.keys(seen).join('/'));
+    ok('带倍镜的枪看得更远（射程不作废）', visionRange({weapon:WEAPONS.falcon})>=VISION.range*2 && visionRange({weapon:WEAPONS.rifle})===VISION.range,
+      '猎隼 '+visionRange({weapon:WEAPONS.falcon})+'px / 步枪 '+visionRange({weapon:WEAPONS.rifle})+'px');
   })();
 
   /* ---- 15. 玩法说明：文案里的数字必须跟配置同源 ---- */
@@ -6721,9 +7000,10 @@ function runSelfCheck(){
     const a=open({mode:'5v5'});
     const me=a.add('red',0,'assault',true,{x:CAPTURE.x,y:CAPTURE.y});
     me.invuln=9999; me.maxHp=me.hp=99999;
-    const s0=state.scores.red||0;
+    const s0=state.capScore.red||0, k0=state.scores.red||0;
     a.run(6);
-    ok('5V5 据点：一个人在圈里能占下来加分', (state.scores.red||0)>s0, '6 秒后红队 '+state.scores.red+' 分（进度 '+((state.cap&&state.cap.p)||0).toFixed(2)+'）');
+    ok('5V5 据点：一个人在圈里能占下来加「据点分」', (state.capScore.red||0)>s0 && (state.scores.red||0)===k0,
+      '6 秒后据点分 '+state.capScore.red+'、击杀分 '+state.scores.red+'（进度 '+((state.cap&&state.cap.p)||0).toFixed(2)+'）');
     a.restore();
     const b=open({mode:'5v5'});
     b.add('red',0,'assault',true,{x:CAPTURE.x,y:CAPTURE.y});
@@ -7178,7 +7458,7 @@ function prepGo(){
   // 房主宣布开局：把最终地图一起发给加入方，两边同时倒计时
   if(prepIsHost()){
     PREP.map=(PREP.map|0);
-    netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1)}, 1);
+    netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1), rs:CFG.rulesetId}, 1);
     // 公共中转偶尔丢包：补发两次。客机没收到 'go' 就会停在准备室，房主视角看起来像“对方挂机”
     setTimeout(()=>{ try{ netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1)}, 1); }catch(e){} }, 500);
     setTimeout(()=>{ try{ netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1)}, 1); }catch(e){} }, 1300);
@@ -7391,7 +7671,8 @@ function startNet22Match(){
     p.cooldown=0; p.skillCD=0; p.kills=0; p.deaths=0; p.dmgDealt=0; p.shots=0; p.hits=0;
     p.netTX=undefined;
   }
-  state.scores={red:0,blue:0};
+  state.scores={red:0,blue:0}; state.capScore={red:0,blue:0}; state.spectate=null;
+  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
   setupModeHUD(); updateHUD();
   state.running=true; state.lastT=performance.now();
   try{ runMarkSave(true); }catch(e){}
@@ -7808,6 +8089,12 @@ function netOnMsg(m){
       if(PREP.ready && PREP.foeReady){ prepSend(); prepGo(); }
     }
     else if(m.t==='go'){
+      // 规则集不再只是装饰：两边版本不同（比如一边还是老缓存）直接拦下，别打了半局才发现判定不一样
+      if(m.rs && m.rs!==CFG.rulesetId){
+        NET.badRs=(NET.badRs||0)+1;
+        if(NET.badRs<=2) toastMsg('对方版本与你不一致（'+m.rs+' ≠ '+CFG.rulesetId+'），请双方刷新页面后再开');
+        return;
+      }
       if(typeof m.map==='number' && MAPS['1v1'][m.map]) PREP.map=m.map;
       if(typeof m.cap==='number' && m.cap>0) PREP.cap=m.cap;
       if(typeof m.time==='number') PREP.time=m.time;
@@ -10919,6 +11206,7 @@ document.getElementById('btnPauseNo').addEventListener('click', ()=>{
   netSend({t:'pauseNo'}, 1);
 });
 bindBtn('btnAgain', restartGame);
+{ const bs=document.getElementById('btnSpec'); if(bs) bs.addEventListener('click', ()=>{ initAudio(); sClick(); spectateNext(); }); }
 bindBtn('btnMenu', backToMenu);
 bindBtn('btnQuit', backToMenu);
 bindBtn('btnResume', togglePause);
@@ -11075,7 +11363,7 @@ function buildHelp(){
   }).join('');
   document.getElementById('helpBody').innerHTML =
     '<h4>一、游戏模式</h4>'+
-    '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或限时到点（默认 3 分钟）击杀多者胜；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由你自己选（其余 4 名队友由 AI 按阵容互补补位），开局前还能选武器、难度、地图、击杀目标与限时。</div>'+
+    '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或<b>据点 A 占满 3 次</b>直接获胜，或限时到点（默认 3 分钟）击杀多者胜；据点分单独计数，不混进击杀比分；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由你自己选（其余 4 名队友由 AI 按阵容互补补位），开局前还能选武器、难度、地图、击杀目标与限时。</div>'+
     '<div><b>1V1 单挑</b>：你单人对战一名 AI 对手，每人 100 血，默认先到 5 杀（可改 1–500），或限时到点（默认 2 分钟）击杀多者胜；开局前可选角色、地图、击杀目标与限时。<span class="pc-only">操作与 5V5 相同，鼠标瞄准、左键开火。</span><span class="mobile-only">操作与 5V5 相同，左摇杆移动、右下开火键射击。</span></div>'+
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
     '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，2V2 是 4 人（红蓝各 2）满员后房主点准备才开局。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端不能同房，双方用同一种设备。</div>'+
@@ -11104,11 +11392,11 @@ function buildHelp(){
     '<tr><td>瞄准</td><td>自动瞄准最近敌人，或右摇杆手动</td></tr>'+
     '<tr><td>退出</td><td>左上角 ✕</td></tr></table></div>'+
     '<h5>五、规则说明</h5>'+
-    '<div>· 每人 100 点血量，阵亡 '+CFG.respawnTime.toFixed(1)+' 秒后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。<br>'
-    +'· <b>视野</b>：只看得见 '+VISION.range+'px 以内、中间没有掩体的敌人；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，但雷达上的点<b>不透视墙</b>——画面上还是得自己看见才画得出来。所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
+    '<div>· 每人 100 点血量，阵亡后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。复活等待从 '+CFG.respawnTime.toFixed(1)+' 秒起，<b>每多死一次 +0.35 秒，最多 6 秒</b>；阵亡时顶部显示倒计时，镜头自动切到活着的队友，点「切换队友」可以挨个看。<br>'
+    +'· <b>视野</b>：只看得见 '+VISION.range+'px 以内、中间没有掩体的敌人（<b>带倍镜的枪看得更远</b>：猎隼 +900、电磁炮 +860、连发狙击 +520、十字弩 +430、精确步枪 +380、左轮 +180）；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，但雷达上的点<b>不透视墙</b>——画面上还是得自己看见才画得出来。所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     +'· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
-    +'· <b>据点 A（5V5 人机局）</b>：地图上方中央的虚线圈，圈内人多的一方推进进度条（约 5 秒占满），占满给本队 +1 分并进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
+    +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（约 5 秒占满），占满记 1 次<b>据点分</b>（单独计数，不算击杀）并进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（步枪 30、冲锋枪 28、霰弹 6、轻机枪 60、猎隼 3……），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
     '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
@@ -11116,7 +11404,8 @@ function buildHelp(){
     '· <b>爆发 ≠ 持续</b>：把换弹时间算进去的持续输出是霰弹枪 58、战术散弹 61、双管 45、冲锋枪 53、步枪 38、轻机枪 40、手枪 26；霰弹强在贴脸一秒，打空弹匣后就是最弱的时候。<br>'+
     '· <b>爆炸枪的真实伤害</b>：破障、火箭筒卡片上写的是「直击 DPS + 爆炸伤害」——炮弹落点半径内还有 0.5~0.9 倍弹体伤害，直击数字低不代表枪废。<br>'+
     '· <b>恢复</b>：所有角色通用，独立按键/按钮。按下后 5 秒内持续回血，总量为<b>基础生命的 40%</b>（每 0.5 秒回 4%），最多补到满血即停；只作用于自己，不治疗队友；冷却 38 秒，血满时按下无效。通用恢复明显弱于医疗兵(4/秒)、守护者(4.5/秒)、重装(5/秒)，支援位才有存在意义。<b>恢复期间不是无敌</b>——被集火打到血量归零照样阵亡，死亡瞬间恢复立即中断。<br>'+
-    '· 结算界面展示双方伤害、命中率与全场最佳 MVP。</div>'
+    '· <b>参与者与挂机</b>：结算按<b>参与度</b>给奖励（伤害 45% + 击杀 25% + 守点 20% + 存活 10%）。参与度低于 10% 才算挂机、不给经验与段位分；其它情况按 35%~100% 比例发放，打两枪也不再是「全白干」或「直接全额」。<br>'
+    '· 结算界面展示双方伤害、命中率、参与度与全场最佳 MVP。</div>'
     +'<h5>六、账号与名字</h5>'
     +'<div>· <b>昵称全网唯一</b>：先注册先得，一个名字只能用一次，别人再输同一个名字会被直接拒绝。<br>'
     +'· <b>档案号</b>（10 位纯数字，形如 4829137560）是你的身份凭证，改名不影响战绩归属；别人搜你时输名字或档案号都可以。<br>'
@@ -11261,7 +11550,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v3.0 · 1V1 全键盘对战 · 战斗动画增强');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.56 · 1V1 全键盘对战 · 视野/据点/观战');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
