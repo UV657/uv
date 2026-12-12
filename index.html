@@ -164,10 +164,19 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
 @keyframes screenFlash{0%{opacity:1}100%{opacity:0}}
 
 /* ========== 覆盖层 ========== */
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(4,8,18,.8);backdrop-filter:blur(4px);z-index:10;padding:24px;text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(900px 620px at 50% 22%, #0e1828 0%, #070c16 58%, #04070e 100%);
+  backdrop-filter:blur(6px);z-index:10;padding:24px;text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* 菜单 / 排行榜 / 设置这些页面背后不该露出战场画面（以前会透出上一局的截图）。
+   对局中（body.in-game）画布正常显示，暂停遮罩仍能看到冻结的战场。 */
+body:not(.in-game) #stage{visibility:hidden}
+body.ended #stage{visibility:hidden}
+  /* 暂停是唯一需要看见冻结战场的界面：单独留一层半透明，其余菜单一律实底 */
+  #pauseScreen{background:radial-gradient(900px 620px at 50% 22%, #101c2f 0%, #060b16 60%, #03060c 100%)!important;background:rgba(4,8,18,.86)!important;backdrop-filter:blur(1.5px)}
 /* 手机端关闭全屏毛玻璃：backdrop-filter 会整屏实时模糊，低端机 GPU 顶不住（菜单/结算久留容易卡死）。
    背景本来就是深色，换成更实的纯色几乎看不出差别，却省掉一大块 GPU 开销 */
-body.is-touch .overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(4,8,18,.94)}
+body.is-touch .overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background:radial-gradient(900px 620px at 50% 22%, #0e1828 0%, #070c16 58%, #04070e 100%)}
 body.is-touch #noticeBar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.is-touch *{text-shadow:none!important}
 .overlay::-webkit-scrollbar{width:0;height:0}
@@ -197,9 +206,10 @@ body.is-touch *{text-shadow:none!important}
 .helpBody th,.helpBody td{border:1px solid rgba(120,180,255,.2);padding:4px 8px;text-align:left;font-size:12px}
 .helpBody th{background:rgba(60,120,200,.28);color:#e0f2fe}
 kbd{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font-family:Consolas,monospace;font-size:12px;color:#fff}
-.modeCard{pointer-events:auto;cursor:pointer;width:300px;padding:20px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:transform .15s,border-color .2s;display:flex;align-items:center;justify-content:center;min-height:88px}
+.modeCard{pointer-events:auto;cursor:pointer;width:300px;padding:20px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:transform .15s,border-color .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:88px}
 .modeCard:hover{transform:translateY(-3px);border-color:#22d3ee}
-.modeCard .mcName{font-size:22px;font-weight:800;margin:0;text-align:center}
+.modeCard .mcName{font-size:22px;font-weight:800;margin:0;text-align:center;white-space:nowrap}
+.modeCard .mcSub{font-size:10px;color:#8fa1bf;margin-top:3px;text-align:center;white-space:nowrap}
 .modeCard .mcName.red{color:#ff5b6e}.modeCard .mcName.blue{color:#4dc3ff}.modeCard .mcName.cyan{color:#22d3ee}
 .modeCard .mcDesc{font-size:12.5px;color:#9fb2d0;line-height:1.7}
 .modeGrid{display:flex;gap:18px}
@@ -459,6 +469,10 @@ body.fire-left #btnFire{left:18px !important;right:auto !important}
 /* 竖屏手机：显示横屏提示 */
 /* 竖屏横屏提示已收进说明书，界面上不再显示 */
 #mapName{position:absolute;top:46px;left:50%;transform:translateX(-50%);font-size:11px;color:#7d8aa8;letter-spacing:2px;pointer-events:none;z-index:6;white-space:nowrap}
+/* 只在局内且没有遮罩时显示：否则回菜单后这行字会浮在排行榜/设置背景上 */
+body:not(.in-game) #mapName,
+body.has-overlay #mapName,
+body:has(.overlay:not(.hidden)) #mapName{display:none !important}
 #rotateTip{display:none;position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#9fd0ff;font-size:12px;padding:6px 14px;border-radius:20px;z-index:100;align-items:center;gap:6px}
 /* 手机端选人界面：卡片两列换行 */
 @media (max-width:820px){
@@ -487,7 +501,7 @@ body.fire-left #btnFire{left:18px !important;right:auto !important}
 }
 #ammoTag{display:none;position:fixed;right:calc(18px + var(--uiGap,10px) * .4);bottom:calc(150px + var(--uiGap,10px));
   z-index:55;font-family:Consolas,monospace;font-weight:800;font-size:14px;color:#cfe6ff;text-shadow:0 2px 6px #000;pointer-events:none}
-body.is-touch #ammoTag{display:block}
+body.is-touch.in-game:not(.has-overlay) #ammoTag{display:block}
 #btnExitFight{display:none;position:fixed;left:calc(10px + var(--uiGap,10px) * .3);top:calc(10px + var(--uiGap,10px) * .3);z-index:60;width:40px;height:40px;border-radius:50%;background:rgba(255,90,110,.25);border:1px solid rgba(255,120,140,.6);color:#ffb3c0;font-size:18px;align-items:center;justify-content:center;pointer-events:auto;touch-action:none}
 
 .endGrade{font-size:15px;font-weight:800;letter-spacing:2px;padding:4px 16px;border-radius:20px;border:1px solid;margin-bottom:6px}
@@ -840,7 +854,6 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       <div class="modeGrid">
         <div class="modeCard" id="mode5v5">
           <div class="mcName red">5V5 团队战</div>
-          <div style="font-size:9.5px;color:#8fa1bf;margin-top:2px">单机 · 你+4 AI vs 5 AI</div>
         </div>
         <div class="modeCard" id="mode1v1">
           <div class="mcName blue">1V1 单挑</div>
@@ -1372,7 +1385,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
     <!-- 联机暂停请求 -->
     <div class="overlay hidden" id="pauseAskScreen" style="z-index:60">
       <div class="title" style="font-size:20px">对手申请暂停</div>
-      <div class="sub" style="max-width:300px;line-height:1.7" id="pauseAskTip">同意后双方同时暂停，计时一起停。</div>
+      <div class="sub" style="max-width:300px;line-height:1.7" id="pauseAskTip">双方同意后暂停</div>
       <div class="rowBtns">
         <button class="btn" id="btnPauseOk">同 意</button>
         <button class="btn ghost" id="btnPauseNo">拒绝</button>
@@ -1450,7 +1463,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.43</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.44</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1515,7 +1528,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.43</b> · 平衡与联机公平专项：①<b>武器 DPS 与射程互换</b>——近战枪（火焰喷枪 87 伤/秒但射程只有 274、战术散弹 95/321、双管霰弹 99/326）再也打不到中距离，中距离卡宾降到 46/771、步枪 43/912，远距离精确步枪 36/1363、猎隼一发 84 伤但 3 发弹匣、电磁炮 39/2772；②<b>新增弹药与换弹</b>：每把枪都有弹匣和换弹时间（步枪 30 发 2.2 秒、猎隼 3 发 3.2 秒、轻机枪 60 发 4.2 秒），打空自动换弹、按 R 提前换，换弹期间不能开火；③<b>移动与连射惩罚</b>：跑动时散布最多放大 2.2 倍，连射会累积后坐，站定点射才准；④<b>升级双方共享</b>：每 3 杀升一级、最高 Lv.4，每级 +6 血 +4% 伤害（AI 同样升级，不再是玩家 200 血打 100 血 AI）；⑤<b>通用恢复下调</b>：40% 基础生命 / 38 秒冷却（约 1 HP/s），医疗兵 4、守护者 4.5、重装 5 的支援位重新有意义，升级也不会再放大回血量；⑥<b>挂机不发奖</b>：0 杀 0 伤害结算直接标「挂机 · 无奖励」，不给经验/段位分/任务进度；⑦<b>联机公平</b>：手机端不再整体慢 38%（联机与电脑 1:1），联机禁用手机自动瞄准；收到伤害按「单发 ≤45、每秒 ≤260」校验，挡掉控制台一发秒人；⑧<b>结算修好</b>：用时取真实时长、段位分行不再空白、双 MVP 改并排一屏放下、高光只算你自己的击杀；⑨<b>选人页给数字</b>：每个角色显示移速/伤害/射速/技能冷却，每把枪显示 DPS/射程/弹匣；⑩<b>视觉分层</b>：掩体加阴影+顶面高光+亮描边，地面噪点压低，角色脚下加影子，十人混战也读得清；⑪<b>AI 难度真分级</b>：射速、点射长度、停顿、预判一起调，简单更慢更不准、困难更快会预判；⑫<b>排行榜修好</b>：转接主通道换成支持实时收发的 emqx + 保留消息双通，进榜会互相「报到」，卡片本地缓存 30 天，默认昵称不再全叫「玩家」</div>
+            <div><b style="color:#ffd34d">v2.9.44</b> · 界面与说明书：①修掉「打开排行榜/选人/设置背后透出上一局战场画面」——遮罩改成实底渐变，不在对局中时直接隐藏战场画布，暂停/结算仍能看到冻结战场；②界面上的解释性小字继续收进玩法说明（首页模式卡副标题、榜单空态长句、榜单调试计数、暂停说明），界面上只留能点的东西；③玩法说明新增「十、数值与规则（随版本实时生成）」：21 把武器的 DPS/射程/弹匣/换弹由游戏实际数值现场生成，附升级、恢复、弹药、结算、挂机、排行榜数据来源、联机公平的完整规则；更新记录与本页版本号自动跟随当前版本，不会再和实战对不上</div>
+      <div><b style="color:#ffd34d">v2.9.43</b> · 平衡与联机公平专项：①<b>武器 DPS 与射程互换</b>——近战枪（火焰喷枪 87 伤/秒但射程只有 274、战术散弹 95/321、双管霰弹 99/326）再也打不到中距离，中距离卡宾降到 46/771、步枪 43/912，远距离精确步枪 36/1363、猎隼一发 84 伤但 3 发弹匣、电磁炮 39/2772；②<b>新增弹药与换弹</b>：每把枪都有弹匣和换弹时间（步枪 30 发 2.2 秒、猎隼 3 发 3.2 秒、轻机枪 60 发 4.2 秒），打空自动换弹、按 R 提前换，换弹期间不能开火；③<b>移动与连射惩罚</b>：跑动时散布最多放大 2.2 倍，连射会累积后坐，站定点射才准；④<b>升级双方共享</b>：每 3 杀升一级、最高 Lv.4，每级 +6 血 +4% 伤害（AI 同样升级，不再是玩家 200 血打 100 血 AI）；⑤<b>通用恢复下调</b>：40% 基础生命 / 38 秒冷却（约 1 HP/s），医疗兵 4、守护者 4.5、重装 5 的支援位重新有意义，升级也不会再放大回血量；⑥<b>挂机不发奖</b>：0 杀 0 伤害结算直接标「挂机 · 无奖励」，不给经验/段位分/任务进度；⑦<b>联机公平</b>：手机端不再整体慢 38%（联机与电脑 1:1），联机禁用手机自动瞄准；收到伤害按「单发 ≤45、每秒 ≤260」校验，挡掉控制台一发秒人；⑧<b>结算修好</b>：用时取真实时长、段位分行不再空白、双 MVP 改并排一屏放下、高光只算你自己的击杀；⑨<b>选人页给数字</b>：每个角色显示移速/伤害/射速/技能冷却，每把枪显示 DPS/射程/弹匣；⑩<b>视觉分层</b>：掩体加阴影+顶面高光+亮描边，地面噪点压低，角色脚下加影子，十人混战也读得清；⑪<b>AI 难度真分级</b>：射速、点射长度、停顿、预判一起调，简单更慢更不准、困难更快会预判；⑫<b>排行榜修好</b>：转接主通道换成支持实时收发的 emqx + 保留消息双通，进榜会互相「报到」，卡片本地缓存 30 天，默认昵称不再全叫「玩家」</div>
       <div><b style="color:#ffd34d">v2.9.42</b> · 稳定性专项：①名字牌修好——「你」以前会被拽到屏幕中间、离角色越来越远（边界钳制把画布像素当世界坐标算了），现在始终贴住角色；②帧率封顶 60：90/120Hz 屏原来每秒渲染 90~120 帧，双倍负载+发热，是长时间对局被系统回收的主要原因；③画布不再无脑重建：尺寸没变就不重设 canvas（地址栏收起会连续触发 resize，反复重建吃 GPU 内存）；④掉到 25 帧以下自动降渲染分辨率（0.86→0.72），比降画质档更直接；⑤切后台挂起音频；⑥子弹/网络日志加上限</div>
       <div><b style="color:#ffd34d">v2.9.41</b> · 名字库清理：全网昵称登记从 40 条降到 16 条真人名，清掉 291 张测试空卡；管理端测试名标红「测试」、一键清理改三通道同时删（原只删一条通道所以点了没用）；好友全库搜索与排行榜自动隐藏测试名</div>
       <div><b style="color:#ffd34d">v2.9.39</b>　设置页重新分组（操作与按键 / 战斗辅助 / 画面与声音），每个滑块右边直接显示当前数值，不用再靠手感猜；顺手修了 1V1 对战双方血条共用同一个内部编号的问题。全屏界面缩短约 1/9 屏。</div>
@@ -4883,6 +4897,28 @@ function renderDaily(){
 function updateDailyTask(){ renderDaily(); }
 function addDailyKill(){ dailyProgress('kill', 1); }
 
+/* 对局结束后画布停在最后一帧：菜单/排行榜/设置这些遮罩是半透明的，
+   底下就会透出一张「游戏截图」。回菜单或打开任何非对局界面时把它刷成中性底色。 */
+function paintMenuBackdrop(){
+  try{
+    const w=canvas.width, h=canvas.height;
+    if(!w||!h) return;
+    ctx2d.setTransform(1,0,0,1,0,0);
+    const g=ctx2d.createLinearGradient(0,0,w*0.4,h);
+    g.addColorStop(0,'#070d18'); g.addColorStop(.55,'#060a13'); g.addColorStop(1,'#04070e');
+    ctx2d.fillStyle=g; ctx2d.fillRect(0,0,w,h);
+    // 淡淡的网格 + 中心冷光：保留科技感，但不会再像一张截图
+    const step=Math.max(48, Math.round(Math.min(w,h)/14));
+    ctx2d.strokeStyle='rgba(96,150,230,.055)'; ctx2d.lineWidth=1;
+    ctx2d.beginPath();
+    for(let x=0;x<w;x+=step){ ctx2d.moveTo(x+.5,0); ctx2d.lineTo(x+.5,h); }
+    for(let y=0;y<h;y+=step){ ctx2d.moveTo(0,y+.5); ctx2d.lineTo(w,y+.5); }
+    ctx2d.stroke();
+    const rg=ctx2d.createRadialGradient(w*.5,h*.46,10,w*.5,h*.46,Math.max(w,h)*.6);
+    rg.addColorStop(0,'rgba(60,130,220,.16)'); rg.addColorStop(1,'rgba(4,8,16,0)');
+    ctx2d.fillStyle=rg; ctx2d.fillRect(0,0,w,h);
+  }catch(e){}
+}
 function backToMenu(){
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
@@ -4897,6 +4933,7 @@ function backToMenu(){
   try{ if(typeof STATIC_BG!=='undefined' && STATIC_BG){ STATIC_BG.width=1; STATIC_BG.height=1; STATIC_BG=null; STATIC_BG_KEY=''; } }catch(e){}
   try{ state.particles.length=0; state.floaters.length=0; state.bullets.length=0; state.ghostShots&&(state.ghostShots.length=0); state.killLog&&(state.killLog.length=0); document.querySelectorAll('.confetti').forEach(e=>e.remove()); }catch(e){}
   try{ var nc=document.getElementById('netChatBar'); if(nc) nc.remove(); }catch(e){}
+  paintMenuBackdrop();   // 别把上一局的最后一帧留在遮罩底下
   menuScreen.classList.remove('hidden'); renderRankBar();
   selectScreen.classList.add('hidden'); endScreen.classList.add('hidden');
   pauseScreen.classList.add('hidden');
@@ -9084,11 +9121,10 @@ function rankRender(){
   if(cnt){
     const linked=(FW.clis&&FW.clis.some(c=>c&&c.connected))||(FW.cli&&FW.cli.connected);
     const cards=Object.keys(RANK.cards||{}).length;
-    cnt.textContent=(all.length?all.length+' 人上榜':'0 人上榜')+(linked?'':' · 榜单通道未连上')+
-      (all.length<=1?(' · 已收 '+cards+' 份档案'):'');
+    cnt.textContent=(all.length?all.length+' 人上榜':'0 人上榜')+(linked?'':' · 未连接');
   }
   const me=all.findIndex(r=>r.own);
-  if(!rows.length){ list.innerHTML='<div style="font-size:12px;color:#7d8aa8;padding:14px 2px">还没有收到别人的战绩，等几个玩家进过游戏就会出现在这里</div>'; return; }
+  if(!rows.length){ list.innerHTML='<div style="font-size:12px;color:#7d8aa8;padding:14px 2px">暂无数据</div>'; return; }
   const noColors=['#ffd75e','#d9e6f2','#e2a06a'];
   list.innerHTML=rows.map((r,i)=>{
     const val=r[RANK.dim]||0;
@@ -9099,6 +9135,18 @@ function rankRender(){
   }).join('')
   + (me>=60 ? '<div style="font-size:11.5px;color:#7d8aa8;margin-top:10px">你目前排第 '+(me+1)+' 名（只显示前 60 名）</div>' : '');
 }
+/* 任何非对局界面被打开时都刷一次底：只要不是在打，画布就不该显示战场 */
+(function watchOverlays(){
+  const paint=()=>{ try{ if(!state.running && !state.ended) paintMenuBackdrop(); }catch(e){} };
+  const hook=()=>{
+    document.querySelectorAll('.overlay').forEach(ov=>{
+      if(ov.__bdWatched) return; ov.__bdWatched=1;
+      new MutationObserver(paint).observe(ov,{attributes:true,attributeFilter:['class']});
+    });
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hook);
+  else hook();
+})();
 function rankOpen(){
   sClick();
   try{ if(typeof fwInit==='function') fwInit(); }catch(e){}
@@ -10177,6 +10225,7 @@ function mapSvg(obs, W, H, redSpawn, blueSpawn){
 }
 /* 玩法说明书（首页按钮打开） */
 function buildHelp(){
+  const narrow = window.innerWidth<=620;
   const rows=ROLE_IDS.map(r=>{const o=ROLES[r];
     return '<tr><td>'+o.icon+' '+o.name+'</td><td>'+o.speed+'</td><td>'+o.dmg+'</td><td>'+(1/o.fireCD).toFixed(1)+'/s</td><td>'+o.skill.name+'（'+o.skill.cd+'s）</td><td>'+o.skill.desc+'</td></tr>';
   }).join('');
@@ -10272,7 +10321,23 @@ function buildHelp(){
     +'· 「今日」两个榜只算当天战绩，每天 0 点自动换榜归零，昨天的成绩只留在累计榜里。<br>'
     +'· 点任意一行能看到这个人的明信片；自己那一行会高亮，前三名有金银铜标记；榜只显示前 60 名，超出时会提示你当前排第几。<br>'
     +'· 周榜按自然周算（周一 0 点到周日 24 点），每周一 0 点自动结算上一周。上周击杀前三名分别拿到「周榜冠军 / 亚军 / 季军」称号，称号会挂在个人主页名字下面。</div>'
-    +'<h5>十、自检与检查更新</h5>'
+    +'<h5>十、数值与规则（随版本实时生成）</h5>'
+    +'<div style="font-size:12px;color:#9fb2d0;margin-bottom:6px">当前版本 '+((document.getElementById('verTag')||{}).textContent||'')+'，下表由游戏内实际数值现场生成，改一次数值这里跟着变，不会出现说明书和实战对不上的情况。</div>'
+    +'<div class="tblWrap"><table style="font-size:12.5px;'+(narrow?'min-width:0;width:100%':'')+'"><tr><th>武器</th><th>DPS</th><th>射程</th><th>弹匣</th><th>换弹</th>'+(narrow?'':'<th>特点</th>')+'</tr>'+
+      WEAPON_IDS.map(k=>{const w=WEAPONS[k];
+        return '<tr><td style="white-space:nowrap">'+w.name+'</td><td>'+wpDps(k)+'</td><td>'+wpRange(k)+'</td><td>'+(w.mag||30)+'</td><td>'+((w.reload||2).toFixed(1))+'s</td>'+(narrow?'':'<td style="text-align:left">'+w.desc+'</td>')+'</tr>';
+      }).join('')+'</table></div>'
+    +'<div style="font-size:12px;color:#9fb2d0;margin-top:4px">武器特点：'+WEAPON_IDS.map(k=>WEAPONS[k].name+'——'+WEAPONS[k].desc).join('；')+'。</div>'
+    +'<div style="font-size:12px;color:#9fb2d0;line-height:1.8">DPS 与射程以突击手（12 伤 / 0.28 秒射速 / 760 弹速 / 1.2 秒弹道寿命）为基准，别的角色按自身伤害与射速等比换算：<b>射程越远 DPS 越低</b>，近距离枪打不到中距离，远距离枪也压不住贴脸。</div>'
+    +'<div>· <b>弹药</b>：打空自动换弹，按 R 可提前换；换弹期间不能开火，所以别把弹匣打空再找掩体。<br>'
+    +'· <b>精度</b>：跑动时散布最多放大 2.2 倍，连射会累积后坐，站定点射最准。<br>'
+    +'· <b>升级</b>：每 3 杀升一级，最高 Lv.4；每级 +6 最大生命、+4% 伤害。玩家与 AI 同一套规则，AI 也会升级。<br>'
+    +'· <b>恢复</b>：所有角色通用，一次回 40% 基础生命、冷却 38 秒（约 1 HP/s）；医疗兵 4、守护者 4.5、重装 5，支援位更强。<br>'
+    +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀。<br>'
+    +'· <b>挂机</b>：一局 0 击杀且 0 伤害，结算标「挂机 · 无奖励」，不给经验、段位分和任务进度。<br>'
+    +'· <b>排行榜数据</b>：由玩家自己的明信片实时互通——进榜时向在线玩家要一次数据、卡片每 20 秒广播一次，并缓存最近 30 天；所以榜上是你和最近在线/玩过的玩家，长期不上线的人可能不在榜上。<br>'
+    +'· <b>联机公平</b>：联机时手机与电脑节奏一致（不再慢 38%），手机自动瞄准在联机中关闭；收到的伤害会按单发 ≤45、每秒 ≤260 校验。</div>'
+    +'<h5>十一、自检与检查更新</h5>'
     +'<div>· 设置在「关于我们」里的「检查更新 + 自检（一键）」：点一次先跑完自检，再比对线上版本号，有新版本会直接给按钮。<br>'
     +'· 自检逐项扫描 90 多项，覆盖画布、核心函数、公告与终端、联机、地图、榜单、本地数据健康等。<br>'
     +'· 查到问题会自动标红。属于本地数据（战绩档案、卡面配色、昵称、每日统计）的问题，面板顶部会出现「一键修复」按钮，点一下当场修好并自动重新检查。<br>'
