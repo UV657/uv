@@ -169,14 +169,19 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
   backdrop-filter:blur(6px);z-index:10;padding:24px;text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* 菜单 / 排行榜 / 设置这些页面背后不该露出战场画面（以前会透出上一局的截图）。
    对局中（body.in-game）画布正常显示，暂停遮罩仍能看到冻结的战场。 */
-body:not(.in-game) #stage{visibility:hidden}
-body.ended #stage{visibility:hidden}
-  /* 选人、准备室、设置、个人主页这些整屏页面也不许透出战场：只在对局里（或暂停时）才看得见画布 */
-  body:has(#selectScreen:not(.hidden)) #stage,
-  body:has(#prepScreen:not(.hidden)) #stage,
-  body:has(#settingsScreen:not(.hidden)) #stage,
-  body:has(#profileScreen:not(.hidden)) #stage,
-  body:has(#loginScreen:not(.hidden)) #stage{visibility:hidden}
+/* 注意：#stage 里面既有画布也有全部菜单浮层，只能隐藏「非菜单」的对局元素。
+   整块隐藏 #stage 会把登录页/主菜单/排行榜/管理终端一起藏掉（表现为进不去游戏、终端一片黑）。 */
+body:not(.in-game) #stage>:not(.overlay),
+body.ended #stage>:not(.overlay),
+body:has(#selectScreen:not(.hidden)) #stage>:not(.overlay),
+body:has(#prepScreen:not(.hidden)) #stage>:not(.overlay),
+body:has(#settingsScreen:not(.hidden)) #stage>:not(.overlay),
+body:has(#profileScreen:not(.hidden)) #stage>:not(.overlay),
+body:has(#loginScreen:not(.hidden)) #stage>:not(.overlay){visibility:hidden}
+/* 弹药与操作提示只在真正对局里出现（手机上曾经在封面留一个「30/30」） */
+body:not(.in-game) #ammoTag{display:none!important}
+/* 右下角键位提示从画面上撤掉，改由玩法说明「四、操作键位」统一说明 */
+#hintBar{display:none!important}
   /* 暂停是唯一需要看见冻结战场的界面：单独留一层半透明，其余菜单一律实底 */
   #pauseScreen{background:radial-gradient(900px 620px at 50% 22%, #101c2f 0%, #060b16 60%, #03060c 100%)!important;background:rgba(4,8,18,.86)!important;backdrop-filter:blur(1.5px)}
 /* 手机端关闭全屏毛玻璃：backdrop-filter 会整屏实时模糊，低端机 GPU 顶不住（菜单/结算久留容易卡死）。
@@ -951,7 +956,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
             <button class="btn" id="btnAdminLogin" style="width:100%;margin-top:6px;padding:10px;font-size:13px">进入后台</button>
             <div id="adminErr" style="font-size:12px;color:#ff8fa0;margin-top:8px;min-height:16px"></div>
             <div class="admHint" style="margin-top:6px;font-size:11px">
-              这里是运营后台，仅通过 <b style="color:#8be9ff">?admin=1</b> 进入，玩家看不到这一页。<br>
+              这里是运营后台：在「自定义设置 → 关于我们 → 管理终端」进入，或直接打开 <b style="color:#8be9ff">?admin=1</b>。<br>
               公告、封号/禁言、对局参数与单人调参会同步到全服；角色数值只作用于本机。
             </div>
           </div>
@@ -1469,7 +1474,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.45</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.46</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1529,12 +1534,14 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div id="updHint" style="font-size:11.5px;color:#9fb2d0;margin-top:6px;line-height:1.7"></div>
         <button class="btn ghost" id="btnHistory" style="width:100%;margin-top:10px;padding:7px;font-size:12px">查看修改历史</button>
         <button class="btn ghost" id="btnFeedback" style="width:100%;margin-top:8px;padding:7px;font-size:12px">问题反馈</button>
+        <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.45</b> · 补漏：选人页、准备室、设置、个人主页、登录页也同样不再透出战场画面（只有对局内和暂停才显示画布）；好友/排行榜备用中转改成主通道 6 秒没连上才启用，控制台不再出现一条必失败的 WebSocket 报错</div>
+            <div><b style="color:#ffd34d">v2.9.46</b> · 修复与清理：①<b>「进不去游戏 / 管理终端一片黑」已修好</b>——上一版隐藏战场时把整块 #stage 都藏了，而登录页、主菜单、排行榜、管理终端都在 #stage 里面，现在只隐藏画布和 HUD，菜单照常显示；②<b>技能键跟着改键走</b>——电脑端改成 K/G 之后，游戏里技能框和恢复提示显示的就是 K/G，不再写死 E/F，改完不用重开对局；③<b>右下角键位提示从画面撤掉</b>，键位表改到玩法说明「四、操作键位」并按你当前的键实时生成；④<b>手机封面那个「30/30」</b>改成只在真正对局里出现；⑤<b>管理终端有入口了</b>——设置 → 关于我们 → 管理终端（作者专用），终端页也不再卡在启动动画上</div>
+      <div><b style="color:#ffd34d">v2.9.45</b> · 补漏：选人页、准备室、设置、个人主页、登录页也同样不再透出战场画面（只有对局内和暂停才显示画布）；好友/排行榜备用中转改成主通道 6 秒没连上才启用，控制台不再出现一条必失败的 WebSocket 报错</div>
       <div><b style="color:#ffd34d">v2.9.44</b> · 界面与说明书：①修掉「打开排行榜/选人/设置背后透出上一局战场画面」——遮罩改成实底渐变，不在对局中时直接隐藏战场画布，暂停/结算仍能看到冻结战场；②界面上的解释性小字继续收进玩法说明（首页模式卡副标题、榜单空态长句、榜单调试计数、暂停说明），界面上只留能点的东西；③玩法说明新增「十、数值与规则（随版本实时生成）」：21 把武器的 DPS/射程/弹匣/换弹由游戏实际数值现场生成，附升级、恢复、弹药、结算、挂机、排行榜数据来源、联机公平的完整规则；更新记录与本页版本号自动跟随当前版本，不会再和实战对不上</div>
       <div><b style="color:#ffd34d">v2.9.43</b> · 平衡与联机公平专项：①<b>武器 DPS 与射程互换</b>——近战枪（火焰喷枪 87 伤/秒但射程只有 274、战术散弹 95/321、双管霰弹 99/326）再也打不到中距离，中距离卡宾降到 46/771、步枪 43/912，远距离精确步枪 36/1363、猎隼一发 84 伤但 3 发弹匣、电磁炮 39/2772；②<b>新增弹药与换弹</b>：每把枪都有弹匣和换弹时间（步枪 30 发 2.2 秒、猎隼 3 发 3.2 秒、轻机枪 60 发 4.2 秒），打空自动换弹、按 R 提前换，换弹期间不能开火；③<b>移动与连射惩罚</b>：跑动时散布最多放大 2.2 倍，连射会累积后坐，站定点射才准；④<b>升级双方共享</b>：每 3 杀升一级、最高 Lv.4，每级 +6 血 +4% 伤害（AI 同样升级，不再是玩家 200 血打 100 血 AI）；⑤<b>通用恢复下调</b>：40% 基础生命 / 38 秒冷却（约 1 HP/s），医疗兵 4、守护者 4.5、重装 5 的支援位重新有意义，升级也不会再放大回血量；⑥<b>挂机不发奖</b>：0 杀 0 伤害结算直接标「挂机 · 无奖励」，不给经验/段位分/任务进度；⑦<b>联机公平</b>：手机端不再整体慢 38%（联机与电脑 1:1），联机禁用手机自动瞄准；收到伤害按「单发 ≤45、每秒 ≤260」校验，挡掉控制台一发秒人；⑧<b>结算修好</b>：用时取真实时长、段位分行不再空白、双 MVP 改并排一屏放下、高光只算你自己的击杀；⑨<b>选人页给数字</b>：每个角色显示移速/伤害/射速/技能冷却，每把枪显示 DPS/射程/弹匣；⑩<b>视觉分层</b>：掩体加阴影+顶面高光+亮描边，地面噪点压低，角色脚下加影子，十人混战也读得清；⑪<b>AI 难度真分级</b>：射速、点射长度、停顿、预判一起调，简单更慢更不准、困难更快会预判；⑫<b>排行榜修好</b>：转接主通道换成支持实时收发的 emqx + 保留消息双通，进榜会互相「报到」，卡片本地缓存 30 天，默认昵称不再全叫「玩家」</div>
       <div><b style="color:#ffd34d">v2.9.42</b> · 稳定性专项：①名字牌修好——「你」以前会被拽到屏幕中间、离角色越来越远（边界钳制把画布像素当世界坐标算了），现在始终贴住角色；②帧率封顶 60：90/120Hz 屏原来每秒渲染 90~120 帧，双倍负载+发热，是长时间对局被系统回收的主要原因；③画布不再无脑重建：尺寸没变就不重设 canvas（地址栏收起会连续触发 resize，反复重建吃 GPU 内存）；④掉到 25 帧以下自动降渲染分辨率（0.86→0.72），比降画质档更直接；⑤切后台挂起音频；⑥子弹/网络日志加上限</div>
@@ -3017,7 +3024,7 @@ window.addEventListener('keydown', e=>{
     if(dup){ if(h) h.textContent='这个键已经绑给「'+KB_LABEL[dup]+'」，换一个'; return; }
     KB[k]=e.code;
     try{ lsSet('gunKeys',KB); }catch(err){}
-    KB_CATCH=null; kbRender();
+    KB_CATCH=null; kbRender(); refreshKeyHints();
     if(h) h.textContent='已保存：'+KB_LABEL[k]+' → '+kbName(e.code);
     return;
   }
@@ -4337,7 +4344,11 @@ function refreshSkillBox(box, p){
         key=box.querySelector('.skKey'), nm=box.querySelector('.skName'),
         num=box.querySelector('.skCdNum');
   icon.textContent=p.role.icon;
-  key.textContent=(p.isHuman && !state.netMode && p.team==='blue' && state.mode==='1v1') ? '1' : s.key; // P2（1V1）技能键=数字1
+  // 键位显示必须跟着玩家自己改的键走：以前写死角色默认键（E），改成 K 之后界面还显示 E，等于误导
+  let keyTxt=s.key;
+  if(p.isHuman && !state.netMode && p.team==='blue' && state.mode==='1v1') keyTxt='1';  // P2（1V1）技能键=数字1
+  else if(p.isHuman && !isTouch) keyTxt=kbName(KB.skill);
+  key.textContent=keyTxt;
   nm.textContent=s.name;
   const blocked=(p.skillBlockT||0)>0;
   const ready=p.skillCD<=0 && !blocked;
@@ -4427,6 +4438,16 @@ function updateRecoverBtn(){
     if(lbl) lbl.style.opacity='1';
   }
   ring.style.setProperty('--deg',(prog*360).toFixed(1)+'deg');
+}
+/* 改完键位后立刻同步界面上的键名（对局中也能马上看到新键） */
+function refreshKeyHints(){
+  try{
+    if(state.running && !state.ended){
+      refreshSkillBox(panelP1.querySelector('.skillBox'), localP());
+      if(state.mode==='1v1') refreshSkillBox(panelP2.querySelector('.skillBox'), state.players[1]);
+      updateRecoverHint();
+    }
+  }catch(e){}
 }
 /* 电脑端：玩家面板里的恢复提示（含当前按键名） */
 function updateRecoverHint(){
@@ -9537,7 +9558,8 @@ bindBtn('btnShare', ()=>{
 });
 /* 设置面板 */
 bindBtn('btnSettings', ()=>{ menuScreen.classList.add('hidden'); settingsScreen.classList.remove('hidden'); try{ kbShow(); }catch(e){} });
-bindBtn('btnKbReset', ()=>{ KB=Object.assign({},KB_DEF); try{ lsSet('gunKeys',KB); }catch(e){}; kbRender(); const h=document.getElementById('kbHint'); if(h) h.textContent='已恢复默认键位'; });
+bindBtn('btnAdminOpen', ()=>{ sClick(); location.search='?admin=1'; });
+bindBtn('btnKbReset', ()=>{ KB=Object.assign({},KB_DEF); try{ lsSet('gunKeys',KB); }catch(e){}; kbRender(); refreshKeyHints(); const h=document.getElementById('kbHint'); if(h) h.textContent='已恢复默认键位'; });
 
 /* ---- 2.4 好友面板 / 明信片事件 ---- */
 bindBtn('btnFriends', ()=>{ initAudio(); sClick(); fwOpen(); });
@@ -10287,11 +10309,24 @@ function buildHelp(){
     '<div>单机在选择页选图；1V1 / 2V2 联机由房主在准备室定图，双方都看得到。每张图障碍布局不同，打法也不一样。2V2 另有四张专用图：双子通道、堡垒对峙、环形据点、集装箱角。</div>'+
     mapRows+
     '<h4>四、操作键位</h4>'+
-    '<div class="tblWrap pc-only"><table><tr><th>模式</th><th>移动</th><th>射击</th><th>技能</th><th>恢复</th><th>转身瞄准</th></tr>'+
-    '<tr><td>5V5 / 1V1</td><td>W A S D</td><td>鼠标瞄准 · 左键 / 空格</td><td>E</td><td>F</td><td>鼠标</td></tr></table></div>'+
-    '<div class="tblWrap mobile-only"><table><tr><th>模式</th><th>移动</th><th>射击</th><th>技能</th><th>恢复</th><th>瞄准</th></tr>'+
-    '<tr><td>5V5 / 1V1</td><td>左摇杆</td><td>右下开火键</td><td>技能键</td><td>恢复键</td><td>自动瞄准 / 右摇杆</td></tr></table></div>'+
-    '<div class="pc-only">电脑快捷键：P 暂停菜单 · Esc 中途退出对局 · M 静音 · 结算后 R 再来一局。</div>'+
+    '<div class="pc-only" style="font-size:12px;color:#9fb2d0;margin-bottom:4px">下表按你在「自定义设置 → 电脑键位」里改过的键实时生成，改了这里跟着变。</div>'+
+    '<div class="tblWrap pc-only"><table><tr><th>操作</th><th>按键</th><th>说明</th></tr>'+
+    '<tr><td>移动</td><td>'+kbName(KB.up)+' / '+kbName(KB.left)+' / '+kbName(KB.down)+' / '+kbName(KB.right)+'</td><td>上 / 左 / 后 / 右</td></tr>'+
+    '<tr><td>射击</td><td>鼠标左键 或 '+kbName(KB.fire)+'</td><td>按住连发（可在设置里关掉长按）</td></tr>'+
+    '<tr><td>技能</td><td>'+kbName(KB.skill)+'</td><td>角色技能，冷却好了才能按</td></tr>'+
+    '<tr><td>恢复</td><td>'+kbName(KB.recover)+'</td><td>持续回血约 5 秒，冷却 38 秒</td></tr>'+
+    '<tr><td>换弹</td><td>R</td><td>打空会自动换弹</td></tr>'+
+    '<tr><td>暂停 / 继续</td><td>'+kbName(KB.pause)+'</td><td>联机要对手同意</td></tr>'+
+    '<tr><td>静音</td><td>'+kbName(KB.mute)+'</td><td>一键关音效</td></tr>'+
+    '<tr><td>退出对局</td><td>Esc</td><td>直接回主菜单</td></tr>'+
+    '<tr><td>再来一局</td><td>R</td><td>结算界面按 R</td></tr></table></div>'+
+    '<div class="tblWrap mobile-only"><table><tr><th>操作</th><th>方式</th></tr>'+
+    '<tr><td>移动</td><td>左摇杆（位置/手感可在设置里改）</td></tr>'+
+    '<tr><td>射击</td><td>右下开火键，按住即可连发</td></tr>'+
+    '<tr><td>技能</td><td>开火键旁边的技能键</td></tr>'+
+    '<tr><td>恢复</td><td>开火键上方的恢复键</td></tr>'+
+    '<tr><td>瞄准</td><td>自动瞄准最近敌人，或右摇杆手动</td></tr>'+
+    '<tr><td>退出</td><td>左上角 ✕</td></tr></table></div>'+
     '<h5>五、规则说明</h5>'+
     '<div>· 每人 100 点血量，阵亡 '+CFG.respawnTime.toFixed(1)+' 秒后复活，复活后短暂无敌。<br>'+
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
@@ -10386,7 +10421,7 @@ window.onerror=function(msg,src,line,col,err){
     p+=Math.random()*22+26;
     if(p>=100){
       p=100; clearInterval(t); status.textContent='就绪';
-      const autoSkip=/(autostart|debug)=/.test(location.search);   // 自动化测试/调试直连
+      const autoSkip=/(autostart|debug|admin)=/.test(location.search);   // 自动化测试/调试/终端直连
       const go=()=>{ if(!splash) return; splash.style.opacity='0'; setTimeout(()=>splash.remove(),500); };
       if(autoSkip){ setTimeout(go,180); }
       else {
