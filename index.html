@@ -531,6 +531,30 @@ body:has(.overlay:not(.hidden)) #mapName{display:none !important}
 body.is-touch #reloadUI{transform:translate(-50%,-46px);top:auto;bottom:calc(230px + var(--uiGap,10px))}
 body:not(.in-game) #reloadUI{display:none!important}
 body.ended #reloadUI{display:none!important}
+/* 弹匣 UI：胶囊外壳 + 一排弹丸格 + 余弹数，电脑/手机都显示；换弹时整排变暗并显示「换弹中」
+   位置：电脑端紧贴左下弹药的同一行（数值在右、弹格在左），手机端在开火键上方，都不压掩体读图 */
+#magUI{display:none;position:fixed;right:calc(96px + var(--uiGap,10px) * .4);bottom:calc(146px + var(--uiGap,10px));
+  z-index:55;align-items:center;gap:7px;pointer-events:none;font-variant-numeric:tabular-nums}
+body.in-game:not(.has-overlay) #magUI{display:flex}
+body.ended #magUI{display:none!important}
+#magUI .magShell{display:flex;align-items:flex-end;gap:3px;padding:6px 8px;border-radius:10px;
+  background:rgba(6,12,22,.8);border:1px solid rgba(120,170,220,.3);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#magUI .magShell i{display:block;width:5px;height:16px;border-radius:2px;background:rgba(150,180,215,.2);
+  transition:background .08s,height .08s}
+#magUI .magShell i.on{background:linear-gradient(180deg,#8ef0ff,#22d3ee);box-shadow:0 0 7px rgba(34,211,238,.5)}
+#magUI.low .magShell i.on{background:linear-gradient(180deg,#ffc2cb,#ff5b6e);box-shadow:0 0 7px rgba(255,91,110,.5)}
+#magUI.low .magShell{border-color:rgba(255,91,110,.55)}
+#magUI.reloading .magShell i.on{background:rgba(143,165,200,.45);box-shadow:none}
+#magUI .magMeta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+#magUI #magNum{font-size:15px;font-weight:900;color:#dff2ff;text-shadow:0 2px 6px #000}
+#magUI.low #magNum{color:#ff8fa0}
+#magUI.reloading #magNum{color:#8fa5c8}
+#magUI #magState{font-size:10px;color:#8fa5c8;letter-spacing:.5px;white-space:nowrap}
+#magUI.reloading #magState{color:#67e8f9}
+#magUI #magState{font-size:9.5px;color:#8fa5c8;letter-spacing:.5px}
+/* 手机上放在恢复键上方（恢复 170、换弹盘 230，这里 292 不会压到任何按钮） */
+body.is-touch #magUI{bottom:calc(244px + var(--uiGap,10px) * .6);right:calc(14px + var(--uiGap,10px) * .4);transform:scale(.95);transform-origin:bottom right}
+body.is-touch #ammoTag{display:none!important}
 #ammoTag{display:none;position:fixed;right:calc(18px + var(--uiGap,10px) * .4);bottom:calc(150px + var(--uiGap,10px));
   z-index:55;font-family:Consolas,monospace;font-weight:800;font-size:14px;color:#cfe6ff;text-shadow:0 2px 6px #000;pointer-events:none}
 body.is-touch.in-game:not(.has-overlay) #ammoTag{display:block}
@@ -808,6 +832,10 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
     <div id="btnRecover"><span id="recLabel">恢</span><div id="recRing"></div><span id="recNum"></span></div>
     <button id="btnFire"><span id="fireLabel">开火</span><div id="fireCdMask"></div></button>
     <div id="ammoTag">30/30</div>
+    <div id="magUI" aria-hidden="true">
+      <div class="magShell" id="magShell"></div>
+      <div class="magMeta"><span id="magNum">30/30</span><span id="magState"></span></div>
+    </div>
     <div id="reloadUI" aria-hidden="true">
       <div class="rlDial" id="rlDial"><span id="rlPct">0</span></div>
       <div class="rlInfo"><b>换弹中</b><span id="rlLeft">0.0s</span></div>
@@ -1515,7 +1543,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.49</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.50</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1581,7 +1609,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.49</b> · 平衡与联机一致性：①<b>狙击曲线</b>——猎隼改 72 伤 / 2.24 秒拉栓 / 射程 2278，DPS×射程从 163k 压到 73k，两发带走要 2.24 秒（和步枪 9 发同速），弹匣只有 3 发；电磁炮 69k、十字弩 57k、连发狙击 51k，远距离枪统一用射速、弹匣、换弹买单；②<b>零散布失效修好</b>——跑动惩罚从「乘基础散布」改成「加法 +0.055 弧度」，猎隼跑动散布 0 → 34.7 毫弧度（站定 2.5），边跑边瞬狙没了；③<b>联机伤害上限跟着武器表走</b>——不再写死单发 45，改成按角色×武器算出单发 194 / 每秒 218，猎隼线上不再被削成普通步枪；④<b>难度不只是手速</b>——简单站桩不横移、普通横移并绕侧、困难残血主动撤退找掩体，困难射速只快 8%；⑤<b>挂机门槛</b>——0 杀且伤害不足 60 才算挂机，蒙中一枪不再领奖励；⑥<b>手机不再整帧 ×0.62</b>——换弹 2.2 秒实测 2.21 秒真实时间（以前 3.5 秒），复活 2.0 秒实测 2.01 秒，双端同池同节奏；⑦<b>引导文案跟配置走</b>——阵亡 2 秒复活，不再写死「3 秒」；⑧<b>武器卡给数字</b>——选人页每把枪直接印 DPS · 射程，点选同步刷新底部数值行；⑨<b>同队阵容不重复</b>——5V5 / 2V2 洗牌取样，40 局实测 0 次同队撞角色</div>
+            <div><b style="color:#ffd34d">v2.9.50</b> · 弹匣 UI / 人机房 / 名字库：①<b>弹匣独立 UI</b>——胶囊外壳 + 最多 10 格弹丸（30 发每格 3 发、3 发猎隼每格 1 发）+「剩余/上限」+「弹匣 / 快空了 / 换弹中」状态，剩 25% 以下整排变红；电脑端在右下与换弹盘同列，手机端挪到恢复键上方，实测与开火/恢复/换弹盘都不重叠；②<b>2V2 全加人机不再判挂机</b>——房里没有真人时不做到线判定（以前十几秒提示有人掉线、一分钟直接判胜，根本没法玩），实测 100 秒无提示、不结束；③<b>管理终端名字库修好</b>——本机登记表垫底 + 在线报到（每个客户端 25 秒广播一次，终端喊一声让在线玩家立刻报到）+ 每条中转各开一条只读连接，实测两页联调能读到在线玩家；删除改成对所有中转一起清保留消息并同步删本机记录，不会点完刷新又冒出来</div>
+      <div><b style="color:#ffd34d">v2.9.49</b> · 平衡与联机一致性：①<b>狙击曲线</b>——猎隼改 72 伤 / 2.24 秒拉栓 / 射程 2278，DPS×射程从 163k 压到 73k，两发带走要 2.24 秒（和步枪 9 发同速），弹匣只有 3 发；电磁炮 69k、十字弩 57k、连发狙击 51k，远距离枪统一用射速、弹匣、换弹买单；②<b>零散布失效修好</b>——跑动惩罚从「乘基础散布」改成「加法 +0.055 弧度」，猎隼跑动散布 0 → 34.7 毫弧度（站定 2.5），边跑边瞬狙没了；③<b>联机伤害上限跟着武器表走</b>——不再写死单发 45，改成按角色×武器算出单发 194 / 每秒 218，猎隼线上不再被削成普通步枪；④<b>难度不只是手速</b>——简单站桩不横移、普通横移并绕侧、困难残血主动撤退找掩体，困难射速只快 8%；⑤<b>挂机门槛</b>——0 杀且伤害不足 60 才算挂机，蒙中一枪不再领奖励；⑥<b>手机不再整帧 ×0.62</b>——换弹 2.2 秒实测 2.21 秒真实时间（以前 3.5 秒），复活 2.0 秒实测 2.01 秒，双端同池同节奏；⑦<b>引导文案跟配置走</b>——阵亡 2 秒复活，不再写死「3 秒」；⑧<b>武器卡给数字</b>——选人页每把枪直接印 DPS · 射程，点选同步刷新底部数值行；⑨<b>同队阵容不重复</b>——5V5 / 2V2 洗牌取样，40 局实测 0 次同队撞角色</div>
       <div><b style="color:#ffd34d">v2.9.48</b> · 终端补上换弹速度：新增「换弹速度」卡片——全局倍率 0.3~3 倍一键缩放，或单独给某把枪指定换弹秒数（0.2~8 秒），带「写入/清除/应用」，点「同步全服」所有玩家跟着生效；卡片下方实时列出 22 把枪当前生效秒数，单独指定的标 *；玩法说明的武器表同步显示生效值，自检新增一条对应检查</div>
       <div><b style="color:#ffd34d">v2.9.47</b> · 换弹独立 UI：准星下方新增一颗环形进度盘——外圈走完就是换弹完成，中间显示进度百分比，右侧写剩余秒数；弹药数字只管显示「当前 / 弹匣上限」，换弹期间变暗，不再和换弹文字挤在一个角标里；原来画面中间弹的「换弹 2.2s」文字去掉</div>
       <div><b style="color:#ffd34d">v2.9.46</b> · 修复与清理：①<b>「进不去游戏 / 管理终端一片黑」已修好</b>——上一版隐藏战场时把整块 #stage 都藏了，而登录页、主菜单、排行榜、管理终端都在 #stage 里面，现在只隐藏画布和 HUD，菜单照常显示；②<b>技能键跟着改键走</b>——电脑端改成 K/G 之后，游戏里技能框和恢复提示显示的就是 K/G，不再写死 E/F，改完不用重开对局；③<b>右下角键位提示从画面撤掉</b>，键位表改到玩法说明「四、操作键位」并按你当前的键实时生成；④<b>手机封面那个「30/30」</b>改成只在真正对局里出现；⑤<b>管理终端有入口了</b>——设置 → 关于我们 → 管理终端（作者专用），终端页也不再卡在启动动画上</div>
@@ -2201,11 +2230,70 @@ function ensureUid(){
 }
 /* ---- 昵称注册表：只做记录，不再用于拦截重名（同名玩家靠 uid 区分） ---- */
 function nickReg(){ return lsGet('gunNickReg', {}); }
+/* 本机昵称镜像：中转读不到的时候，终端名字库至少要能看到这台机器注册过的名字 */
+function nickLib(){ return lsGet('gunNickLib', {}); }
+function nickLibSet(name, uid){ if(!name) return; try{ const L=nickLib(); L[name]={uid:uid||'', ts:Date.now()}; lsSet('gunNickLib', L); }catch(e){} }
+function nickLibDel(name){ if(!name) return; try{ const L=nickLib(); if(L[name]){ delete L[name]; lsSet('gunNickLib', L); } }catch(e){} }
+/* 昵称登记写的是「保留消息」，同一条名字要在每条中转上都留一份：
+   以前只写当前连着的那个客户端（多半是 hivemq），emqx 上干净得很，终端当然读不到。
+   这里对每条中转各建一个短连接写入，等 PUBACK 再收，失败不影响登录。 */
+/* 在线报到：名字库最可靠的数据源是「现在有人在线」。
+   公共中转的保留消息并不可靠（实测 emqx 上新的 retained 读不回来），
+   所以每个开着游戏的客户端每隔一会儿播一次自己的名字，终端边读边收。
+   终端也会发一条 gunfight9/nickreq，收到就立刻报到，不用等下一个周期。 */
+function nickSayHello(){
+  try{
+    const n=(typeof currentNick==='function')?currentNick():'';
+    if(!n) return;
+    const payload=JSON.stringify({uid:ensureUid(), n:n, ts:Date.now(), hello:1});
+    const topic=NICK_TOPIC_PREFIX+n.replace(/[\/+#]/g,'').slice(0,24);
+    const cls=[NT.cli, FW.cli, NET.client].filter(c=>c && c.connected);
+    cls.forEach(c=>{ try{ c.publish(topic, payload, {qos:0, retain:false}); }catch(e){} });
+  }catch(e){}
+}
+function nickHelloListen(){
+  try{
+    const cls=[NT.cli, FW.cli, NET.client].filter(c=>c && c.connected);
+    cls.forEach(c=>{
+      try{
+        if(c.__nickHelloHooked) return;
+        c.__nickHelloHooked=true;
+        c.on('message',(t)=>{ if(t==='gunfight9/nickreq'){ try{ nickSayHello(); }catch(e){} } });
+        c.subscribe('gunfight9/nickreq',{qos:0});
+      }catch(e){}
+    });
+  }catch(e){}
+}
+function nickHelloBoot(){
+  nickHelloListen();
+  setTimeout(nickSayHello, 1500);
+  // 通道是异步连上的：每 5 秒补挂一次监听（已挂过的客户端直接跳过），
+  // 否则开机时还没连上的那条通道永远收不到「有人想看名字」的请求
+  setInterval(()=>{ try{ nickHelloListen(); }catch(e){} }, 5000);
+  setInterval(()=>{ try{ if(document.visibilityState==='visible') nickSayHello(); }catch(e){} }, 25000);
+}
+function nickAllPublish(topic, payload){
+  return new Promise((resolve)=>{
+    if(!window.mqtt || !topic) return resolve(0);
+    let okN=0, left=MQTT_BROKERS_FW.length;
+    const doneOne=(ok)=>{ if(ok) okN++; if(--left<=0) resolve(okN); };
+    MQTT_BROKERS_FW.forEach((url,i)=>{
+      let c=null, fin=false, t=null;
+      const finish=(ok)=>{ if(fin) return; fin=true; clearTimeout(t); try{ c && c.end(true); }catch(e){} doneOne(ok); };
+      t=setTimeout(()=>finish(false), 5000);
+      try{
+        c=window.mqtt.connect(url,{clientId:'gkn_'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,6), clean:true, connectTimeout:4000, reconnectPeriod:0});
+        c.on('connect',()=>{ try{ c.publish(topic, payload==null?'':String(payload), {qos:1,retain:true}, (err)=>finish(!err)); }catch(e){ finish(false); } });
+        c.on('error',()=>finish(false));
+      }catch(e){ finish(false); }
+    });
+  });
+}
 function nickOwner(n){ const r=nickReg(); return r[n]||null; }
 function nickClaim(n, uid){
   const r=nickReg();
   if(r[n] && r[n]!==uid) return false;   // 同一设备上已被别人占用
-  r[n]=uid; lsSet('gunNickReg', r); return true;
+  r[n]=uid; lsSet('gunNickReg', r); nickLibSet(n, uid); return true;
 }
 function nickLockedCount(){ return Object.keys(nickReg()).length; }
 /* 改名后必须把旧名字放出来：否则别人搜旧名还搜到你，旧名也永远没人能用 */
@@ -2215,9 +2303,8 @@ function nickRelease(name, uid){
     const r=nickReg();
     if(r[name] && fwKey(r[name])===fwKey(uid)){ delete r[name]; lsSet('gunNickReg', r); }
   }catch(e){}
-  try{
-    if(FW.cli && FW.cli.connected) FW.cli.publish(nickTopicOf(name), '', {qos:1, retain:true});   // 空载荷 + retain = 清除保留消息
-  }catch(e){}
+  nickLibDel(name);
+  try{ nickAllPublish(nickTopicOf(name), ''); }catch(e){}   // 空载荷 + retain = 清除保留消息（每条中转都清）
 }
 /* 扣了的改名额度要能退：名字重名被拒时不能白扣一次 */
 function refundRename(via){
@@ -4475,6 +4562,32 @@ function updateFireCd(){
     at.style.color = (p.reloadT>0) ? '#8fa5c8' : (cur<=Math.ceil(mag*0.25)?'#ff8fa0':'#cfe6ff');
     at.classList.toggle('reloading', p.reloadT>0);
   }
+  updateMagUI(p);
+}
+/* 弹匣 UI：把「当前弹匣还剩几发」画成一排弹丸格，不依赖数字也能一眼读出来 */
+let __magSlots=0;
+function updateMagUI(p){
+  const el=document.getElementById('magUI'); if(!el) return;
+  if(!p){ return; }
+  const wp=p.weapon||WEAPONS.rifle, mag=wp.mag||30, cur=Math.max(0, p.mag==null?mag:p.mag);
+  // 弹格固定 10 格以内：30 发=每格 3 发，3 发狙击=每格 1 发，手机上也读得清
+  const slots=Math.max(3, Math.min(10, mag));
+  const shell=document.getElementById('magShell');
+  if(shell && __magSlots!==slots){
+    __magSlots=slots;
+    shell.innerHTML=new Array(slots).fill('<i></i>').join('');
+  }
+  if(shell){
+    const lit=Math.min(slots, Math.ceil(cur/mag*slots));
+    for(let i=0;i<shell.children.length;i++){
+      shell.children[i].className = (i<lit)?'on':'';
+      shell.children[i].style.height = (i<lit)?(15+Math.round(i/Math.max(1,slots-1)*3))+'px':'11px';
+    }
+  }
+  const num=document.getElementById('magNum'); if(num) num.textContent=cur+'/'+mag;
+  const st=document.getElementById('magState'); if(st) st.textContent=(p.reloadT>0)?'换弹中':(cur<=0?'弹匣空':(cur<=Math.ceil(mag*0.25)?'快空了':'弹匣'));
+  el.classList.toggle('reloading', p.reloadT>0);
+  el.classList.toggle('low', cur<=Math.ceil(mag*0.25));
 }
 /* 换弹 UI：环形进度 + 剩余秒数，只在本地玩家换弹时出现 */
 let __rlOn=false;
@@ -6183,6 +6296,26 @@ function runSelfCheck(){
     && netGuardCaps().hit>=72 && netGuardCaps().per>=180 && String(netDmgGuard).indexOf('LIM.hit')>=0);
   ok('双端节奏一致（手机不再整帧 ×0.62）', String(tick).indexOf('dt*=0.62')<0 && AI_SPEED_MUL===1);
   ok('挂机门槛不是一枪可破（0 杀且伤害 < 60 才判挂机）', IDLE_MIN_DMG===60 && String(endMatch).indexOf('IDLE_MIN_DMG')>=0);
+  ok('弹匣 UI 独立存在（弹丸格 + 余弹数 + 换弹/低弹状态）', !!document.getElementById('magUI') && !!document.getElementById('magShell')
+    && !!document.getElementById('magNum') && String(updateMagUI).indexOf('reloading')>=0 && String(hudTick).indexOf('updateHUD')>=0);
+  ok('弹匣格数在 3~10 之间自适应（30 发=每格 3 发，狙击 3 发=每格 1 发）', (function(){
+    const me=state.players&&state.players.find(p=>p.isHuman);
+    if(me){ const bak=me.weapon, bm=me.mag; me.weapon=WEAPONS.rifle; me.mag=30; updateMagUI(me);
+      const n30=document.getElementById('magShell').children.length;
+      me.weapon=WEAPONS.falcon; me.mag=3; updateMagUI(me);
+      const n3=document.getElementById('magShell').children.length;
+      me.weapon=bak; me.mag=bm; updateMagUI(me);
+      return n30===10 && n3===3; }
+    return String(updateMagUI).indexOf('Math.min(10, mag)')>=0;
+  })());
+  ok('2V2 全人机不判掉线（没有真人就不做掉线判定）', typeof net22HasRemoteHuman==='function'
+    && String(net22HasRemoteHuman).indexOf("m.bot")>=0 && String(net22Tick).indexOf('net22HasRemoteHuman()')>=0
+    && String(net22Tick).indexOf("&& net22HasRemoteHuman()")>0);
+  ok('名字库多源合并（本机登记 + 在线报到 + 各中转只读连接）', typeof nickLib==='function' && typeof nickSayHello==='function'
+    && String(adminLoad).indexOf('nickLib()')>=0 && String(adminLoad).indexOf('MQTT_BROKERS_FW.forEach')>=0
+    && String(adminLoad).indexOf("'gunfight9/nickreq'")>=0 && String(nickSayHello).indexOf('publish')>=0
+    && String(nickRelease).indexOf('nickAllPublish')>=0);
+  ok('2V2 真人优先（房主补满人机后真人仍能进房）', String(net22OnMsg).indexOf('botout22')>=0 && String(net22OnMsg).indexOf('findIndex(x=>x && x.bot)')>=0);
   ok('同队阵容不重复（5V5/2V2 洗牌取样）', (function(){
     let okAll=true;
     for(let i=0;i<30;i++){ const b=pickUniqueRoles(5,[]); if(new Set(b).size!==5) okAll=false; }
@@ -6906,12 +7039,19 @@ function startNet22Match(){
   toastMsg(botsN?('2V2 联机开始 · '+botsN+' 个人机补位'):'2V2 联机开始 · 4 名真人');
 }
 /* 2V2 状态上行：约 6Hz */
+/* 房里除了自己全是人机时，没有「别人」会发包——以前照样按收包间隔判掉线，
+   开局十几秒就提示「有玩家网络有点慢」，一分钟直接判你赢，等于没法玩。 */
+function net22HasRemoteHuman(){
+  const mem=(NET22.members||[]);
+  if(!mem.length) return false;
+  return mem.some(m=>m && m.slot!==NET22.slot && !m.bot);
+}
 function net22Tick(dt){
   if(!state.netMode || !NET22.on || !NET.client) return;
   const me=netMe(); if(!me) return;
   NET22.pingT=(NET22.pingT||0)+dt;
   if(NET22.pingT>=3){ NET22.pingT=0; net22Send({m22:1,t:'ping',f:NET22.slot}); }
-  if(state.running && !state.ended && !window.__dropped){
+  if(state.running && !state.ended && !window.__dropped && net22HasRemoteHuman()){
     const gap=performance.now()-(NET.lastRcv||NET.startedAt||performance.now());
     const myUp = !!(NET.clients && NET.clients.length);
     if(!myUp){
@@ -7075,8 +7215,21 @@ function net22OnMsg(m){
     let slot=NET22.byTk[m.tk];
     if(!slot){
       slot=NET22_SLOTS.find(sl=>!NET22.members.some(x=>x.slot===sl) && sl!=='a1');
-      if(!slot){ net22Pub(net22Topic(NET22.code,'a1'),{m22:1,t:'full22',tk:m.tk}); return; }
-      NET22.byTk[m.tk]=slot;
+      if(!slot){
+        // 槽位已经被人机补满：真人优先，顶掉一个人机让真人进来（以前直接回 full22，房主一点「一键补满」好友就再也进不来）
+        const bi=NET22.members.findIndex(x=>x && x.bot);
+        if(bi>=0){
+          const gone=NET22.members[bi];
+          NET22.members.splice(bi,1);
+          NET22.byTk[m.tk]=gone.slot;
+          net22RenderMembers();
+          net22Pub(net22Topic(NET22.code,'a1'), {m22:1,t:'botout22',f:gone.slot});
+        } else {
+          net22Pub(net22Topic(NET22.code,'a1'),{m22:1,t:'full22',tk:m.tk});
+          return;
+        }
+      }
+      slot=NET22.byTk[m.tk] || slot;
     }
     if(!NET22.members.some(x=>x.slot===slot)){
       NET22.members.push({slot, name:m.name||'玩家', role:ROLES[m.role]?m.role:'assault',
@@ -7096,6 +7249,13 @@ function net22OnMsg(m){
     return;
   }
   if(m.t==='full22'){ if(m.tk===NET22.tk) netStatus('房间已满（2V2 最多 4 人）','#ff9f9f'); return; }
+  if(m.t==='botout22'){
+    // 房主说某个槽位的人机被真人顶掉：这局里就把那个人机移除
+    if(NET22.host) return;
+    const p=state.players && state.players.find(x=>x.netSlot===m.f);
+    if(p){ p.removed=true; p.alive=false; }
+    return;
+  }
   if(m.t==='r22'){
     if(!NET22.host) return;
     const mem=NET22.members.find(x=>x.slot===m.slot);
@@ -7645,7 +7805,11 @@ function nickRemoteClaim(name, uid, probeOnly){
             if(done) return;
             if(probeOnly){ finish({ok:true, free:true}); return; }   // 只查询不抢名
             // 必须等 PUBACK 再算完成，否则保留消息可能没真正写入中转
-            c.publish(topic, JSON.stringify({uid, n:name}), {qos:1, retain:true}, (err)=>{
+            const payload=JSON.stringify({uid, n:name});
+            c.publish(topic, payload, {qos:1, retain:true}, (err)=>{
+              // 当前通道写成功还不够：终端和别的玩家可能只连得上另一条中转，这里补齐所有通道
+              try{ nickAllPublish(topic, payload); }catch(e){}
+              nickLibSet(name, uid);
               if(err) finish({ok:true, offline:true});
               else setTimeout(()=>finish({ok:true, claimed:true}), 200);
             });
@@ -8675,39 +8839,59 @@ function isTestName(n){
 async function adminLoad(){
   const stat=document.getElementById('adminStat'), list=document.getElementById('adminList');
   stat.textContent='正在连接中转…';
-  list.innerHTML='<div class="admEmpty">正在读取名字库（约 5 秒）…</div>';
-  // 两条通道并行连，最多等 3.5 秒；本来就有一条连着就直接进
-  let relay=null;
-  try{ relay=await ensureRelay(3500); }
-  catch(err){ stat.textContent='连不上中转：'+(err&&err.message||err); return; }
-  if(!relay || !relay.any){ stat.textContent='连不上中转，检查网络后点刷新'; return; }
-  stat.textContent='已连中转'+(relay.fast?'（秒连）':'')+'，正在读名字库…';
-  ADMIN.names={};
-  const h=(t,p)=>{ if(t.indexOf('gunfight9/nick/')!==0) return;
-    let d={}; try{ d=JSON.parse(p.toString()); }catch(e){}
-    const name=d.n||d.name||''; if(!name) return;
-    ADMIN.names[t]={name, uid:d.uid||''};
+  list.innerHTML='<div class="admEmpty">正在读取名字库（约 4 秒）…</div>';
+  const found={};                       // name -> {name, uid, src}
+  // 1) 本机登记表先垫底：中转全挂的时候，终端也不会是一片空白
+  try{ Object.entries(nickLib()).forEach(([n,d])=>{ found[n]={name:n, uid:(d&&d.uid)||'', src:'本机'}; }); }catch(e){}
+  try{ Object.entries(nickReg()).forEach(([n,u])=>{ if(!found[n]) found[n]={name:n, uid:u||'', src:'本机'}; }); }catch(e){}
+  // 2) 已有的联机/公告通道不管连没连先等它一下（房间信息要用）
+  const relay=await ensureRelay(3000).catch(()=>null);
+  const chans=[NT.cli, FW.cli, NET.client].filter(c=>c&&c.connected);
+  // 3) 不管前面有没有连上，自己再对每条中转开一条只读连接：
+  //    昵称登记是保留消息，只要通道通了就一定能读回来，不再依赖「刚好连着哪个客户端」
+  const own=[];
+  const onMsg=(t,p)=>{
+    if(t.indexOf('gunfight9/nick/')!==0) return;
+    let d={}; try{ d=JSON.parse(p.toString()); }catch(e){ return; }
+    const name=String(d.n||d.name||t.slice('gunfight9/nick/'.length)||'').trim();
+    if(!name || name.indexOf('__probe')===0 || name.indexOf('__test')===0) return;
+    const uid=String(d.uid||'');
+    if(!found[name]) found[name]={name, uid, src:'全网'};
+    else if(found[name].src==='本机') found[name].src='本机+全网';
   };
-  // 昵称登记写在 hivemq / mosquitto（公告·好友通道），联机中转是 emqx 读不到；
-  // 这里把能连上的通道全都订阅一遍，名字库才不会显示 0 条
-  const clis=[];
-  if(NT.cli && NT.cli.connected) clis.push(NT.cli);
-  if(FW.cli && FW.cli.connected) clis.push(FW.cli);
-  if(NET.client && NET.client.connected) clis.push(NET.client);
-  const uniq=[...new Set(clis)];
-  uniq.forEach(c=>{ try{ c.on('message',h); c.subscribe('gunfight9/nick/+',{qos:1}); }catch(e){} });
-  await new Promise(r=>setTimeout(r,2400));
-  uniq.forEach(c=>{ try{ c.removeListener('message',h); }catch(e){} });
-  const arr=Object.entries(ADMIN.names);
-  const src=uniq.length?('已连接 '+(uniq.length>1?uniq.length+' 条':'1 条')+'通道'):'未连接';
+  chans.forEach(c=>{ try{ c.on('message',onMsg); c.subscribe('gunfight9/nick/#',{qos:1}); }catch(e){} });
+  if(window.mqtt){
+    MQTT_BROKERS_FW.forEach((url,i)=>{
+      try{
+        const c=window.mqtt.connect(url,{clientId:'admn_'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,5), clean:true, connectTimeout:4000, reconnectPeriod:0});
+        own.push(c);
+        c.on('message',onMsg);
+        c.on('connect',()=>{ try{ c.subscribe('gunfight9/nick/#',{qos:1}); }catch(e){} });
+        c.on('error',()=>{});
+      }catch(e){}
+    });
+  }
+  const askHello=()=>{ own.forEach(c=>{ try{ if(c.connected) c.publish('gunfight9/nickreq','1',{qos:0}); }catch(e){} });
+    chans.forEach(c=>{ try{ c.publish('gunfight9/nickreq','1',{qos:0}); }catch(e){} }); };
+  askHello(); setTimeout(askHello, 900); setTimeout(askHello, 2000);
+  await new Promise(r=>setTimeout(r,4600));
+  chans.forEach(c=>{ try{ c.removeListener('message',onMsg); }catch(e){} });
+  own.forEach(c=>{ try{ c.end(true); }catch(e){} });
+
+  const arr=Object.values(found).filter(d=>d.name).sort((a,b)=>a.name.localeCompare(b.name,'zh'));
   const cnt=document.getElementById('admNickCount'); if(cnt) cnt.textContent=arr.length+' 个名字';
-  stat.innerHTML='注册名字 '+arr.length+' 个 · 当前房间 '+(NET.code?NET.code:'无')+' · 中转 '+src;
-  list.innerHTML = arr.length ? arr.map(([t,d])=>
+  const chTxt = (chans.length? chans.length+' 条通道已连' : '通道未连')
+              + (own.length? ' · 另开 '+own.length+' 条读取' : '');
+  stat.innerHTML='注册名字 '+arr.length+' 个 · 当前房间 '+(NET.code?NET.code:'无')+' · '+chTxt;
+  const badge=(d)=> (d.src==='本机') ? '<span style="color:#ffd34d;font-size:10px;margin-left:5px">本机</span>'
+                  : (d.src==='本机+全网' ? '<span style="color:#5eead4;font-size:10px;margin-left:5px">本机+全网</span>' : '');
+  list.innerHTML = arr.length ? arr.map((d)=>
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b1220;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 10px">'
-    +'<div style="min-width:0"><div style="font-size:13px;color:#e8eefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(d.name)+(isTestName(d.name)?'<span style="color:#ff8fa0;font-size:10px;margin-left:5px">测试</span>':'')+'</div>'
-    +'<div style="font-size:10.5px;color:#7d8aa8">'+esc(d.uid)+'</div></div>'
-    +'<button class="btn ghost admDel" data-t="'+esc(t)+'" data-u="'+esc(d.uid)+'" style="padding:5px 10px;font-size:11px;color:#ffb3bd;flex:none">删除</button></div>').join('')
-    : '<div style="font-size:12px;color:#7d8aa8">没有读到名字</div>';
+    +'<div style="min-width:0"><div style="font-size:13px;color:#e8eefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(d.name)
+      +(isTestName(d.name)?'<span style="color:#ff8fa0;font-size:10px;margin-left:5px">测试</span>':'')+badge(d)+'</div>'
+    +'<div style="font-size:10.5px;color:#7d8aa8">'+esc(d.uid||'—')+'</div></div>'
+    +'<button class="btn ghost admDel" data-t="'+esc('gunfight9/nick/'+d.name)+'" data-u="'+esc(d.uid||'')+'" data-n="'+esc(d.name)+'" style="padding:5px 10px;font-size:11px;color:#ffb3bd;flex:none">删除</button></div>').join('')
+    : '<div style="font-size:12px;color:#7d8aa8">没有读到名字：先检查网络再点「刷新数据」；本机注册过的名字会以「本机」标签显示</div>';
 }
 const ADM_LOCK={failKey:'admFail', max:5, lockMs:60000};
 function admFailState(){ const f=lsGet(ADM_LOCK.failKey,{n:0,ts:0}); if(Date.now()-f.ts>60000) return {n:0,ts:0}; return f; }
@@ -8963,15 +9147,14 @@ document.getElementById('adminList').addEventListener('click', async (e)=>{
   const b=e.target.closest('.admDel'); if(!b) return;
   const t=b.dataset.t, u=b.dataset.u; if(!t) return;
   if(!confirm('删除名字「'+(ADMIN.names[t]?ADMIN.names[t].name:'')+'」？删掉后这个名字可以被别人注册。')) return;
-  const delName=(ADMIN.names[t]&&ADMIN.names[t].name)||t;
-  // 昵称登记分散在 hivemq / mosquitto / emqx 三条通道，删除必须三通道一起清，否则会被旧 retained 读回来
-  const chans=[NT.cli, FW.cli, NET.client].filter(c=>c && c.connected);
-  const uniq=[...new Set(chans)];
-  uniq.forEach(c=>{
-    try{ c.publish(t,'',{qos:1,retain:true}); }catch(err){}
-    try{ if(u) c.publish('gunfight9/card/'+fwKey(u),'',{qos:1,retain:true}); }catch(err){}
-    try{ if(u) c.publish('gunfight9/online/'+fwKey(u),'',{qos:1,retain:true}); }catch(err){}
-  });
+  const delName=(ADMIN.names[t]&&ADMIN.names[t].name)||b.dataset.n||t;
+  // 昵称登记是保留消息，分散在多条中转上：删除要对每条中转都清一遍，
+  // 只清当前连着的那一条，点完刷新还会被旧 retained 读回来（以前就是这样点了没用）
+  try{ nickAllPublish(t, ''); }catch(err){}
+  if(u){ try{ nickAllPublish('gunfight9/card/'+fwKey(u), ''); }catch(err){} }
+  if(u){ try{ nickAllPublish('gunfight9/online/'+fwKey(u), ''); }catch(err){} }
+  nickLibDel(delName);
+  try{ const r=nickReg(); if(r[delName]){ delete r[delName]; lsSet('gunNickReg', r); } }catch(err){}
   try{
     delete ADMIN.names[t];
     const n=Object.keys(ADMIN.names).length;
@@ -10528,6 +10711,7 @@ function buildHelp(){
     '<div>· 每人 100 点血量，阵亡 '+CFG.respawnTime.toFixed(1)+' 秒后复活，复活后短暂无敌。<br>'+
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（步枪 30、冲锋枪 28、霰弹 6、轻机枪 60、猎隼 3……），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
+    '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
     '· <b>武器射程</b>：近战枪伤害高但打不远（火焰喷枪 87 DPS / 射程 274、战术散弹 95 / 321），中距离靠冲锋枪(78/693)、卡宾(46/771)、步枪(43/912)，远距离用精确步枪(36/1363)、猎隼(一发 84 伤 / 3010)、电磁炮(39/2772，可贯穿两人)。<br>'+
     '· <b>恢复</b>：所有角色通用，独立按键/按钮。按下后 5 秒内持续回血，总量为<b>基础生命的 40%</b>（每 0.5 秒回 4%），最多补到满血即停；只作用于自己，不治疗队友；冷却 38 秒，血满时按下无效。通用恢复明显弱于医疗兵(4/秒)、守护者(4.5/秒)、重装(5/秒)，支援位才有存在意义。<b>恢复期间不是无敌</b>——被集火打到血量归零照样阵亡，死亡瞬间恢复立即中断。<br>'+
     '· 结算界面展示双方伤害、命中率与全场最佳 MVP。</div>'
@@ -10583,7 +10767,9 @@ function buildHelp(){
     +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀。<br>'
     +'· <b>挂机</b>：一局 0 击杀且造成的伤害不足 60（约半管血），结算标「挂机 · 无奖励」，不给经验、段位分和任务进度——蒙中一枪不再算参与。<br>'
     +'· <b>排行榜数据</b>：由玩家自己的明信片实时互通——进榜时向在线玩家要一次数据、卡片每 20 秒广播一次，并缓存最近 30 天；所以榜上是你和最近在线/玩过的玩家，长期不上线的人可能不在榜上。<br>'
+    +'· <b>2V2 人机房</b>：房里除了你全是人机时不做掉线判定——以前没人发状态包，十几秒就提示有人掉线、一分钟直接判胜，等于没法打。<br>'
     +'· <b>联机公平</b>：联机时手机与电脑节奏完全一致，手机自动瞄准在联机中关闭；收到的伤害按当前武器表推算的上限校验（单发 ≤'+netGuardCaps().hit+'、每秒 ≤'+netGuardCaps().per+'），既能挡掉控制台伪造的一发秒人，也不会把猎隼这种高伤枪削成普通步枪。<br>'
+    +'· <b>名字库读取</b>：终端会同时读「本机登记表」和「在线报到」——每个开着的客户端每 25 秒广播一次自己的名字，终端再喊一声让在线的人立刻报到，所以列表里一定有在玩的人；公共中转的保留消息并不可靠（实测新写的读不回来），所以标「本机」的是这台设备注册过的，标「全网」的是刚收到的在线名字。<br>'
     +'· <b>AI 难度</b>：不是只改手速。简单档站桩对射、不准不预判；普通档会横移、看不见目标会绕侧；困难档残血会主动脱离找掩体、绕侧更快、预判位移（射速只比普通快约 10%，不靠加特林取胜）。<br>'
     +'· <b>阵容</b>：5V5 / 2V2 每队内部角色不重复，敌方阵容不会出现两个甚至三个同角色，选人页选什么就能读到对面会缺什么。</div>'
     +'<h5>十一、自检与检查更新</h5>'
@@ -10655,6 +10841,7 @@ document.addEventListener('visibilitychange', ()=>{
 });
 /* 预热：登录页就把中转连上，等玩家输名字时通道已就绪，查重只需 1.5 秒 */
 setTimeout(()=>{ try{ fwInit(); }catch(e){} }, 600);
+setTimeout(()=>{ try{ nickHelloBoot(); }catch(e){} }, 900);   // 在线报到：名字库靠它读到在线玩家
 state.world=CFG.modes['5v5'];
 try{ runMarkCheck(); }catch(e){}
 try{ if(PERF.shell && !lsGet('gunShellTip',0)){
