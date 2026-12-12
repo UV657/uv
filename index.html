@@ -2669,7 +2669,7 @@ const UA_SHELL = isTouch && (
   || (!/Chrome\/|CriOS/i.test(UA_STR) && /Android/i.test(UA_STR))   // 安卓上不带 Chrome 标识 = 厂商壳，一律按低内存处理
 );
 const PERF = { mode:'auto', tier:2, acc:0, frames:0, lowT:0, okT:0, fps:60, lowToast:false, memHold:0,
-  coolUntil:0, lastUpAt:0, lockTier:null, shell:UA_SHELL?1:0, resMul:1, slowN:0, fastN:0 };
+  coolUntil:0, lastUpAt:0, lockTier:null, shell:UA_SHELL?1:0, resMul:1, slowN:0, fastN:0, capMs:0 };
 if(PERF.shell){ PERF.tier=0; PERF.lockTier=0; }
 function perfDprCap(t){ if(PERF.shell) return 1.0; return isTouch ? [1.15,1.25,1.5][t==null?PERF.tier:t] : [1.25,1.6,2][t==null?PERF.tier:t]; }
 function perfSetTier(n, why){
@@ -3299,7 +3299,7 @@ function tick(t){
   if(document.hidden) return;                                  // 切后台别空转，省电也少被杀
   // 帧率上限：90/120Hz 屏上 rAF 每秒给 90~120 帧，等于显卡/CPU 双倍负载与发热，
   // 手机长时间对局发烫后被系统限频或直接回收，表现就是「玩着玩着卡退」。这里按 60 帧封顶。
-  if(state.lastT && (t-state.lastT) < 11.6) return;
+  if(state.lastT && (t-state.lastT) < (PERF.capMs||11.6)) return;
   // 时间戳可能回退（切标签页/系统休眠/CDP 干预），dt 必须钳在 [0, 0.033]：
   // 否则负 dt 会让粒子寿命反向增长、半径变负，arc() 抛异常直接中断整帧渲染（画面卡死）
   const frameMs=((t-state.lastT)/1000)*1000;
@@ -3342,6 +3342,7 @@ function runMarkCheck(){
   if(!(gap>0 && gap<180000)) return;
   try{ if(PERF.mode==='auto'){ perfSetTier(0); PERF.lockTier=0; } }catch(e){}
   PERF.crashHold=1;
+  PERF.capMs=19;      // 上次被系统中断过：这次直接跑 ~52 帧，进一步压低发热和显存压力
   const info='上次对局被系统中断 · '+(m.mode||'对局')+' · '+(m.fps?m.fps+'帧':'')+(m.heap?' · 内存 '+m.heap+'MB':'');
   setTimeout(function(){ try{ toastMsg(info+'；已自动切流畅画质'); }catch(e){} }, 1600);
 }
