@@ -1050,6 +1050,22 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           </div>
 
           <div class="admCard">
+            <div class="admH">换弹速度 <span class="admSub">全局倍率 + 单枪覆盖</span></div>
+            <div class="admGrid2">
+              <label class="admField">全局换弹倍率<input id="admReloadMul" type="number" min="0.3" max="3" step="0.05" class="admInput"></label>
+              <label class="admField">要单独调的枪<select id="admReloadPick" class="admInput"></select></label>
+              <label class="admField">这把枪换弹（秒）<input id="admReloadSec" type="number" min="0.2" max="8" step="0.1" class="admInput"></label>
+            </div>
+            <div class="admBtnRow" style="margin-top:8px">
+              <button class="btn ghost admBtn" id="btnAdmReloadSet">写入这把枪</button>
+              <button class="btn ghost admBtn" id="btnAdmReloadClear">清除这把枪</button>
+              <button class="btn admBtn" id="btnAdmReloadApply">应用</button>
+            </div>
+            <div id="admReloadHint" class="admHint"></div>
+            <div id="admReloadList" style="margin-top:6px;font-size:11.5px;line-height:1.7;color:#9fb2d0"></div>
+          </div>
+
+          <div class="admCard">
             <div class="admH">角色数值 <span class="admSub">改完下一局生效</span></div>
             <label class="admField">选择角色<select id="admRole" class="admInput"></select></label>
             <div class="admGrid2">
@@ -1495,7 +1511,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.47</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.48</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1561,7 +1577,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.47</b> · 换弹独立 UI：准星下方新增一颗环形进度盘——外圈走完就是换弹完成，中间显示进度百分比，右侧写剩余秒数；弹药数字只管显示「当前 / 弹匣上限」，换弹期间变暗，不再和换弹文字挤在一个角标里；原来画面中间弹的「换弹 2.2s」文字去掉</div>
+            <div><b style="color:#ffd34d">v2.9.48</b> · 终端补上换弹速度：新增「换弹速度」卡片——全局倍率 0.3~3 倍一键缩放，或单独给某把枪指定换弹秒数（0.2~8 秒），带「写入/清除/应用」，点「同步全服」所有玩家跟着生效；卡片下方实时列出 22 把枪当前生效秒数，单独指定的标 *；玩法说明的武器表同步显示生效值，自检新增一条对应检查</div>
+      <div><b style="color:#ffd34d">v2.9.47</b> · 换弹独立 UI：准星下方新增一颗环形进度盘——外圈走完就是换弹完成，中间显示进度百分比，右侧写剩余秒数；弹药数字只管显示「当前 / 弹匣上限」，换弹期间变暗，不再和换弹文字挤在一个角标里；原来画面中间弹的「换弹 2.2s」文字去掉</div>
       <div><b style="color:#ffd34d">v2.9.46</b> · 修复与清理：①<b>「进不去游戏 / 管理终端一片黑」已修好</b>——上一版隐藏战场时把整块 #stage 都藏了，而登录页、主菜单、排行榜、管理终端都在 #stage 里面，现在只隐藏画布和 HUD，菜单照常显示；②<b>技能键跟着改键走</b>——电脑端改成 K/G 之后，游戏里技能框和恢复提示显示的就是 K/G，不再写死 E/F，改完不用重开对局；③<b>右下角键位提示从画面撤掉</b>，键位表改到玩法说明「四、操作键位」并按你当前的键实时生成；④<b>手机封面那个「30/30」</b>改成只在真正对局里出现；⑤<b>管理终端有入口了</b>——设置 → 关于我们 → 管理终端（作者专用），终端页也不再卡在启动动画上</div>
       <div><b style="color:#ffd34d">v2.9.45</b> · 补漏：选人页、准备室、设置、个人主页、登录页也同样不再透出战场画面（只有对局内和暂停才显示画布）；好友/排行榜备用中转改成主通道 6 秒没连上才启用，控制台不再出现一条必失败的 WebSocket 报错</div>
       <div><b style="color:#ffd34d">v2.9.44</b> · 界面与说明书：①修掉「打开排行榜/选人/设置背后透出上一局战场画面」——遮罩改成实底渐变，不在对局中时直接隐藏战场画布，暂停/结算仍能看到冻结战场；②界面上的解释性小字继续收进玩法说明（首页模式卡副标题、榜单空态长句、榜单调试计数、暂停说明），界面上只留能点的东西；③玩法说明新增「十、数值与规则（随版本实时生成）」：21 把武器的 DPS/射程/弹匣/换弹由游戏实际数值现场生成，附升级、恢复、弹药、结算、挂机、排行榜数据来源、联机公平的完整规则；更新记录与本页版本号自动跟随当前版本，不会再和实战对不上</div>
@@ -6241,6 +6258,7 @@ window.__selfCheck = runSelfCheck;
       const gapEl=document.getElementById('setGap');
       ok2('界面边距可调到 64px', !!gapEl && +gapEl.max>=64, gapEl?('max='+gapEl.max):'');
       ok2('终端调参控件齐全', ['admSpeed','admDmg','admCd','admBul','admSkillCd','admHp','btnAdmApply','btnAdmCleanTest','btnAdmReset'].every(id=>document.getElementById(id)));
+  ok2('终端可调换弹速度', ['admReloadMul','admReloadPick','admReloadSec','btnAdmReloadSet','btnAdmReloadClear','btnAdmReloadApply'].every(id=>document.getElementById(id)) && !!(TUNE_LIM&&TUNE_LIM.reloadMul) && WEAPON_IDS.every(k=>WEAPONS[k].reload>0));
       ok2('突击手技能带突刺伤害', !!(ROLES.assault && ROLES.assault.skill && (ROLES.assault.skill.dashDmg||0)>0));
       ok2('对手幽灵弹可飞行', typeof netGhostShot==='function');
       ok2('5V5 用玩家名显示', (currentNick()||'').length>0, currentNick());
@@ -6439,12 +6457,14 @@ const TUNE_DEF={ lmgHeatShots:14, lmgOverheatCd:1.0, dbCdMul:1.75, pistolCdMul:0
   carbineCdMul:0.58, railgunCdMul:3.20, scatterCdMul:0.95,
   revolverCdMul:1.20, mp9CdMul:0.30, slugCdMul:1.50, crossbowCdMul:2.80, twinCdMul:0.48, teslaCdMul:0.85,
   rocketCdMul:4.20, flamerCdMul:0.65, repeaterCdMul:1.10,
-  frontReduce:0.6, mineDmg:55, mineMax:3, jamDur:3 };
+  frontReduce:0.6, mineDmg:55, mineMax:3, jamDur:3,
+  reloadMul:1, reloadOv:{} };   // 换弹：全局倍率 + 单枪覆盖（秒）
 const TUNE_LIM={ lmgHeatShots:[6,40], lmgOverheatCd:[0.4,3.0], dbCdMul:[1.0,3.0], pistolCdMul:[0.3,1.5], prepSec:[2,10],
   carbineCdMul:[0.2,2.0], railgunCdMul:[1.0,8.0], scatterCdMul:[0.3,3.0],
   revolverCdMul:[0.5,3.0], mp9CdMul:[0.15,1.0], slugCdMul:[0.5,4.0], crossbowCdMul:[1.0,8.0], twinCdMul:[0.2,2.0], teslaCdMul:[0.3,3.0],
   rocketCdMul:[1.0,9.0], flamerCdMul:[0.2,2.5], repeaterCdMul:[0.3,4.0],
-  frontReduce:[0.3,0.85], mineDmg:[20,120], mineMax:[1,6], jamDur:[1,8] };
+  frontReduce:[0.3,0.85], mineDmg:[20,120], mineMax:[1,6], jamDur:[1,8],
+  reloadMul:[0.3,3.0] };
 const TUNE={...TUNE_DEF};
 const TUNE_TOPIC='gunfight9/tune';
 function tuneNorm(o){
@@ -6453,6 +6473,12 @@ function tuneNorm(o){
   for(const k in TUNE_LIM){
     const v=Number(o[k]);
     if(isFinite(v)){ const r=TUNE_LIM[k]; out[k]=Math.min(r[1], Math.max(r[0], v)); }
+  }
+  // 换弹单枪覆盖：{ 武器 id: 秒数 }，非法 id 丢弃，0.2~8 秒
+  if(o.reloadOv && typeof o.reloadOv==='object'){
+    const ov={};
+    for(const k in o.reloadOv){ if(WEAPONS[k]){ const v=Number(o.reloadOv[k]); if(isFinite(v)&&v>0) ov[k]=Math.min(8, Math.max(0.2, v)); } }
+    out.reloadOv=ov;
   }
   return Object.keys(out).length? out : null;
 }
@@ -6478,6 +6504,10 @@ function tuneApply(t){
   if(ROLES.bulwark && ROLES.bulwark.skill){ ROLES.bulwark.skill.front = TUNE.frontReduce; }
   if(ROLES.engineer && ROLES.engineer.skill){ ROLES.engineer.skill.mineDmg = TUNE.mineDmg; ROLES.engineer.skill.maxMines = Math.round(TUNE.mineMax); }
   if(ROLES.jammer && ROLES.jammer.skill){ ROLES.jammer.skill.jamDur = TUNE.jamDur; }
+  // 换弹时间：先把出厂值记下来，之后每次都从出厂值重算，避免倍率被反复乘
+  if(!window.__RELOAD_BASE){ const b={}; WEAPON_IDS.forEach(k=>{ b[k]=WEAPONS[k].reload||2; }); window.__RELOAD_BASE=b; }
+  const RB=window.__RELOAD_BASE, mul=(TUNE.reloadMul||1), ov=(TUNE.reloadOv||{});
+  WEAPON_IDS.forEach(k=>{ const base=RB[k]||2; WEAPONS[k].reload = Math.round(((ov[k]!=null)?ov[k]:base*mul)*100)/100; });
   try{ lsSet('gunTune2', {...TUNE}); }catch(e){}
 }
 function tuneLoad(){ try{ const c=lsGet('gunTune2',null); const n=tuneNorm(c); if(n) tuneApply(n); }catch(e){} }
@@ -8628,6 +8658,10 @@ function admGameFill(){
     set('admTunePrep', TUNE.prepSec);
     set('admTuneFront', TUNE.frontReduce); set('admTuneMine', TUNE.mineDmg);
     set('admTuneMineMax', TUNE.mineMax); set('admTuneJam', TUNE.jamDur);
+    set('admReloadMul', TUNE.reloadMul||1);
+    const pick=document.getElementById('admReloadPick');
+    if(pick && !pick.options.length){ pick.innerHTML=WEAPON_IDS.map(k=>'<option value="'+k+'">'+WEAPONS[k].name+'</option>').join(''); }
+    admReloadRender();
   }catch(e){}
 }
 function admGameRead(){
@@ -8643,7 +8677,8 @@ function admGameRead(){
               repeaterCdMul:num('admTuneRepeater',TUNE.repeaterCdMul),
               prepSec:num('admTunePrep',TUNE.prepSec),
               frontReduce:num('admTuneFront',TUNE.frontReduce), mineDmg:num('admTuneMine',TUNE.mineDmg),
-              mineMax:num('admTuneMineMax',TUNE.mineMax), jamDur:num('admTuneJam',TUNE.jamDur) };
+              mineMax:num('admTuneMineMax',TUNE.mineMax), jamDur:num('admTuneJam',TUNE.jamDur),
+              reloadMul:num('admReloadMul', TUNE.reloadMul||1), reloadOv: TUNE.reloadOv||{} };
   return tuneNorm(raw)||{};
 }
 /* 角色下拉按 ROLES 全量生成：以后再加角色，终端不用手动改 */
@@ -9851,6 +9886,44 @@ document.getElementById('btnAdmBanSync').addEventListener('click', async ()=>{
   hint.textContent= err? ('同步失败：'+err) : ('名单已同步（'+BAN.list.length+' 条）');
   admBanRender();
 });
+/* ---- 终端：换弹速度 ---- */
+function admReloadRender(){
+  const box=document.getElementById('admReloadList'); if(!box) return;
+  const ov=TUNE.reloadOv||{};
+  box.innerHTML='当前生效：'+WEAPON_IDS.map(k=>{
+    const w=WEAPONS[k]||{}, cur=(w.reload||2).toFixed(1);
+    return '<span style="color:'+(ov[k]!=null?'#ffd34d':'#9fb2d0')+'">'+w.name+' '+cur+'s'+(ov[k]!=null?'*':'')+'</span>';
+  }).join('　')+'<br><span style="color:#7d8aa8">带 * 的是单独指定的枪，其余按全局倍率 x'+(TUNE.reloadMul||1)+' 计算；改完下一局生效。</span>';
+}
+document.getElementById('btnAdmReloadSet').addEventListener('click', ()=>{
+  const hint=document.getElementById('admReloadHint');
+  const pick=document.getElementById('admReloadPick').value;
+  const sec=Number(document.getElementById('admReloadSec').value);
+  if(!WEAPONS[pick]){ if(hint){hint.style.color='#ff8fa0';hint.textContent='先选一把枪';} return; }
+  if(!isFinite(sec)||sec<0.2||sec>8){ if(hint){hint.style.color='#ff8fa0';hint.textContent='换弹秒数要在 0.2~8 之间';} return; }
+  TUNE.reloadOv=Object.assign({}, TUNE.reloadOv||{}, {[pick]:Math.round(sec*100)/100});
+  tuneApply({reloadOv:TUNE.reloadOv});
+  admReloadRender();
+  if(hint){ hint.style.color='#7ee7a0'; hint.textContent='已写入：'+WEAPONS[pick].name+' → '+sec.toFixed(1)+'s（点「应用」或对局参数里「同步全服」下发）'; }
+});
+document.getElementById('btnAdmReloadClear').addEventListener('click', ()=>{
+  const hint=document.getElementById('admReloadHint');
+  const pick=document.getElementById('admReloadPick').value;
+  if(!WEAPONS[pick]) return;
+  const ov=Object.assign({}, TUNE.reloadOv||{}); delete ov[pick];
+  TUNE.reloadOv=ov; tuneApply({reloadOv:ov}); admReloadRender();
+  if(hint){ hint.style.color='#9fb2d0'; hint.textContent='已清除 '+WEAPONS[pick].name+' 的单独设置，回到全局倍率'; }
+});
+document.getElementById('btnAdmReloadApply').addEventListener('click', ()=>{
+  const hint=document.getElementById('admReloadHint');
+  const mul=Number(document.getElementById('admReloadMul').value);
+  const t=admGameRead();
+  if(!t || !Object.keys(t).length){ if(hint){hint.style.color='#ff8fa0';hint.textContent='数值不合规，检查范围';} return; }
+  tuneApply(t); admReloadRender();
+  if(hint){ hint.style.color='#7ee7a0'; hint.textContent='已应用：全局 x'+ (TUNE.reloadMul||1) +'，'+ (Object.keys(TUNE.reloadOv||{}).length) +' 把枪单独指定；要全服生效请点「同步全服」'; }
+  admLog('换弹参数应用：x'+mul+' 覆盖 '+JSON.stringify(TUNE.reloadOv||{}));
+});
+
 /* ---- 终端：对局参数（新武器 / 准备室） ---- */
 document.getElementById('btnAdmTuneApply').addEventListener('click', ()=>{
   const hint=document.getElementById('admTuneHint');
@@ -10417,7 +10490,8 @@ function buildHelp(){
       }).join('')+'</table></div>'
     +'<div style="font-size:12px;color:#9fb2d0;margin-top:4px">武器特点：'+WEAPON_IDS.map(k=>WEAPONS[k].name+'——'+WEAPONS[k].desc).join('；')+'。</div>'
     +'<div style="font-size:12px;color:#9fb2d0;line-height:1.8">DPS 与射程以突击手（12 伤 / 0.28 秒射速 / 760 弹速 / 1.2 秒弹道寿命）为基准，别的角色按自身伤害与射速等比换算：<b>射程越远 DPS 越低</b>，近距离枪打不到中距离，远距离枪也压不住贴脸。</div>'
-    +'<div>· <b>弹药</b>：打空自动换弹，按 R 可提前换；换弹期间不能开火，所以别把弹匣打空再找掩体。<br>'
+    +'<div>· <b>弹药与换弹</b>：打空自动换弹，按 R 可提前换；换弹期间不能开火，所以别把弹匣打空再找掩体。换弹时准星下方出现环形进度盘，外圈走完即完成。<br>'
+    +'· <b>换弹时间可调</b>：管理终端 →「换弹速度」——全局倍率（0.3~3 倍）或单独给某把枪指定秒数，点「同步全服」后所有玩家生效；上面武器表显示的就是当前生效值。<br>'
     +'· <b>精度</b>：跑动时散布最多放大 2.2 倍，连射会累积后坐，站定点射最准。<br>'
     +'· <b>升级</b>：每 3 杀升一级，最高 Lv.4；每级 +6 最大生命、+4% 伤害。玩家与 AI 同一套规则，AI 也会升级。<br>'
     +'· <b>恢复</b>：所有角色通用，一次回 40% 基础生命、冷却 38 秒（约 1 HP/s）；医疗兵 4、守护者 4.5、重装 5，支援位更强。<br>'
