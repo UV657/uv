@@ -1440,7 +1440,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.41</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.42</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1505,7 +1505,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.41</b> · 名字库清理：全网昵称登记从 40 条降到 16 条真人名，清掉 291 张测试空卡；管理端测试名标红「测试」、一键清理改三通道同时删（原只删一条通道所以点了没用）；好友全库搜索与排行榜自动隐藏测试名</div>
+            <div><b style="color:#ffd34d">v2.9.42</b> · 稳定性专项：①名字牌修好——「你」以前会被拽到屏幕中间、离角色越来越远（边界钳制把画布像素当世界坐标算了），现在始终贴住角色；②帧率封顶 60：90/120Hz 屏原来每秒渲染 90~120 帧，双倍负载+发热，是长时间对局被系统回收的主要原因；③画布不再无脑重建：尺寸没变就不重设 canvas（地址栏收起会连续触发 resize，反复重建吃 GPU 内存）；④掉到 25 帧以下自动降渲染分辨率（0.86→0.72），比降画质档更直接；⑤切后台挂起音频；⑥子弹/网络日志加上限</div>
+      <div><b style="color:#ffd34d">v2.9.41</b> · 名字库清理：全网昵称登记从 40 条降到 16 条真人名，清掉 291 张测试空卡；管理端测试名标红「测试」、一键清理改三通道同时删（原只删一条通道所以点了没用）；好友全库搜索与排行榜自动隐藏测试名</div>
       <div><b style="color:#ffd34d">v2.9.39</b>　设置页重新分组（操作与按键 / 战斗辅助 / 画面与声音），每个滑块右边直接显示当前数值，不用再靠手感猜；顺手修了 1V1 对战双方血条共用同一个内部编号的问题。全屏界面缩短约 1/9 屏。</div>
             <div><b style="color:#ffd34d">v2.9.38</b>　修「跳过引导点不动」：跳过按钮放大到 44px 高并同时监听按下与点击，跳过后整块卡片直接移除；就算浏览器禁用了本地存储，同一局内也不会再弹。</div>
             <div><b style="color:#ffd34d">v2.9.37</b>　修了新手引导把摇杆/开火键/比分全吃掉的问题（前一版引导层复用了弹窗的遮罩规则，一开打操作键就被隐藏），现在引导只在顶部浮一张卡，边打边看；暂停或结算会自动收起引导卡。</div>
@@ -2368,6 +2369,8 @@ function shoot(p){
       r:CFG.bulletRadius, team:p.team, dmg, life, owner:p,
       wid:wp.id, slowHit:(wp.slowHit||0), explode:(wp.explode||null) });
   }
+  // 子弹硬上限：霰弹 + 十人混战极端情况下不设上限会堆到几百颗，碰撞检测会拖慢整帧
+  if(state.bullets.length>260) state.bullets.splice(0, state.bullets.length-260);
   // 不做曳光：开火只有实心弹头飞出，没有光束
   if(state.netMode && p.isHuman){
     p.pendingShots=p.pendingShots||[];
@@ -2666,7 +2669,7 @@ const UA_SHELL = isTouch && (
   || (!/Chrome\/|CriOS/i.test(UA_STR) && /Android/i.test(UA_STR))   // 安卓上不带 Chrome 标识 = 厂商壳，一律按低内存处理
 );
 const PERF = { mode:'auto', tier:2, acc:0, frames:0, lowT:0, okT:0, fps:60, lowToast:false, memHold:0,
-  coolUntil:0, lastUpAt:0, lockTier:null, shell:UA_SHELL?1:0 };
+  coolUntil:0, lastUpAt:0, lockTier:null, shell:UA_SHELL?1:0, resMul:1, slowN:0, fastN:0 };
 if(PERF.shell){ PERF.tier=0; PERF.lockTier=0; }
 function perfDprCap(t){ if(PERF.shell) return 1.0; return isTouch ? [1.15,1.25,1.5][t==null?PERF.tier:t] : [1.25,1.6,2][t==null?PERF.tier:t]; }
 function perfSetTier(n, why){
@@ -2704,12 +2707,24 @@ function perfTick(frameMs){
   if(avg>32){ PERF.lowT++; PERF.okT=0; } else if(avg<17.2){ PERF.okT++; PERF.lowT=0; } else { PERF.lowT=0; PERF.okT=0; }
   if(PERF.lowT>=3 && PERF.tier>0) perfSetTier(PERF.tier-1, true);
   else if(PERF.okT>=12 && PERF.tier<2) perfSetTier(PERF.tier+1);
+  // 掉到 25fps 以下（平均帧 >40ms）说明这档真的扛不住，连降两档还不行就继续砍渲染分辨率
+  if(avg>40){ PERF.slowN=(PERF.slowN||0)+1; PERF.fastN=0; } else if(avg<20){ PERF.fastN=(PERF.fastN||0)+1; PERF.slowN=0; } else { PERF.slowN=0; PERF.fastN=0; }
+  if(PERF.slowN>=2 && (PERF.resMul||1)>0.7201){
+    PERF.resMul=Math.max(0.72,(PERF.resMul||1)-0.14); PERF.slowN=0;
+    try{ resize(); }catch(e){}
+    if(!PERF.resToast){ PERF.resToast=1; try{ toastMsg('画面已自动降分辨率，先把帧率稳住'); }catch(e){} }
+  }
+  if(PERF.fastN>=20 && (PERF.resMul||1)<0.999){
+    PERF.resMul=1; PERF.fastN=0; try{ resize(); }catch(e){}
+  }
 }
 function maxParticles(){ return PERF.tier===0?60:(PERF.tier===1?120:200); }
 function maxFloaters(){ return PERF.tier===0?20:(PERF.tier===1?40:60); }
 /* DPR 封顶：电脑最高 2，手机最高 1.5（性能档位再往下压），避免高 DPR 屏把画布撑大导致掉帧。
    注意鼠标坐标换算必须用同一个 DPR，否则点击位置会偏。 */
-function effDpr(){ return Math.min(perfDprCap(), Math.max(1, window.devicePixelRatio||1)); }
+/* resMul：帧率实在拉不回来时再往下降渲染分辨率（0.86 → 0.72），比反复降画质档更直接，
+   画布像素少一半，GPU 立刻轻松；恢复稳定后自动还原。 */
+function effDpr(){ return Math.max(0.75, Math.min(perfDprCap(), Math.max(1, window.devicePixelRatio||1)) * (PERF.resMul||1)); }
 function worldPos(e){ const r=canvas.getBoundingClientRect(), dpr=effDpr();
   const px=(e.clientX-r.left)*dpr, py=(e.clientY-r.top)*dpr;
   if(VIEW.rot){
@@ -2961,7 +2976,10 @@ function resize(){
   let w=r.width, h=r.height;
   if(w<10||h<10){ w=window.innerWidth; h=window.innerHeight; } // 兜底：stage尺寸异常时用窗口尺寸
   const dpr=effDpr(); // 统一封顶，缩小高 DPR 设备的画布像素量
-  canvas.width=Math.max(1,Math.round(w*dpr)); canvas.height=Math.max(1,Math.round(h*dpr));
+  const nw=Math.max(1,Math.round(w*dpr)), nh=Math.max(1,Math.round(h*dpr));
+  // 尺寸没变就不要重设 canvas.width/height：每次赋值都会清空并重新分配后备存储，
+  // 手机地址栏收起/展开会连续触发 resize，反复重建正是闪屏和 GPU 内存抖动的来源
+  if(canvas.width!==nw || canvas.height!==nh){ canvas.width=nw; canvas.height=nh; }
   const cw=canvas.width, ch=canvas.height, W=state.world.W, H=state.world.H;
   // 竖屏不再把画面旋转 90°（字要歪头看，体感很差），改成「镜头跟随」：
   // 地图保持正方向，视野只显示玩家附近，角色更大更清楚
@@ -3278,6 +3296,10 @@ function addFloater(x,y,text,color){
 function tick(t){
   requestAnimationFrame(tick);
   if(!state.running || state.paused || state.ended) return;
+  if(document.hidden) return;                                  // 切后台别空转，省电也少被杀
+  // 帧率上限：90/120Hz 屏上 rAF 每秒给 90~120 帧，等于显卡/CPU 双倍负载与发热，
+  // 手机长时间对局发烫后被系统限频或直接回收，表现就是「玩着玩着卡退」。这里按 60 帧封顶。
+  if(state.lastT && (t-state.lastT) < 11.6) return;
   // 时间戳可能回退（切标签页/系统休眠/CDP 干预），dt 必须钳在 [0, 0.033]：
   // 否则负 dt 会让粒子寿命反向增长、半径变负，arc() 抛异常直接中断整帧渲染（画面卡死）
   const frameMs=((t-state.lastT)/1000)*1000;
@@ -3308,7 +3330,9 @@ const RUN_KEY='gunRunMark';
 let runMarkAt=0;
 function runMarkSave(on){
   runMarkAt=performance.now();
-  try{ lsSet(RUN_KEY,{t:Date.now(), on:on?1:0, mode:state.mode||'', tier:PERF.tier}); }catch(e){}
+  let heap=0; try{ heap=Math.round((performance.memory&&performance.memory.usedJSHeapSize||0)/1048576); }catch(e){}
+  try{ lsSet(RUN_KEY,{t:Date.now(), on:on?1:0, mode:state.mode||'', tier:PERF.tier,
+    fps:Math.round(PERF.fps||0), heap:heap, parts:state.particles.length, dpr:+(VIEW.dpr||0).toFixed(2)}); }catch(e){}
 }
 function runMarkCheck(){
   let m=null; try{ m=lsGet(RUN_KEY,null); }catch(e){}
@@ -3318,7 +3342,8 @@ function runMarkCheck(){
   if(!(gap>0 && gap<180000)) return;
   try{ if(PERF.mode==='auto'){ perfSetTier(0); PERF.lockTier=0; } }catch(e){}
   PERF.crashHold=1;
-  setTimeout(function(){ try{ toastMsg('上次对局被系统中断（手机内存不足最常见），已自动切流畅画质'); }catch(e){} }, 1600);
+  const info='上次对局被系统中断 · '+(m.mode||'对局')+' · '+(m.fps?m.fps+'帧':'')+(m.heap?' · 内存 '+m.heap+'MB':'');
+  setTimeout(function(){ try{ toastMsg(info+'；已自动切流畅画质'); }catch(e){} }, 1600);
 }
 /* 内存兜底：手机上 JS 堆一直涨（特效对象 + 中转消息）会把标签页顶崩，超阈值先清临时对象再降档 */
 function memGuard(){
@@ -4016,7 +4041,11 @@ function drawPlayers(){
       ctx2d.fill();
       ctx2d.strokeStyle='rgba(103,232,249,.55)'; ctx2d.lineWidth=1; ctx2d.stroke();
       ctx2d.fillStyle='#67e8f9';
-      const safeX=Math.max(tw/2+2, Math.min(canvas.width-tw/2-2, px));
+      // 边界钳制必须换算到世界坐标：canvas.width 是像素宽，在缩放后的坐标系里当世界宽用是错的，
+      // 结果角色走到地图右半边时「你」这个牌子被拽到屏幕中间，离角色越来越远
+      let safeX=px;
+      const _vr=VIEW.vr;
+      if(_vr){ const _h=tw/2+3; safeX=Math.min(Math.max(px,_vr.x0+_h),_vr.x1-_h); }
       ctx2d.fillText('你', safeX, ly);
       ctx2d.restore();
     }
@@ -7429,10 +7458,12 @@ function fwInit(){
       }catch(e){}
     });
     c.on('message', fwOnMsg);
-    c.on('error', (e)=>{ FW.log=(FW.log||[]).concat('err:'+(e&&e.message||e)); });
-    c.on('close', ()=>{ FW.log=(FW.log||[]).concat('close'); });
-    c.on('offline', ()=>{ FW.log=(FW.log||[]).concat('offline'); });
-    c.on('reconnect', ()=>{ FW.log=(FW.log||[]).concat('reconnect'); });
+    // 日志只留最近 40 条：断网反复重连时原来是无上限 concat，开一晚上就是几万条字符串
+    const fwLog=(x)=>{ try{ FW.log=(FW.log||[]).concat(x); if(FW.log.length>40) FW.log.splice(0,FW.log.length-40); }catch(e){} };
+    c.on('error', (e)=>{ fwLog('err:'+(e&&e.message||e)); });
+    c.on('close', ()=>{ fwLog('close'); });
+    c.on('offline', ()=>{ fwLog('offline'); });
+    c.on('reconnect', ()=>{ fwLog('reconnect'); });
     if(!FW.beatTimer) FW.beatTimer=setInterval(fwBeat, 40000);
   };
   if(window.mqtt){ go(window.mqtt); return Promise.resolve(FW.cli); }
@@ -10079,8 +10110,10 @@ document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState!=='visible'){
     // 手机切后台时把对局暂停：后台继续跑渲染/音效很容易被系统直接回收页面（表现就是卡退）
     try{ if(state.running && !state.paused && !state.ended) applyPause(true, '切到后台已自动暂停，回来按继续'); }catch(e){}
+    try{ if(AC && AC.suspend) AC.suspend(); }catch(e){}      // 后台别占着音频线程，系统更容易回收页面
     return;
   }
+  try{ if(AC && AC.state==='suspended' && state.running && !state.paused) AC.resume(); }catch(e){}
   try{ if(FW.cli && !FW.cli.connected) FW.cli.reconnect(); }catch(e){}
   try{ if(NET.client && !NET.client.connected) NET.client.reconnect(); }catch(e){}
   setTimeout(()=>{ try{ fwBeat(); }catch(e){} }, 500);
