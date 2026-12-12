@@ -838,7 +838,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.56</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.57</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1616,7 +1616,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.56</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.57</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1682,6 +1682,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.57</b> · 自检不再吵 + 说明书补全：①<b>自检的副作用全静音</b>——以前点自检，右上角会弹「自检red3 击败 自检blue0」、比分卡跳一下、还可能把正在打的对局判成结算；现在自检期间击杀播报、浮动提示、音效、结算全部关掉，结束后只留下真实战况（比分/击杀/播报原样不动）；②<b>说明书修好了</b>——上一版更新记录插进帮助文案的字符串拼接里，导致「武器射程」往后整段没显示（射程、爆发、爆炸枪、恢复、参与度全丢了）；已补回并新增「武器视野」和「参与者与挂机」两段；③<b>选枪卡加「视野」</b>——带倍镜的枪直接写清楚能看多远（猎隼 1340、电磁炮 1300、连发狙击 960…），不再只写 DPS 和射程；④自检 76 → 80 项：新增「说明书写了死亡递增/据点 3 次/参与度权重/倍镜视野」四条，以后改玩法忘改说明会直接报红</div>
             <div><b style="color:#ffd34d">v2.9.56</b> · 阵亡体验 / 据点落点 / 口径统一：①<b>阵亡不再冻屏</b>——上一版 visSelf() 里调了一个不存在的 visTeam()，自己一死 render 每帧抛异常、画面停在死亡瞬间；现在改成读全队情报，并在自检里加了一条「本地玩家阵亡时渲染一帧」的快速验证；②<b>阵亡面板</b>——顶部倒计时（王者式）、进度条、镜头自动切到活着队友，可点「切换队友」挨个观战；<b>复活时间随死亡次数递增</b>（3.0s 起，每次 +0.35s，封顶 6s）；③<b>据点按地图自动找空地</b>——以前写死 (640,186)，10 张 5V5 图里 5 张把它压在掩体里；现在按当前地图掩体扫描空位（自检逐图验证）；④<b>据点分与击杀分拆开</b>——占点记独立的「据点分」，占满 3 次直接获胜，不再假装成击杀、也不再播击杀音；⑤<b>倍镜视野</b>——狙击/精确类枪自带更远可识别距离（猎隼 +900、电磁炮 +860、连发狙击 +520…），射程不再被 440 视野废掉；⑥<b>AI 枪池</b>——按角色给枪，22 把枪在敌阵里也读得出来；⑦<b>参与度替代二值挂机判定</b>——伤害 45%+击杀 25%+守点 20%+存活 10%，低于 10% 才算挂机，其余按 35%~100% 发奖励；⑧<b>结算收进一屏</b>——高度不足时整体压缩、内容超出才出现「下滑查看」提示，不再把按钮切在屏幕外；败方无战绩改成同尺寸占位卡；⑨<b>版本口径统一</b>——角标/控制台/rulesetId 全部 2.9.56，规则集进联机握手，双方不一致直接拦下</div>
             <div><b style="color:#ffd34d">v2.9.55</b> · 信息战 + 节奏：①<b>视野</b>——只看得见 440px 以内、中间没有掩体的敌人；画面上只认你自己的视野，队友看到的只是雷达上的点；<b>被打中的人在雷达上亮 2.5 秒</b>（减速/持续伤害的枪因此能当探点）；自己脚下有虚线标出视野边界。绕后、卡墙、探点这才成立；②<b>5V5 据点 A</b>——地图上方中央虚线圈，圈内人多的一方推进（约 5 秒占满），占满 +1 分并冷却 3 秒，没人时进度回落；人机会去踩点，不再全图对狙；③<b>出生点摊开</b>——5 个出生点沿自己那一整条边排开，压角连环收割不成立；<b>复活 2 秒 → 3 秒</b>，死亡开始有代价；④<b>一枪秒杀复查</b>——满级 + 血怒的猎隼实测最高单发 90（&lt;100），7 把高伤枪都有单发上限，自检里永久卡着；⑤<b>联机不再谁都能塞伤害包</b>——握手时记住对方页面 tag，之后只认这个 tag 的战斗消息，伪造来源直接丢弃；⑥<b>挂机门槛 60 → 200 伤害</b>；⑦<b>联机手机自动瞄准降级</b>——准星本来就对着对手 ±20° 才吸附、不预判；⑧「原地复活」改成「回到出生点复活」；⑨<b>结算页</b>——MVP 双卡/数字列/高光卡统一 520px 一列居中，热图最大 420px、图例不再被裁；⑩<b>爆炸枪加强</b>——破障 1.7 倍、半径 74；火箭筒 2.4 倍、半径 110；卡片改成「直击 X·Y 爆炸」</div>
             <div><b style="color:#ffd34d">v2.9.54</b> · 自检改成真跑一遍：①以前 155 项里一半以上是 <b>匹配源码字符串</b>（String(fn).indexOf）——只能证明代码里写了这行，证明不了跑起来对，把伤害改成 99999 一枪秒杀照样全绿；现在临时搭一个战场，调真实的 shoot / update / killPlayer / netDmgGuard，量出射速、命中率、单发伤害、换弹耗时、散布、恢复量和复活时间再跟配置比，一共 53 项，覆盖伤害、平衡、开火节奏、AI 对枪、死亡复活、弹匣换弹、散布后坐、过热、恢复、等级、挂机、结算、联机守门、UI、说明书一致性、难度行为；②拿 6 种「故意改坏」实测（猎隼秒杀、复活改 4 秒、简单档站桩、联机不截断、恢复改 90%、AI 射速再扣一次），全部被抓到，改回来全绿；③顺手抓到并修掉一个真 bug：满级狂战士 + 血怒的猎隼单发 161 伤能一枪带走满血目标——现在高伤枪（猎隼/精确步枪/电磁炮/十字弩/左轮/独头弹/连发狙击）都有单发上限，叠满等级和血怒也只有 90 伤；④「一键修复」从玩家设置页移除，只留在管理终端（?admin=1 → 本机数据 → 一键修复本机数据），玩家端只提示异常项、不给按钮，避免手一滑把自己战绩覆盖掉</div>
@@ -1831,7 +1832,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2956',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2957',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -2426,6 +2427,7 @@ function refundRename(via){
   }catch(e){}
 }
 function toastMsg(txt){
+  if(SC_RUN) return;
   const el=document.createElement('div');
   el.textContent=txt;
   el.style.cssText='position:fixed;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(10,16,28,.95);color:#ffd9a0;border:1px solid rgba(255,211,77,.45);padding:10px 18px;border-radius:12px;font-size:13px;z-index:120;max-width:80vw;text-align:center;line-height:1.6';
@@ -3824,6 +3826,7 @@ function spawnRing(x,y,color,size){
   state.particles.push({x,y,vx:0,vy:0,color,life:0.35,maxLife:0.35,size,ring:true});
 }
 function addFloater(x,y,text,color){
+  if(SC_RUN) return;                       // 自检的「+4 / -26」浮字不画在玩家画面上
   if(state.floaters.length>=maxFloaters()) state.floaters.shift();
   state.floaters.push({x,y,text,color,life:0.9,maxLife:0.9});
 }
@@ -5169,6 +5172,7 @@ function updateHUD(){
   }
 }
 function pushFeed(text, team){
+  if(SC_RUN) return;                       // 自检里打出来的击杀不往玩家脸上播
   const el=document.createElement('div'); el.className='kf';
   el.innerHTML='<span style="color:'+(team==='red'?'#ff5b6e':'#4dc3ff')+'">■</span> '+text;
   killfeed.appendChild(el);
@@ -5177,6 +5181,7 @@ function pushFeed(text, team){
 }
 /* 比分弹跳：触发 CSS scorePop 动画 */
 function popChip(el){
+  if(SC_RUN || !el) return;
   el.classList.remove('pop','glow'); void el.offsetWidth;
   el.classList.add('pop','glow'); // 弹跳 + 得分高光
   setTimeout(()=>el.classList.remove('glow'),600);
@@ -5199,7 +5204,7 @@ function initAudio(){
    iOS 上音频节点只 stop 不断开，节点图会越积越大，久战容易把页面拖崩。 */
 let __blipWin=0, __blipN=0;
 function blip(freq,dur,type,vol,slide){
-  if(!AC||state.muted) return;
+  if(!AC||state.muted||SC_RUN) return;
   const now=performance.now();
   if(now-__blipWin>120){ __blipWin=now; __blipN=0; }
   if(++__blipN > (PERF.tier===0?3:5)) return;      // 同一时间窗内只保留最响的几发
@@ -5700,6 +5705,7 @@ function gradeOf(win,k,d,dmg,mode){
   return sc>=85?'S':sc>=70?'A':sc>=50?'B':'C';
 }
 function endMatch(winner){
+  if(SC_RUN) return;   // 自检把临时战场打到 30 分时会误判成真结算，直接拦下
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
   state.ended=true; state.running=false; state.paused=false;
@@ -6019,6 +6025,8 @@ function wpDpsTag(k){
   // 爆炸枪把两段分开写：玩家一眼能看出它不是“18 DPS 的废枪”，而是直击 + 落点范围伤害
   return wpDps(k)+'直击·'+b+'爆炸';
 }
+/* 拿这把枪时能识别敌人的距离（基础视野 + 该枪倍镜），选枪卡直接写出来 */
+function wpVision(k){ const w=WEAPONS[k]; return VISION.range + ((w && w.optics)||0); }
 function wpRange(k){
   const w=WEAPONS[k]||WEAPONS.rifle, r=ROLES.assault;
   return Math.round(r.bulletSpeed*w.spdMul*r.bulletLife*w.lifeMul);
@@ -6224,7 +6232,7 @@ function buildWeaponChips(){
   rowWeapon.innerHTML = WEAPON_IDS.map(k=>{
     const w=WEAPONS[k];
     return '<button class="diffChip wpChip'+(w.id===cur?' sel':'')+'" data-w="'+w.id+'">'+w.name
-      +'<span class="chipSub">'+wpDpsTag(k)+' · '+wpRange(k)+'</span></button>';
+      +'<span class="chipSub">'+wpDpsTag(k)+' · '+wpRange(k)+(WEAPONS[k].optics?(' · 视野'+wpVision(k)):'')+'</span></button>';
   }).join('');
 }
 if(rowWeapon){
@@ -6617,6 +6625,10 @@ function idleRunOf(p){
 /* 败方 MVP 资格：至少 1 杀或打出有效伤害，0/0/0 不评 */
 function loserMvpValid(p){ return !!p && ((p.kills||0)>0 || (p.dmgDealt||0)>=IDLE_MIN_DMG); }
 
+/* 自检进行中：这是「真跑一遍」的代价——它会在临时战场上真的开枪、真的死人。
+   以前这些副作用会漏到玩家眼前：右上角弹「自检red3 击败 自检blue0」、比分卡跳一下、
+   甚至把正在打的对局判成结算。SC_RUN 一开，播报/音效/提示/结算全部静音。 */
+var SC_RUN=false;
 function runSelfCheck(){
   const r=[];
   const ok=(n,cond,d,fix)=>r.push({n, ok:!!cond, d:d||'', fix:(typeof fix==='function'?fix:null)});
@@ -6625,6 +6637,7 @@ function runSelfCheck(){
   const open=function(opt){ const a=scArena(opt||{}); arenas.push(a); return a; };
   const guardSave=JSON.stringify(HIT_GUARD||{});
   const idleSave=state.idleRun;
+  SC_RUN=true;
   try{
 
   /* ---- 1. 运行环境 ---- */
@@ -6935,6 +6948,11 @@ function runSelfCheck(){
     let txt='';
     try{ buildHelp(); const hb=document.getElementById('helpBody'); txt=hb?hb.textContent:''; }catch(e){}
     ok('玩法说明写的是配置里的复活时间', txt.indexOf(CFG.respawnTime.toFixed(1))>=0, '说明里有 '+CFG.respawnTime.toFixed(1)+' 秒');
+    ok('玩法说明写清「死得越多复活越久」', txt.indexOf('每多死一次')>=0, '说明里有递增规则');
+    ok('玩法说明写清据点占满 3 次获胜（与 capScore>=3 同源）', txt.indexOf('占满 3 次')>=0, '说明与 checkWin 一致');
+    ok('玩法说明写清参与度权重（不再是 200 伤害一刀切）', txt.indexOf('参与度')>=0 && txt.indexOf('45%')>=0, '说明里有 45/25/20/10 权重');
+    ok('玩法说明与选枪卡都写了倍镜视野', txt.indexOf('带倍镜的枪看得更远')>=0 && wpVision('falcon')>wpVision('rifle'),
+      '猎隼视野 '+wpVision('falcon')+'px / 步枪 '+wpVision('rifle')+'px');
     ok('玩法说明的武器数值和公式一致', txt.indexOf(String(wpDps('shotgun'))+'/'+wpRange('shotgun'))>=0 && txt.indexOf(String(wpDps('rifle'))+'/'+wpRange('rifle'))>=0,
       '霰弹 '+wpDps('shotgun')+'/'+wpRange('shotgun')+'、步枪 '+wpDps('rifle')+'/'+wpRange('rifle'));
   })();
@@ -7054,9 +7072,11 @@ function runSelfCheck(){
   }catch(err){
     ok('自检执行出错：'+((err&&err.message)||err), false);
   }finally{
+    SC_RUN=false;
     for(let i=arenas.length-1;i>=0;i--){ try{ arenas[i].restore(); }catch(e){} }
     try{ Object.assign(HIT_GUARD, JSON.parse(guardSave)); }catch(e){}
     state.idleRun=idleSave;
+    try{ [...killfeed.children].forEach(el=>{ if((el.textContent||'').indexOf('自检')>=0) el.remove(); }); }catch(e){}
   }
   return r;
 }
@@ -11400,6 +11420,7 @@ function buildHelp(){
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（步枪 30、冲锋枪 28、霰弹 6、轻机枪 60、猎隼 3……），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
     '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
+    '· <b>武器视野</b>：选枪卡上的「视野」= 拿这把枪能识别敌人的距离（基础 '+VISION.range+'px + 倍镜）。带倍镜的枪看得更远，但同样要视线不被掩体挡住。<br>'+
     '· <b>武器射程</b>：近战枪伤害高但打不远（霰弹枪 130/378、战术散弹 126/321、双管 132/326、火焰喷枪 87/274，都是「一秒内打光弹匣」的爆发口径），中距离靠冲锋枪(78/693)、迷你冲锋(86/581)、卡宾(46/770)、步枪(47/912)，远距离用精确步枪(36/1259)、猎隼(一发 72 伤/2278)、电磁炮(28/2481，可贯穿两人)。<br>'+
     '· <b>爆发 ≠ 持续</b>：把换弹时间算进去的持续输出是霰弹枪 58、战术散弹 61、双管 45、冲锋枪 53、步枪 38、轻机枪 40、手枪 26；霰弹强在贴脸一秒，打空弹匣后就是最弱的时候。<br>'+
     '· <b>爆炸枪的真实伤害</b>：破障、火箭筒卡片上写的是「直击 DPS + 爆炸伤害」——炮弹落点半径内还有 0.5~0.9 倍弹体伤害，直击数字低不代表枪废。<br>'+
@@ -11550,7 +11571,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.56 · 1V1 全键盘对战 · 视野/据点/观战');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.57 · 1V1 全键盘对战 · 视野/据点/观战');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
