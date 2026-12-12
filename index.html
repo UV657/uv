@@ -582,6 +582,8 @@ body:not(.in-game) #deathPanel,body.ended #deathPanel{display:none!important}
 .rlInfo b{font-size:12.5px;font-weight:800;color:#e8f6ff;letter-spacing:.5px}
 .rlInfo span{font-size:11px;color:#9fb2d0}
 body.is-touch #reloadUI{transform:translate(-50%,-46px);top:auto;bottom:calc(230px + var(--uiGap,10px))}
+/* 自由布局：换弹提示可以拖到任意位置（坐标同其它控件，存在 gunLayout 里），透明度走设置里的滑杆 */
+body.layout-free #reloadUI,body.is-touch.layout-free #reloadUI{left:var(--lx,50%);top:var(--ly,56%);bottom:auto;transform:translate(-50%,-50%)}
 body:not(.in-game) #reloadUI{display:none!important}
 body.ended #reloadUI{display:none!important}
 /* 弹匣 UI：胶囊外壳 + 一排弹丸格 + 余弹数，电脑/手机都显示；换弹时整排变暗并显示「换弹中」
@@ -808,6 +810,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
 .layChip[data-k="skill"]{width:54px;height:54px;background:rgba(255,211,77,.3);border-color:rgba(255,211,77,.85);color:#ffe9a8}
 .layChip[data-k="recover"]{width:54px;height:54px;background:rgba(134,239,172,.26);border-color:rgba(134,239,172,.85);color:#d9ffe7}
 .layChip[data-k="radar"]{width:78px;height:58px;border-radius:10px;background:rgba(5,9,18,.85);border-color:rgba(120,155,215,.8);color:#9fd0ff;font-size:12px}
+.layChip[data-k="reload"]{width:66px;height:40px;border-radius:10px;background:rgba(103,232,249,.18);border-color:rgba(103,232,249,.7);color:#bff4ff;font-size:12px}
 .layChip[data-k="exit"]{width:42px;height:42px;background:rgba(255,90,110,.2);border-color:rgba(255,120,140,.7);color:#ffb3c0}
 </style>
 <script>/* MQTT 客户端（内联，免 CDN 依赖） */
@@ -839,7 +842,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.60</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.61</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1487,6 +1490,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div class="layChip" id="laySkill" data-k="skill">技</div>
         <div class="layChip" id="layRecover" data-k="recover">恢</div>
         <div class="layChip" id="layRadar" data-k="radar">雷达</div>
+        <div class="layChip" id="layReload" data-k="reload">换弹</div>
         <div class="layChip" id="layExit" data-k="exit">✕</div>
       </div>
       <div class="layBar">
@@ -1617,7 +1621,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.60</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.61</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1650,7 +1654,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         </select></div>
         <div class="mobile-only">技能键位置 <select id="setSkillPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="left">开火键旁边</option><option value="right">对角位置</option><option value="joy">贴着摇杆那一侧</option><option value="free">自定义（自己拖）</option></select></div>
         <div class="mobile-only">右摇杆 <select id="setAimStick" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="aim">只瞄准（配合开火键）</option><option value="fire">推开即开火（开火摇杆）</option></select></div>
-        <div class="mobile-only"><button class="btn ghost" id="btnLayout" style="width:100%">调整按键 / 雷达位置（可拖动）</button></div>
+        <div class="mobile-only"><button class="btn ghost" id="btnLayout" style="width:100%">调整按键 / 雷达 / 换弹提示位置（可拖动）</button></div>
         <div class="setSec">战斗辅助</div>
         <div>自动开火 <select id="setAutoFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="off">手动开火</option><option value="on">自动开火</option></select></div>
         <div class="pc-only">长按开火（电脑） <select id="setHoldFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">开启（按住连发）</option><option value="off">关闭（单发，松开再按）</option></select></div>
@@ -1661,6 +1665,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <div class="mobile-only">雷达透明度 <input type="range" id="setRadarAlpha" min="35" max="100" value="92" style="width:100%"></div>
         <div class="mobile-only">雷达位置 <select id="setRadarPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="right">右上角</option><option value="left">左上角</option><option value="free">自定义（拖动摆放）</option></select></div>
         <div class="mobile-only">震动反馈 <select id="setVibe" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.25)"><option value="on">命中/击杀轻微震动</option><option value="off">关闭震动</option></select></div>
+        <div>换弹提示透明度 <input type="range" id="setReloadAlpha" min="30" max="100" value="92" style="width:100%"></div>
         <div>音效音量 <input type="range" id="setVol" min="0" max="100" value="50" style="width:100%"></div>
         <div>画质（帧率） <select id="setQuality" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="auto">自动（掉帧自动降）</option><option value="high">高清（画面最好）</option><option value="smooth">流畅（省电，久战不卡）</option></select></div>
         <div>全屏模式 <button class="btn" id="btnFullscreen" style="width:100%;padding:8px;margin-top:6px">切换全屏 / 退出全屏</button></div>
@@ -1683,6 +1688,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.61</b> · 换弹提示可拖 + 透明度：①设置 →「调整按键 / 雷达 / 换弹提示位置」里多了「换弹」这一块，按住就能拖，坐标和摇杆/开火/技能/恢复/雷达一起存进 gunLayout（屏幕百分比，横竖屏都不跑位）；②设置里新增「换弹提示透明度」滑杆（30%~100%，电脑手机都有），嫌它挡视线可以调淡；③自检 94 项，新增「换弹提示可拖动 + 透明度生效」一条（真的写设置、真的读元素 opacity 和 --lx/--ly，不是查源码）。</div>
             <div><b style="color:#ffd34d">v2.9.60</b> · 占点与 30 杀同场竞争 + 射程说真话：①<b>据点改 5 次</b>——占点速度同时放慢（单人约 14 秒、双人约 11 秒占满，冷却 7 秒）；实测一局 123 秒由 30 杀决出（24:30），据点才到 3/5，两条胜利线第一次真的在同一条时间轴上赛跑。②<b>卡片射程 = min(弹道射程, 视野)</b>——看不见就打不着，步枪 912 弹道实际只有 440 有效；带倍镜的狙击再多一行「有效射程 1000（弹道 2278，超出视野看不见）」，说明书武器表也改成有效射程。③<b>挂机只剩一套阈值</b>——结算直接调 idleRunOf（0 杀 + 守点不足 2 秒 + 伤害 <200 + 参与度 <12%），删掉 endMatch 里另写的 part&lt;0.10。④<b>说明书修好</b>——“参与者与挂机”那行漏了一个加号，导致后面「六、账号与名字」到「十、数值与规则」整段变成不会执行的孤立字符串（正文从 9541 字缩到 4507 字）；已补回，并加了一条「末节都在」的自检，下次再断会直接报红。⑤联机说明改成与代码一致：手机电脑可以同房、联机内自动瞄准一律关闭。自检 93 项全绿。</div>
             <div><b style="color:#ffd34d">v2.9.59</b> · 雷达改成王者式视野：①<b>不再是硬圆圈</b>——去掉那圈抢眼的虚线，改成中间亮、边缘化开的一片光，且<b>全部裁在雷达面板里</b>，视野再大也不会画到雷达外面。②<b>掩体背面看不见</b>——每个掩体从你这里向后拉出一道阴影，墙后的人就算在亮圈里也不算「看见」，亮区跟着你移动。③亮区外的敌人点变淡，橙色火光点仍会闪，用来提示「有人在那开枪」。自检 88 项全绿。</div>
             <div><b style="color:#ffd34d">v2.9.58</b> · 雷达看得懂 + AI 真抢点：①<b>雷达视野圈</b>——自己周围一圈是亮的，圈外压暗，敌人点进圈才算「看见」；视野外有人开火，雷达上会闪一个橙色火光点，被狙击不再「不知道人从哪来」。②<b>AI 守点岗</b>——5V5 每队固定 2 人守据点 A，没敌人就回圈、圈里有敌人也不追出去，A 圈不再一直空着。③<b>占点节奏</b>——占满一次从 4.5 秒放慢到单人 12 秒 / 双人 9 秒，冷却 6 秒，占满 3 次获胜；实测一局 110 秒由据点决出（击杀 21:27，30 杀还没到），据点成了主线。④<b>挂机判定</b>——参与度去掉「存活 10%」（活满 90 秒也不再白拿），改成伤害 50%+击杀 30%+守点 20%，并且要同时满足「0 杀、守点不足 2 秒、伤害 <200、参与度 <12%」才算挂机。⑤<b>倍镜收敛</b>——猎隼 +560（原 +900）、电磁炮 +520，不再一眼看掉大半张图。<b>⑥ 引导文案</b>——不再写「原地复活」，改成回出生点、并讲清据点。⑦<b>出生保护</b> 1.5→2.5 秒。⑧<b>联机不再默认自动瞄准</b>（触屏有辅助、键鼠没有，双端同池就是单方面优势）。自检 88 项全绿。</div>
@@ -1836,7 +1842,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2960',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2961',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -3132,7 +3138,7 @@ const JOY_R=42;
    坐标统一存成屏幕百分比，横竖屏切换都不会跑位；拖动后写入 localStorage。 */
 var LAY=null;
 /* 默认值对齐原来的 CSS 布局（竖屏），保证「没拖过」和「拖过保存」看起来一致 */
-var LAY_DEF={joy:{x:.17,y:.76},fire:{x:.86,y:.86},skill:{x:.70,y:.86},recover:{x:.70,y:.77},radar:{x:.84,y:.16},exit:{x:.07,y:.06}};
+var LAY_DEF={joy:{x:.17,y:.76},fire:{x:.86,y:.86},skill:{x:.70,y:.86},recover:{x:.70,y:.77},radar:{x:.84,y:.16},reload:{x:.50,y:.56},exit:{x:.07,y:.06}};
 function layEnsure(){
   if(LAY) return LAY;
   LAY={};
@@ -3161,7 +3167,7 @@ function layRadarDefault(){
 function layApply(){
   const L=layEnsure();
   document.body.classList.toggle('layout-free', layCustom());
-  const map={fire:'btnFire',skill:'btnSkill',recover:'btnRecover',exit:'btnExitFight'};
+  const map={fire:'btnFire',skill:'btnSkill',recover:'btnRecover',reload:'reloadUI',exit:'btnExitFight'};
   for(const k in map){
     const el=document.getElementById(map[k]); if(!el) continue;
     el.style.setProperty('--lx',(L[k].x*100).toFixed(2)+'%');
@@ -7000,6 +7006,27 @@ function runSelfCheck(){
     ok('换弹 UI 会在换弹时出现', !!ru && ru.classList.contains('on'), ru?ru.className:'缺元素');
     p.reloadT=0; updateReloadUI();
     ok('换弹 UI 换完自动收起', !!ru && !ru.classList.contains('on'));
+
+    // 换弹提示：能拖（坐标进 LAY）+ 透明度可调
+    (function(){
+      const el=document.getElementById('reloadUI');
+      const chip=document.querySelector('.layChip[data-k="reload"]');
+      const L=layEnsure(); const old={x:L.reload.x,y:L.reload.y};
+      L.reload={x:.33,y:.47}; layApply();
+      const lx=el.style.getPropertyValue('--lx')||'', ly=el.style.getPropertyValue('--ly')||'';
+      const moved = lx.indexOf('33')>=0 && ly.indexOf('47')>=0;
+      L.reload=old; layApply();
+      // 透明度：写进设置后 applySettings 必须真的改到元素上
+      const gs=lsGet('gunSettings',{})||{};
+      const keep=JSON.stringify(gs);
+      lsSet('gunSettings', Object.assign({}, gs, {reloadAlpha:55}));
+      applySettings();
+      const op=parseFloat(el.style.opacity);
+      lsSet('gunSettings', JSON.parse(keep));
+      applySettings();
+      ok('换弹提示可拖动（坐标存进布局）+ 透明度可调', !!chip && !!L.reload && moved && Math.abs(op-0.55)<0.02,
+        '拖动坐标 '+(lx||'-')+'/'+(ly||'-')+'，透明度 '+el.style.opacity+'（测试值 55%）');
+    })();
   })();
   (function(){
     const a=open({mode:'5v5'});
@@ -11305,6 +11332,10 @@ function applySettings(){
   document.getElementById('setRadarShow').value = s.radarShow||'on';
   document.getElementById('setRadarSize').value = s.radarSize||112;
   document.getElementById('setRadarAlpha').value = s.radarAlpha||92;
+  const rlA=clamp(+(s.reloadAlpha||92),30,100);
+  const rlAlphaEl=document.getElementById('setReloadAlpha'); if(rlAlphaEl) rlAlphaEl.value=rlA;
+  const rlUI=document.getElementById('reloadUI'); if(rlUI) rlUI.style.opacity=String(rlA/100);
+  state.reloadAlpha=rlA;
   document.getElementById('setRadarPos').value = s.radarPos||'right';
   state.radar = {
     show: (s.radarShow||'on')==='on',
@@ -11342,6 +11373,7 @@ function saveSettings(){
     radarShow: document.getElementById('setRadarShow').value,
     radarSize: +document.getElementById('setRadarSize').value,
     radarAlpha: +document.getElementById('setRadarAlpha').value,
+    reloadAlpha: +((document.getElementById('setReloadAlpha')||{}).value||92),
     radarPos: document.getElementById('setRadarPos').value,
     quality: document.getElementById('setQuality').value,
     vibe: (document.getElementById('setVibe')||{}).value||'on',
@@ -11384,7 +11416,7 @@ function saveSettings(){
     w.querySelectorAll('input[type="range"]').forEach(function(r){ if(r._sp) r._sp.textContent=r.value; });
   };
 })();
-['setJoy','setFire','setAlpha','setSens','setJoyPos','setFirePos','setSkillPos','setJoyMode','setAutoFire','setHoldFire','setAutoAim','setRadarShow','setRadarSize','setRadarAlpha','setVol','setVibe','setRadarPos','setSkin','setAimStick','setGap','setSkillDir','setQuality'].forEach(id=>{
+['setJoy','setFire','setAlpha','setSens','setJoyPos','setFirePos','setSkillPos','setJoyMode','setAutoFire','setHoldFire','setAutoAim','setRadarShow','setRadarSize','setRadarAlpha','setReloadAlpha','setVol','setVibe','setRadarPos','setSkin','setAimStick','setGap','setSkillDir','setQuality'].forEach(id=>{
   document.getElementById(id).addEventListener('input', ()=>{ saveSettings(); applySettings(); });
 });
 /* 有 overlay 打开时给 body 打标记，隐藏对局 HUD/触控键。
@@ -11674,7 +11706,8 @@ function buildHelp(){
     +'· <b>手机退出</b>：左上角 ✕ 随时退出本局回主菜单；暂停需要双方同意；对手连续 20 秒没消息才判掉线，自己断网不判你输、会自动重连。<br>'
     +'· <b>2V2 人机</b>：房主在准备室点「＋加人机 / 一键补满」把空位补上，人不够也能直接开打。<br>'
     +'· <b>手机显示</b>：竖屏拿起来会自动转横屏；顶部左右两侧是双方角色与血量，血条绿>黄>红；雷达在左上角，只显示你自己和已探测到的对手。<br>'
-    +'· <b>手机手感</b>：开火键大小、雷达大小、界面间距都可在设置里改；已禁用双指缩放和长按复制，只有档案号那一处点一下可复制。<br></span>'
+    +'· <b>手机手感</b>：开火键大小、雷达大小、界面间距都可在设置里改；已禁用双指缩放和长按复制，只有档案号那一处点一下可复制。<br>'
+    +'· <b>换弹提示</b>：换弹时准星下方会出现环形进度盘 + 剩余秒数。设置 →「调整按键 / 雷达 / 换弹提示位置」里可以把它和摇杆、开火、技能、恢复、雷达一起按住拖动（坐标按屏幕百分比保存，横竖屏都不跑位）；不想要太显眼可以在设置里调「换弹提示透明度」（30%~100%）。<br></span>'
     +'<span class="pc-only">· 电脑：W A S D 移动、鼠标瞄准、左键开火、E 放技能、F 恢复（持续回血，回 40% 基础生命）、R 换弹、P 暂停、M 静音。<br></span>'
     +'· 竖屏可以玩，横屏视野更广。</div>'
     +'<h5>八、好友与明信片</h5>'
@@ -11800,7 +11833,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.60 · 1V1 全键盘对战 · 视野/据点/守点岗');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.61 · 1V1 全键盘对战 · 视野/据点/守点岗');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
