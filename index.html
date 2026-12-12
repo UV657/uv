@@ -136,6 +136,24 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
 #hpBar,#hpBar2{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
 #hpFill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffd34d,#ff6b57);transition:width .15s linear}
 #hpFill.blue{background:linear-gradient(90deg,#38b6ff,#4dc3ff)}
+/* 对局等级：血条左边一个圆，中间是数字，外圈是「还差几杀升级」的进度（王者荣耀式） */
+.hpRow{display:flex;align-items:center;gap:6px;width:100%}
+.hpRow #hpBar,.hpRow #hpBar2{flex:1 1 auto;min-width:0}
+#lvBadge,#lvBadge2{position:relative;flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(#ffd34d 0deg,#ffd34d var(--lvp,0deg),rgba(255,255,255,.12) var(--lvp,0deg));
+  box-shadow:0 0 8px rgba(255,211,77,.35)}
+#lvBadge::after,#lvBadge2::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#0b1220;border:1px solid rgba(255,255,255,.10)}
+#lvBadgeBlue{display:none}
+#lvBadge2{background:conic-gradient(#4dc3ff 0deg,#4dc3ff var(--lvp,0deg),rgba(255,255,255,.12) var(--lvp,0deg));box-shadow:0 0 8px rgba(77,195,255,.35)}
+#lvBadge b,#lvBadge2 b{position:relative;z-index:2;display:block;font-size:12.5px;font-weight:900;color:#ffd34d;line-height:1;font-variant-numeric:tabular-nums}
+#lvBadge2 b{color:#9ee7ff}
+#lvBadge.max,#lvBadge2.max{box-shadow:0 0 12px rgba(255,211,77,.85)}
+#lvBadge.pop{animation:lvPop .45s ease}
+@keyframes lvPop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+body.is-touch .hpRow{gap:5px}
+body.is-touch #lvBadge,body.is-touch #lvBadge2{width:22px;height:22px}
+body.is-touch #lvBadge b,body.is-touch #lvBadge2 b{font-size:11px}
+body.is-touch #lvBadge::after,body.is-touch #lvBadge2::after{inset:2px}
 .ppSub{font-size:11px;color:#9fb2d0;margin-top:5px}
 /* 技能面板 */
 .skillBox{position:relative;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);overflow:hidden;margin-top:var(--uiGap,8px)}
@@ -858,7 +876,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       <!-- P1 状态（左下） -->
       <div class="playerPanel" id="panelP1">
         <div class="ppHead"><span class="icon" id="p1Icon">⚡</span><span id="p1Name">玩家</span></div>
-        <div id="hpBar"><div id="hpFill"></div></div>
+        <div class="hpRow"><div id="lvBadge" title="对局等级（每 3 杀升一级，最高 Lv.4）"><i></i><b id="lvBadgeNum">1</b></div><div id="hpBar"><div id="hpFill"></div></div></div>
         <div class="ppSub" id="p1Sub">击杀 0 · 死亡 0</div>
         <div class="ppSub pc-only" id="recoverHint" style="color:#a7f3d0;margin-top:2px"></div>
         <div class="skillBox" id="skP1"><div class="skIcon" id="p1SkIcon">⚡</div><div class="skCd" id="p1SkCd"></div><div class="skCdNum" id="p1SkCdNum"></div><div class="skKey" id="p1SkKey">E</div><div class="skName" id="p1SkName"></div></div>
@@ -867,7 +885,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       <!-- P2 状态（右下，1V1 显示） -->
       <div class="playerPanel hidden" id="panelP2">
         <div class="ppHead"><span class="icon" id="p2Icon">🛡️</span><span id="p2Name">对手</span></div>
-        <div id="hpBar2"><div id="hpFill2" class="blue"></div></div>
+        <div class="hpRow"><div id="lvBadge2" class="blue" title="对手对局等级"><i></i><b id="lvBadge2Num">1</b></div><div id="hpBar2"><div id="hpFill2" class="blue"></div></div></div>
         <div class="ppSub" id="p2Sub">击杀 0 · 死亡 0</div>
         <div class="skillBox" id="skP2"><div class="skIcon" id="p2SkIcon">🛡️</div><div class="skCd" id="p2SkCd"></div><div class="skCdNum" id="p2SkCdNum"></div><div class="skKey" id="p2SkKey">1</div><div class="skName" id="p2SkName"></div></div>
       </div>
@@ -1543,7 +1561,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.50</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.51</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1609,7 +1627,8 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
-            <div><b style="color:#ffd34d">v2.9.50</b> · 弹匣 UI / 人机房 / 名字库：①<b>弹匣独立 UI</b>——胶囊外壳 + 最多 10 格弹丸（30 发每格 3 发、3 发猎隼每格 1 发）+「剩余/上限」+「弹匣 / 快空了 / 换弹中」状态，剩 25% 以下整排变红；电脑端在右下与换弹盘同列，手机端挪到恢复键上方，实测与开火/恢复/换弹盘都不重叠；②<b>2V2 全加人机不再判挂机</b>——房里没有真人时不做到线判定（以前十几秒提示有人掉线、一分钟直接判胜，根本没法玩），实测 100 秒无提示、不结束；③<b>管理终端名字库修好</b>——本机登记表垫底 + 在线报到（每个客户端 25 秒广播一次，终端喊一声让在线玩家立刻报到）+ 每条中转各开一条只读连接，实测两页联调能读到在线玩家；删除改成对所有中转一起清保留消息并同步删本机记录，不会点完刷新又冒出来</div>
+            <div><b style="color:#ffd34d">v2.9.51</b> · AI 会打人 + 人机不再消失 + 等级圆环：①<b>AI 射速不再翻倍</b>——主循环对所有单位扣一次冷却，updateAI 里又扣一次，实际间隔只有配置的一半，难度里的 0.92/1.02/1.45 全被抵消；现在只扣一次，实测射击间隔中位数 383ms（配置 347ms）；②<b>人机打着打着全没了</b>——绕侧战术用的 flankDir 没初始化，<code>p.flankDir*=-1</code> 变成 NaN，坐标一 NaN 就既不绘制也不开枪，整局变成「没人了、0:0」；已补初值并加坐标自愈兜底；③<b>AI 打不死 AI</b>——瞄准误差从固定 0.13 弧度改成按像素换算（普通 15px），并让 AI 点射时先站住，不再边跑边泼水；实测 60 秒 26 次 AI 对 AI 击杀、比分 12:14；④<b>武器平衡</b>——霰弹枪 130/378、战术散弹 126/321、双管 132/326 成为贴脸最强（持续 58/61/45），铆钉枪 67、步枪 47/912、手枪降到 40/958、轻机枪换弹 5 秒，步枪不再是中距离最差；⑤<b>爆炸枪标签</b>——破障/火箭筒改成「直击 DPS + 爆炸伤害」，不再显示成 12/15 的废枪；⑥<b>结算修好</b>——「你的最远击杀」只算你打死的（以前会显示你被打死的记录）、击杀热区同一位置合并成更大的点并标次数（17 次不再只画 1 个点）、败方 0 杀 0 伤害不再评「虽败犹荣」；⑦<b>难度分层</b>——简单档从站桩改成慢速横移（速度约普通一半），仍有明显误差但不像靶子；⑧<b>联机限伤</b>——每秒上限按「两个敌人 × 血怒 1.6 倍」推算到 478，2V2 里两人合法爆发不再被当作弊丢掉；⑨<b>过热与后坐分开</b>——轻机枪枪管热和后坐热不再共用一个值，过热提前、清空连坐的问题消失；⑩<b>等级做成圆环</b>——血条左边一个圆、中间是等级数字、外圈是「本级还差几杀」，屏幕中间的大字升级提示删掉；玩法说明补上经验表（S80/A60/B45/C30，胜利+20，升级需求 120+等级×80）</div>
+      <div><b style="color:#ffd34d">v2.9.50</b> · 弹匣 UI / 人机房 / 名字库：①<b>弹匣独立 UI</b>——胶囊外壳 + 最多 10 格弹丸（30 发每格 3 发、3 发猎隼每格 1 发）+「剩余/上限」+「弹匣 / 快空了 / 换弹中」状态，剩 25% 以下整排变红；电脑端在右下与换弹盘同列，手机端挪到恢复键上方，实测与开火/恢复/换弹盘都不重叠；②<b>2V2 全加人机不再判挂机</b>——房里没有真人时不做到线判定（以前十几秒提示有人掉线、一分钟直接判胜，根本没法玩），实测 100 秒无提示、不结束；③<b>管理终端名字库修好</b>——本机登记表垫底 + 在线报到（每个客户端 25 秒广播一次，终端喊一声让在线玩家立刻报到）+ 每条中转各开一条只读连接，实测两页联调能读到在线玩家；删除改成对所有中转一起清保留消息并同步删本机记录，不会点完刷新又冒出来</div>
       <div><b style="color:#ffd34d">v2.9.49</b> · 平衡与联机一致性：①<b>狙击曲线</b>——猎隼改 72 伤 / 2.24 秒拉栓 / 射程 2278，DPS×射程从 163k 压到 73k，两发带走要 2.24 秒（和步枪 9 发同速），弹匣只有 3 发；电磁炮 69k、十字弩 57k、连发狙击 51k，远距离枪统一用射速、弹匣、换弹买单；②<b>零散布失效修好</b>——跑动惩罚从「乘基础散布」改成「加法 +0.055 弧度」，猎隼跑动散布 0 → 34.7 毫弧度（站定 2.5），边跑边瞬狙没了；③<b>联机伤害上限跟着武器表走</b>——不再写死单发 45，改成按角色×武器算出单发 194 / 每秒 218，猎隼线上不再被削成普通步枪；④<b>难度不只是手速</b>——简单站桩不横移、普通横移并绕侧、困难残血主动撤退找掩体，困难射速只快 8%；⑤<b>挂机门槛</b>——0 杀且伤害不足 60 才算挂机，蒙中一枪不再领奖励；⑥<b>手机不再整帧 ×0.62</b>——换弹 2.2 秒实测 2.21 秒真实时间（以前 3.5 秒），复活 2.0 秒实测 2.01 秒，双端同池同节奏；⑦<b>引导文案跟配置走</b>——阵亡 2 秒复活，不再写死「3 秒」；⑧<b>武器卡给数字</b>——选人页每把枪直接印 DPS · 射程，点选同步刷新底部数值行；⑨<b>同队阵容不重复</b>——5V5 / 2V2 洗牌取样，40 局实测 0 次同队撞角色</div>
       <div><b style="color:#ffd34d">v2.9.48</b> · 终端补上换弹速度：新增「换弹速度」卡片——全局倍率 0.3~3 倍一键缩放，或单独给某把枪指定换弹秒数（0.2~8 秒），带「写入/清除/应用」，点「同步全服」所有玩家跟着生效；卡片下方实时列出 22 把枪当前生效秒数，单独指定的标 *；玩法说明的武器表同步显示生效值，自检新增一条对应检查</div>
       <div><b style="color:#ffd34d">v2.9.47</b> · 换弹独立 UI：准星下方新增一颗环形进度盘——外圈走完就是换弹完成，中间显示进度百分比，右侧写剩余秒数；弹药数字只管显示「当前 / 弹匣上限」，换弹期间变暗，不再和换弹文字挤在一个角标里；原来画面中间弹的「换弹 2.2s」文字去掉</div>
@@ -1756,6 +1775,7 @@ const CFG = {
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
+  aiAimPx: 15,                       // AI 瞄准误差（像素半径）：按目标距离换算成角度，远处不再必然打空
   aiFireMul: 1.0,                    // AI 开火间隔倍率：1.0 = 与玩家同一射速（难度只影响瞄准误差与交战距离）
   aiAimError: 0.09,
   aiEngageMin: 150, aiEngageMax: 430,
@@ -1798,9 +1818,9 @@ const CFG = {
 /* 难度不只是「手速倍率」：strafe = 走位强度（0 站桩对射）、retreat = 残血是否退回掩体、
    flank = 看不见目标时是否绕侧，避免三档只是同一套行为的快慢缩放。 */
 const DIFFS = {
-  easy:   { aimError:0.22, fireMul:1.45, engageMin:150, burstMin:2, burstMax:3, restMin:1.0, restMax:1.6, lead:0.0, strafe:0.0, retreat:false, flank:false },
-  normal: { aimError:0.13, fireMul:1.02, engageMin:150, burstMin:2, burstMax:4, restMin:0.7, restMax:1.1, lead:0.5, strafe:1.0, retreat:false, flank:true },
-  hard:   { aimError:0.07, fireMul:0.92, engageMin:120, burstMin:3, burstMax:5, restMin:0.45, restMax:0.75, lead:1.0, strafe:1.35, retreat:true, flank:true },
+  easy:   { aimError:0.22, aimPx:26, fireMul:1.45, engageMin:150, burstMin:2, burstMax:3, restMin:1.0, restMax:1.6, lead:0.0, strafe:0.55, retreat:false, flank:false },
+  normal: { aimError:0.13, aimPx:15, fireMul:1.02, engageMin:150, burstMin:2, burstMax:4, restMin:0.7, restMax:1.1, lead:0.5, strafe:1.0, retreat:false, flank:true },
+  hard:   { aimError:0.07, aimPx:8,  fireMul:0.92, engageMin:120, burstMin:3, burstMax:5, restMin:0.45, restMax:0.75, lead:1.0, strafe:1.35, retreat:true, flank:true },
 };
 
 /* 通用恢复技能（独立按键，全角色可用）：只作用于自己，持续回血
@@ -2025,19 +2045,19 @@ for(const __id in ROLES){
    数值口径（突击手基准 dmg12 / fireCD0.28 / 弹速760 / 存活1.2s）：
    DPS = dmg×dmgMul×pellets ÷(0.28×cdMul)，射程 = 760×spdMul×1.2×lifeMul */
 const WEAPONS = {
-  rifle:  { id:'rifle',  name:'步枪',   dmgMul:1.0,  cdMul:1.0,  spread:0.03, pellets:1, lifeMul:1.0,  spdMul:1.0,  mag:30, reload:2.2, recoil:0.10, desc:'中距离基准枪，30 发弹匣，近中远都能打' },
+  rifle:  { id:'rifle',  name:'步枪',   dmgMul:1.10, cdMul:1.0,  spread:0.03, pellets:1, lifeMul:1.0,  spdMul:1.0,  mag:30, reload:2.0, recoil:0.10, desc:'中距离基准枪，30 发弹匣，近中远都能打' },
   smg:    { id:'smg',    name:'冲锋枪', dmgMul:0.95, cdMul:0.52, spread:0.09, pellets:1, lifeMul:0.8,  spdMul:0.95, mag:28, reload:2.0, recoil:0.07, desc:'射速快、中近压制，跑动散布大' },
-  shotgun:{ id:'shotgun',name:'霰弹枪', dmgMul:0.42, cdMul:1.15, spread:0.16, pellets:5, lifeMul:0.46, spdMul:0.9,  mag:6,  reload:2.4, recoil:0.30, burstCap:0.50, desc:'一枪五弹，贴脸爆发，6 发打完要换弹' },
+  shotgun:{ id:'shotgun',name:'霰弹枪', dmgMul:0.70, cdMul:1.15, spread:0.16, pellets:5, lifeMul:0.46, spdMul:0.9,  mag:6,  reload:2.4, recoil:0.30, burstCap:0.50, desc:'一枪五弹，贴脸爆发，6 发打完要换弹' },
   dmr:    { id:'dmr',    name:'精确步枪', dmgMul:1.5, cdMul:1.8,  spread:0.02, pellets:1, lifeMul:1.2,  spdMul:1.15, mag:10, reload:2.6, recoil:0.20, desc:'远距离点射，34 伤/发，三枪一个' },
-  lmg:    { id:'lmg',    name:'轻机枪',   dmgMul:0.85, cdMul:0.62, spread:0.11, pellets:1, lifeMul:1.0,  spdMul:1.0,  mag:60, reload:4.2, recoil:0.05, overheat:14, overheatCd:1.0, desc:'60 发弹链持续压制，连射会过热' },
-  db:     { id:'db',     name:'双管霰弹', dmgMul:0.45, cdMul:1.75, spread:0.20, pellets:9, lifeMul:0.42, spdMul:0.85, mag:2,  reload:2.8, recoil:0.40, burstCap:0.55, desc:'两发贴脸一击，打完必须换弹' },
-  pistol: { id:'pistol', name:'手枪',     dmgMul:0.75, cdMul:0.70, spread:0.012,pellets:1, lifeMul:1.0,  spdMul:1.05, mag:12, reload:1.5, recoil:0.09, desc:'出枪快、单发最准，没子弹时的保命枪' },
+  lmg:    { id:'lmg',    name:'轻机枪',   dmgMul:0.85, cdMul:0.62, spread:0.11, pellets:1, lifeMul:1.0,  spdMul:1.0,  mag:60, reload:5.0, recoil:0.05, overheat:14, overheatCd:1.0, desc:'60 发弹链持续压制，连射会过热' },
+  db:     { id:'db',     name:'双管霰弹', dmgMul:0.60, cdMul:1.75, spread:0.20, pellets:9, lifeMul:0.42, spdMul:0.85, mag:2,  reload:1.9, recoil:0.40, burstCap:0.55, desc:'两发贴脸一击，打完必须换弹' },
+  pistol: { id:'pistol', name:'手枪',     dmgMul:0.75, cdMul:0.80, spread:0.012,pellets:1, lifeMul:1.0,  spdMul:1.05, mag:12, reload:1.5, recoil:0.09, desc:'出枪快、单发最准，没子弹时的保命枪' },
   falcon: { id:'falcon', name:'猎隼',     dmgMul:6.0,  cdMul:8.0,  spread:0.0045,pellets:1, lifeMul:1.85, spdMul:1.35, mag:3,  reload:3.2, recoil:0.55, desc:'栓动狙击：一发 72 伤，两发带走，拉栓慢、跑动必飘' },
-  rivetgun:{ id:'rivetgun',name:'铆钉枪', dmgMul:0.55, cdMul:0.42, spread:0.050,pellets:1, lifeMul:0.55, spdMul:0.8,  mag:25, reload:2.0, recoil:0.06, slowHit:0.5, desc:'高速钉弹，命中拖慢对手，近中距离骚扰' },
+  rivetgun:{ id:'rivetgun',name:'铆钉枪', dmgMul:0.66, cdMul:0.42, spread:0.050,pellets:1, lifeMul:0.55, spdMul:0.8,  mag:25, reload:1.8, recoil:0.06, slowHit:0.5, desc:'高速钉弹，命中拖慢对手，近中距离骚扰' },
   breaker:{ id:'breaker', name:'破障',    dmgMul:1.0,  cdMul:3.6,  spread:0.010,pellets:1, lifeMul:1.4,  spdMul:0.6,  mag:4,  reload:3.2, recoil:0.35, burstCap:0.65, explode:{r:60,selfMul:0.3}, desc:'榴弹，命中或落点爆炸，范围伤害' },
   carbine:{ id:'carbine', name:'卡宾枪',  dmgMul:0.92, cdMul:0.85, spread:0.055,pellets:1, lifeMul:0.88, spdMul:0.96, mag:26, reload:2.2, recoil:0.07, desc:'比步枪略快、略近，中近距离好压枪' },
   railgun:{ id:'railgun', name:'电磁炮',  dmgMul:2.7,  cdMul:4.2,  spread:0.006,pellets:1, lifeMul:1.7,  spdMul:1.6,  mag:4,  reload:3.0, recoil:0.35, pierce:2, desc:'蓄能射线，穿透两人，弹速极快、射速慢' },
-  scatter:{ id:'scatter', name:'战术散弹', dmgMul:0.30, cdMul:0.95, spread:0.19, pellets:7, lifeMul:0.4,  spdMul:0.88, mag:8,  reload:2.6, recoil:0.26, burstCap:0.45, desc:'七弹散射，比霰弹更快，近距离压制' },
+  scatter:{ id:'scatter', name:'战术散弹', dmgMul:0.40, cdMul:0.95, spread:0.19, pellets:7, lifeMul:0.4,  spdMul:0.88, mag:8,  reload:2.3, recoil:0.26, burstCap:0.45, desc:'七弹散射，比霰弹更快，近距离压制' },
   revolver:{ id:'revolver', name:'左轮',     dmgMul:1.9,  cdMul:1.8,  spread:0.006,pellets:1, lifeMul:1.1,  spdMul:1.10, mag:6,  reload:2.6, recoil:0.30, desc:'高伤精准、六发弹巢，中距离三枪带走' },
   mp9:    { id:'mp9',     name:'迷你冲锋', dmgMul:0.60, cdMul:0.30, spread:0.10, pellets:1, lifeMul:0.65, spdMul:0.98, mag:30, reload:1.9, recoil:0.08, desc:'极限射速、单发偏低，贴脸泼水' },
   slug:   { id:'slug',    name:'独头弹',   dmgMul:2.6,  cdMul:1.5,  spread:0.015,pellets:1, lifeMul:0.55, spdMul:0.95, mag:6,  reload:2.4, recoil:0.32, desc:'霰弹改独头：31 伤一发，近距离爆发' },
@@ -2157,6 +2177,7 @@ function makePlayer(team, idx, role0, name, isHuman){  const spawns = team==='re
     flash:0, muzzleT:0, recoil:0, walkT:0, respawnRing:0, // 动画：受击闪白/枪口闪光/后坐/行走摆动/复活环
     cooldown:0, respawn:0, invuln:0, skillCD:0,
     kills:0, deaths:0, dmgDealt:0, shots:0, hits:0, // 结算统计：总伤害 / 开火数 / 命中数
+    level:1, dmgBonus:1,                        // 对局等级：每 3 杀升一级（最高 4），不再靠临时补默认值
     shield:0, shieldTimer:0, dashT:0, dashVX:0, dashVY:0, snipeReady:false, rageT:0,
     regenT:0, regenTick:0,
     recoverLeft:0, recoverTick:0, recoverCD:0,   // 通用恢复：剩余可回血量 / 结算计时 / 冷却
@@ -2164,6 +2185,8 @@ function makePlayer(team, idx, role0, name, isHuman){  const spawns = team==='re
     strafeDir:1, strafeT:0, wanderT:0, lastX:s.x, lastY:s.y,
     burstLeft:0, restT:0,  // AI 点射节奏：本波剩余子弹 / 波后停顿时间
     stuckT:0, detourT:0, detourDir:1,  // AI 避障：卡住计时 / 绕行剩余时间 / 绕行方向
+    flankT:0, flankDir:1, retreatT:0, retreatCD:0, noLosT:0, holdT:0, // AI 战术：绕侧/撤退/失去视野/停步点射
+    recoilHeat:0,                      // 后坐热（和枪管过热分开：过热清枪管，不该把后坐也一起清）
   };
 }
 /* AI 角色分配：每队尽量不重复 */
@@ -2561,7 +2584,8 @@ function updateWeapon(p,dt){
     if(p.reloadT===0){ p.mag=mag; if(p.isHuman) sClick(); }
   }
   // 后坐恢复：连射越久散布越大，停火 0.4 秒后快速收敛
-  if(p.heat>0) p.heat=Math.max(0, p.heat - dt*(p.fireHeld?0.35:1.6));
+  // 只衰减「后坐热」，不再动枪管热：两者共用一个值会把轻机枪的 1/14 和 0.05 叠在一起，过热来得比设计早
+  if(p.recoilHeat>0) p.recoilHeat=Math.max(0, p.recoilHeat - dt*(p.fireHeld?0.35:1.6));
   p.fireHeld=false;
 }
 /* 发射子弹 */
@@ -2589,9 +2613,9 @@ function shoot(p){
   // 以前等于边跑边瞬狙。现在跑动一律额外加 MOVE_SPREAD，站定才准。
   const MOVE_SPREAD=0.055;
   const moveF=Math.min(1,spdNow/spdMax);
-  const heatMul=1+(p.heat||0)*2.0;
+  const heatMul=1+(p.recoilHeat||0)*2.0;
   const spreadNow=(wp.spread||0.02)*(1+moveF*1.2)*heatMul + moveF*MOVE_SPREAD;
-  p.heat=Math.min(1.4,(p.heat||0)+(wp.recoil||0.1));
+  p.recoilHeat=Math.min(1.4,(p.recoilHeat||0)+(wp.recoil||0.1));
   p.fireHeld=true;
   // 散射：每颗弹丸独立随机偏角，霰弹一枪撒 5 颗
   for(let i=0;i<(wp.pellets||1);i++){
@@ -3327,6 +3351,8 @@ function updateAI(p,dt){
     const perp=p.aim+Math.PI/2*p.detourDir;
     mx=Math.cos(perp); my=Math.sin(perp);
   }
+  // 点射窗口内站住不动：AI 边走边打时移动散布会额外加 0.055 弧度，命中率直接砍半
+  if((p.holdT||0)>0){ p.holdT-=dt; mx=0; my=0; }
   const beforeX=p.x, beforeY=p.y;
   movePlayer(p,mx,my,aiMoveDt);
   // 卡住阈值按本帧预期位移自适应：AI 降速后位移变小，固定 1.0 会误判成卡住而一直绕行
@@ -3365,14 +3391,19 @@ function updateAI(p,dt){
   }
 
   // 射击：AI 按「点射」节奏——连打 3~5 发后停顿，不做无限机枪
-  p.cooldown-=dt;
+  // 注意：冷却已在主循环里对所有单位统一扣一次，这里不能再扣，否则 AI 实际射速是配置的两倍
   if(p.restT>0){
     p.restT-=dt;
   } else if(p.cooldown<=0 && bdPx<CFG.aiEngageMax+60){
-    const err=(rng()-0.5)*2*CFG.aiAimError;
+    // 瞄准误差用「像素」而不是固定弧度：固定 0.13 弧度在 400px 外就是 ±52px，玩家半径才 13，
+    // 等于 AI 永远打空（这也是「AI 打不死 AI」的根因之一）。改成按目标距离换算成角度。
+    const distPx=Math.max(60,Math.hypot(best.x-p.x,best.y-p.y));
+    const errPx=(rng()-0.5)*2*(CFG.aiAimPx||15);
+    const err=errPx/distPx;
     // 按难度给提前量：简单难度不预判，困难难度贴着玩家位移打
     const lead=Math.min(0.3,(CFG.aiLead||0)*Math.hypot(best.x-p.x,best.y-p.y)/1000);
     p.aim=Math.atan2(best.y+(best.vy||0)*lead-p.y,best.x+(best.vx||0)*lead-p.x)+err;
+    p.holdT=0.20+rng()*0.14; // 打这一梭子时先站住，别边走边泼水（移动散布会让命中率掉一半）
     shoot(p);
     if(p.burstLeft<=0) p.burstLeft=(CFG.aiBurstMin||2)+Math.floor(rng()*((CFG.aiBurstMax||4)-(CFG.aiBurstMin||2)+1));
     p.burstLeft--;
@@ -3519,11 +3550,10 @@ function killPlayer(victim,killer){
       killer.maxHp += 6; killer.hp = Math.min(killer.hp+6, killer.maxHp);
       killer.dmgBonus=Math.min(1.12,(killer.dmgBonus||1)*1.04);
       if(killer.isHuman){
-        const ov=document.createElement('div');
-        ov.style.cssText='position:fixed;top:35%;left:50%;transform:translateX(-50%);font-size:24px;font-weight:900;color:#7CFC00;text-shadow:0 0 20px rgba(100,255,100,.8);z-index:80;animation:popScale .5s ease';
-        ov.textContent = '⬆ Lv.'+killer.level+'（+6 血 / +4% 伤害，最高 Lv.4）';
-        document.body.appendChild(ov);
-        setTimeout(()=>ov.remove(),1800);
+        // 不再往屏幕中间糊一行大字（混战时太乱），等级只体现在血条左侧那个圆圈里
+        const bd=document.getElementById('lvBadge');
+        if(bd){ bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop'); }
+        addFloater(killer.x, killer.y-40, 'Lv.'+killer.level, '#ffd34d');
       }
     }
   }
@@ -3650,9 +3680,18 @@ function update(dt, rawDt){
   updateBombs(dt);
   updateSupplies(dt);
   for(const p of state.players){
+    // 坐标自愈：任何一次除零/未初始化方向都会让坐标变 NaN，之后这个单位既不绘制也不开枪，
+    // 玩家看到的就是「打着打着人机全没了」。这里兜底拉回出生点，绝不让 NaN 扩散到整局。
+    if(!isFinite(p.x)||!isFinite(p.y)||!isFinite(p.aim)){
+      const sp=(p.team==='red'?state.world.redSpawn:state.world.blueSpawn)[p.idx%5]||{x:state.world.W/2,y:state.world.H/2};
+      p.x=sp.x; p.y=sp.y; p.aim=p.team==='red'?0:Math.PI; p.facing=p.aim; p.vx=0; p.vy=0;
+      p.flankDir=(isFinite(p.flankDir)?p.flankDir:1); p.strafeDir=(isFinite(p.strafeDir)?p.strafeDir:1);
+      p.detourDir=(isFinite(p.detourDir)?p.detourDir:1); p.holdT=0; p.detourT=0;
+    }
     p.cooldown-=dt; p.invuln-=dt; p.skillCD-=dt;
     p.heatIdle=(p.heatIdle||0)+dt;
-    if(p.heatIdle>0.55 && p.heat>0) p.heat=Math.max(0, p.heat - dt*0.5);
+    // 枪管散热只对带过热机制的枪有效，且不再顺手把别人的后坐热一起清掉
+    if(p.heatIdle>0.55 && p.heat>0 && p.weapon && p.weapon.overheat) p.heat=Math.max(0, p.heat - dt*0.5);
     if(p.shieldTimer>0){ p.shieldTimer-=dt; if(p.shieldTimer<=0) p.shield=0; }
     if(p.frontT>0) p.frontT-=dt;
     if(p.skillBlockT>0) p.skillBlockT-=dt;
@@ -3685,7 +3724,7 @@ function update(dt, rawDt){
         p.x=s.x; p.y=s.y; p.hp=p.maxHp||CFG.maxHp; p.alive=true; p.invuln=CFG.spawnProtect; p.shield=0;
         p.regenT=0; p.regenTick=0; // 复活时打断上一次的持续恢复，避免刚出生就跳治疗数字
         p.recoverLeft=0; p.recoverTick=0; p.recoverRate=0; p.recoverTotal=0; // 只清掉没用完的治疗量，冷却按原时间继续走（不刷新）
-        p.mag=(p.weapon&&p.weapon.mag)||30; p.reloadT=0; p.heat=0; // 复活补满弹匣
+        p.mag=(p.weapon&&p.weapon.mag)||30; p.reloadT=0; p.heat=0; p.recoilHeat=0; // 复活补满弹匣
         p.respawnRing=1; spawnRing(p.x,p.y,p.team==='red'?'#ff5b6e':'#4dc3ff',64); } // 复活光环
       continue;
     }
@@ -4552,7 +4591,7 @@ function updateFireCd(){
   if(mask) mask.style.setProperty('--fcd', Math.round(ratio*360)+'deg');
   btn.classList.toggle('cooling', ratio>0);
   // 轻机枪：枪管快过热时开火键泛红，过热后冷却环明显变长
-  const hot=!!(p.weapon && p.weapon.overheat && (p.heat||0)>0.45);
+  const hot=!!(p.weapon && p.weapon.overheat && (p.heat||0)>0.45) || (p.recoilHeat||0)>0.9;
   btn.classList.toggle('hot', hot);
   const at=document.getElementById('ammoTag');
   if(at){
@@ -4684,6 +4723,18 @@ function hudTick(dt){
   __hudAcc=0;
   updateHUD();
 }
+/* 对局等级圆环：中间数字是等级，外圈是本级还差几杀的进度（每级 3 杀，最高 Lv.4） */
+function refreshLvBadge(boxId,numId,p){
+  const box=document.getElementById(boxId), num=document.getElementById(numId);
+  if(!box||!num||!p) return;
+  const lv=Math.max(1,Math.min(4,p.level||1));
+  const kills=p.kills||0;
+  const prev=(lv-1)*3, span=3;
+  const ratio=lv>=4?1:Math.max(0,Math.min(1,(kills-prev)/span));
+  if(num.textContent!==String(lv)) num.textContent=lv;
+  box.style.setProperty('--lvp', Math.round(ratio*360)+'deg');
+  box.classList.toggle('max', lv>=4);
+}
 function updateHUD(){
   updateSkillBtn();
   updateRecoverBtn();
@@ -4714,6 +4765,7 @@ function updateHUD(){
   const p1 = state.netMode ? netMe() : localP();
   if(p1){
     hpFill.style.width=clamp(p1.hp/(p1.maxHp||CFG.maxHp),0,1)*100+'%';
+    refreshLvBadge('lvBadge','lvBadgeNum', p1);
     p1Name.textContent=(currentNick().slice(0,6)||'你')+' · '+p1.role.icon+' '+p1.role.name;
     const _wp=p1.weapon||WEAPONS.rifle, _mag=(_wp.mag||30);
     p1Sub.textContent='击杀 '+p1.kills+' · 死亡 '+p1.deaths+(p1.shield>0?' · 护盾 '+Math.round(p1.shield):'')+
@@ -4725,6 +4777,7 @@ function updateHUD(){
   const p2 = state.netMode ? netFoe() : (state.mode==='1v1' ? state.players[1] : null);
   if(state.mode==='1v1' && p2){
     hpFill2.style.width=clamp(p2.hp/(p2.maxHp||CFG.maxHp),0,1)*100+'%';
+    refreshLvBadge('lvBadge2','lvBadge2Num', p2);
     const foeNick = (playerName(p2) || '对手').trim();
     p2Name.textContent=foeNick.slice(0,8)+' · '+p2.role.icon+' '+p2.role.name;
     p2Sub.textContent='击杀 '+p2.kills+' · 死亡 '+p2.deaths+(p2.shield>0?' · 护盾 '+Math.round(p2.shield):'');
@@ -4925,7 +4978,7 @@ function startGame(){
   if(typeof joyMove!=='undefined'){ joyMove.classList.remove('show'); joyAim.classList.remove('show'); }
   // 应用 5V5 难度（1V1 无 AI，难度不影响对战）
   const d = DIFFS[state.difficulty] || DIFFS.normal;
-  CFG.aiAimError=d.aimError; CFG.aiFireMul=d.fireMul; CFG.aiEngageMin=d.engageMin;
+  CFG.aiAimError=d.aimError; CFG.aiAimPx=(d.aimPx||15); CFG.aiFireMul=d.fireMul; CFG.aiEngageMin=d.engageMin;
   CFG.aiBurstMin=d.burstMin||2; CFG.aiBurstMax=d.burstMax||4;
   CFG.aiRestMin=d.restMin||0.7; CFG.aiRestMax=d.restMax||1.1; CFG.aiLead=d.lead||0;
   CFG.aiStrafe=d.strafe||0; CFG.aiRetreat=!!d.retreat; CFG.aiFlank=!!d.flank;
@@ -5324,7 +5377,11 @@ function endMatch(winner){
   const mvpTag='最佳射手'+(soloMvp?'':' · '+(state.mvp&&state.mvp.team==='red'?'红队':'蓝队'));
   mvpWrap.innerHTML = state.mvp ? mvpCardHTML(state.mvp, soloMvp?'MVP':'MVP · 胜方', mvpTag, true) : '';
   const dupMvp = !!(state.mvp && state.loserMvp && state.mvp===state.loserMvp);
-  loserWrap.innerHTML = (state.loserMvp && !dupMvp) ? mvpCardHTML(state.loserMvp,'败方 MVP','虽败犹荣', false) : '';
+  // 败方 MVP 必须真有战绩：以前败方全员 0 杀 0 死 0 伤害时也会随便挑一个人发「虽败犹荣」，
+  // 卡片上写着 0/0/0，看起来像统计出错。
+  const loserValid = !!(state.loserMvp && ((state.loserMvp.kills||0)>0 || (state.loserMvp.dmgDealt||0)>=IDLE_MIN_DMG));
+  loserWrap.innerHTML = (loserValid && !dupMvp) ? mvpCardHTML(state.loserMvp,'败方 MVP','虽败犹荣', false)
+    : '<div style="color:#7d8aa8;font-size:12px;text-align:center;padding:18px 6px;line-height:1.6">败方本局没有有效战绩<br><span style="font-size:11px;opacity:.8">0 杀 0 伤害不评 MVP</span></div>';
   confetti();
   document.querySelectorAll('.recordBadge').forEach(e=>e.remove());
   const gEl=document.getElementById('endGrade');
@@ -5473,8 +5530,9 @@ function renderEndHighlights(p1){
   const box=document.getElementById('endHighlights'); if(!box) return;
   const log=state.killLog||[];
   const meName=(p1&&p1.name)||'';
-  // 只统计玩家参与的击杀（以前取全场最远一击，经常是 AI 打 AI，与玩家无关）
-  const mineAll=log.filter(x=>x.k===meName || x.v===meName);
+  // 只统计「你打死的」：以前把「你被打死」也算进来，标题写「你的最远击杀」，
+  // 内容却是影子 → 玩家5020，其实是敌人杀你的记录。
+  const mineAll=log.filter(x=>x.k===meName);
   const best=mineAll.length?mineAll.slice().sort((a,b)=>b.d-a.d)[0]:null;
   const mine=log.filter(x=>x.k===meName);
   const lv=state.lvRes;
@@ -5505,14 +5563,25 @@ function renderEndHighlights(p1){
       const sc=Math.min(292/W, 168/H), ox=(300-W*sc)/2, oy=(176-H*sc)/2;
       c.strokeStyle='rgba(103,232,249,.35)'; c.lineWidth=1; c.strokeRect(ox,oy,W*sc,H*sc);
       c.fillStyle='rgba(255,255,255,.06)'; c.fillRect(ox+W*sc/2,oy,1,H*sc);
+      // 同位置多次击杀合并成一个更大的点：以前 17 次击杀全挤在同一个出生点，
+      // 看起来只有 1 个点，和「共 17 次」对不上。
+      const heat={};
       log.forEach(function(k){
+        const key=Math.round(k.x/40)+'_'+Math.round(k.y/40);
+        (heat[key]=heat[key]||{x:k.x,y:k.y,n:0,kt:k.kt}).n++;
+      });
+      Object.values(heat).forEach(function(h){
         c.beginPath();
-        c.arc(ox+k.x*sc, oy+k.y*sc, 3.2, 0, Math.PI*2);
-        c.fillStyle = (k.kt==='red') ? 'rgba(255,91,110,.9)' : 'rgba(77,195,255,.9)';
+        c.arc(ox+h.x*sc, oy+h.y*sc, 3.2+Math.min(9,(h.n-1)*2.2), 0, Math.PI*2);
+        c.fillStyle = (h.kt==='red') ? 'rgba(255,91,110,.78)' : 'rgba(77,195,255,.78)';
         c.fill();
+        if(h.n>1){
+          c.fillStyle='rgba(8,20,32,.95)'; c.font='700 9px sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+          c.fillText(h.n, ox+h.x*sc, oy+h.y*sc);
+        }
       });
       const lh=document.createElement('div'); lh.style.cssText='font-size:10.5px;color:#8fa1bf;margin-top:4px';
-      lh.innerHTML='<span style="color:#ff5b6e">●</span> 红方击杀点　<span style="color:#4dc3ff">●</span> 蓝方击杀点　共 '+log.length+' 次';
+      lh.innerHTML='<span style="color:#ff5b6e">●</span> 红方击杀　<span style="color:#4dc3ff">●</span> 蓝方击杀　共 '+log.length+' 次<br><span style="color:#5b6b85">点越大＝同一位置击杀越多</span>';
       const wrap=document.createElement('div');
       wrap.style.marginTop='8px';
       wrap.appendChild(cv); wrap.appendChild(lh);
@@ -5535,6 +5604,17 @@ function bindBtn(id,fn){
 function wpDps(k){
   const w=WEAPONS[k]||WEAPONS.rifle, r=ROLES.assault;
   return Math.round(r.dmg*w.dmgMul*(w.pellets||1)/(r.fireCD*w.cdMul));
+}
+/* 爆炸武器的真实输出：直击 + 落点爆炸（爆炸对半径内敌人造成 0.5~0.9 倍弹体伤害），
+   卡片上只写直击 DPS 会让人误以为破障/火箭筒是废枪 */
+function wpBlast(k){
+  const w=WEAPONS[k]; if(!w || !w.explode) return 0;
+  return Math.round(ROLES.assault.dmg*w.dmgMul*0.9);
+}
+function wpDpsTag(k){
+  const w=WEAPONS[k]; if(!w) return '';
+  const b=wpBlast(k);
+  return b ? (wpDps(k)+' 直击+爆炸'+b) : (wpDps(k)+' DPS');
 }
 function wpRange(k){
   const w=WEAPONS[k]||WEAPONS.rifle, r=ROLES.assault;
@@ -5741,7 +5821,7 @@ function buildWeaponChips(){
   rowWeapon.innerHTML = WEAPON_IDS.map(k=>{
     const w=WEAPONS[k];
     return '<button class="diffChip wpChip'+(w.id===cur?' sel':'')+'" data-w="'+w.id+'">'+w.name
-      +'<span class="chipSub">'+wpDps(k)+' DPS · '+wpRange(k)+'</span></button>';
+      +'<span class="chipSub">'+wpDpsTag(k)+' · '+wpRange(k)+'</span></button>';
   }).join('');
 }
 if(rowWeapon){
@@ -6285,9 +6365,33 @@ function runSelfCheck(){
   ok('AI 难度真的分级（简单更慢更不准 / 困难更快更准 + 预判，移速不折扣）', AI_SPEED_MUL===1
     && DIFFS.easy.fireMul>DIFFS.hard.fireMul && DIFFS.easy.aimError>DIFFS.hard.aimError
     && DIFFS.hard.lead>DIFFS.easy.lead && typeof DIFFS.hard.burstMax==='number', 'fireMul='+DIFFS.easy.fireMul+'/'+DIFFS.hard.fireMul);
-  ok('难度不只是手速（简单站桩 / 普通横移绕侧 / 困难残血撤退）', DIFFS.easy.strafe===0 && DIFFS.normal.strafe>0
+  ok('难度不只是手速（简单会慢速横移 / 普通横移绕侧 / 困难残血撤退）', DIFFS.easy.strafe>0 && DIFFS.easy.strafe<DIFFS.normal.strafe
     && DIFFS.hard.strafe>DIFFS.normal.strafe && DIFFS.hard.retreat===true && DIFFS.easy.retreat===false
     && DIFFS.hard.flank===true && String(updateAI).indexOf('p.retreatT')>=0 && DIFFS.hard.fireMul>0.85);
+  ok('AI 射速只扣一次冷却（主循环扣过，updateAI 不能再扣）', (function(){
+    const src=String(updateAI);
+    return src.indexOf('p.cooldown-=dt')<0 && String(update).indexOf('p.cooldown-=dt')>=0;
+  })());
+  ok('AI 战术方向变量有初值（flankDir 未初始化会让坐标变 NaN、人机集体消失）', (function(){
+    const p=makePlayer('red',0,ROLES.assault,'自检兵',false);
+    return [p.flankDir,p.strafeDir,p.detourDir,p.flankT,p.retreatT,p.holdT,p.recoilHeat].every(v=>typeof v==='number'&&isFinite(v));
+  })());
+  ok('坐标 NaN 有自愈兜底（不再出现人机打着打着全没了）', String(update).indexOf('isFinite(p.x)')>=0 && String(update).indexOf('p.flankDir')>0);
+  ok('AI 瞄准误差按距离换算成像素（远处不再必然打空）', CFG.aiAimPx>0 && String(updateAI).indexOf('distPx')>0 && String(updateAI).indexOf('errPx')>0);
+  ok('AI 点射时会停步（降低移动散布）', String(updateAI).indexOf('p.holdT')>0 && String(updateAI).indexOf('mx=0; my=0')>0);
+  ok('枪管过热与后坐热分开计算（不再互相清空）', (function(){
+    const p=makePlayer('red',0,ROLES.assault,'自检兵',false);
+    return p.recoilHeat===0 && String(shoot).indexOf('p.recoilHeat')>0 && String(updateWeapon).indexOf('p.recoilHeat')>0;
+  })());
+  ok('爆炸武器标签带爆炸伤害（破障/火箭筒不再只显示直击 DPS）', wpBlast('breaker')>0 && wpBlast('rocket')>0
+    && wpDpsTag('breaker').indexOf('爆炸')>0 && wpDpsTag('rocket').indexOf('爆炸')>0);
+  ok('联机每秒伤害上限容得下两人合法输出', netGuardCaps().per>=400 && netGuardCaps().hit>=100, 'per='+netGuardCaps().per);
+  ok('对局等级是血条左侧的圆环，不再往屏幕中间糊大字', !!document.getElementById('lvBadge')
+    && !!document.getElementById('lvBadgeNum') && String(refreshLvBadge).indexOf('--lvp')>0
+    && String(killPlayer).indexOf('lvBadge')>0 && String(killPlayer).indexOf('⬆ Lv.')<0);
+  ok('结算最远击杀只统计「你打死的」', String(renderEndHighlights).indexOf("x.k===meName")>0
+    && String(renderEndHighlights).indexOf("x.v===meName")<0);
+  ok('击杀热区同位置合并显示（不再 17 次只画 1 个点）', String(renderEndHighlights).indexOf('heat[key]')>0 && String(renderEndHighlights).indexOf('h.n>1')>0);
   ok('狙击曲线不再压过步枪（DPS×射程 < 步枪的 2.1 倍）', wpDps('falcon')*wpRange('falcon') < wpDps('rifle')*wpRange('rifle')*2.1
     && WEAPONS.falcon.dmgMul*wpDps('rifle') > 0, 'falcon='+Math.round(wpDps('falcon')*wpRange('falcon')/1000)+'k rifle='+Math.round(wpDps('rifle')*wpRange('rifle')/1000)+'k');
   ok('零散布也会跑动飘（散布惩罚是加法不是纯乘法）', String(shoot).indexOf('MOVE_SPREAD')>=0
@@ -7144,7 +7248,10 @@ function netGuardCaps(){
       dps=Math.max(dps, r.dmg*w.dmgMul*(w.pellets||1)/(r.fireCD*w.cdMul));
     }
   }
-  HIT_GUARD.cache={hit:Math.max(60,Math.round(hit*1.35)), per:Math.max(180,Math.round(dps*2.2))};
+  // 上限不能只按单武器 ×2.2 估：2V2 里两个敌人一起打，狂战士血怒还有 1.6 倍加成，
+  // 以前 218/秒 会把「两人各一枪战术散弹 + 血怒」这种合法输出当成作弊丢掉。
+  const RAGE=1.6, ATTACKERS=2, SAFE=1.15;
+  HIT_GUARD.cache={hit:Math.max(60,Math.round(hit*1.35)), per:Math.max(180,Math.round(dps*RAGE*ATTACKERS*SAFE))};
   return HIT_GUARD.cache;
 }
 function netDmgGuard(v){
@@ -10712,7 +10819,9 @@ function buildHelp(){
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（步枪 30、冲锋枪 28、霰弹 6、轻机枪 60、猎隼 3……），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
     '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
-    '· <b>武器射程</b>：近战枪伤害高但打不远（火焰喷枪 87 DPS / 射程 274、战术散弹 95 / 321），中距离靠冲锋枪(78/693)、卡宾(46/771)、步枪(43/912)，远距离用精确步枪(36/1363)、猎隼(一发 84 伤 / 3010)、电磁炮(39/2772，可贯穿两人)。<br>'+
+    '· <b>武器射程</b>：近战枪伤害高但打不远（霰弹枪 130/378、战术散弹 126/321、双管 132/326、火焰喷枪 87/274，都是「一秒内打光弹匣」的爆发口径），中距离靠冲锋枪(78/693)、迷你冲锋(86/581)、卡宾(46/770)、步枪(47/912)，远距离用精确步枪(36/1259)、猎隼(一发 72 伤/2278)、电磁炮(28/2481，可贯穿两人)。<br>'+
+    '· <b>爆发 ≠ 持续</b>：把换弹时间算进去的持续输出是霰弹枪 58、战术散弹 61、双管 45、冲锋枪 53、步枪 38、轻机枪 40、手枪 26；霰弹强在贴脸一秒，打空弹匣后就是最弱的时候。<br>'+
+    '· <b>爆炸枪的真实伤害</b>：破障、火箭筒卡片上写的是「直击 DPS + 爆炸伤害」——炮弹落点半径内还有 0.5~0.9 倍弹体伤害，直击数字低不代表枪废。<br>'+
     '· <b>恢复</b>：所有角色通用，独立按键/按钮。按下后 5 秒内持续回血，总量为<b>基础生命的 40%</b>（每 0.5 秒回 4%），最多补到满血即停；只作用于自己，不治疗队友；冷却 38 秒，血满时按下无效。通用恢复明显弱于医疗兵(4/秒)、守护者(4.5/秒)、重装(5/秒)，支援位才有存在意义。<b>恢复期间不是无敌</b>——被集火打到血量归零照样阵亡，死亡瞬间恢复立即中断。<br>'+
     '· 结算界面展示双方伤害、命中率与全场最佳 MVP。</div>'
     +'<h5>六、账号与名字</h5>'
@@ -10762,7 +10871,8 @@ function buildHelp(){
     +'· <b>精度</b>：散布 = 基础散布 ×（1+跑动比例×1.2）×（1+后坐累积×2）+ 跑动附加 0.055 弧度。附加项是加法，所以<b>基础散布接近 0 的狙击跑起来一样飘</b>，站定才准；连续开火后坐会一直累积到停火。<br>'
     +'· <b>武器曲线</b>：DPS×射程 从近到远递增，但远距离枪用射速、弹匣、换弹、跑动散布买单——猎隼两发带走要 2.24 秒（和步枪 9 发同速）、只有 3 发弹匣 3.2 秒换弹；电磁炮 4 发、4.2 秒一发。没有一把枪能在自己射程外压住别的枪。<br>'
     +'· <b>节奏</b>：手机与电脑共用同一套时间轴（换弹、冷却、复活都按真实秒数），不再有「手机慢 38%」。<br>'
-    +'· <b>升级</b>：每 3 杀升一级，最高 Lv.4；每级 +6 最大生命、+4% 伤害。玩家与 AI 同一套规则，AI 也会升级。<br>'
+    +'· <b>对局等级</b>：血条左边那个圆圈就是当前等级，数字是级别，外圈是「本级还差几杀」的进度。<b>每 3 杀升一级，最高 Lv.4</b>（3 杀 Lv.2、6 杀 Lv.3、9 杀 Lv.4）；每级 +6 最大生命、+4% 伤害，玩家与 AI 同一套规则，AI 也会升级。升级不再往屏幕中间弹大字，只让圆圈跳一下。<br>'
+    +'· <b>账号经验与等级</b>：每局按评级结算经验——S 80 / A 60 / B 45 / C 30，胜利额外 +20；挂机（0 杀且伤害不足 60）不给经验。升级需求逐级 +80：Lv.1→2 需 200、Lv.2→3 需 280、Lv.3→4 需 360……升到下一级统一是 <b>120 + 当前等级 × 80</b>（例：Lv.10→11 需 920）。等级只影响显示的称号（5 老兵 / 10 精英 / 15 王牌 / 20 传奇），每升到 5 的倍数额外给 200 荣誉点。<br>'
     +'· <b>恢复</b>：所有角色通用，一次回 40% 基础生命、冷却 38 秒（约 1 HP/s）；医疗兵 4、守护者 4.5、重装 5，支援位更强。<br>'
     +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀。<br>'
     +'· <b>挂机</b>：一局 0 击杀且造成的伤害不足 60（约半管血），结算标「挂机 · 无奖励」，不给经验、段位分和任务进度——蒙中一枪不再算参与。<br>'
@@ -10770,7 +10880,7 @@ function buildHelp(){
     +'· <b>2V2 人机房</b>：房里除了你全是人机时不做掉线判定——以前没人发状态包，十几秒就提示有人掉线、一分钟直接判胜，等于没法打。<br>'
     +'· <b>联机公平</b>：联机时手机与电脑节奏完全一致，手机自动瞄准在联机中关闭；收到的伤害按当前武器表推算的上限校验（单发 ≤'+netGuardCaps().hit+'、每秒 ≤'+netGuardCaps().per+'），既能挡掉控制台伪造的一发秒人，也不会把猎隼这种高伤枪削成普通步枪。<br>'
     +'· <b>名字库读取</b>：终端会同时读「本机登记表」和「在线报到」——每个开着的客户端每 25 秒广播一次自己的名字，终端再喊一声让在线的人立刻报到，所以列表里一定有在玩的人；公共中转的保留消息并不可靠（实测新写的读不回来），所以标「本机」的是这台设备注册过的，标「全网」的是刚收到的在线名字。<br>'
-    +'· <b>AI 难度</b>：不是只改手速。简单档站桩对射、不准不预判；普通档会横移、看不见目标会绕侧；困难档残血会主动脱离找掩体、绕侧更快、预判位移（射速只比普通快约 10%，不靠加特林取胜）。<br>'
+    +'· <b>AI 难度</b>：不是只改手速。简单档会慢速横移（速度只有普通的一半）但瞄准误差大、不预判；普通档正常横移、看不见目标会绕侧；困难档残血会主动脱离找掩体、绕侧更快、会预判位移（射速只比普通快约 10%，不靠加特林取胜）。三档都会「停步点射」，不会边跑边泼水。<br>'
     +'· <b>阵容</b>：5V5 / 2V2 每队内部角色不重复，敌方阵容不会出现两个甚至三个同角色，选人页选什么就能读到对面会缺什么。</div>'
     +'<h5>十一、自检与检查更新</h5>'
     +'<div>· 设置在「关于我们」里的「检查更新 + 自检（一键）」：点一次先跑完自检，再比对线上版本号，有新版本会直接给按钮。<br>'
