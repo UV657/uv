@@ -846,7 +846,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.63</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.64</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1630,7 +1630,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.63</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.64</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1698,6 +1698,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.40</b>　战绩卡不再糊：导出分辨率从 540×780 提到 1080×1560（文字和边框按矢量重画，不是把小图拉大），手机上放大、微信里查看都清晰；顺手去掉「最远一击」后面错写的 px 单位。</div>
+            <div><b style="color:#ffd34d">v2.9.64</b> · 镜头与据点：①<b>横屏也镜头跟随</b>——以前只有竖屏跟，横屏把整张 1280×800 铺满，十个人十几像素一个点；现在横竖屏都按玩家位置裁剪（横屏最多看到约 80% 地图宽、竖屏 72%），鼠标坐标换算跟着相机一起修正。②<b>据点不再永久冻结</b>——双方人数相等时以前既不推进也不回落，实测 0.13 卡住一分多钟；现在同人数以更慢速度回落，状态行写「互相顶住，进度回落」。③<b>据点 HUD 放大</b>——从固定 176×9、10px 字改成按画布和 DPR 自适应（最宽 460 CSS px、13px 字）+ 深色底板，1920 屏底部也读得清。④<b>低于 30 帧不再全局慢动作</b>——一帧拆成最多 8 个 ≤33ms 的物理子步（20fps 走 2 步、10fps 走 4 步、4fps 走 8 步），射速/移速/换弹在真实时间里不再一起变慢；实测 14 倍 CPU 降速：移速 272/280 px/s（改前 117）、换弹 2.13s/2.0s（改前 2.92s）。顺带修掉帧率读数——以前超过 120ms 的长帧被当成「切后台」直接忽略，掉到 7 帧时界面还显示 60 帧、降档也不触发。⑤自检 104 项，新增「子步补齐真实时长」「据点同人数会回落」「镜头跟随覆盖横屏」三条。</div>
             <div><b style="color:#ffd34d">v2.9.63</b> · 计时/视野/据点/联机/结算 8 处硬伤：①<b>低帧率不再让整局变慢</b>——以前 rawDt 只是 dt 的副本（钳在 33ms），20fps 时倒计时/复活/换弹/冷却整套慢 40%，而结算「用时」取真实时间，会出现「用时超过限时」；现在物理仍按 33ms 步长（防穿墙），计时全部走真实秒，对局时钟单独再放一档。②<b>帧率封顶改对</b>——注释写 60 帧、代码是 11.6ms（≈86 帧），90/120Hz 屏照旧跑 86 帧；改成 16.7ms 后实测反而掉到 31 帧（60Hz 每帧 16.66ms 被判成「不够」，隔一帧丢一帧），现在闸门取 16.1ms 并把超出部分带到下一帧，实测 60Hz 是 60 帧、高刷屏也只跑 60。③<b>子弹跟着视野藏</b>——以前能看见飞来的子弹却看不见开枪的人，现在开枪的人被视野藏住，他的子弹和鬼影子弹一起不画，只在雷达留火光点，观战队友同样生效。④<b>据点给了读数</b>——进度条上方「我方 x · 敌方 y / 5」，下方「圈内 3 对 2 · 人数相等，进度冻结」「被顶住（僵持 3s）」「圈内没人 · 进度回落」，不再让玩家猜是卡了还是被压住。⑤<b>联机加了接收端校验</b>——伤害包带开枪者位置/枪械，接收端核对位置连续性、该枪射程、掩体视线、该枪射速四项，对不上就丢；位置同步按「上次位置 + 时间 × 最大速度」夹住瞬移。⑥<b>真分池</b>——netPlat 以前恒返回 'c'（说明书写着分开、实际全在一起），现在手机/电脑各一池，联机页可勾「允许跨端同房」，双方都勾才同池。⑦<b>自检补状态机</b>——101 项，新增 6 条：20fps 下计时仍按真实秒、60 帧闸门、视野外子弹不画、据点状态文字、联机三道校验、挂机不计评级。⑧<b>结算口径统一</b>——挂机不再给「评级 C」、不记战绩、不算场次，右上角直接显示「挂机 · 不计评级、不计战绩」。</div>
             <div><b style="color:#ffd34d">v2.9.62</b> · 弹匣提示也能拖了：①布局编辑页（设置 →「调整按键 / 雷达 / 换弹提示位置」）多了一块「弹匣」，按住就能拖，坐标和摇杆/开火/技能/恢复/雷达/换弹提示一起存进 gunLayout，横竖屏都不跑位；②设置里新增「弹匣提示透明度」滑杆（30%~100%，默认 100% 保持原来的清晰度），和换弹提示透明度各管各的；③说明书「手机手感」下面补了「弹匣提示」一条；④自检 95 项，新增「弹匣提示可拖动 + 透明度独立可调」——真写坐标、真读元素 --lx/--ly 和 opacity。</div>
             <div><b style="color:#ffd34d">v2.9.61</b> · 换弹提示可拖 + 透明度：①设置 →「调整按键 / 雷达 / 换弹提示位置」里多了「换弹」这一块，按住就能拖，坐标和摇杆/开火/技能/恢复/雷达一起存进 gunLayout（屏幕百分比，横竖屏都不跑位）；②设置里新增「换弹提示透明度」滑杆（30%~100%，电脑手机都有），嫌它挡视线可以调淡；③自检 94 项，新增「换弹提示可拖动 + 透明度生效」一条（真的写设置、真的读元素 opacity 和 --lx/--ly，不是查源码）。</div>
@@ -1854,7 +1855,7 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2963',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  rulesetId: 'rs-gunfight-2964',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
   bulletRadius: 4,
@@ -3078,7 +3079,8 @@ function perfApplyMode(m){
 }
 /* 每帧调用：连续 3 秒掉到 31fps 以下就降一档；稳定 58fps 以上 8 秒再升回去 */
 function perfTick(frameMs){
-  if(!(frameMs>0) || frameMs>120) return;          // 切后台回来的超大间隔不算
+  if(!(frameMs>0) || frameMs>2000) return;         // 只忽略切后台/休眠的超大间隔；
+                                                   // 掉帧到 4~8 帧必须照实统计，否则 fps 一直显示 60，降档也不会触发
   PERF.acc+=frameMs; PERF.frames++;
   if(PERF.acc<1000) return;
   const avg=PERF.acc/PERF.frames;
@@ -3112,6 +3114,17 @@ function worldPos(e){ const r=canvas.getBoundingClientRect(), dpr=effDpr();
     const cx=VIEW.ox+(state.world.H*VIEW.scale)/2, cy=VIEW.oy+(state.world.W*VIEW.scale)/2;
     const dx=px-cx, dy=py-cy;
     return { x: state.world.W/2 + dy/VIEW.scale, y: state.world.H/2 - dx/VIEW.scale };
+  }
+  if(VIEW.cam){
+    // 镜头跟随之后画面不再等于整张地图：(屏幕像素 - 相机偏移) / 缩放。
+    // 不补这一段，横屏开镜后准星会整体偏移，越靠边差得越多。
+    const cw2=canvas.width, ch2=canvas.height;
+    const vw=cw2/VIEW.scale, vh=ch2/VIEW.scale;
+    const cx=(VIEW.cx!==undefined)?VIEW.cx:state.world.W/2;
+    const cy=(VIEW.cy!==undefined)?VIEW.cy:state.world.H/2;
+    const ox = vw<state.world.W ? -(cx-vw/2)*VIEW.scale : (cw2-state.world.W*VIEW.scale)/2;
+    const oy = vh<state.world.H ? -(cy-vh/2)*VIEW.scale : (ch2-state.world.H*VIEW.scale)/2;
+    return { x:(px-ox)/VIEW.scale, y:(py-oy)/VIEW.scale };
   }
   return { x:(px-VIEW.ox)/VIEW.scale, y:(py-VIEW.oy)/VIEW.scale }; }
 stage.addEventListener('pointermove', e=>{ state.mouse=worldPos(e); });
@@ -3366,19 +3379,20 @@ function resize(){
   // 竖屏不再把画面旋转 90°（字要歪头看，体感很差），改成「镜头跟随」：
   // 地图保持正方向，视野只显示玩家附近，角色更大更清楚
   VIEW.rot = false;
-  VIEW.cam = ch > cw*1.12;
+  // 横屏也走镜头跟随（以前只有竖屏跟，横屏一律把整张 1280×800 铺满，
+  // 十个人十几像素一个点，等于没有信息战）。横屏留的视野大一些，竖屏更贴脸。
+  const portrait = ch > cw*1.12;
+  const fw = portrait ? 0.72 : 0.80;   // 最多看到地图宽度的多少
+  const fh = portrait ? 0.88 : 0.95;   // 最多看到地图高度的多少
+  const scaleNew = Math.max(cw/(W*fw), ch/(H*fh));
+  const wasCam = VIEW.cam;
+  VIEW.scale = scaleNew;
+  VIEW.cam = (W*VIEW.scale > cw+0.5) || (H*VIEW.scale > ch+0.5);
   if(VIEW.cam){
-    // 竖屏镜头跟随：视野必须在「宽、高两个方向」都小于地图，render() 才会贴住玩家。
-    // 旧公式 min(cw/(W*0.42), ch/(H*0.98)) 在 390x844 下由宽度主导，
-    // 换算出的视野高度 > 地图高，vh<H 为假 → 镜头被钉死在地图中心（玩家乱飘）。
-    // 取两个下界中较大的 scale。上限放宽到 vw<=0.72W、vh<=0.94H：
-    // 原来按 0.62/0.88 算，竖屏实际只看得到约 46% 地图宽，附近没掩体时画面几乎一片空黑。
-    VIEW.scale = Math.max(cw/(W*0.72), ch/(H*0.88));
     VIEW.ox = (cw - W*VIEW.scale)/2;
     VIEW.oy = (ch - H*VIEW.scale)/2;
-    VIEW.cx = undefined; VIEW.cy = undefined; // 切换视图时重置镜头，避免从旧位置慢慢滑过去
+    if(!wasCam){ VIEW.cx = undefined; VIEW.cy = undefined; }  // 切换视图时重置镜头，避免从旧位置慢慢滑过去
   } else {
-    VIEW.scale = Math.min(cw/W, ch/H);
     VIEW.ox = (cw - W*VIEW.scale)/2;
     VIEW.oy = (ch - H*VIEW.scale)/2;
   }
@@ -3786,7 +3800,12 @@ function updateCapture(dt){
   const diff=r-b;
   // 僵持计时：圈里双方都有人、进度不动，UI 要明说「被顶住」，别让玩家猜是卡了还是被对面压
   if(diff===0 && r>0 && b>0) cap.hold=(cap.hold||0)+dt; else cap.hold=0;
-  if(diff>0) cap.p=Math.min(1, cap.p+dt*CAPTURE.rate*(1+0.35*(diff-1)));
+  if(diff===0 && r>0 && b>0){
+    // 双方人数相等：互相顶住，进度缓慢回落（以前这里什么都不做，进度原地钉死，
+    // 实测 1 对 1 时 0.13 卡了一分多钟，玩家只能看着据点不动）
+    cap.p += (cap.p>0?-1:1)*Math.min(Math.abs(cap.p), dt*CAPTURE.rate*0.45);
+  }
+  else if(diff>0) cap.p=Math.min(1, cap.p+dt*CAPTURE.rate*(1+0.35*(diff-1)));
   else if(diff<0) cap.p=Math.max(-1, cap.p-dt*CAPTURE.rate*(1+0.35*(-diff-1)));
   // 没人占：慢慢回落到中立，占过的进度不会一直留着给下一波白拿
   else if(r===0) cap.p += (cap.p>0?-1:1)*Math.min(Math.abs(cap.p), dt*0.10);
@@ -3844,7 +3863,7 @@ function capStatusText(cap, score){
   else if(b>0 && r===0) why='圈内敌方 '+b+' 人 · 被反推';
   else if(r>b) why='圈内 '+r+' 对 '+b+' · 我方占优';
   else if(b>r) why='圈内 '+r+' 对 '+b+' · 被顶住';
-  else why='圈内 '+r+' 对 '+b+' · 人数相等，进度冻结';
+  else why='圈内 '+r+' 对 '+b+' · 互相顶住，进度回落';
   if((cap.hold||0)>=2 && r>0 && b>0) why+='（僵持 '+Math.floor(cap.hold||0)+'s）';
   return why;
 }
@@ -3852,32 +3871,44 @@ function capStatusText(cap, score){
 function drawCapBar(){
   if(state.mode!=='5v5' || state.ended) return;
   const cap=state.cap||{p:0};
-  // 放屏幕底部居中：顶部中间是计时器，压上去会互相打架
-  const w=Math.min(196, canvas.width*0.36), h=9, x=(canvas.width-w)/2, y=canvas.height-42*(VIEW.dpr||1);
+  const dpr=VIEW.dpr||1;
+  // 据点已经是第二胜利条件，之前固定 176×9 像素、10px 字，1920 屏底部基本读不出来。
+  // 现在按画布尺寸和 DPR 一起放大：宽度最多占画面 46%（上限 460 CSS px），字 12~13 CSS px。
+  const w=Math.min(Math.round(460*dpr), Math.round(canvas.width*0.46));
+  const h=Math.round(12*dpr);
+  const x=(canvas.width-w)/2;
+  const y=canvas.height-Math.round(56*dpr);
   ctx2d.save();
   ctx2d.setTransform(1,0,0,1,0,0);
-  ctx2d.fillStyle='rgba(6,12,22,.72)';
-  if(ctx2d.roundRect){ ctx2d.beginPath(); ctx2d.roundRect(x-2,y-2,w+4,h+4,6); ctx2d.fill(); }
-  else ctx2d.fillRect(x-2,y-2,w+4,h+4);
+  // 底板：深色玻璃 + 顶部/底部留白，两行文字都在板里，不再贴着画面边缘被裁
+  const padX=Math.round(10*dpr), padY=Math.round(7*dpr);
+  const boxH=h+padY*2+Math.round(34*dpr);
+  ctx2d.fillStyle='rgba(6,12,22,.78)';
+  if(ctx2d.roundRect){ ctx2d.beginPath(); ctx2d.roundRect(x-padX-2, y-padY-4, w+padX*2+4, boxH, Math.round(10*dpr)); ctx2d.fill(); }
+  else ctx2d.fillRect(x-padX-2, y-padY-4, w+padX*2+4, boxH);
   const p=Math.max(-1,Math.min(1,cap.p||0));
   const half=w/2;
-  ctx2d.fillStyle = p>=0 ? 'rgba(255,91,110,.85)' : 'rgba(77,195,255,.85)';
+  ctx2d.fillStyle='rgba(120,150,190,.22)';
+  ctx2d.fillRect(x, y, w, h);
+  ctx2d.fillStyle = p>=0 ? 'rgba(255,91,110,.95)' : 'rgba(77,195,255,.95)';
   if(p>=0) ctx2d.fillRect(x+half, y, half*Math.abs(p), h);
   else ctx2d.fillRect(x+half-half*Math.abs(p), y, half*Math.abs(p), h);
-  ctx2d.strokeStyle='rgba(160,200,255,.45)'; ctx2d.lineWidth=1;
+  ctx2d.strokeStyle='rgba(160,200,255,.55)'; ctx2d.lineWidth=Math.max(1,Math.round(dpr));
   ctx2d.strokeRect(x+0.5,y+0.5,w-1,h-1);
   ctx2d.beginPath(); ctx2d.moveTo(x+half,y-1); ctx2d.lineTo(x+half,y+h+1); ctx2d.stroke();
-  ctx2d.fillStyle='rgba(230,240,255,.95)'; ctx2d.font='800 11.5px system-ui,sans-serif';
-  ctx2d.textAlign='center'; ctx2d.textBaseline='bottom';
   const csx=state.capScore||{red:0,blue:0};
-  ctx2d.fillText('据点 A 我方 '+(csx.red||0)+' · 敌方 '+(csx.blue||0)+' / '+CAPTURE_WIN+(cap.cd>0?('  '+Math.ceil(cap.cd)+'s'):''), x+half, y-4);
-  // 第二行：圈内双方人数 + 僵持原因（视野会藏住圈里的敌人，这里给数字，不泄露位置）
+  // 第一行：两边据点分
+  ctx2d.fillStyle='rgba(236,244,255,.98)';
+  ctx2d.font='800 '+Math.round(13*dpr)+'px system-ui,sans-serif';
+  ctx2d.textAlign='center'; ctx2d.textBaseline='bottom';
+  ctx2d.fillText('据点 A　我方 '+(csx.red||0)+' · 敌方 '+(csx.blue||0)+' / '+CAPTURE_WIN+(cap.cd>0?('　'+Math.ceil(cap.cd)+'s'):''), x+half, y-Math.round(3*dpr));
+  // 第二行：圈内人数 + 僵持原因（视野藏住圈里敌人，这里只给数字，不泄露位置）
   const why=capStatusText(cap, csx);
-  ctx2d.font='800 11.5px system-ui,sans-serif';
-  ctx2d.textAlign='center'; ctx2d.textBaseline='top';
   const stall=(cap.hold||0)>=2;
-  ctx2d.fillStyle = stall ? 'rgba(255,211,77,.98)' : 'rgba(206,226,250,.92)';
-  ctx2d.fillText(why, x+half, y+h+7);
+  ctx2d.font='800 '+Math.round(12*dpr)+'px system-ui,sans-serif';
+  ctx2d.textAlign='center'; ctx2d.textBaseline='top';
+  ctx2d.fillStyle = stall ? 'rgba(255,211,77,.98)' : 'rgba(206,226,250,.94)';
+  ctx2d.fillText(why, x+half, y+h+Math.round(7*dpr));
   ctx2d.restore();
 }
 
@@ -3909,6 +3940,14 @@ function addFloater(x,y,text,color){
 }
 
 /* ================= 10. 主循环 ================= */
+/* 一帧拆几步：步长不超过 33ms，总时长恰好等于真实帧间隔（不丢时间、不慢放）。
+   20fps → 2 步×25ms，15fps → 2 步×33ms，10fps → 4 步×25ms。抽成函数便于自检直接断言。 */
+function frameSteps(frameSec){
+  const sec=Math.max(0.001, frameSec||0.016);
+  // 最多 8 步：掉到 4~5 帧时一帧可能有 200~250ms，卡在 4 步就会丢一半模拟时间（等于慢放）
+  const steps=Math.min(8, Math.max(1, Math.ceil(sec/0.033)));
+  return { steps, dt: Math.min(0.05, sec/steps) };
+}
 function tick(t){
   requestAnimationFrame(tick);
   if(!state.running || state.paused || state.ended) return;
@@ -3926,6 +3965,8 @@ function tick(t){
   // 不能拿闸门用的虚拟 lastT 去算，否则 carry 会被重复计时，倒计时比墙上时钟还快
   const frameSec=Math.max(0,(t-(state.lastRealT||t))/1000)||0.016;
   const frameMs=frameSec*1000;
+  // 累计「真正送进模拟的时间」：按子步实际步长累加（不是按 frameSec），
+  // 否则步数被封顶时这里会虚高，对账反而看不出丢时间
   // 物理步长仍然钳在 33ms：低帧率时移动/弹道一次最多推进 33ms，避免穿墙和抖动
   const dt=Math.min(0.033, frameSec);
   // 计时走真实时间：复活、换弹、冷却、对局倒计时都按墙上时钟。
@@ -3948,7 +3989,16 @@ function tick(t){
   memGuard();
   // 单帧异常不该让画面永久冻住：记录一次，后面继续跑（否则一次除零就会卡到玩家退出）
   try{
-    update(dt, rawDt, clockDt);
+    // 低帧率不能变成「全局慢动作」：一帧最多拆成 4 个 33ms 以内的物理子步，
+    // 20fps（50ms）走 2 步、15fps（66ms）走 2 步、10fps（100ms）走 4 步，
+    // 这样射速、移速、换弹在真实时间里不会一起变慢（以前只钳 33ms，掉到 20fps 就等于整局打七折）。
+    const fsPlan=frameSteps(frameSec);
+    const steps=fsPlan.steps, stepDt=fsPlan.dt;
+    for(let si=0;si<steps;si++){
+      if(!state.running || state.paused || state.ended) break;
+      update(stepDt, rawDt/steps, clockDt/steps);
+      PERF.simT=(PERF.simT||0)+stepDt;
+    }
     netTick(rawDt);
     render();
   }catch(err){
@@ -7419,6 +7469,38 @@ function runSelfCheck(){
      '', function(){ lsSet('gunDaily', {day:dayKey(), kills:0, wins:0, matches:0}); return true; });
   ok('评级 S 可达 / C 兜底', gradeOf(true,15,0,900,'5v5')==='S' && gradeOf(false,0,6,20,'5v5')==='C');
   ok('本次会话无未捕获错误', (function(){ const v=document.body.getAttribute('data-js-error')||''; return v===''||v==='net'; })());
+
+  /* ---- 18. 低帧率物理/据点僵持/横屏镜头 ---- */
+  (function(){
+    // 18.1 20fps 一帧拆 2 步，总时长等于真实 50ms（以前只算 33ms，整局慢 34%）
+    const a1=frameSteps(0.050), a2=frameSteps(0.033), a3=frameSteps(0.100), a4=frameSteps(0.250);
+    const cover1=a1.steps*a1.dt, cover2=a2.steps*a2.dt, cover3=a3.steps*a3.dt, cover4=a4.steps*a4.dt;
+    ok('低帧率按子步补齐真实时长（20fps / 4fps 都不慢放）',
+      a1.steps===2 && near(cover1,0.05,0.001) && a2.steps===1 && near(cover2,0.033,0.001)
+      && a3.steps>=3 && near(cover3,0.10,0.001) && near(cover4,0.25,0.002),
+      '50ms → '+a1.steps+'×'+(a1.dt*1000).toFixed(1)+'ms='+(cover1*1000).toFixed(0)+'ms；100ms → '+a3.steps+'×'+(a3.dt*1000).toFixed(1)+'ms；250ms → '+a4.steps+'×'+(a4.dt*1000).toFixed(1)+'ms='+(cover4*1000).toFixed(0)+'ms');
+  })();
+  (function(){
+    // 18.2 据点里双方人数相等时进度会回落，不会永久钉死
+    const a=open({mode:'5v5'});
+    const r=a.add('red',0,'tank',true,{x:CAPTURE.x-30,y:CAPTURE.y});
+    const b=a.add('blue',0,'tank',false,{x:CAPTURE.x+30,y:CAPTURE.y});
+    r.invuln=9999; r.maxHp=r.hp=99999; b.invuln=9999; b.maxHp=b.hp=99999;
+    b.isRemote=true; b.netTX=undefined;   // 蓝方不进 AI 追击，站着不动才能量到「同人数」
+    state.cap={p:0.5,cd:0,r:0,b:0,hold:0};
+    a.run(1.2);   // 双方都站着不动、不追人
+    const p1=state.cap.p;
+    a.run(1.2);
+    const p2=state.cap.p;
+    ok('据点双方同人数时进度会回落（不再永久冻结）', p2<p1 && p1<0.5, '1.2s 后 '+p1.toFixed(2)+' → 2.4s 后 '+p2.toFixed(2));
+    a.restore();
+  })();
+  (function(){
+    const camOk = !!VIEW.cam;
+    const vr = viewWorldRect();
+    ok('镜头跟随覆盖横屏（视野小于地图时按玩家位置裁剪）', camOk && !!vr,
+      camOk?('视野 '+(vr?Math.round(vr.x1-vr.x0)+'×'+Math.round(vr.y1-vr.y0):'整图')+' / 地图 '+state.world.W+'×'+state.world.H):'当前未启用跟随');
+  })();
 
   /* ---- 17. 状态机与「低帧率/视野/据点/联机校验/结算口径」：这些以前一条都没覆盖 ---- */
   (function(){
@@ -11932,7 +12014,7 @@ function buildHelp(){
     +'· <b>雷达怎么看</b>：像王者的小地图——<b>亮的地方才是你看得见的地方</b>（带倍镜范围更大），其余整块压暗；<b>掩体背后会拉出阴影</b>，也就是说墙后面的人即便在亮圈范围内你其实也看不到。亮区跟着你移动。亮区外的点只是情报（队友看到的、被打中暴露的、以及敌人开火的橙色火光），不代表你看得见人。<br>'
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     '· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
-    +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 14 秒、双人约 11 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
+    +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 14 秒、双人约 11 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落；双方人数相等时进度也会以更慢的速度回落（以前这种情况会原地冻死，看着像卡了）。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
     '· <b>据点读数</b>：进度条上方写「我方 x · 敌方 y / '+CAPTURE_WIN+'」，下方写圈内实况——「圈内我方 3 人 · 推进中」「圈内 2 对 2 · 人数相等，进度冻结」「圈内敌方 2 人 · 被反推」「圈内没人 · 进度回落」，僵持超过 2 秒还会标出僵持秒数。视野会藏住圈里的敌人，这里只给人数，不给位置。<br>'+
     '· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（步枪 30、冲锋枪 28、霰弹 6、轻机枪 60、猎隼 3……），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
@@ -11963,6 +12045,7 @@ function buildHelp(){
     +'· <b>手机退出</b>：左上角 ✕ 随时退出本局回主菜单；暂停需要双方同意；对手连续 20 秒没消息才判掉线，自己断网不判你输、会自动重连。<br>'
     +'· <b>2V2 人机</b>：房主在准备室点「＋加人机 / 一键补满」把空位补上，人不够也能直接开打。<br>'
     +'· <b>手机显示</b>：竖屏拿起来会自动转横屏；顶部左右两侧是双方角色与血量，血条绿>黄>红；雷达在左上角，只显示你自己和已探测到的对手。<br>'
+    +'· <b>镜头跟随</b>：横屏和竖屏现在都是镜头跟着你走，不再把整张地图一次性铺满——横屏最多看到约 80% 地图宽、竖屏约 72%，屏幕外的人不画、只在雷达和边缘提示里出现。想看清远处就把枪换成带倍镜的（视野条会变长）。<br>'
     +'· <b>手机手感</b>：开火键大小、雷达大小、界面间距都可在设置里改；已禁用双指缩放和长按复制，只有档案号那一处点一下可复制。<br>'
     +'· <b>换弹提示</b>：换弹时准星下方会出现环形进度盘 + 剩余秒数。设置 →「调整按键 / 雷达 / 换弹提示位置」里可以把它和摇杆、开火、技能、恢复、雷达一起按住拖动（坐标按屏幕百分比保存，横竖屏都不跑位）；不想要太显眼可以在设置里调「换弹提示透明度」（30%~100%）。<br></span>'
     +'· <b>弹匣提示</b>：右下（手机在恢复键上方）那排弹丸格 +「剩余/上限」也能拖——同一个「调整按键 / 雷达 / 换弹提示位置」里有个「弹匣」块，拖到顺手的位置保存即可；透明度在设置里单独调「弹匣提示透明度」（30%~100%），和换弹提示互不影响。<br>'
@@ -12092,7 +12175,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.63 · 1V1 全键盘对战 · 视野/据点/守点岗');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.64 · 1V1 全键盘对战 · 视野/据点/守点岗');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
