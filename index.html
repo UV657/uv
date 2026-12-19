@@ -1779,7 +1779,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
-            <div><b style="color:#ffd34d">v2.9.80</b>　<b>指挥面板三条短语加入自定义键位 + 指挥标记全员可见（含视野外边缘箭头）</b>：①端游按「指挥」或 C 打开面板后，集合 / 左边有人 / 小心背后分别显示并支持快捷键 1 / 2 / 3，全部放进「自定义设置 → 电脑键位」可改，改了面板和提示会同步；不打开面板也能直接按快捷键选短语。②指挥指令会带上发起人名字广播，队友收到后在播报与提示里看到「谁 → 下了什么指令」；战场标记带名字，落点在视野外时屏幕边缘显示同色方向箭头和文字，不会再看不到。③网页端同 WiFi 房间已可自动发现，局域网安装包停止打包。④视野固定/再点恢复继续保留。</div>
+            <div><b style="color:#ffd34d">v2.9.80</b>　<b>指挥面板三条短语加入自定义键位 + 指挥标记全员可见（含视野外边缘箭头）</b>：①端游按「指挥」或 C 打开面板后，集合 / 左边有人 / 小心背后分别显示并支持快捷键 1 / 2 / 3，全部放进「自定义设置 → 电脑键位」可改，改了面板和提示会同步；不打开面板也能直接按快捷键选短语。②指挥指令会带上发起人名字广播，队友收到后在播报与提示里看到「谁 → 下了什么指令」；战场标记带名字，落点在视野外时屏幕边缘显示同色方向箭头和文字，不会再看不到。③指挥面板打开时按 Esc 先收起面板，不会直接退出对局。④网页端同 WiFi 房间已可自动发现，局域网安装包停止打包。④视野固定/再点恢复继续保留。</div>
             <div><b style="color:#ffd34d">v2.9.79</b>　<b>视野键改成点一下固定、再点一下回到自己（手游 + 端游通用）</b>：①视野键不再「按住才生效、松手就弹回」——点一下进入固定视野（按钮变🔒已锁），可继续拖动查看上下左右，松手保持不动；再点一下立刻恢复以自己为中心的正常视角。②端游也显示视野键，同时保留鼠标贴屏幕边缘移动视野；固定视野期间不会被鼠标边缘抢走，解锁后自动回到自己。③阵亡或开新局自动解锁，避免镜头卡在旧位置。④上一版的结算击杀者名单、管理终端版本同步继续保留。</div>
             <div><b style="color:#ffd34d">v2.9.78</b>　<b>结算战绩图显示谁击杀谁 + 端游鼠标贴边视野 + 指挥/换弹进入自定义键位 + 统一排行榜改用自建中转保留主题 + 管理终端版本同步</b>：①结算页击杀图每个击杀点都有编号，下面逐条列出「编号 / 时间 / 击杀者 → 被击杀者 / 距离 / 武器」，整局击杀可滚动查看，不再只有没有名字的点。②端游暂时不用「视野」键，改为<b>鼠标贴屏幕边缘移动视野</b>：鼠标贴哪条边镜头就往那边偏，移开自动回到以自己为中心；手机端继续用「视野」键自己拖、也能在布局编辑里调整位置。③电脑端「自定义设置 → 电脑键位」新增<b>指挥面板</b>与<b>换弹</b>，默认 C / R，可自行改键；玩法说明键位表实时跟着变。④统一排行榜改为<b>自建中转保留主题</b>一份完整名单：电脑、手机、Altare、GitHub Pages 打开都拉同一份榜，保留消息在服务器进程里，后打开的设备也能看到完整名单；HTTP 榜单接口恢复后自动合并双保险。⑤管理终端顶栏显示当前版本号并与游戏同步更新（v2.9.78）；手机端全 UI 自定义继续包含指挥、视野、血条、观战面板等全部控件。</div>
             <div><b style="color:#ffd34d">v2.9.77</b>　<b>镜头始终以自己为中心 + 独立视野键（可拖看别处/点小地图）+ 指挥可点地图落点（桌面 C 键）+ 端游/手游统一排行榜 + 彻底删除运行自检 UI + 去掉桌面画面白线边</b>：①桌面端游戏画面四周那条细白线边已去掉；镜头贴地图边缘也不再把自己挤到屏幕边上，始终尽量以自己为中心。②新增独立「视野」键：按住拖动镜头跟着手指上下左右移动，松手回到自己；小地图也可以按住查看地图任意位置；不动摇杆/瞄准键，可三指同时操作。③指挥选完短语后改为<b>点地图选落点</b>，不再固定据点/自己身旁；桌面端指挥按钮固定在可见位置并新增键盘快捷键 <b>C</b>。④排行榜改由自建服务器保存统一名单：端游、手游、Altare 与 GitHub Pages 打开的是同一份榜，所有维度名单一致（不再这台少一个、那台少一个）。⑤普通玩家和作者终端里的「运行自检」UI 全部删除，后台体检仍静默运行并在查出问题时弹窗。</div>
@@ -3683,6 +3683,7 @@ window.addEventListener('keydown', e=>{
     if(e.code===KB.cmd1) _ck='rally'; else if(e.code===KB.cmd2) _ck='left'; else if(e.code===KB.cmd3) _ck='back';
     if(_ck){ e.preventDefault(); cmd55BeginPlace(_ck, CMD_SHORT[_ck]||CMD_TEXT[_ck]||''); if(typeof cmdToggleCmdPanel==='function') cmdToggleCmdPanel(false); return; }
   }
+  if(e.code==='Escape' && netChatOpen){ cmdToggleCmdPanel(false); return; }
   if(e.code==='Escape' && CMD55.place){ cmd55CancelPlace(); return; }
   if(e.code==='Escape' && state.running && !state.ended && !state.paused){ backToMenu(); return; } // Esc：中途退出对局
   if(e.code===KB.cmd && !e.repeat && state.running && !state.ended && !state.paused && (state.mode==='5v5' || state.netMode)){
