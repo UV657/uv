@@ -853,7 +853,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.73</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.74</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1639,7 +1639,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.73</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.74</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1704,6 +1704,7 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+            <div><b style="color:#ffd34d">v2.9.74</b>　<b>手机「切换队友」能点了 + 雷达去掉白圈</b>：①以前手机端一开局，全局 touchstart 会把所有触摸都 preventDefault，只绑 click 的按钮根本收不到点击——阵亡后的「切换队友 ›」和右下角「指挥」都点不动；现在手指落在按钮上不再拦默认行为，触摸可正常点按，摇杆/开火不受影响。②雷达视野亮区边缘原来描了一条淡白圆圈线（明暗交界处），现已去掉，明暗直接靠渐变过渡。 </div>
             <div><b style="color:#ffd34d">v2.9.73</b>　<b>联机能看到对面人机的子弹</b>：以前联机状态包只带真人玩家的开火事件，房主本机模拟的人机开火从不广播——客机（手机）看不到对面人机的子弹飞过来，像对面没开枪。现在本机模拟的人机开火也随状态包同步（每包最多 6 发），红蓝两边的弹头轨迹都看得到；弹头仍是实心圆点，打到掩体就停。另：局域网版可选「打开游戏.bat」快捷启动。 </div>
             <div><b style="color:#ffd34d">v2.9.72</b>　<b>指挥能用 + 手机自瞄不再消失</b>：①<b>指挥真的会指挥</b>——「集合 / 左边有人 / 小心背后」以前只往播报里塞一行字，队友是人机等于没人看；现在友方 AI 会按指令回守据点或压向标点 5~8 秒，战场上留指挥标记，联机时真队友也同步标点并让他们的 AI 执行；②<b>手机自瞄不再凭空消失</b>——以前进联机对局会把「自动瞄准」永久写成关闭并存盘，打一局之后设置也回不来；现在只在对真人时降级成微吸附、不改设置，老存档里被写坏的自动修回；③人机对手保持完整辅助，不再比单机更难打。</div>
             <div><b style="color:#ffd34d">v2.9.71</b>　<b>房主掉线自动交接 + 武器重算</b>：①<b>房主掉线自动交接</b>——以前房主一退，比分/据点/计时停在最后一帧，十个人各算各的；现在按槽位顺序由下一位在线真人接管，人机跟着换人继续打；②<b>服务端开始管位置和伤害</b>——瞬移拉回、单发超 130 或每秒超 260 直接丢弃，健康检查里能看到拦截计数；③<b>5V5 拒不同版本</b>（规则集不一致当场提示）；④<b>满房/已开局不再自封第二房主</b>；⑤<b>人机状态打包成一条</b>（上行 18 条/秒 → 2 条/秒），关键包 90ms 补发，丢包不再瞬移；⑥<b>20 把枪按功率等式重算</b>——贴脸枪不再 0.7 秒秒人，全表功率极差 14%，说明书数值改为现算；⑦<b>结算页顶部不再被裁</b>——手机上内容比屏幕高时，我们队的 MVP 卡被顶到看不见，现在从顶部开始排、可以滚；⑧<b>命中率不再超过 100%</b>——霰弹一枪五颗按五发算。</div>
@@ -1881,7 +1882,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.73',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.74',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -3305,6 +3306,10 @@ function joyShow(el,on,x,y){
 function joyKnob(el,dx,dy){ const k=el.querySelector('.knob'); k.style.transform='translate('+(dx*0.6)+'px,'+(dy*0.6)+'px)'; }
 document.addEventListener('touchstart', e=>{
   if(!state.running || state.paused) return;
+  // 点在按钮/可点控件上：绝不能 preventDefault，否则手机浏览器不派发 click，
+  // 只绑 click 的按钮（阵亡面板「切换队友」、右下角「指挥」）就全点不动
+  const tg0=e.target;
+  if(tg0 && tg0.closest && tg0.closest('button,a,input,select,textarea,label,[data-tap]')) return;
   e.preventDefault();
   for(const t of e.changedTouches){
     // 开火/技能/退出键与摇杆同侧时，按在这些键上的手指不算摇杆手势
@@ -4530,9 +4535,7 @@ function drawRadar(){
         ctx2d.closePath(); ctx2d.fill();
       }
     }
-    // 边缘只留一条很淡的线，别再画那个抢眼的大虚线圈
-    ctx2d.strokeStyle='rgba(196,222,255,.30)'; ctx2d.lineWidth=1*dpr;
-    ctx2d.beginPath(); ctx2d.arc(vcx,vcy,vr,0,Math.PI*2); ctx2d.stroke();
+    // 视野亮区边缘不描线（去掉原来那条淡白圆圈，明暗交界直接靠渐变过渡）
     ctx2d.restore();
   }
   // 枪口火光：视野外的敌人只要开火，雷达上就会亮一个点——被狙击时不再"不知道人从哪来"
@@ -13334,9 +13337,9 @@ function buildHelp(){
     '<tr><td>瞄准</td><td>自动瞄准最近敌人，或右摇杆手动</td></tr>'+
     '<tr><td>退出</td><td>左上角 ✕</td></tr></table></div>'+
     '<h5>五、规则说明</h5>'+
-    '<div>· 每人 100 点血量，阵亡后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。复活等待从 '+CFG.respawnTime.toFixed(1)+' 秒起，<b>每多死一次 +0.35 秒，最多 6 秒</b>；阵亡时顶部显示倒计时，镜头自动切到活着的队友，点「切换队友」可以挨个看。<br>'
+    '<div>· 每人 100 点血量，阵亡后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。复活等待从 '+CFG.respawnTime.toFixed(1)+' 秒起，<b>每多死一次 +0.35 秒，最多 6 秒</b>；阵亡时顶部显示倒计时，镜头自动切到活着的队友，点「切换队友」可以挨个看（手机端同样直接点，v2.9.74 修了触摸时点不动的问题）。<br>'
     +'· <b>视野</b>：只看得见 '+VISION.range+'px 以内、中间没有掩体的敌人（<b>带倍镜的枪看得更远</b>：猎隼 +560、电磁炮 +520、连发狙击 +360、十字弩 +300、精确步枪 +260、左轮 +140；倍镜只扩视野，不放宽射程）；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，但雷达上的点<b>不透视墙</b>——画面上还是得自己看见才画得出来。所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
-    +'· <b>雷达怎么看</b>：像王者的小地图——<b>亮的地方才是你看得见的地方</b>（带倍镜范围更大），其余整块压暗；<b>掩体背后会拉出阴影</b>，也就是说墙后面的人即便在亮圈范围内你其实也看不到。亮区跟着你移动。亮区外的点只是情报（队友看到的、被打中暴露的、以及敌人开火的橙色火光），不代表你看得见人。<br>'
+    +'· <b>雷达怎么看</b>：像王者的小地图——<b>亮的地方才是你看得见的地方</b>（带倍镜范围更大），其余整块压暗；<b>掩体背后会拉出阴影</b>，也就是说墙后面的人即便在亮圈范围内你其实也看不到。亮区跟着你移动，亮区边缘不画白圈线，明暗直接过渡。亮区外的点只是情报（队友看到的、被打中暴露的、以及敌人开火的橙色火光），不代表你看得见人。<br>'
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     '· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
     +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 14 秒、双人约 11 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落；双方人数相等时进度也会以更慢的速度回落（以前这种情况会原地冻死，看着像卡了）。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
@@ -13508,7 +13511,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.73 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.74 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
