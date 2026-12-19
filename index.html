@@ -891,7 +891,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.81</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.82</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1104,7 +1104,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.81 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.82 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1719,7 +1719,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.81</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.82</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1784,24 +1784,25 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
-            <div><b style="color:#ffd34d">v2.9.81</b>　<b>好友在线/邀请修复 + 指挥可点雷达落点 + 视野锁定改为绕角色 360° 有限范围 + 手机结算页修复</b>：①好友在线状态：打开好友面板或在联机房间/准备室「邀请好友」时立刻向在线好友请求心跳，刷新在线状态按钮也会立即生效，三分钟无心跳才算离线，房间/准备室邀请列表同步刷新；②好友邀请：同时走所有已连通中转并带房间模式（1V1/2V2/5V5），没有房间时点邀请会自动创建 1V1 房；对方点接受会自动切到对应模式并进房；③指挥：选完集合/左边有人/小心背后后，直接点雷达（小地图）任意位置即可落点（雷达会高亮并提示），也可以继续点大地图；④视野锁定：以角色为中心锁定，只允许绕角色做 360° 有限半径观察，锁定期间角色移动镜头跟着角色走，再点一下恢复跟随；⑤手机端结算：竖屏不再把标题/MVP 顶出屏幕外，内容超长从顶部开始并可完整下滑，按钮和战绩图都能看到。</div>
-            <div><b style="color:#ffd34d">v2.9.80</b>　<b>指挥面板三条短语加入自定义键位 + 指挥标记全员可见（含视野外边缘箭头）</b>：①端游按「指挥」或 C 打开面板后，集合 / 左边有人 / 小心背后分别显示并支持快捷键 1 / 2 / 3，全部放进「自定义设置 → 电脑键位」可改，改了面板和提示会同步；不打开面板也能直接按快捷键选短语。②指挥指令会带上发起人名字广播，队友收到后在播报与提示里看到「谁 → 下了什么指令」；战场标记带名字，落点在视野外时屏幕边缘显示同色方向箭头和文字，不会再看不到。③指挥面板打开时按 Esc 先收起面板，不会直接退出对局。④网页端同 WiFi 房间已可自动发现，局域网安装包停止打包。④视野固定/再点恢复继续保留。</div>
-            <div><b style="color:#ffd34d">v2.9.79</b>　<b>视野键改成点一下固定、再点一下回到自己（手游 + 端游通用）</b>：①视野键不再「按住才生效、松手就弹回」——点一下进入固定视野（按钮变🔒已锁），可继续拖动查看上下左右，松手保持不动；再点一下立刻恢复以自己为中心的正常视角。②端游也显示视野键，同时保留鼠标贴屏幕边缘移动视野；固定视野期间不会被鼠标边缘抢走，解锁后自动回到自己。③阵亡或开新局自动解锁，避免镜头卡在旧位置。④上一版的结算击杀者名单、管理终端版本同步继续保留。</div>
-            <div><b style="color:#ffd34d">v2.9.78</b>　<b>结算战绩图显示谁击杀谁 + 端游鼠标贴边视野 + 指挥/换弹进入自定义键位 + 统一排行榜改用自建中转保留主题 + 管理终端版本同步</b>：①结算页击杀图每个击杀点都有编号，下面逐条列出「编号 / 时间 / 击杀者 → 被击杀者 / 距离 / 武器」，整局击杀可滚动查看，不再只有没有名字的点。②端游暂时不用「视野」键，改为<b>鼠标贴屏幕边缘移动视野</b>：鼠标贴哪条边镜头就往那边偏，移开自动回到以自己为中心；手机端继续用「视野」键自己拖、也能在布局编辑里调整位置。③电脑端「自定义设置 → 电脑键位」新增<b>指挥面板</b>与<b>换弹</b>，默认 C / R，可自行改键；玩法说明键位表实时跟着变。④统一排行榜改为<b>自建中转保留主题</b>一份完整名单：电脑、手机、Altare、GitHub Pages 打开都拉同一份榜，保留消息在服务器进程里，后打开的设备也能看到完整名单；HTTP 榜单接口恢复后自动合并双保险。⑤管理终端顶栏显示当前版本号并与游戏同步更新（v2.9.78）；手机端全 UI 自定义继续包含指挥、视野、血条、观战面板等全部控件。</div>
-            <div><b style="color:#ffd34d">v2.9.77</b>　<b>镜头始终以自己为中心 + 独立视野键（可拖看别处/点小地图）+ 指挥可点地图落点（桌面 C 键）+ 端游/手游统一排行榜 + 彻底删除运行自检 UI + 去掉桌面画面白线边</b>：①桌面端游戏画面四周那条细白线边已去掉；镜头贴地图边缘也不再把自己挤到屏幕边上，始终尽量以自己为中心。②新增独立「视野」键：按住拖动镜头跟着手指上下左右移动，松手回到自己；小地图也可以按住查看地图任意位置；不动摇杆/瞄准键，可三指同时操作。③指挥选完短语后改为<b>点地图选落点</b>，不再固定据点/自己身旁；桌面端指挥按钮固定在可见位置并新增键盘快捷键 <b>C</b>。④排行榜改由自建服务器保存统一名单：端游、手游、Altare 与 GitHub Pages 打开的是同一份榜，所有维度名单一致（不再这台少一个、那台少一个）。⑤普通玩家和作者终端里的「运行自检」UI 全部删除，后台体检仍静默运行并在查出问题时弹窗。</div>
-            <div><b style="color:#ffd34d">v2.9.76</b>　<b>同 WiFi 网页房间自动发现（免安装）+ 自检 UI 精简 + 战绩卡修复</b>：①联机页「局域网」升级为<b>同 WiFi 房间</b>：任何玩家直接打开网页（不用装任何包），房主在页面点「开 5V5 / 2V2 / 1V1 房」后房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签就能在列表里看到房间、点一下直接加入；搜不到时大家填相同「组名」也能互相发现；原来需要局域网版服务端的直连方式收进「手动连接」里保留。②设置里的「检查更新 + 自检」改成纯「检查版本更新」——自检已全部在进入主菜单后后台静默完成（有问题才弹窗 + 设置齿轮红点，可一键修复），不再占玩家界面。③修复战绩卡：挂机局不再显示评级字母而标明「挂机 · 不计评级」；「最远一击」只统计自己打死的目标（以前可能取到队友/敌人的击杀），改为「我的最远击杀」显示目标 + 距离；超长昵称自动省略不再压到评级徽章；联机模式标题显示「联机 5V5/2V2/1V1」。 </div>
-            <div><b style="color:#ffd34d">v2.9.75</b>　<b>后台体检 + 指挥独立 UI + 手机全 UI 自定义 + 主站局域网直连</b>：①新的<b>后台体检</b>：进主菜单后用浏览器空闲时间在后台静默检查（不出声、不占屏、不改玩法），查出本机存档损坏 / 布局坐标失效 / 自瞄被旧版本误关 / 线上有新版本等问题时，用弹窗 + 设置齿轮红点提示，可一键自动修复。②<b>指挥</b>做成独立面板，默认挪到左侧，不再和击杀播报、弹匣挤在右侧。③手机端布局编辑新增可拖控件：<b>指挥、击杀播报、自己的血条面板、阵亡观战面板</b>，局内 UI 都能自己摆。④联机页新增<b>局域网</b>入口：主站也能用（填房主电脑地址直连进房），与官方 1V1/2V2/5V5 在线联机并存。⑤修：横屏手机雷达默认位置和弹匣 UI 叠在一起（雷达改到左侧空档）；手机快速连点按钮不再被防双击缩放吞掉点击。 </div>
-            <div><b style="color:#ffd34d">v2.9.74</b>　<b>手机「切换队友」能点了 + 雷达去掉白圈</b>：①以前手机端一开局，全局 touchstart 会把所有触摸都 preventDefault，只绑 click 的按钮根本收不到点击——阵亡后的「切换队友 ›」和右下角「指挥」都点不动；现在手指落在按钮上不再拦默认行为，触摸可正常点按，摇杆/开火不受影响。②雷达视野亮区边缘原来描了一条淡白圆圈线（明暗交界处），现已去掉，明暗直接靠渐变过渡。 </div>
-            <div><b style="color:#ffd34d">v2.9.73</b>　<b>联机能看到对面人机的子弹</b>：以前联机状态包只带真人玩家的开火事件，房主本机模拟的人机开火从不广播——客机（手机）看不到对面人机的子弹飞过来，像对面没开枪。现在本机模拟的人机开火也随状态包同步（每包最多 6 发），红蓝两边的弹头轨迹都看得到；弹头仍是实心圆点，打到掩体就停。另：局域网版可选「打开游戏.bat」快捷启动。 </div>
-            <div><b style="color:#ffd34d">v2.9.72</b>　<b>指挥能用 + 手机自瞄不再消失</b>：①<b>指挥真的会指挥</b>——「集合 / 左边有人 / 小心背后」以前只往播报里塞一行字，队友是人机等于没人看；现在友方 AI 会按指令回守据点或压向标点 5~8 秒，战场上留指挥标记，联机时真队友也同步标点并让他们的 AI 执行；②<b>手机自瞄不再凭空消失</b>——以前进联机对局会把「自动瞄准」永久写成关闭并存盘，打一局之后设置也回不来；现在只在对真人时降级成微吸附、不改设置，老存档里被写坏的自动修回；③人机对手保持完整辅助，不再比单机更难打。</div>
-            <div><b style="color:#ffd34d">v2.9.71</b>　<b>房主掉线自动交接 + 武器重算</b>：①<b>房主掉线自动交接</b>——以前房主一退，比分/据点/计时停在最后一帧，十个人各算各的；现在按槽位顺序由下一位在线真人接管，人机跟着换人继续打；②<b>服务端开始管位置和伤害</b>——瞬移拉回、单发超 130 或每秒超 260 直接丢弃，健康检查里能看到拦截计数；③<b>5V5 拒不同版本</b>（规则集不一致当场提示）；④<b>满房/已开局不再自封第二房主</b>；⑤<b>人机状态打包成一条</b>（上行 18 条/秒 → 2 条/秒），关键包 90ms 补发，丢包不再瞬移；⑥<b>20 把枪按功率等式重算</b>——贴脸枪不再 0.7 秒秒人，全表功率极差 14%，说明书数值改为现算；⑦<b>结算页顶部不再被裁</b>——手机上内容比屏幕高时，我们队的 MVP 卡被顶到看不见，现在从顶部开始排、可以滚；⑧<b>命中率不再超过 100%</b>——霰弹一枪五颗按五发算。</div>
+            <div><b style="color:#ffd34d">v2.9.82</b>　修复账号改名失效（取消次数限制）；管理终端兼容镜像站；精简修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.81</b>　好友在线/邀请修复；指挥可点雷达落点；视野锁定以角色为中心；手机结算完整显示</div>
+            <div><b style="color:#ffd34d">v2.9.80</b>　指挥短语快捷键可自定义；指挥标记与视野外箭头全员可见</div>
+            <div><b style="color:#ffd34d">v2.9.79</b>　视野键点一下锁定、再点一下回正</div>
+            <div><b style="color:#ffd34d">v2.9.78</b>　战绩图显示击杀者与被击杀者；端游鼠标贴边看视野；统一排行榜</div>
+            <div><b style="color:#ffd34d">v2.9.77</b>　镜头以自己为中心；独立视野键；指挥可点地图；统一排行榜；去掉桌面白边</div>
+            <div><b style="color:#ffd34d">v2.9.76</b>　同 WiFi 网页房间免安装；后台体检；战绩卡修复</div>
+            <div><b style="color:#ffd34d">v2.9.75</b>　后台静默体检；指挥独立面板；手机 UI 自定义；主站局域网直连</div>
+            <div><b style="color:#ffd34d">v2.9.74</b>　手机可切换队友视角；雷达去掉白圈</div>
+            <div><b style="color:#ffd34d">v2.9.73</b>　联机能看到对面人机的子弹</div>
+            <div><b style="color:#ffd34d">v2.9.72</b>　指挥可指挥 AI 并显示标记；手机自瞄不再消失</div>
+            <div><b style="color:#ffd34d">v2.9.71</b>　房主掉线自动交接；服务端校验伤害与位置</div>
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
-            <div><b style="color:#ffd34d">v2.9.70</b>　<b>指挥收进一个按钮 + 榜单只收真人 + 更新记录瘦身</b>：①<b>指挥不再点不动</b>——「集合 / 左边有人 / 小心背后」三条以前常驻右下角，压在开火键下面（层级 20 < 50），点下去是开枪；现在收成一个「指挥」按钮，点开才展开，喊完自动收起；②<b>排行榜只收真人</b>——人机补位、自检战场、历史测试号的档案不进榜，打开榜单时顺手清一次残留（以前 200 多人里只有几个真人）；③<b>自检不再弹「多少杀」</b>——自检要真跑一场战斗，局内 HUD（红队 0/30、计时、击杀播报）现在整块藏起来，跑完还原；④<b>密码框按回车直接进游戏</b>；⑤<b>更新记录重排并瘦身</b>——按版本从新到旧排好（之前 v2.9.40 跑到最上面），近期大版本写要点，小版本一行带过。</div>
-            <div><b style="color:#ffd34d">v2.9.69</b>　<b>管理终端接进游戏服务器 + 5V5 联机五项</b>：①<b>终端不再依赖云端</b>——公告、封禁、角色调参、武器调参全部存在这台游戏服务器（<code>admin-state.json</code>），玩家启动和每 45 秒向 <code>/api/config</code> 拉一份，终端登录拿令牌后写 <code>/api/admin/state</code>，服务器立刻用 /ws 的保留主题推给在线的人；断网、换浏览器、换设备都能看到同一份线上状态，口令校验第一次仍走原来的云端，通过后钉在服务器上，之后离线也能登录。②<b>房主掉线不再冻结整局</b>——房主退菜单/关页面/切后台会先广播 <code>bye55</code>，其余人立刻看到「房主已离开」；没收到广播的，3 秒没消息就打提示、再 2 秒按当前比分本地结算，十个人不会再算出十个结果。③<b>5V5 也校验版本</b>——入房包带规则集和版本号，规则集不同直接拒房并提示双方版本；只差小版本则按房主规则结算。④<b>满房/已开局不再各开一间</b>——房主回 <code>busy55</code>/<code>full55</code>，客户端收到任何房主应答就不再自封房主，只提示「房间已满/已开局」。⑤<b>据点进度不再 0.5 秒跳一格</b>——客机按快照 + 同一套速率外推，两端进度差从 4%~7% 压到看不清。⑥<b>上行降载</b>——人机状态从 4Hz 降到 2Hz，hp/alive/护盾不变就不发，状态包带序号、旧包直接丢，满编局上行从约 60 条/秒降到 30 条/秒以内。</div>
-            <div><b style="color:#ffd34d">v2.9.68</b>　地图上那句"最新"落地：<b>据点分圆点不再溢出小地图</b>——上一版把据点分画在圆圈下方，一到面板边缘就跑到雷达外面，看着像个能点的按钮；现在画在圈内下沿，并且整块据点标记裁在面板里。玩法说明同步补了这句。单站化之后只更新 Altare 一处，GitHub Pages 变成跳转页。</div>
-            <div><b style="color:#ffd34d">v2.9.67</b> · 据点/HUD/子弹/联机 8 处：①<b>挂机判定堵住漏洞</b>——以前在圈里站 2 秒就免判挂机，踩一下圈再挂整局照样记战绩、拿经验、算段位分；现在要真守满 10 秒才算参与，实测踩圈 2 秒仍判挂机。②<b>据点冷却期人数不再过期</b>——冷却 7 秒里不重算圈内人数，HUD 会显示“圈内 0 对 2”而实际是 1 对 2；现在每帧都算。③<b>冷却期守点时长照常累计</b>——以前在这段 return 里白丢 7 秒，直接影响参与度和挂机判定。④<b>小地图有据点了</b>——圆圈 + A + 进度弧（红推/蓝推）+ 据点分圆点 + 冷却变黄，横屏镜头跟随后据点常在画面外也能一眼找到。⑤<b>据点面板挪到顶栏下方</b>——原来是 460×60、78% 不透明压在下缘正中，下路交火和角色被整块盖住；现在宽度 34%、透明度 58%、位置贴顶。⑥<b>子弹扫掠检测</b>——以前每步只测落点，电磁炮 1216px/s 在 33ms 子步下位移 40px 而命中直径只有 38px，30fps 以下会穿人穿薄墙；现在按线段求最早命中点。⑦<b>镜头跟随与帧率解耦</b>——每帧乘 0.14 改成按真实帧间隔换算，30fps 不再是两倍拖影。⑧<b>版本不一致当场拦</b>——入房包带规则集与版本号，房主遇到规则集不同直接拒房并提示，只差小版本则明确“本局按房主规则结算”。</div>
-            <div><b style="color:#ffd34d">v2.9.66</b> · 联机进房修复：①<b>1V1 进房后场上没人</b>——联机开局的拦截守卫只放行了 5V5/2V2，1V1 走到 startGame 时被「还停在启动/准备界面」挡回来，结果进了房、比分为 0、场上 0 人；现在所有联机开局都放行。②<b>快速匹配不再各开一间房</b>——两端点匹配的时间差一点，先挂上去的人就抓不到，两人各自当房主；现在匹配前连读 3 轮公告板、进房请求补发 2 次、房主每 1.4 秒复查一次挂牌，实测错峰 700ms 也能进同一间房（同房 W3KVV、红蓝分边、走位同步 70→235px）。③1V1/2V2/5V5 全部走自建中转实测：1V1 两端同房对枪、2V2 四人（2 真人 + 2 人机）同步、5V5 十人（2 真人 + 8 人机）同步。</div>
+            <div><b style="color:#ffd34d">v2.9.70</b>　指挥收进独立按钮；排行榜只收真人</div>
+            <div><b style="color:#ffd34d">v2.9.69</b>　管理终端接入游戏服务器；5V5 联机修复</div>
+            <div><b style="color:#ffd34d">v2.9.68</b>　据点分不再溢出小地图</div>
+            <div><b style="color:#ffd34d">v2.9.67</b>　据点 / 挂机判定 / 联机 8 处修复</div>
+            <div><b style="color:#ffd34d">v2.9.66</b>　联机进房修复</div>
             <div><b style="color:#ffd34d">v2.9.65</b>　5V5 联机 + 自建中转</div>
             <div><b style="color:#ffd34d">v2.9.64</b>　镜头与据点</div>
             <div><b style="color:#ffd34d">v2.9.63</b>　计时/视野/据点/联机/结算 8 处硬伤</div>
@@ -1969,7 +1970,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.81',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.82',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -7469,11 +7470,17 @@ document.getElementById('btnEnter').addEventListener('click', async ()=>{
   if(AI_NAMES.includes(n)){ if(tip) tip.textContent='「'+n+'」是 AI 专用代号，换个名字'; return; }
   let uid=ensureUid();
   const pwIn=((document.getElementById('pwdInput')||{}).value||'').trim();
-  /* —— 账号密码：本机有账号先本地校验；换的新设备直接走云端 —— */
+  const renameFlow=!!RENAME_MODE && !!accLoad();
+  if(renameFlow){
+    const cur=lsGetRaw('cs_nick')||'';
+    if(fwKey(n)===fwKey(cur)){ if(tip){ tip.style.color='#ff9f9f'; tip.textContent='新代号和现在一样，换一个再试'; } return; }
+  }
+  /* —— 账号密码：本机有账号先本地校验；换的新设备直接走云端（改名流程跳过，原密码保留） —— */
   {
     const acc0=accLoad();
     const tip0=document.getElementById('nickTip');
     if(acc0){
+      if(!renameFlow){
       if(fwKey(n)!==fwKey(acc0.name)){
         nickInput.value=acc0.name;
         if(tip0) tip0.textContent='这台设备的账号是「'+acc0.name+'」，请用它登录';
@@ -7498,6 +7505,7 @@ document.getElementById('btnEnter').addEventListener('click', async ()=>{
         }
       }
       ACC_FAIL.n=0;
+      }
     }else{
       if(pwIn.length<4||pwIn.length>12){ if(tip0){ tip0.style.color='#ff9f9f'; tip0.textContent='输入 4-12 位密码：老账号直接登录，新代号会自动注册'; } return; }
       if(ACC_FAIL.n>=5 && Date.now()-ACC_FAIL.t<8000){ if(tip0) tip0.textContent='密码错太多次，8 秒后再试'; return; }
@@ -7541,11 +7549,7 @@ document.getElementById('btnEnter').addEventListener('click', async ()=>{
     }
   }
   const prevNick=lsGetRaw('cs_nick');
-  let spent=null;
-  if(prevNick && prevNick!==n){
-    spent=spendRename();
-    if(!spent.ok){ nickRelease(n, uid); if(tip) tip.textContent='本月 '+RENAME_FREE+' 次改名已用完：去「我的主页」用 '+CARD_COST+' 荣誉换改名卡，或等下个月'; return; }
-  }
+  /* v2.9.82：改名不限次数，去掉每月 3 次/改名卡的限制 */
   /* —— 首次登录：这一下才真正建号（昵称已经过查重，账号写进云端）—— */
   if(!accNow){
     if(pwIn.length<4||pwIn.length>12){ nickRelease(n, uid); if(tip) tip.textContent='首次登录：请设置 4-12 位密码'; return; }
@@ -7566,9 +7570,18 @@ document.getElementById('btnEnter').addEventListener('click', async ()=>{
   if(prevNick && prevNick!==n){
     nickRelease(prevNick, uid);          // 旧名字彻底放出来，别人才能用、也搜不到你了
     const p1x=state.players.find(p=>p.isHuman); if(p1x) p1x.name=n;
-    { const a2=accLoad(); if(a2 && fwKey(a2.name)!==fwKey(n)){ a2.name=n; accSave(a2); } }
+    { const a2=accLoad(); if(a2 && fwKey(a2.name)!==fwKey(n)){
+        const wasCloud=!!a2.cloud;
+        a2.name=n; accSave(a2);
+        // 原密码不变，把云端账号名也迁到新代号（失败也不影响本机已改名）
+        cloudRpc('acc_register',{p_name:n, p_salt:a2.salt, p_hash:a2.hash, p_uid:uid}).then(rg=>{
+          if(rg && rg.ok){ const a3=accLoad(); if(a3 && fwKey(a3.name)===fwKey(n)){ a3.cloud=true; accSave(a3); } }
+        }).catch(()=>{});
+        if(!wasCloud) accCloudSync();
+    } }
     toastMsg('改名成功：'+prevNick+' → '+n);
   }
+  if(RENAME_MODE) setRenameModeUI(false);
   loginScreen.classList.add('hidden'); menuScreen.classList.remove('hidden'); renderRankBar();
   fwInit().then(()=>{ fwPublishCard(); fwRenderList(); });
   accCloudSync();
@@ -11333,6 +11346,13 @@ const NT={cli:null};
    以前公告/封禁/调参写 Supabase + 公共 MQTT：终端换台设备就看不到线上状态，公共中转一抖就发不出去。
    现在只有这台游戏服务器说了算——玩家启动/每 45 秒拉 /api/config，终端登录拿令牌后写 /api/admin/state，
    服务器存盘并通过 /ws 的保留主题立刻推给在线的人。断网、换浏览器都不影响已下发的规则。 */
+/* 镜像站（GitHub Pages）没有后端，管理和配置请求统一发给 Altare 主站；本地调试仍走同源 */
+const API_BASE=(function(){
+  try{ if(window.__GUN_API_BASE!==undefined) return String(window.__GUN_API_BASE||''); }catch(e){}
+  const h=String(location.hostname||'');
+  if(/^(localhost|127\.|\[::1\])$/.test(h) || /(^|\.)altare\.global$/i.test(h)) return '';
+  return 'https://gunfight.go.altare.global';
+})();
 function cfgToken(){ return ADM_TOKEN||''; }   // 只有终端登录成功后才有值
 let cfgLast=0;
 let CFG_CACHE={ok:false, data:null, at:0};
@@ -11342,7 +11362,7 @@ async function cfgSnapshot(force){
   const now=Date.now();
   if(!force && CFG_CACHE.ok && now-CFG_CACHE.at<4000) return CFG_CACHE;
   try{
-    const r=await fetch('/api/config',{cache:'no-store'});
+    const r=await fetch(API_BASE+'/api/config',{cache:'no-store'});
     if(!r.ok) throw new Error('http_'+r.status);
     const j=await r.json();
     CFG_CACHE={ok:!!(j&&j.ok), data:(j&&j.data)||{}, at:Date.now()};
@@ -11357,7 +11377,7 @@ async function cfgGet(key){
 async function cfgSet(key, val){
   if(!ADM_TOKEN) return {ok:false, err:'no_token'};
   try{
-    const r=await fetch('/api/admin/state',{method:'POST',headers:{'Content-Type':'application/json'},
+    const r=await fetch(API_BASE+'/api/admin/state',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({token:ADM_TOKEN, key:key, val:val})});
     const j=await r.json().catch(function(){ return {}; });
     if(r.status===403) return {ok:false, err:'bad_token'};
@@ -11824,7 +11844,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.81')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.82')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -12012,7 +12032,7 @@ document.getElementById('btnAdminLogin').addEventListener('click', async ()=>{
   if(!h){ err.style.color='#ff8fa0'; err.textContent='当前浏览器不支持安全校验，请换手机自带浏览器打开'; return; }
   let r=null;
   try{
-    const rr=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hash:h})});
+    const rr=await fetch(API_BASE+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hash:h})});
     r=await rr.json().catch(function(){ return null; });
     if(!r) r={ok:false,err:'bad_resp'};
     if(rr.status===429) r={ok:false,err:'too_many'};
@@ -12474,8 +12494,7 @@ function fwShowCard(uid){
       +Object.keys(CARD_THEMES).map(k=>'<button data-theme="'+k+'" title="'+CARD_THEMES[k].t+'" style="width:28px;height:28px;border-radius:50%;border:2px solid '+(loc.color===k?'#fff':'rgba(255,255,255,.25)')+';background:linear-gradient(135deg,'+CARD_THEMES[k].a+','+CARD_THEMES[k].b+');cursor:pointer;box-shadow:'+(loc.color===k?'0 0 0 2px rgba(255,255,255,.15)':'none')+'"></button>').join('')
       +'</div>'
       +'<button class="btn" id="cardSave" style="width:100%;margin-top:12px;padding:9px;font-size:13px">保存并发布</button>'
-      +'<div style="font-size:10.5px;color:#7d8aa8;margin-top:8px;text-align:center">改名额度：本月还剩 '+renameQuota().left+'/'+RENAME_FREE+' 次 · 改名卡 '+renameCards()+' 张</div>'
-      +'<button class="btn ghost" id="cardBuyRename" style="width:100%;margin-top:8px;padding:8px;font-size:12px">用 '+CARD_COST+' 荣誉换一张改名卡（现有 '+lsGet('gunHonor',0)+'）</button>'
+      +'<div style="font-size:10.5px;color:#7d8aa8;margin-top:8px;text-align:center">改名不限次数 · 原档案号与战绩保留</div>'
       +'</div>'});
   } else {
     el.innerHTML=fwCardHtml(card,{actions:'<div style="margin-top:12px;display:flex;gap:8px">'
@@ -13108,6 +13127,27 @@ document.getElementById('btnProfileBack').addEventListener('click', ()=>{
   sClick(); document.getElementById('profileScreen').classList.add('hidden');
   document.getElementById('menuScreen').classList.remove('hidden'); renderRankBar();
 });
+let RENAME_MODE=false;
+function setRenameModeUI(on){
+  RENAME_MODE=!!on;
+  const ni=document.getElementById('nickInput'), pi=document.getElementById('pwdInput');
+  const be=document.getElementById('btnEnter'), sub=document.querySelector('#loginScreen .sub');
+  if(!ni || !be) return;
+  if(on){
+    ni.readOnly=false; ni.style.opacity='';
+    if(pi){ pi.style.display='none'; pi.value=''; }
+    be.textContent='确认改名'; be.dataset.base='确认改名';
+    if(sub) sub.textContent='输入新的代号（原档案号与战绩保留）';
+  } else {
+    const acc0=accLoad();
+    if(acc0){ ni.readOnly=true; ni.style.opacity='.62'; }
+    else { ni.readOnly=false; ni.style.opacity=''; }
+    if(pi){ pi.style.display=''; pi.placeholder=acc0?'输入密码（4-12 位）':'设置密码（4-12 位，自动同步云端）'; }
+    const bt=acc0?'登录 · 进入战场':'创建账号 · 进入战场';
+    be.textContent=bt; be.dataset.base=bt;
+    if(sub) sub.textContent='输入你的代号，开始战斗';
+  }
+}
 document.getElementById('btnRename').addEventListener('click', ()=>{
   sClick();
   const __m = banOf();
@@ -13116,15 +13156,17 @@ document.getElementById('btnRename').addEventListener('click', ()=>{
   document.getElementById('profileScreen').classList.add('hidden');
   const ni=document.getElementById('nickInput'); ni.value=currentNick();
   document.getElementById('loginScreen').classList.remove('hidden');
-  const tip=document.getElementById('nickTip'); if(tip) tip.textContent='本次改名后还剩 '+(renameLeft()-1)+' 次机会';
+  setRenameModeUI(true);
+  const tip=document.getElementById('nickTip'); if(tip){ tip.style.color='#9fb2d0'; tip.textContent='输入新代号即可，改名不限次数'; }
   const bk=document.getElementById('btnLoginBack'); if(bk) bk.style.display='block';
-  ni.focus();
+  try{ ni.focus(); ni.select(); }catch(e){}
 });
 
 document.getElementById('btnLoginBack').addEventListener('click', ()=>{
   sClick();
+  setRenameModeUI(false);
   const ni=document.getElementById('nickInput'); ni.value=lsGetRaw('cs_nick');
-  document.getElementById('nickTip').textContent='';
+  document.getElementById('nickTip').style.color=''; document.getElementById('nickTip').textContent='';
   document.getElementById('btnLoginBack').style.display='none';
   document.getElementById('loginScreen').classList.add('hidden');
   document.getElementById('menuScreen').classList.remove('hidden'); renderRankBar();
@@ -13214,7 +13256,7 @@ document.addEventListener('click', (e)=>{
   else if(t.dataset.act){
     if(t.dataset.act==='honor'){
       const h=lsGet('gunHonor',0);
-      toastMsg('荣誉 '+h+' 点：打一局、每日任务、成就都会加；500 点可换一张改名卡');
+      toastMsg('荣誉 '+h+' 点：打一局、每日任务、成就都会加');
     } else if(t.dataset.act==='like'){
       toastMsg('你一共收到 '+fwLikesOf(FW.uid||ensureUid())+' 个赞');
     }
@@ -13995,7 +14037,7 @@ function buildHelp(){
     +'<h5>六、账号与名字</h5>'
     +'<div>· <b>昵称全网唯一</b>：先注册先得，一个名字只能用一次，别人再输同一个名字会被直接拒绝。<br>'
     +'· <b>档案号</b>（10 位纯数字，形如 4829137560）是你的身份凭证，改名不影响战绩归属；别人搜你时输名字或档案号都可以。<br>'
-    +'· <b>改名次数</b>：每个自然月 3 次免费；用完后花 '+CARD_COST+' 荣誉在「我的明信片」里换一张改名卡，再用卡改名。<br>'
+    +'· <b>改名</b>：不限次数；在「我的主页 → 改名」输入新代号即可，原档案号和历史战绩保留。<br>'
     +'· <b>名字是永久的</b>：你改用别的名字后，旧名字仍归你，别人拿不走，你也随时能改回来。<br>'
     +'· <b>账号在云端</b>：代号+密码存在服务器上，换手机、清缓存后用同一组代号密码就能登回来，档案号、好友、明信片、战绩都跟着走。<br>'
     +'· <b>一个代号只能有一个账号</b>：先注册先得；断网建号会先存本机，下次联网自动补传到云端。<br>'
@@ -14142,7 +14184,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.81 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.82 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
