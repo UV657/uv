@@ -536,8 +536,13 @@ body:has(.overlay:not(.hidden)) #mapName{display:none !important}
   .btn{font-size:14px;padding:10px 18px}
   #selectScreen .title,#helpScreen .title{font-size:24px}
   .helpBody{max-height:55vh}
-  /* 结算界面：压缩到一屏内，按钮始终可见 */
-  #endScreen{justify-content:center !important;padding:20px 12px 20px !important;gap:7px !important}
+  /* 结算界面：内容可能比一屏高，必须从顶部开始排并可滚动，不能用 center 把标题/MVP 顶出屏幕外 */
+  #endScreen{justify-content:flex-start !important;align-items:center !important;padding:14px 12px calc(28px + env(safe-area-inset-bottom,0px)) !important;gap:7px !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #endScreen > *{flex:0 0 auto;max-width:100%;box-sizing:border-box}
+  #endScreen .mvpPairRow{max-width:100% !important;width:100% !important}
+  #endScreen .mvpCard{max-width:100% !important;box-sizing:border-box}
+  #endScreen .statGrid,#endScreen #endHighlights{max-width:100% !important}
+  #endScreen .endScrollHint{position:sticky;bottom:2px;z-index:3;background:rgba(5,10,20,.82);padding:3px 10px;border-radius:8px;pointer-events:none}
   #endScreen .result{font-size:32px !important;letter-spacing:2px !important}
   #endScreen .mvpCard{padding:9px 18px 7px !important;gap:2px !important;border-radius:12px !important}
   #endScreen .mvpCard.loser{padding:7px 16px 5px !important}
@@ -886,7 +891,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.80</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.81</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -944,8 +949,8 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
     <div id="touchTip">左摇杆移动 · 自动瞄准 · 右下开火按钮射击</div>
     <div id="pcTip" class="pc-only">W A S D 移动 · 鼠标瞄准 · 左键开火 · E 技能 · F 恢复</div>
     <button id="btnExitFight">✕</button>
-    <button id="viewPad" type="button" title="点一下固定视野，拖动查看别处；再点一下回到自己"><span class="vpIcon">👁</span><span class="vpTxt">视野</span></button>
-    <div id="cmdPlaceTip" class="hidden">点击地图选择指挥位置 · Esc 取消</div>
+    <button id="viewPad" type="button" title="点一下以角色为中心锁定视野，可向周围 360° 拖动观察；再点一下回到自己"><span class="vpIcon">👁</span><span class="vpTxt">视野</span></button>
+    <div id="cmdPlaceTip" class="hidden">点击雷达（小地图）或地图选择指挥位置 · Esc 取消</div>
 
     <!-- HUD -->
     <div id="hud">
@@ -1099,7 +1104,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.80 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.81 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1714,7 +1719,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.80</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.81</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1779,6 +1784,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+            <div><b style="color:#ffd34d">v2.9.81</b>　<b>好友在线/邀请修复 + 指挥可点雷达落点 + 视野锁定改为绕角色 360° 有限范围 + 手机结算页修复</b>：①好友在线状态：打开好友面板或在联机房间/准备室「邀请好友」时立刻向在线好友请求心跳，刷新在线状态按钮也会立即生效，三分钟无心跳才算离线，房间/准备室邀请列表同步刷新；②好友邀请：同时走所有已连通中转并带房间模式（1V1/2V2/5V5），没有房间时点邀请会自动创建 1V1 房；对方点接受会自动切到对应模式并进房；③指挥：选完集合/左边有人/小心背后后，直接点雷达（小地图）任意位置即可落点（雷达会高亮并提示），也可以继续点大地图；④视野锁定：以角色为中心锁定，只允许绕角色做 360° 有限半径观察，锁定期间角色移动镜头跟着角色走，再点一下恢复跟随；⑤手机端结算：竖屏不再把标题/MVP 顶出屏幕外，内容超长从顶部开始并可完整下滑，按钮和战绩图都能看到。</div>
             <div><b style="color:#ffd34d">v2.9.80</b>　<b>指挥面板三条短语加入自定义键位 + 指挥标记全员可见（含视野外边缘箭头）</b>：①端游按「指挥」或 C 打开面板后，集合 / 左边有人 / 小心背后分别显示并支持快捷键 1 / 2 / 3，全部放进「自定义设置 → 电脑键位」可改，改了面板和提示会同步；不打开面板也能直接按快捷键选短语。②指挥指令会带上发起人名字广播，队友收到后在播报与提示里看到「谁 → 下了什么指令」；战场标记带名字，落点在视野外时屏幕边缘显示同色方向箭头和文字，不会再看不到。③指挥面板打开时按 Esc 先收起面板，不会直接退出对局。④网页端同 WiFi 房间已可自动发现，局域网安装包停止打包。④视野固定/再点恢复继续保留。</div>
             <div><b style="color:#ffd34d">v2.9.79</b>　<b>视野键改成点一下固定、再点一下回到自己（手游 + 端游通用）</b>：①视野键不再「按住才生效、松手就弹回」——点一下进入固定视野（按钮变🔒已锁），可继续拖动查看上下左右，松手保持不动；再点一下立刻恢复以自己为中心的正常视角。②端游也显示视野键，同时保留鼠标贴屏幕边缘移动视野；固定视野期间不会被鼠标边缘抢走，解锁后自动回到自己。③阵亡或开新局自动解锁，避免镜头卡在旧位置。④上一版的结算击杀者名单、管理终端版本同步继续保留。</div>
             <div><b style="color:#ffd34d">v2.9.78</b>　<b>结算战绩图显示谁击杀谁 + 端游鼠标贴边视野 + 指挥/换弹进入自定义键位 + 统一排行榜改用自建中转保留主题 + 管理终端版本同步</b>：①结算页击杀图每个击杀点都有编号，下面逐条列出「编号 / 时间 / 击杀者 → 被击杀者 / 距离 / 武器」，整局击杀可滚动查看，不再只有没有名字的点。②端游暂时不用「视野」键，改为<b>鼠标贴屏幕边缘移动视野</b>：鼠标贴哪条边镜头就往那边偏，移开自动回到以自己为中心；手机端继续用「视野」键自己拖、也能在布局编辑里调整位置。③电脑端「自定义设置 → 电脑键位」新增<b>指挥面板</b>与<b>换弹</b>，默认 C / R，可自行改键；玩法说明键位表实时跟着变。④统一排行榜改为<b>自建中转保留主题</b>一份完整名单：电脑、手机、Altare、GitHub Pages 打开都拉同一份榜，保留消息在服务器进程里，后打开的设备也能看到完整名单；HTTP 榜单接口恢复后自动合并双保险。⑤管理终端顶栏显示当前版本号并与游戏同步更新（v2.9.78）；手机端全 UI 自定义继续包含指挥、视野、血条、观战面板等全部控件。</div>
@@ -1963,7 +1969,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.80',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.81',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -3307,7 +3313,15 @@ stage.addEventListener('pointermove', e=>{
 stage.addEventListener('pointerdown', e=>{
   if(e.pointerType==='touch') return;              // 触控走 touchstart/touchmove，避免双路
   const w=worldPos(e);
-  if(CMD55.place && e.button===0){ e.preventDefault(); cmd55PlaceAt(w.x,w.y); return; }
+  if(CMD55.place && e.button===0){
+    e.preventDefault();
+    // v2.9.81：指挥落点优先支持点雷达（小地图）——直接按雷达坐标换算成战场坐标
+    if(radarHitClient(e.clientX,e.clientY)){
+      const rw=radarWorldFromClient(e.clientX,e.clientY);
+      if(rw){ cmd55PlaceAt(rw.x,rw.y); return; }
+    }
+    cmd55PlaceAt(w.x,w.y); return;
+  }
   if(e.button===0 && radarHitClient(e.clientX,e.clientY)){
     if(beginTouchLook('radar','mouse',e.clientX,e.clientY)){ mouseLook=true; state.mouse.down=false; }
     return;
@@ -3331,7 +3345,7 @@ VIEW.edgeX=0; VIEW.edgeY=0;
    按住视野键拖动：镜头按手指移动方向上下左右平移（世界位移≈手指在屏幕上的位移），
    松手平滑回到自己；点住小地图：镜头直接看小地图上点的位置。两者都不影响移动/瞄准/开火（第三根手指）。 */
 state.touchLook={active:false,id:null,mode:'',sx:0,sy:0,cx0:0,cy0:0};
-VIEW.lookCX=0; VIEW.lookCY=0; VIEW.lockCX=0; VIEW.lockCY=0; VIEW.looking=false; VIEW.locked=false;
+VIEW.lookCX=0; VIEW.lookCY=0; VIEW.lockCX=0; VIEW.lockCY=0; VIEW.lockOX=0; VIEW.lockOY=0; VIEW.looking=false; VIEW.locked=false; VIEW.radarLooking=false;
 function radarCssRect(){
   const W=state.world&&state.world.W, H=state.world&&state.world.H; if(!W||!H) return null;
   const rd=state.radar||{show:true,size:112,alpha:92,pos:'right'};
@@ -3355,11 +3369,35 @@ function radarWorldFromClient(cx,cy){
   const r=radarCssRect(); if(!r) return null;
   return { x:clamp((cx-r.x)/r.w,0,1)*state.world.W, y:clamp((cy-r.y)/r.h,0,1)*state.world.H };
 }
+/* v2.9.81：视野锁定以角色为中心，只能绕角色做 360° 有限范围观察（半径约为短边视野的 32%），
+   锁定期间角色移动镜头仍跟着角色走；小地图临时查看用 radarLooking 单独标记，不覆盖锁定偏移。 */
+function viewLockRadius(){
+  const sc=VIEW.scale||1;
+  const vw=canvas.width/sc, vh=canvas.height/sc;
+  return Math.max(60, Math.min(vw,vh)*0.32);
+}
+function clampViewLockOffset(ox,oy){
+  const R=viewLockRadius();
+  let d=Math.hypot(ox,oy);
+  if(d>R && d>0){ ox*=R/d; oy*=R/d; }
+  VIEW.lockOX=ox; VIEW.lockOY=oy;
+  const hero=(typeof localP==='function'&&localP())||null;
+  if(hero){ VIEW.lockCX=hero.x+ox; VIEW.lockCY=hero.y+oy; }
+  return {ox:ox, oy:oy};
+}
+function syncViewLookToLock(){
+  if(!VIEW.locked) return;
+  const hero=(typeof localP==='function'&&localP())||null;
+  if(!hero) return;
+  VIEW.lockCX=hero.x+(VIEW.lockOX||0); VIEW.lockCY=hero.y+(VIEW.lockOY||0);
+  VIEW.lookCX=VIEW.lockCX; VIEW.lookCY=VIEW.lockCY;
+  VIEW.looking=true;
+}
 function lookAtWorld(x,y){
   if(!state.world||!VIEW.cam) return;
   const nx=clamp(x,0,state.world.W), ny=clamp(y,0,state.world.H);
   VIEW.lookCX=nx; VIEW.lookCY=ny; VIEW.looking=true;
-  if(state.touchLook && state.touchLook.mode==='view'){ VIEW.lockCX=nx; VIEW.lockCY=ny; }
+  if(state.touchLook && state.touchLook.mode==='radar') VIEW.radarLooking=true;
 }
 function syncViewPad(){
   const vp=document.getElementById('viewPad'); if(!vp) return;
@@ -3368,21 +3406,25 @@ function syncViewPad(){
   vp.classList.toggle('locked', on);
   const ic=vp.querySelector('.vpIcon'); if(ic) ic.textContent=on?'🔒':'👁';
   const tx=vp.querySelector('.vpTxt'); if(tx) tx.textContent=on?'已锁':'视野';
-  vp.title=on?'视野已固定：可拖动调整，再点一下回到自己':'点一下固定视野，拖动查看别处；再点一下回到自己';
+  vp.title=on?'视野已锁定：以角色为中心，可向周围 360° 拖动观察（范围有限），再点一下回到自己':'点一下以角色为中心锁定视野，可向周围 360° 拖动；再点一下回到自己';
 }
 function beginTouchLook(mode,id,cx,cy){
   if(!state.running || state.paused || state.ended || !VIEW.cam) return false;
   const hero=(typeof localP==='function'&&localP())||null;
   const curX=(VIEW.cx!=null)?VIEW.cx:(hero?hero.x:state.world.W/2);
   const curY=(VIEW.cy!=null)?VIEW.cy:(hero?hero.y:state.world.H/2);
-  state.touchLook={active:true,id:id===undefined?null:id,mode:mode,sx:cx,sy:cy,cx0:curX,cy0:curY};
-  if(mode==='radar'){ const w=radarWorldFromClient(cx,cy); if(w) lookAtWorld(w.x,w.y); }
-  else {
-    const lx=(VIEW.locked&&VIEW.lockCX!=null)?VIEW.lockCX:curX;
-    const ly=(VIEW.locked&&VIEW.lockCY!=null)?VIEW.lockCY:curY;
-    state.touchLook.cx0=lx; state.touchLook.cy0=ly;
-    VIEW.lookCX=lx; VIEW.lookCY=ly; VIEW.lockCX=lx; VIEW.lockCY=ly;
-    VIEW.locked=true; VIEW.looking=true; syncViewPad();
+  state.touchLook={active:true,id:id===undefined?null:id,mode:mode,sx:cx,sy:cy,cx0:curX,cy0:curY,ox0:0,oy0:0};
+  if(mode==='radar'){
+    VIEW.radarLooking=true;
+    const w=radarWorldFromClient(cx,cy); if(w) lookAtWorld(w.x,w.y);
+  } else {
+    const ox=VIEW.locked?(VIEW.lockOX||0):0, oy=VIEW.locked?(VIEW.lockOY||0):0;
+    state.touchLook.ox0=ox; state.touchLook.oy0=oy;
+    VIEW.radarLooking=false;
+    VIEW.locked=true;
+    clampViewLockOffset(ox,oy);
+    syncViewLookToLock();
+    VIEW.looking=true; syncViewPad();
   }
   return true;
 }
@@ -3391,19 +3433,25 @@ function moveTouchLook(cx,cy){
   if(state.touchLook.mode==='radar'){
     const w=radarWorldFromClient(cx,cy); if(w) lookAtWorld(w.x,w.y);
   } else {
+    const hero=(typeof localP==='function'&&localP())||null; if(!hero) return;
     const r=canvas.getBoundingClientRect();
     const wpx=(canvas.width/VIEW.scale)/Math.max(1,r.width), wpy=(canvas.height/VIEW.scale)/Math.max(1,r.height);
-    lookAtWorld(state.touchLook.cx0+(cx-state.touchLook.sx)*wpx, state.touchLook.cy0+(cy-state.touchLook.sy)*wpy);
+    const ox=(state.touchLook.ox0||0)+(cx-state.touchLook.sx)*wpx;
+    const oy=(state.touchLook.oy0||0)+(cy-state.touchLook.sy)*wpy;
+    clampViewLockOffset(ox,oy);
+    syncViewLookToLock();
   }
 }
 function releaseTouchLook(){ state.touchLook.active=false; state.touchLook.id=null; }
 /* keepLock=true：只结束小地图临时查看，回到已固定的视野；默认：彻底解锁并回到自己 */
 function endTouchLook(keepLock){
   releaseTouchLook();
+  VIEW.radarLooking=false;
   if(keepLock && VIEW.locked){
-    VIEW.lookCX=VIEW.lockCX; VIEW.lookCY=VIEW.lockCY; VIEW.looking=true; syncViewPad(); return;
+    syncViewLookToLock(); syncViewPad(); return;
   }
-  VIEW.locked=false; VIEW.looking=false; syncViewPad();
+  VIEW.locked=false; VIEW.lockOX=0; VIEW.lockOY=0; VIEW.lockCX=0; VIEW.lockCY=0;
+  VIEW.looking=false; syncViewPad();
 }
 /* 独立视野键：触屏与鼠标都支持——点一下固定，拖动查看别处，再点一下回到自己 */
 (function(){
@@ -3428,7 +3476,7 @@ function endTouchLook(keepLock){
     const quick=!cancelled && tap && String(tap.id)===String(id) && !tap.moved && (performance.now()-tap.t)<500;
     if(quick && tap.wasLocked){ endTouchLook(); }
     else {
-      VIEW.locked=true; VIEW.lookCX=VIEW.lockCX; VIEW.lookCY=VIEW.lockCY; VIEW.looking=true; syncViewPad();
+      VIEW.locked=true; VIEW.radarLooking=false; syncViewLookToLock(); VIEW.looking=true; syncViewPad();
     }
     tap=null;
   }
@@ -3552,7 +3600,18 @@ document.addEventListener('touchstart', e=>{
   const tg0=e.target;
   if(tg0 && tg0.closest && tg0.closest('button,a,input,select,textarea,label,[data-tap],#viewPad')) return;
   e.preventDefault();
-  if(CMD55.place){ const t0=e.changedTouches[0]; if(t0){ const w=worldPos(t0); cmd55PlaceAt(w.x,w.y); } return; }
+  if(CMD55.place){
+    const t0=e.changedTouches[0];
+    if(t0){
+      // v2.9.81：选完指挥短语后，直接点雷达（小地图）也能选落点，不用在窄小画面上找位置
+      if(radarHitClient(t0.clientX,t0.clientY)){
+        const rw=radarWorldFromClient(t0.clientX,t0.clientY);
+        if(rw){ cmd55PlaceAt(rw.x,rw.y); return; }
+      }
+      const w=worldPos(t0); cmd55PlaceAt(w.x,w.y);
+    }
+    return;
+  }
   for(const t of e.changedTouches){
     if(!state.touchLook.active && radarHitClient(t.clientX,t.clientY)){
       if(beginTouchLook('radar', t.identifier, t.clientX, t.clientY)) continue;
@@ -4873,6 +4932,30 @@ function drawRadar(){
     ctx2d.fillStyle='#ffcb57';
     ctx2d.beginPath(); ctx2d.arc(vcx,vcy,2.6*dpr,0,Math.PI*2); ctx2d.fill();
   }
+  // v2.9.81：选完指挥短语后高亮雷达边框，提示「可以直接点这里落点」
+  if(typeof CMD55!=='undefined' && CMD55.place){
+    const pulse=0.65+0.35*Math.sin(performance.now()/180);
+    ctx2d.save();
+    ctx2d.globalAlpha=1;
+    ctx2d.strokeStyle='rgba(103,232,249,'+(0.55+0.45*pulse)+')';
+    ctx2d.lineWidth=2.4*dpr;
+    if(ctx2d.setLineDash){ ctx2d.setLineDash([5*dpr,3*dpr]); ctx2d.lineDashOffset=-performance.now()/45; }
+    if(ctx2d.roundRect){ ctx2d.beginPath(); ctx2d.roundRect(x-3*dpr,y-3*dpr,rw+6*dpr,rh+6*dpr,8*dpr); ctx2d.stroke(); }
+    else ctx2d.strokeRect(x-3*dpr,y-3*dpr,rw+6*dpr,rh+6*dpr);
+    ctx2d.setLineDash([]);
+    ctx2d.fillStyle='rgba(6,25,40,.94)';
+    ctx2d.strokeStyle='rgba(103,232,249,.8)';
+    ctx2d.lineWidth=1*dpr;
+    const tw=Math.max(rw,92*dpr), th=20*dpr;
+    const tx2=x+(rw-tw)/2, ty2=Math.max(4*dpr, y-th-5*dpr);
+    if(ctx2d.roundRect){ ctx2d.beginPath(); ctx2d.roundRect(tx2,ty2,tw,th,6*dpr); ctx2d.fill(); ctx2d.stroke(); }
+    else { ctx2d.fillRect(tx2,ty2,tw,th); ctx2d.strokeRect(tx2,ty2,tw,th); }
+    ctx2d.fillStyle='#c9f7ff';
+    ctx2d.font='800 '+Math.max(9,Math.round(10*dpr))+'px system-ui,sans-serif';
+    ctx2d.textAlign='center'; ctx2d.textBaseline='middle';
+    ctx2d.fillText('点雷达选落点', x+rw/2, ty2+th/2+0.5*dpr);
+    ctx2d.restore();
+  }
   ctx2d.restore();
 }
 
@@ -4891,18 +4974,32 @@ function render(){
     const vw=canvas.width/VIEW.scale, vh=canvas.height/VIEW.scale;
     const hero=(localP() && localP().alive) ? localP() : (spectateP() || null);
     if(VIEW.locked && localP() && !localP().alive){ try{ endTouchLook(); }catch(_e){} }
-    let tx = hero ? hero.x : ((!VIEW.looking && VIEW.cx!==undefined) ? VIEW.cx : W/2);
-    let ty = hero ? hero.y : ((!VIEW.looking && VIEW.cy!==undefined) ? VIEW.cy : H/2);
-    // 玩家死亡期间镜头停在原地（不要滑回地图中心，复活会瞬移回来）
-    if(!hero && VIEW.cx!==undefined && !VIEW.looking){ tx=VIEW.cx; ty=VIEW.cy; }
-    if(VIEW.looking && VIEW.lookCX!==undefined){ tx=VIEW.lookCX; ty=VIEW.lookCY; }
+    // v2.9.81：视野锁定 = 以自己角色为中心，只允许围绕角色做 360° 有限范围观察；
+    // 锁定点跟着角色移动，拖动只改角色周围的环内偏移，不会再锁在远处或离开角色。
+    let tx, ty;
+    if(VIEW.radarLooking && VIEW.lookCX!==undefined){
+      tx=VIEW.lookCX; ty=VIEW.lookCY;
+    } else if(VIEW.locked && hero){
+      const R=viewLockRadius();
+      let ox=VIEW.lockOX||0, oy=VIEW.lockOY||0;
+      const dd=Math.hypot(ox,oy);
+      if(dd>R && dd>0){ ox*=R/dd; oy*=R/dd; VIEW.lockOX=ox; VIEW.lockOY=oy; }
+      tx=hero.x+ox; ty=hero.y+oy;
+      VIEW.lockCX=tx; VIEW.lockCY=ty; VIEW.lookCX=tx; VIEW.lookCY=ty;
+    } else {
+      tx = hero ? hero.x : ((!VIEW.looking && VIEW.cx!==undefined) ? VIEW.cx : W/2);
+      ty = hero ? hero.y : ((!VIEW.looking && VIEW.cy!==undefined) ? VIEW.cy : H/2);
+      // 玩家死亡期间镜头停在原地（不要滑回地图中心，复活会瞬移回来）
+      if(!hero && VIEW.cx!==undefined && !VIEW.looking){ tx=VIEW.cx; ty=VIEW.cy; }
+      if(VIEW.looking && !VIEW.radarLooking && VIEW.lookCX!==undefined){ tx=VIEW.lookCX; ty=VIEW.lookCY; }
+    }
     // v2.9.78：端游视野跟随鼠标边缘——鼠标贴到屏幕哪条边，镜头就往哪个方向偏一点；离开边缘自动回到以自己为中心。
     // 手机端不启用（手机用独立「视野」键 / 点小地图）。
     const nowE=performance.now();
     const dsE=Math.min(0.10, Math.max(0.001,(nowE-(VIEW.edgeT||nowE-16.7))/1000));
     VIEW.edgeT=nowE;
     let ex=0, ey=0;
-    if(hero && !isTouch && !VIEW.looking && state.mouseCX!=null && state.mouseCY!=null && !state.ended && !state.paused){
+    if(hero && !isTouch && !VIEW.looking && !VIEW.locked && !VIEW.radarLooking && state.mouseCX!=null && state.mouseCY!=null && !state.ended && !state.paused){
       const sw=window.innerWidth||1, sh=window.innerHeight||1;
       const th=Math.min(54, Math.max(26, Math.min(sw,sh)*0.07));
       if(state.mouseCX<th) ex=-(1-state.mouseCX/th); else if(state.mouseCX>sw-th) ex=(state.mouseCX-(sw-th))/th;
@@ -4913,7 +5010,7 @@ function render(){
     const kEX=1-Math.pow(1-0.12, dsE*60);
     VIEW.edgeX=(VIEW.edgeX||0)+((ex*maxEX)-(VIEW.edgeX||0))*kEX;
     VIEW.edgeY=(VIEW.edgeY||0)+((ey*maxEY)-(VIEW.edgeY||0))*kEX;
-    if(hero && !VIEW.looking){ tx+=VIEW.edgeX||0; ty+=VIEW.edgeY||0; }
+    if(hero && !VIEW.looking && !VIEW.locked && !VIEW.radarLooking){ tx+=VIEW.edgeX||0; ty+=VIEW.edgeY||0; }
     // 平滑跟随，避免每一帧硬切造成画面跳动。
     // 以前是「每帧乘 0.14」：60fps 约 0.1 秒追平，30fps 要 0.2 秒，低帧率相机更拖、准星和角色的相对位移更大。
     // 现在按真实帧间隔换算，任何帧率下都是同样的跟随手感。
@@ -6105,7 +6202,7 @@ function cmd55BeginPlace(kind, label){
   document.body.classList.add('cmd-placing');
   const tip=document.getElementById('cmdPlaceTip'); if(tip) tip.classList.remove('hidden');
   try{ sClick(); }catch(e){}
-  toastMsg('点击地图选择「'+(CMD_TEXT[kind]||'指挥')+'」的位置');
+  toastMsg('点击雷达（小地图）或地图选择「'+(CMD_TEXT[kind]||'指挥')+'」的位置');
 }
 function cmd55CancelPlace(){
   CMD55.place=''; CMD55.placeLabel='';
@@ -10381,7 +10478,7 @@ function netRenderInviteList(targetId){
     }).join('');
   box.onclick=(ev)=>{
     const off=ev.target.closest('[data-netoff]');
-    if(off){ sClick(); toastMsg(esc(off.getAttribute('data-offname'))+' 现在不在线，等他上线再邀（邀请不会保存）'); return; }
+    if(off){ sClick(); toastMsg(off.getAttribute('data-offname')+' 现在不在线，等他上线再邀（可先点「刷新在线状态」确认）'); return; }
     const b=ev.target.closest('[data-netinv]');
     if(!b) return;
     sClick(); fwInvite(b.getAttribute('data-netinv'));
@@ -10390,6 +10487,7 @@ function netRenderInviteList(targetId){
 
 function netShowCode(code, tip){
   NET.code=code;
+  try{ if(typeof fwAskOnline==='function') fwAskOnline(); }catch(e){}
   if(NET.prepEntered && document.getElementById('prepScreen') && !document.getElementById('prepScreen').classList.contains('hidden')) return;
   const box=document.getElementById('netStatus'), cd=document.getElementById('netCodeShow'), wt=document.getElementById('netWait');
   if(box){ box.classList.remove('hidden'); }
@@ -10735,7 +10833,7 @@ function fwOnline(uid){
   if(fwKey(uid)===fwKey(FW.uid)) return true;   // 自己当然在线
   const o=FW.online[fwKey(uid)];
   if(!o) return false;
-  return (Date.now()-o.ts) < 120000;      // 两分钟没心跳算离线
+  return (Date.now()-o.ts) < 180000;      // 三分钟没心跳算离线（后台标签页心跳可能被节流）
 }
 /* 对所有已连通的中转各做一次（好友/明信片/昵称都是这么写的） */
 function fwEach(fn){
@@ -10790,6 +10888,14 @@ function fwBeat(){
   if(!FWEachReady()) return;
   fwEach(c=>c.publish(fwTopic('online',FW.uid), JSON.stringify({name:currentNick(), ts:Date.now()}), {qos:1, retain:true}));
 }
+/* 好友面板点「刷新在线状态」或刚打开时：让所有在线客户端立刻回一条心跳，
+   不再干等 20 秒定时器（EMQX 不保存保留消息时，这就是一直显示离线的根因）。 */
+function fwAskOnline(){
+  if(!FWEachReady()) return false;
+  let ok=false;
+  fwEach(c=>{ try{ c.publish('gunfight9/online/ask','1',{qos:1,retain:false}); ok=true; }catch(e){} });
+  return ok;
+}
 function fwWatchFriends(){
   if(!FWEachReady()) return;
   for(const f of fwFriends()){
@@ -10810,6 +10916,12 @@ function fwOnMsg(topic, payload){
       }
       return;
     }
+    // 在线状态询问：收到后立刻广播自己的心跳，让好友面板刷新时马上能看到在不在线
+    if(kind==='online' && id==='ask'){
+      clearTimeout(fwOnMsg._askOnline);
+      fwOnMsg._askOnline=setTimeout(()=>{ try{ fwBeat(); }catch(e){} }, 70+Math.random()*220);
+      return;
+    }
     // 「进榜报到」是纯文本 ping，不能走 JSON.parse（会被 catch 吞掉，谁都不回应）
     if(kind==='board' && id==='ask'){
       clearTimeout(fwOnMsg._ask);
@@ -10817,7 +10929,7 @@ function fwOnMsg(topic, payload){
       return;
     }
     const m=JSON.parse(raw);
-    if(kind==='online'){ FW.online[id]=m; fwRenderList(); }
+    if(kind==='online'){ if(m && typeof m==='object'){ FW.online[id]=m; fwRenderList(); fwRefreshInviteLists(); } }
     else if(kind==='card'){
       const prev=RANK.cards[id];
       // 同一份档案以 ts 更新的为准，避免旧缓存把新战绩盖回去
@@ -10882,7 +10994,8 @@ function fwInit(){
       c.subscribe('gunfight9/card/+', {qos:1});                 // 全服明信片（排行榜数据源）
       c.subscribe('gunfight9/like/+', {qos:1});                 // 全服点赞数
       c.subscribe('gunfight9/board/ask', {qos:1});              // 别人进榜时的「报个到」
-      fwPublishCard(); fwBeat(); fwWatchFriends(); fwRenderList();
+      c.subscribe('gunfight9/online/ask', {qos:1});             // 好友刷新在线状态时，立刻回报心跳
+      fwPublishCard(); fwBeat(); fwWatchFriends(); fwAskOnline(); fwRenderList();
       setTimeout(()=>{ try{ fwAskBoard(); }catch(e){} }, 800);
       try{ const q=FW.pendingFollow||[]; FW.pendingFollow=[];
         for(const it of q){ c.publish(fwFollowTopic(it.targetUid, it.fromUid), JSON.stringify({from:it.fromUid, name:it.name, ts:Date.now()}), {qos:1, retain:true}); }
@@ -10940,16 +11053,17 @@ function fwLookup(q){
   });
 }
 
-/* 把「我关注了他」发到中转：没连上就排队，连上后自动补发 */
+/* 把「我关注了他」发到中转：没连上就排队，连上后自动补发；所有已连通中转都发一遍 */
 function fwFollowRemote(targetUid, fromUid, name){
   const payload=JSON.stringify({from:fromUid, name:name, ts:Date.now()});
   const fire=()=>{
-    try{
-      if(!FW.cli || !FW.cli.connected) return false;
-      FW.cli.publish(fwTopic('notice', targetUid), payload, {qos:1});
-      FW.cli.publish(fwFollowTopic(targetUid, fromUid), payload, {qos:1, retain:true}, (err)=>{ if(err) toastMsg('关注没发出去，检查网络'); });
-      return true;
-    }catch(e){ return false; }
+    let any=false;
+    fwEach(c=>{
+      c.publish(fwTopic('notice', targetUid), payload, {qos:1});
+      c.publish(fwFollowTopic(targetUid, fromUid), payload, {qos:1, retain:true}, (err)=>{ if(err) toastMsg('关注没发出去，检查网络'); });
+      any=true;
+    });
+    return any;
   };
   if(fire()) return;
   FW.pendingFollow=(FW.pendingFollow||[]).concat([{targetUid, fromUid, name}]).slice(-50);
@@ -10970,10 +11084,11 @@ function fwFollow(card){
   const mutual=fwFollowers().some(f=>fwKey(f.uid)===fwKey(card.uid));
   list.push({uid:card.uid, name:card.name, addedAt:Date.now(), mutual});
   fwSaveFriends(list);
-  if(FW.cli && FW.cli.connected){
-    FW.cli.subscribe(fwTopic('online',card.uid),{qos:1});
-    FW.cli.subscribe(fwTopic('card',card.uid),{qos:1});
-  }
+  fwEach(c=>{
+    c.subscribe(fwTopic('online',card.uid),{qos:1});
+    c.subscribe(fwTopic('card',card.uid),{qos:1});
+  });
+  try{ fwAskOnline(); }catch(e){}
   // 告诉对方一声（顺便用保留消息记下这层关系，对方离线也能在下次上线时收到）
   fwFollowRemote(card.uid, FW.uid||ensureUid(), currentNick());
   toastMsg(mutual ? ('你和 '+card.name+' 已互相关注，可以拉他联机了') : ('已关注 '+card.name+'，等他回关就能拉联机'));
@@ -10986,20 +11101,42 @@ function fwUnfollow(uid){
   fwRenderList();
 }
 
-/* 拉好友进房间 */
-function fwInvite(uid){
+/* 拉好友进房间：没有房间时自动建一个 1V1 房；邀请同时发到所有已连通的中转，并带上模式 */
+function fwInviteMode(){ return NET.mode55?'55':((NET22.want||NET22.on||NET22.code)?'22':'11'); }
+function fwInviteModeLabel(md){ return md==='55'?'5V5 团队':(md==='22'?'2V2 组队':'1V1 单挑'); }
+function fwStopWait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+async function fwInvite(uid){
   const __m = banOf();
   if(__m && __m.type==='mute'){ toastMsg('禁言期间不能邀请好友'); return; }
-  if(!FW.cli || !FW.cli.connected){ toastMsg('好友服务还没连上，等两秒再试'); return; }
-  if(!NET.code){ toastMsg('先点「联机对战」创建房间，再邀请他'); return; }
-  FW.cli.publish(fwTopic('invite',uid), JSON.stringify({from:FW.uid, fromName:currentNick(), code:NET.code}), {qos:1});
-  toastMsg('邀请已发出，等他接受');
+  if(!FWEachReady()){ try{ await fwInit(); }catch(e){} await fwStopWait(600); }
+  if(!FWEachReady()){ toastMsg('好友服务还没连上，等两秒再试'); return; }
+  if(!NET.code){
+    // 之前只能回一句「先创建房间」，玩家在好友面板点邀请就直接失败；现在自动开一间 1V1 房再发邀请
+    toastMsg('正在为你创建一个房间…');
+    document.querySelectorAll('.overlay').forEach(e=>e.classList.add('hidden'));
+    const ns=document.getElementById('netScreen'); if(ns) ns.classList.remove('hidden');
+    const chip=document.getElementById('netMode1v1'); if(chip) chip.click();
+    const hb=document.getElementById('btnNetHost'); if(hb) hb.click();
+    for(let i=0;i<90 && !NET.code;i++) await fwStopWait(100);
+    if(!NET.code){ toastMsg('房间没有创建成功，检查网络后再试'); return; }
+  }
+  const md=fwInviteMode();
+  const payload=JSON.stringify({from:FW.uid||ensureUid(), fromName:currentNick(), code:NET.code, mode:md, ts:Date.now()});
+  let sent=0;
+  const send=()=>{ fwEach(c=>{ c.publish(fwTopic('invite',uid), payload, {qos:1, retain:false}); sent++; }); };
+  send();
+  if(!sent){ toastMsg('邀请没发出去，检查网络后再试'); return; }
+  // 公共中转偶发吞第一条，900ms 后补发一次（接收端只是刷新同一个邀请弹窗）
+  setTimeout(send, 900);
+  const fr=fwFriends().find(f=>fwKey(f.uid)===fwKey(uid));
+  toastMsg('邀请已发给'+(fr?('「'+fr.name+'」'):'好友')+'：房间码 '+NET.code+'（'+fwInviteModeLabel(md)+'）');
 }
 function fwShowInvite(m){
   if(!m || !m.code) return;
   FW.invite=m;
+  const md=(m.mode==='55'||m.mode==='22')?m.mode:'11';
   const t=document.getElementById('inviteText');
-  if(t) t.innerHTML='<b>'+esc(m.fromName||'好友')+'</b> 邀请你进房开战<br><span style="font-size:12px;color:#9fb2d0">房间码 '+esc(m.code)+'，点接受直接进入</span>';
+  if(t) t.innerHTML='<b>'+esc(m.fromName||'好友')+'</b> 邀请你打 '+fwInviteModeLabel(md)+'<br><span style="font-size:12px;color:#9fb2d0">房间码 '+esc(m.code)+'，点接受直接进入</span>';
   document.getElementById('inviteScreen').classList.remove('hidden');
 }
 
@@ -11687,7 +11824,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.80')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.81')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -12179,6 +12316,14 @@ function fwRowHtml(f, kind){
     +'<div style="font-size:10px;color:#7d8aa8">'+esc(f.uid)+(on?' · 在线':' · 离线')+'</div></div>'
     + act +'</div>';
 }
+function fwRefreshInviteLists(){
+  try{
+    ['netFriendBox','prepFriendBox'].forEach(function(id){
+      const b=document.getElementById(id);
+      if(b && !b.classList.contains('hidden') && typeof netRenderInviteList==='function') netRenderInviteList(id);
+    });
+  }catch(e){}
+}
 function fwRenderList(){
   const el=document.getElementById('fwList'); if(!el) return;
   const list=fwFriends(), fol=fwFollowers();
@@ -12213,7 +12358,7 @@ function fwOpen(){
     const h=document.getElementById('fwHint');
     if(FW.ready) h.textContent='输名字或档案号 搜人；关注后能看到在线状态、一键拉进房间。';
     else h.textContent='好友服务正在连接（首次约 5~10 秒），连不上就检查网络。';
-    fwWatchFriends(); fwRenderList();
+    fwWatchFriends(); fwAskOnline(); fwRenderList();
   });
   document.getElementById('friendScreen').classList.remove('hidden');
   document.getElementById('menuScreen').classList.add('hidden');
@@ -12824,7 +12969,7 @@ document.getElementById('btnNetJoin').addEventListener('click', async ()=>{
   if(!NET.ws){ if(!await netOpen()) return; }
   netSend({t:'join', code});
 });
-document.getElementById('btnPrepInvite').addEventListener('click', ()=>{ sClick(); netRenderInviteList('prepFriendBox'); });
+document.getElementById('btnPrepInvite').addEventListener('click', ()=>{ sClick(); try{ fwAskOnline(); }catch(e){} netRenderInviteList('prepFriendBox'); });
 document.getElementById('btnPrepCopy').addEventListener('click', ()=>{ sClick();
   const c=NET.code||'';
   if(!c){ toastMsg('还没有房间码'); return; }
@@ -13004,7 +13149,7 @@ bindBtn('btnKbReset', ()=>{ KB=Object.assign({},KB_DEF); try{ lsSet('gunKeys',KB
 bindBtn('btnFriends', ()=>{ initAudio(); sClick(); fwOpen(); });
 bindBtn('fwClose', ()=>{ sClick(); document.getElementById('friendScreen').classList.add('hidden'); document.getElementById('menuScreen').classList.remove('hidden'); renderRankBar(); });
 bindBtn('fwSearchBtn', ()=>{ sClick(); fwDoSearch(); });
-bindBtn('fwRefresh', ()=>{ sClick(); fwWatchFriends(); fwRenderList(); toastMsg('已刷新'); });
+bindBtn('fwRefresh', ()=>{ sClick(); fwWatchFriends(); try{ fwBeat(); }catch(e){} try{ fwAskOnline(); }catch(e){} fwRenderList(); toastMsg('正在向好友确认在线状态…'); });
 bindBtn('btnMyCard', ()=>{ sClick(); fwShowCard(FW.uid||ensureUid()); });
 bindBtn('rankBack', ()=>{ sClick(); document.getElementById('rankScreen').classList.add('hidden'); menuScreen.classList.remove('hidden'); renderRankBar(); });
 bindBtn('rankClose', ()=>{ sClick(); document.getElementById('rankScreen').classList.add('hidden'); menuScreen.classList.remove('hidden'); renderRankBar(); });
@@ -13029,6 +13174,11 @@ bindBtn('inviteAccept', ()=>{
   const m=FW.invite;
   document.getElementById('inviteScreen').classList.add('hidden');
   if(!m) return;
+  const md=(m.mode==='55'||m.mode==='22')?m.mode:'11';
+  document.querySelectorAll('.overlay').forEach(e=>e.classList.add('hidden'));
+  const ns=document.getElementById('netScreen'); if(ns) ns.classList.remove('hidden');
+  const chip=document.getElementById(md==='55'?'netMode55':(md==='22'?'netMode2v2':'netMode1v1'));
+  if(chip) chip.click();
   const inp=document.getElementById('netCode');
   if(inp) inp.value=m.code;
   FW.invite=null;
@@ -13802,7 +13952,7 @@ function buildHelp(){
     '<tr><td>恢复</td><td>'+kbName(KB.recover)+'</td><td>持续回血约 5 秒，冷却 38 秒</td></tr>'+
     '<tr><td>换弹</td><td>'+kbName(KB.reload)+'</td><td>打空会自动换弹（可在自定义键位里改）</td></tr>'+
     '<tr><td>战术指挥</td><td>'+kbName(KB.cmd)+' / 左侧「指挥」按钮；短语 '+kbName(KB.cmd1)+' / '+kbName(KB.cmd2)+' / '+kbName(KB.cmd3)+'</td><td>面板里三条短语各自有键位，选完再点地图选落点；Esc 取消（全部可在「自定义设置 → 电脑键位」里改）</td></tr>'+
-    '<tr><td>视野（端游）</td><td>「视野」按钮（👁）/ 鼠标贴屏幕边缘</td><td>点一下「视野」固定视野（变🔒已锁），可拖动查看别处，再点一下回到自己；未固定时鼠标靠到屏幕上/下/左/右边缘也会移动镜头，移开自动回中</td></tr>'+
+    '<tr><td>视野（端游）</td><td>「视野」按钮（👁）/ 鼠标贴屏幕边缘</td><td>点一下「视野」以角色为中心锁定（变🔒已锁），可向角色周围 360° 拖动观察（范围有限，角色移动镜头跟随）；再点一下回到自己；未固定时鼠标靠到屏幕上/下/左/右边缘也会移动镜头，移开自动回中</td></tr>'+
     '<tr><td>暂停 / 继续</td><td>'+kbName(KB.pause)+'</td><td>联机要对手同意</td></tr>'+
     '<tr><td>静音</td><td>'+kbName(KB.mute)+'</td><td>一键关音效</td></tr>'+
     '<tr><td>退出对局</td><td>Esc</td><td>直接回主菜单</td></tr>'+
@@ -13813,9 +13963,9 @@ function buildHelp(){
     '<tr><td>技能</td><td>开火键旁边的技能键</td></tr>'+
     '<tr><td>恢复</td><td>开火键上方的恢复键</td></tr>'+
     '<tr><td>瞄准</td><td>自动瞄准最近敌人，或右摇杆手动</td></tr>'+
-    '<tr><td>视野</td><td>点一下「视野」键固定住（变🔒已锁），可拖动上下左右看别处，松手保持不动；再点一下回到自己；也可按住小地图查看别处（可三指同时移动/开火）</td></tr>'+
+    '<tr><td>视野</td><td>点一下「视野」键以角色为中心锁定（变🔒已锁），可向角色周围 360° 拖动观察（范围有限，松手保持，角色移动镜头跟随）；再点一下回到自己；也可按住小地图查看别处（可三指同时移动/开火）</td></tr>'+
     '<tr><td>退出</td><td>左上角 ✕</td></tr></table></div>'+
-    '<div><b>指挥（独立面板 + 自选落点）</b>：5V5 / 联机时画面左侧有一个独立的「指挥」按钮（桌面默认按 <b>'+kbName(KB.cmd)+'</b> 键开合，打开后三条短语各自标出快捷键 <b>'+kbName(KB.cmd1)+' / '+kbName(KB.cmd2)+' / '+kbName(KB.cmd3)+'</b>，都能在「自定义设置 → 电脑键位」里改），点开是三条短语（集合 / 左边有人 / 小心背后）。选完短语后<b>再点地图任意位置</b>决定指挥标记落点，不再固定死在据点或自己身边；按 Esc 可取消。它和击杀播报、开火键分开摆放，不叠在一起；手机端在布局编辑里可以把「指挥」和「视野」键拖到任意位置。</div>'+
+    '<div><b>指挥（独立面板 + 自选落点）</b>：5V5 / 联机时画面左侧有一个独立的「指挥」按钮（桌面默认按 <b>'+kbName(KB.cmd)+'</b> 键开合，打开后三条短语各自标出快捷键 <b>'+kbName(KB.cmd1)+' / '+kbName(KB.cmd2)+' / '+kbName(KB.cmd3)+'</b>，都能在「自定义设置 → 电脑键位」里改），点开是三条短语（集合 / 左边有人 / 小心背后）。选完短语后<b>直接点雷达（小地图）或大地图任意位置</b>决定指挥标记落点（点雷达时雷达会高亮提示，不用在窄小画面上找位置，支持 360° 任意方向），不再固定死在据点或自己身边；按 Esc 可取消。它和击杀播报、开火键分开摆放，不叠在一起；手机端在布局编辑里可以把「指挥」和「视野」键拖到任意位置。</div>'+
     '<div><b>手机端全 UI 自定义 + 电脑自定义键位</b>：设置 →「调整按键 / 雷达 / 换弹提示位置（可拖动）」里，摇杆、开火、技能、恢复、雷达、视野、换弹提示、弹匣、退出键、指挥、击杀播报、自己的血条面板、阵亡观战面板全部可以按住拖动，保存后横竖屏都不跑位。电脑端「自定义设置 → 电脑键位」可改前进/后退/左移/右移/射击/技能/恢复/<b>换弹</b>/<b>指挥面板</b>/暂停/静音，新增功能都会放进对应自定义入口。</div>'+
     '<div><b>管理终端</b>：顶栏显示当前版本号（与游戏同步更新），在「自定义设置 → 关于我们 → 管理终端」或 <b>?admin=1</b> 进入，公告、封禁、对局参数/武器/换弹/单人调参都在同一后台。</div>'+
     '<div><b>后台体检（自动，已无「运行自检」UI）</b>：进入主菜单后会在后台静默检查本机存档、布局坐标、设置、核心组件和线上版本，不占屏、不出声、对局中不跑；发现异常时设置齿轮挂红点并弹窗列出问题，能修的（存档损坏、布局坐标失效、自瞄被旧版误关、有新版本）点「一键修复」即可，修完自动复查。设置里的按钮只有「检查版本更新」，玩家端和作者终端都不再有「运行自检」按钮或自检面板。</div>'+
@@ -13872,8 +14022,8 @@ function buildHelp(){
     +'<h5>八、好友与明信片</h5>'
     +'<div>· 主菜单「好友」里输名字或档案号就能搜人，搜到直接看到对方的明信片（签名、段位、击杀、胜率）。<br>'
     +'· 关注不等于能联机：对方回关（互关）才算好友，只有互关的人才能拉进房；他关注了你但你没回关，算粉丝。<br>'
-    +'· 关注后好友列表会显示在线/离线：两分钟没心跳算离线。<br>'
-    +'· 你先创建房间，再点好友那一行的「邀请」，对方会弹出房间码，点接受直接进房，不用手输码。<br>'
+    +'· 关注后好友列表会显示在线/离线：打开好友面板或点「刷新在线状态」会立刻向所有在线好友要一次心跳，三分钟没心跳才算离线。<br>'
+    +'· 在好友列表点「邀请」：如果你还没有房间，会自动帮你建一间 1V1 房并发出邀请（带房间模式）；已有 1V1 / 2V2 / 5V5 房间则直接发对应模式邀请，对方点接受自动切到同模式进房，不用手输码。<br>'
     +'· 「我的明信片」里可以写 40 字签名、换卡面配色，保存后全网可见。</div>'
     +'<h5>九、排行榜与每日榜</h5>'
     +'<div>· 入口在首页顶部的排行榜条，点开就是全服榜；主菜单和个人主页也有排行榜按钮。<br>'
@@ -13992,7 +14142,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.80 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.81 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
