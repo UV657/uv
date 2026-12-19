@@ -822,12 +822,12 @@ body.layout-free #netChatBar.lay-flip #netChatPanel{left:auto;right:calc(100% + 
 #netChatBar{position:fixed;left:14px;top:26%;bottom:auto;display:flex;align-items:center;z-index:80;pointer-events:none}
 #netChatToggle{pointer-events:auto;min-width:64px;height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(103,232,249,.6);background:linear-gradient(180deg,rgba(10,26,44,.95),rgba(6,16,30,.95));color:#9fe8ff;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer;font-family:inherit;touch-action:manipulation;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #netChatToggle.on{border-color:rgba(103,232,249,.95);background:rgba(14,45,66,.96)}
-#netChatToggle .ccKey{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;background:rgba(103,232,249,.18);border:1px solid rgba(103,232,249,.45);font-size:10px;letter-spacing:0;opacity:.9}
+#netChatToggle .ccKey,#netChatPanel .ccKey{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;background:rgba(103,232,249,.18);border:1px solid rgba(103,232,249,.45);font-size:10px;letter-spacing:0;opacity:.9;flex:none}
 #netChatPanel .ccHint{font-size:10px;color:#8fa9c6;padding:0 2px 2px;white-space:nowrap}
 @media(min-width:900px){ body:not(.layout-free) #netChatBar{ top:22%; bottom:auto; } }
 #netChatPanel{position:absolute;left:calc(100% + 8px);bottom:0;display:none;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:rgba(6,14,26,.96);border:1px solid rgba(103,232,249,.4);box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:auto}
 #netChatPanel .ccTitle{font-size:10px;letter-spacing:2px;color:#67e8f9;font-weight:800;padding:0 2px 2px;white-space:nowrap}
-#netChatPanel button{pointer-events:auto;font-size:12.5px;padding:9px 14px;border-radius:10px;border:1px solid rgba(103,232,249,.4);background:rgba(12,30,50,.95);color:#cfe9ff;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
+#netChatPanel button{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;padding:9px 14px;border-radius:10px;border:1px solid rgba(103,232,249,.4);background:rgba(12,30,50,.95);color:#cfe9ff;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
 /* 后台体检：设置齿轮红点 + 问题弹窗 */
 #bgBadge{position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;background:#ff3b4e;border:2px solid #0a1020;box-shadow:0 0 8px #ff3b4e;display:none;pointer-events:none}
 .bgcCard{width:min(92vw,380px);padding:16px;border-radius:16px;background:rgba(10,18,34,.97);border:1px solid rgba(255,110,125,.5);box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:left}
@@ -886,7 +886,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.79</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.80</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1099,7 +1099,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.79 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.80 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1582,7 +1582,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
           </div>
           <div id="lanManualWrap" style="margin-top:8px"><button class="btn ghost" id="btnLanManual" style="padding:5px 10px;font-size:11.5px;width:auto;margin:0">找不到房间？手动连接局域网主机</button></div>
           <div id="lanDirect" style="margin-top:8px;display:none">
-            <div style="font-size:11.5px;color:#9fb2d0;line-height:1.7;margin-bottom:8px">如果房主电脑上运行了「局域网版」服务端（安装包），可以把他的地址填在下面直连；没运行局域网版服务端就不用管这里，用上面的「同 WiFi 房间」即可。</div>
+            <div style="font-size:11.5px;color:#9fb2d0;line-height:1.7;margin-bottom:8px">普通玩家直接用上面的「同 WiFi 房间」自动发现即可，不需要安装任何东西；只有在房主额外开了本机局域网服务时，才需要把他的地址填在下面直连。</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <input id="lanAddr" maxlength="60" placeholder="房主地址 如 192.168.1.8:8787" style="flex:1;min-width:150px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8eefc;font-size:13px;outline:none">
               <input id="lanCodeIn" maxlength="5" placeholder="房间码(可选)" style="width:104px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8eefc;font-size:13px;text-align:center;text-transform:uppercase;outline:none">
@@ -1593,7 +1593,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
             </div>
             <button class="btn primary" id="btnLanGo" style="width:100%;margin-top:8px">连接局域网房间</button>
             <div id="lanHist" style="margin-top:8px"></div>
-            <div style="font-size:10.5px;color:#7d8aa8;line-height:1.7;margin-top:8px">提示：浏览器自己不能在网页里当服务器，所以同一 WiFi 下需要房主电脑开一次局域网主机；其他人（手机/电脑）点开本页填地址就能进，不必再装包。</div>
+            <div style="font-size:10.5px;color:#7d8aa8;line-height:1.7;margin-top:8px">提示：网页端「同 WiFi 房间」已经可以自动发现和加入，不需要再下载安装包；这里只是给已经开有本机服务的房间备用的直连入口。</div>
           </div>
         </div>
         <div id="net55Info" class="hidden" style="width:100%;margin:0 0 8px;padding:10px 12px;border-radius:10px;background:rgba(77,195,255,.08);border:1px solid rgba(120,190,255,.22)"></div>
@@ -1714,7 +1714,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.79</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.80</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1779,6 +1779,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+            <div><b style="color:#ffd34d">v2.9.80</b>　<b>指挥面板三条短语加入自定义键位 + 指挥标记全员可见（含视野外边缘箭头）</b>：①端游按「指挥」或 C 打开面板后，集合 / 左边有人 / 小心背后分别显示并支持快捷键 1 / 2 / 3，全部放进「自定义设置 → 电脑键位」可改，改了面板和提示会同步；不打开面板也能直接按快捷键选短语。②指挥指令会带上发起人名字广播，队友收到后在播报与提示里看到「谁 → 下了什么指令」；战场标记带名字，落点在视野外时屏幕边缘显示同色方向箭头和文字，不会再看不到。③网页端同 WiFi 房间已可自动发现，局域网安装包停止打包。④视野固定/再点恢复继续保留。</div>
             <div><b style="color:#ffd34d">v2.9.79</b>　<b>视野键改成点一下固定、再点一下回到自己（手游 + 端游通用）</b>：①视野键不再「按住才生效、松手就弹回」——点一下进入固定视野（按钮变🔒已锁），可继续拖动查看上下左右，松手保持不动；再点一下立刻恢复以自己为中心的正常视角。②端游也显示视野键，同时保留鼠标贴屏幕边缘移动视野；固定视野期间不会被鼠标边缘抢走，解锁后自动回到自己。③阵亡或开新局自动解锁，避免镜头卡在旧位置。④上一版的结算击杀者名单、管理终端版本同步继续保留。</div>
             <div><b style="color:#ffd34d">v2.9.78</b>　<b>结算战绩图显示谁击杀谁 + 端游鼠标贴边视野 + 指挥/换弹进入自定义键位 + 统一排行榜改用自建中转保留主题 + 管理终端版本同步</b>：①结算页击杀图每个击杀点都有编号，下面逐条列出「编号 / 时间 / 击杀者 → 被击杀者 / 距离 / 武器」，整局击杀可滚动查看，不再只有没有名字的点。②端游暂时不用「视野」键，改为<b>鼠标贴屏幕边缘移动视野</b>：鼠标贴哪条边镜头就往那边偏，移开自动回到以自己为中心；手机端继续用「视野」键自己拖、也能在布局编辑里调整位置。③电脑端「自定义设置 → 电脑键位」新增<b>指挥面板</b>与<b>换弹</b>，默认 C / R，可自行改键；玩法说明键位表实时跟着变。④统一排行榜改为<b>自建中转保留主题</b>一份完整名单：电脑、手机、Altare、GitHub Pages 打开都拉同一份榜，保留消息在服务器进程里，后打开的设备也能看到完整名单；HTTP 榜单接口恢复后自动合并双保险。⑤管理终端顶栏显示当前版本号并与游戏同步更新（v2.9.78）；手机端全 UI 自定义继续包含指挥、视野、血条、观战面板等全部控件。</div>
             <div><b style="color:#ffd34d">v2.9.77</b>　<b>镜头始终以自己为中心 + 独立视野键（可拖看别处/点小地图）+ 指挥可点地图落点（桌面 C 键）+ 端游/手游统一排行榜 + 彻底删除运行自检 UI + 去掉桌面画面白线边</b>：①桌面端游戏画面四周那条细白线边已去掉；镜头贴地图边缘也不再把自己挤到屏幕边上，始终尽量以自己为中心。②新增独立「视野」键：按住拖动镜头跟着手指上下左右移动，松手回到自己；小地图也可以按住查看地图任意位置；不动摇杆/瞄准键，可三指同时操作。③指挥选完短语后改为<b>点地图选落点</b>，不再固定据点/自己身旁；桌面端指挥按钮固定在可见位置并新增键盘快捷键 <b>C</b>。④排行榜改由自建服务器保存统一名单：端游、手游、Altare 与 GitHub Pages 打开的是同一份榜，所有维度名单一致（不再这台少一个、那台少一个）。⑤普通玩家和作者终端里的「运行自检」UI 全部删除，后台体检仍静默运行并在查出问题时弹窗。</div>
@@ -1962,7 +1963,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.79',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.80',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -3676,6 +3677,12 @@ window.addEventListener('keydown', e=>{
     if(h) h.textContent='已保存：'+KB_LABEL[k]+' → '+kbName(e.code);
     return;
   }
+  // v2.9.80：端游指挥面板三条短语也各自带键位（可在电脑键位里改），不用打开面板也能直接按
+  if(state.running && !state.ended && !state.paused && (state.mode==='5v5' || state.netMode) && !e.repeat){
+    let _ck='';
+    if(e.code===KB.cmd1) _ck='rally'; else if(e.code===KB.cmd2) _ck='left'; else if(e.code===KB.cmd3) _ck='back';
+    if(_ck){ e.preventDefault(); cmd55BeginPlace(_ck, CMD_SHORT[_ck]||CMD_TEXT[_ck]||''); if(typeof cmdToggleCmdPanel==='function') cmdToggleCmdPanel(false); return; }
+  }
   if(e.code==='Escape' && CMD55.place){ cmd55CancelPlace(); return; }
   if(e.code==='Escape' && state.running && !state.ended && !state.paused){ backToMenu(); return; } // Esc：中途退出对局
   if(e.code===KB.cmd && !e.repeat && state.running && !state.ended && !state.paused && (state.mode==='5v5' || state.netMode)){
@@ -4681,8 +4688,8 @@ function lsSet(key, obj){
 function lsGetRaw(key){ try{ return localStorage.getItem(key)||''; }catch(e){ return ''; } }
 
 /* ---- 电脑键位：可在自定义设置里改，存本机 ---- */
-const KB_DEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',fire:'Space',skill:'KeyE',recover:'KeyF',reload:'KeyR',cmd:'KeyC',pause:'KeyP',mute:'KeyM'};
-const KB_LABEL={up:'前进',down:'后退',left:'左移',right:'右移',fire:'射击',skill:'技能',recover:'恢复',reload:'换弹',cmd:'指挥面板',pause:'暂停',mute:'静音'};
+const KB_DEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',fire:'Space',skill:'KeyE',recover:'KeyF',reload:'KeyR',cmd:'KeyC',cmd1:'Digit1',cmd2:'Digit2',cmd3:'Digit3',pause:'KeyP',mute:'KeyM'};
+const KB_LABEL={up:'前进',down:'后退',left:'左移',right:'右移',fire:'射击',skill:'技能',recover:'恢复',reload:'换弹',cmd:'指挥面板',cmd1:'指挥：集合',cmd2:'指挥：左边有人',cmd3:'指挥：小心背后',pause:'暂停',mute:'静音'};
 let KB=(function(){ try{ const o=lsGet('gunKeys',{}); return Object.assign({},KB_DEF,(o&&typeof o==='object')?o:{}); }catch(e){ return Object.assign({},KB_DEF); } })();
 let KB_CATCH=null;
 function kbName(code){
@@ -4692,7 +4699,7 @@ function kbName(code){
 }
 function kbRender(){
   const box=document.getElementById('kbRows'); if(!box) return;
-  box.innerHTML=Object.keys(KB_LABEL).map(k=>'<div style="display:flex;align-items:center;gap:8px;line-height:1.4;margin:3px 0"><span style="flex:0 0 58px;font-size:12.5px;white-space:nowrap">'+KB_LABEL[k]+'</span><span style="flex:1;font-weight:800;font-size:12.5px;color:#7dd3fc">'+kbName(KB[k])+'</span><button class="btn ghost" data-kb="'+k+'" style="flex:0 0 auto;padding:3px 12px;font-size:12px">改</button></div>').join('');
+  box.innerHTML=Object.keys(KB_LABEL).map(k=>'<div style="display:flex;align-items:center;gap:8px;line-height:1.4;margin:3px 0"><span style="flex:0 0 92px;font-size:12.5px;white-space:nowrap">'+KB_LABEL[k]+'</span><span style="flex:1;font-weight:800;font-size:12.5px;color:#7dd3fc">'+kbName(KB[k])+'</span><button class="btn ghost" data-kb="'+k+'" style="flex:0 0 auto;padding:3px 12px;font-size:12px">改</button></div>').join('');
   box.querySelectorAll('button[data-kb]').forEach(btn=>{
     btn.addEventListener('click', ()=>{ KB_CATCH=btn.dataset.kb; const h=document.getElementById('kbHint'); if(h) h.textContent='按下要绑给「'+KB_LABEL[KB_CATCH]+'」的键（Esc 取消）'; });
   });
@@ -5825,6 +5832,7 @@ function updateRecoverBtn(){
 }
 /* 改完键位后立刻同步界面上的键名（对局中也能马上看到新键） */
 function refreshKeyHints(){
+  try{ if(typeof cmdRefreshKeyLabels==='function') cmdRefreshKeyLabels(); }catch(_e){}
   try{
     if(state.running && !state.ended){
       refreshSkillBox(panelP1.querySelector('.skillBox'), localP());
@@ -6061,10 +6069,11 @@ function chatRecv(m){
    现在每条指令都会：①给所有友方 AI 下达一个带时长的行动目标（集合＝回拉据点 A，
    左边有人/小心背后＝压向那个方向查看）；②在战场上放一个发光的指挥标记，自己看得见；
    ③联机时广播给真队友，他们那边也标点、他们的 AI 也跟着动。 */
-const CMD55={kind:'',x:0,y:0,until:0,place:'',placeLabel:''};
+const CMD55={kind:'',x:0,y:0,until:0,place:'',placeLabel:'',by:''};
 const CMD_TEXT={rally:'集合到据点 A', left:'注意左侧', back:'小心背后'};
-function cmd55Apply(kind,x,y,dur,fromSelf){
-  CMD55.kind=kind; CMD55.x=x; CMD55.y=y; CMD55.until=performance.now()+(dur||6000);
+const CMD_SHORT={rally:'集合', left:'左边有人', back:'小心背后'};
+function cmd55Apply(kind,x,y,dur,fromSelf,byName){
+  CMD55.kind=kind; CMD55.x=x; CMD55.y=y; CMD55.until=performance.now()+(dur||6000); CMD55.by=byName||'';
   let n=0;
   for(const p of state.players){
     if(!p || !p.alive || p.team!==(localP()?localP().team:'red') || p===localP()) continue;
@@ -6081,8 +6090,9 @@ function cmd55Issue(kind, placeX, placeY){
   else { const a=me.aim+Math.PI; x=me.x+Math.cos(a)*240; y=me.y+Math.sin(a)*240; dur=5000; }
   if(typeof placeX==='number' && isFinite(placeX) && typeof placeY==='number' && isFinite(placeY)){ x=placeX; y=placeY; }
   x=clamp(x,20,state.world.W-20); y=clamp(y,20,state.world.H-20);
-  const n=cmd55Apply(kind,x,y,dur,true);
-  try{ if(state.netMode && NET55.on) net55Ctl({m55:1,t:'cmd55',from:NET55.slot,kind:kind,x:Math.round(x),y:Math.round(y),dur:dur}); }catch(e){}
+  const by=currentNick();
+  const n=cmd55Apply(kind,x,y,dur,true,by);
+  try{ if(state.netMode && NET55.on) net55Ctl({m55:1,t:'cmd55',from:NET55.slot,by:by,team:net55Team(NET55.slot),kind:kind,x:Math.round(x),y:Math.round(y),dur:dur}); }catch(e){}
   pushFeed('<b>指挥</b>：'+CMD_TEXT[kind]+(n?('（友军 '+n+' 人执行）'):'（没有可下命令的友军）'),'none');
   toastMsg('指挥：'+CMD_TEXT[kind]+(n?(' · '+n+' 名友军执行'):''));
   try{ sClick(); }catch(e){}
@@ -6115,18 +6125,39 @@ function drawCmdMark(){
   if(left<=0 || !CMD55.kind) return;
   const p=worldToScreenPoint(CMD55.x, CMD55.y);
   const dpr=VIEW.dpr||1;
+  const W=canvas.width, H=canvas.height, MG=34*dpr;
   const a=Math.min(1,left/900);
-  const rr=(18+Math.sin(performance.now()/220)*4)*dpr;
+  const col=CMD55.kind==='rally'?'#ffd34d':'#67e8f9';
+  const label=(CMD_SHORT[CMD55.kind]||CMD_TEXT[CMD55.kind]||'指挥')+(CMD55.by?(' · '+CMD55.by):'');
   ctx2d.save(); ctx2d.setTransform(1,0,0,1,0,0);
+  const off=(p.x<MG || p.x>W-MG || p.y<MG || p.y>H-MG);
+  if(off){
+    // 指挥落点在视野外时，屏幕边缘显示方向箭头 + 文字，其他玩家也能看到指示
+    const cx=W/2, cy=H/2, dx=p.x-cx, dy=p.y-cy;
+    let t=1;
+    if(dx>0) t=Math.min(t,(W-MG-cx)/Math.max(1,dx)); else if(dx<0) t=Math.min(t,(MG-cx)/Math.min(-1,dx));
+    if(dy>0) t=Math.min(t,(H-MG-cy)/Math.max(1,dy)); else if(dy<0) t=Math.min(t,(MG-cy)/Math.min(-1,dy));
+    const ex=cx+dx*t, ey=cy+dy*t, ang=Math.atan2(dy,dx);
+    ctx2d.save(); ctx2d.translate(ex,ey); ctx2d.rotate(ang);
+    ctx2d.globalAlpha=0.92*a; ctx2d.fillStyle=col;
+    ctx2d.beginPath(); ctx2d.moveTo(13*dpr,0); ctx2d.lineTo(-8*dpr,-8*dpr); ctx2d.lineTo(-3*dpr,0); ctx2d.lineTo(-8*dpr,8*dpr); ctx2d.closePath(); ctx2d.fill();
+    ctx2d.restore();
+    ctx2d.globalAlpha=0.95*a; ctx2d.fillStyle=col;
+    ctx2d.font='bold '+(11*dpr)+'px system-ui,sans-serif';
+    ctx2d.textAlign=(ex<W/2)?'left':'right'; ctx2d.textBaseline='middle';
+    const lx=ex+((ex<W/2)?18:-18)*dpr, ly=ey+((ey<H/2)?16:-16)*dpr;
+    ctx2d.fillText(label, lx, ly);
+    ctx2d.restore(); return;
+  }
+  const rr=(18+Math.sin(performance.now()/220)*4)*dpr;
   ctx2d.globalAlpha=0.85*a;
-  ctx2d.strokeStyle=CMD55.kind==='rally'?'#ffd34d':'#67e8f9';
-  ctx2d.lineWidth=2*dpr;
+  ctx2d.strokeStyle=col; ctx2d.lineWidth=2*dpr;
   ctx2d.beginPath(); ctx2d.arc(p.x,p.y,rr,0,Math.PI*2); ctx2d.stroke();
   ctx2d.globalAlpha=0.25*a;
   ctx2d.beginPath(); ctx2d.arc(p.x,p.y,rr*2.1,0,Math.PI*2); ctx2d.stroke();
-  ctx2d.globalAlpha=0.9*a; ctx2d.fillStyle=ctx2d.strokeStyle;
+  ctx2d.globalAlpha=0.9*a; ctx2d.fillStyle=col;
   ctx2d.font='bold '+(11*dpr)+'px system-ui,sans-serif'; ctx2d.textAlign='center';
-  ctx2d.fillText(CMD_TEXT[CMD55.kind]||'', p.x, p.y-rr-8*dpr);
+  ctx2d.fillText(label, p.x, p.y-rr-8*dpr);
   ctx2d.restore();
 }
 /* 指挥：一个按钮收起来，点开才展开三条短语。
@@ -6140,18 +6171,20 @@ function buildNetChat(){
   const wrap=document.createElement('div');
   wrap.id='netChatBar';
   const tog=document.createElement('button');
-  tog.type='button'; tog.id='netChatToggle'; tog.title='战术指挥（快捷键 C）';
-  tog.innerHTML='指挥<span class="ccKey">C</span>';
+  tog.type='button'; tog.id='netChatToggle'; tog.title='战术指挥（快捷键 '+kbName(KB.cmd)+'）';
+  tog.innerHTML='指挥<span class="ccKey">'+esc(kbName(KB.cmd))+'</span>';
   const panel=document.createElement('div');
   panel.id='netChatPanel';
   const tt=document.createElement('div'); tt.className='ccTitle'; tt.textContent='战 术 指 挥'; panel.appendChild(tt);
-  const hint=document.createElement('div'); hint.className='ccHint'; hint.textContent='选一条 → 再点地图任意位置'; panel.appendChild(hint);
-  CHAT_PRESET.forEach(function(t){
+  const hint=document.createElement('div'); hint.className='ccHint'; hint.textContent='选一条或按快捷键 → 再点地图任意位置'; panel.appendChild(hint);
+  CHAT_PRESET.forEach(function(t,idx){
     const b=document.createElement('button');
-    b.type='button'; b.textContent=t;
+    b.type='button'; b.setAttribute('data-cmd',idx);
+    const kind = idx===0 ? 'rally' : (idx===1 ? 'left' : 'back');
+    const kk='cmd'+(idx+1);
+    b.innerHTML='<span>'+esc(t)+'</span><span class="ccKey" data-cckey="'+kk+'">'+esc(kbName(KB[kk]||KB_DEF[kk]))+'</span>';
     b.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
-      const kind = t==='集合' ? 'rally' : (t==='左边有人' ? 'left' : 'back');
       cmd55BeginPlace(kind, t);  // 选完短语后由玩家手动点地图选落点
       if(typeof cmdToggleCmdPanel==='function') cmdToggleCmdPanel(false);
     });
@@ -6172,14 +6205,23 @@ function buildNetChat(){
   }catch(_e){}
 }
 
-/* 指挥面板开合（按钮点击 / 桌面快捷键 C 共用） */
+/* 指挥面板开合（按钮点击 / 桌面快捷键共用） */
+function cmdRefreshKeyLabels(){
+  try{
+    const tog=document.getElementById('netChatToggle'), panel=document.getElementById('netChatPanel');
+    if(tog){ tog.title='战术指挥（快捷键 '+kbName(KB.cmd)+'）'; const sp=tog.querySelector('.ccKey'); if(sp && !netChatOpen) sp.textContent=kbName(KB.cmd); }
+    if(panel) panel.querySelectorAll('[data-cckey]').forEach(function(sp){ const k=sp.getAttribute('data-cckey'); sp.textContent=kbName(KB[k]||KB_DEF[k]); });
+  }catch(_e){}
+}
 function cmdToggleCmdPanel(force){
   const tog=document.getElementById('netChatToggle'), panel=document.getElementById('netChatPanel');
   if(!tog||!panel) return;
   netChatOpen=(force===undefined)?(!netChatOpen):!!force;
   panel.style.display=netChatOpen?'flex':'none';
-  tog.innerHTML=netChatOpen?'收起':'指挥<span class="ccKey">C</span>';
+  tog.innerHTML=netChatOpen?'收起':('指挥<span class="ccKey">'+esc(kbName(KB.cmd))+'</span>');
+  tog.title=netChatOpen?'收起指挥面板':'战术指挥（快捷键 '+kbName(KB.cmd)+'）';
   tog.classList.toggle('on', netChatOpen);
+  if(netChatOpen) cmdRefreshKeyLabels();
   try{ sClick(); }catch(_e){}
 }
 /* ================= 14. 流程：主菜单 / 选人 / 开局 ================= */
@@ -10010,8 +10052,11 @@ function net55OnMsg(m){
   }
   if(m.t==='cmd55'){
     if(m.from===NET55.slot) return;
-    const n=cmd55Apply(m.kind, m.x|0, m.y|0, m.dur|0, false);
-    if(n) toastMsg('队友指挥：'+(CMD_TEXT[m.kind]||'注意')+' · '+n+' 名友军执行');
+    const by=(m.by||'队友');
+    const n=cmd55Apply(m.kind, m.x|0, m.y|0, m.dur|0, false, by);
+    const txt=(CMD_TEXT[m.kind]||'注意');
+    try{ pushFeed('<b>指挥</b>：'+esc(String(by).slice(0,10))+' → '+esc(txt)+(n?('（'+n+' 名友军执行）'):''), 'none'); }catch(_e){}
+    toastMsg('队友 '+String(by).slice(0,10)+' 指挥：'+txt+(n?(' · '+n+' 名友军执行'):''));
     return;
   }
   if(m.t==='end55'){ if(state.running && !state.ended && !NET55.host) endMatch(m.w||'red'); return; }
@@ -11641,7 +11686,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.79')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.80')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -13755,7 +13800,7 @@ function buildHelp(){
     '<tr><td>技能</td><td>'+kbName(KB.skill)+'</td><td>角色技能，冷却好了才能按</td></tr>'+
     '<tr><td>恢复</td><td>'+kbName(KB.recover)+'</td><td>持续回血约 5 秒，冷却 38 秒</td></tr>'+
     '<tr><td>换弹</td><td>'+kbName(KB.reload)+'</td><td>打空会自动换弹（可在自定义键位里改）</td></tr>'+
-    '<tr><td>战术指挥</td><td>'+kbName(KB.cmd)+' / 左侧「指挥」按钮</td><td>选短语后点地图选落点，Esc 取消（可在自定义键位里改）</td></tr>'+
+    '<tr><td>战术指挥</td><td>'+kbName(KB.cmd)+' / 左侧「指挥」按钮；短语 '+kbName(KB.cmd1)+' / '+kbName(KB.cmd2)+' / '+kbName(KB.cmd3)+'</td><td>面板里三条短语各自有键位，选完再点地图选落点；Esc 取消（全部可在「自定义设置 → 电脑键位」里改）</td></tr>'+
     '<tr><td>视野（端游）</td><td>「视野」按钮（👁）/ 鼠标贴屏幕边缘</td><td>点一下「视野」固定视野（变🔒已锁），可拖动查看别处，再点一下回到自己；未固定时鼠标靠到屏幕上/下/左/右边缘也会移动镜头，移开自动回中</td></tr>'+
     '<tr><td>暂停 / 继续</td><td>'+kbName(KB.pause)+'</td><td>联机要对手同意</td></tr>'+
     '<tr><td>静音</td><td>'+kbName(KB.mute)+'</td><td>一键关音效</td></tr>'+
@@ -13769,7 +13814,7 @@ function buildHelp(){
     '<tr><td>瞄准</td><td>自动瞄准最近敌人，或右摇杆手动</td></tr>'+
     '<tr><td>视野</td><td>点一下「视野」键固定住（变🔒已锁），可拖动上下左右看别处，松手保持不动；再点一下回到自己；也可按住小地图查看别处（可三指同时移动/开火）</td></tr>'+
     '<tr><td>退出</td><td>左上角 ✕</td></tr></table></div>'+
-    '<div><b>指挥（独立面板 + 自选落点）</b>：5V5 / 联机时画面左侧有一个独立的「指挥」按钮（桌面默认按 <b>'+kbName(KB.cmd)+'</b> 键开合，可在「自定义设置 → 电脑键位」里改键），点开是三条短语（集合 / 左边有人 / 小心背后）。选完短语后<b>再点地图任意位置</b>决定指挥标记落点，不再固定死在据点或自己身边；按 Esc 可取消。它和击杀播报、开火键分开摆放，不叠在一起；手机端在布局编辑里可以把「指挥」和「视野」键拖到任意位置。</div>'+
+    '<div><b>指挥（独立面板 + 自选落点）</b>：5V5 / 联机时画面左侧有一个独立的「指挥」按钮（桌面默认按 <b>'+kbName(KB.cmd)+'</b> 键开合，打开后三条短语各自标出快捷键 <b>'+kbName(KB.cmd1)+' / '+kbName(KB.cmd2)+' / '+kbName(KB.cmd3)+'</b>，都能在「自定义设置 → 电脑键位」里改），点开是三条短语（集合 / 左边有人 / 小心背后）。选完短语后<b>再点地图任意位置</b>决定指挥标记落点，不再固定死在据点或自己身边；按 Esc 可取消。它和击杀播报、开火键分开摆放，不叠在一起；手机端在布局编辑里可以把「指挥」和「视野」键拖到任意位置。</div>'+
     '<div><b>手机端全 UI 自定义 + 电脑自定义键位</b>：设置 →「调整按键 / 雷达 / 换弹提示位置（可拖动）」里，摇杆、开火、技能、恢复、雷达、视野、换弹提示、弹匣、退出键、指挥、击杀播报、自己的血条面板、阵亡观战面板全部可以按住拖动，保存后横竖屏都不跑位。电脑端「自定义设置 → 电脑键位」可改前进/后退/左移/右移/射击/技能/恢复/<b>换弹</b>/<b>指挥面板</b>/暂停/静音，新增功能都会放进对应自定义入口。</div>'+
     '<div><b>管理终端</b>：顶栏显示当前版本号（与游戏同步更新），在「自定义设置 → 关于我们 → 管理终端」或 <b>?admin=1</b> 进入，公告、封禁、对局参数/武器/换弹/单人调参都在同一后台。</div>'+
     '<div><b>后台体检（自动，已无「运行自检」UI）</b>：进入主菜单后会在后台静默检查本机存档、布局坐标、设置、核心组件和线上版本，不占屏、不出声、对局中不跑；发现异常时设置齿轮挂红点并弹窗列出问题，能修的（存档损坏、布局坐标失效、自瞄被旧版误关、有新版本）点「一键修复」即可，修完自动复查。设置里的按钮只有「检查版本更新」，玩家端和作者终端都不再有「运行自检」按钮或自检面板。</div>'+
@@ -13946,7 +13991,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.79 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.80 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
