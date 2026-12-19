@@ -891,7 +891,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.82</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.83</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1104,7 +1104,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.82 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.83 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1719,7 +1719,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.82</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.83</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1784,7 +1784,8 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
-            <div><b style="color:#ffd34d">v2.9.82</b>　修复账号改名失效（取消次数限制）；管理终端兼容镜像站；精简修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.83</b>　镜像站管理终端自动跳主站；修复账号改名；精简修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.82</b>　修复账号改名失效（取消次数限制）</div>
             <div><b style="color:#ffd34d">v2.9.81</b>　好友在线/邀请修复；指挥可点雷达落点；视野锁定以角色为中心；手机结算完整显示</div>
             <div><b style="color:#ffd34d">v2.9.80</b>　指挥短语快捷键可自定义；指挥标记与视野外箭头全员可见</div>
             <div><b style="color:#ffd34d">v2.9.79</b>　视野键点一下锁定、再点一下回正</div>
@@ -1970,7 +1971,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.82',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.83',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -11844,7 +11845,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.82')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.83')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -12218,6 +12219,8 @@ document.getElementById('adminList').addEventListener('click', async (e)=>{
 /* v2.9.77：运行自检 UI 已彻底移除，后台体检静默运行并在发现问题时弹窗。 */
 function adminBoot(){
   if(!/[?&]admin=1/.test(location.search)) return;
+  // 镜像站没有管理后端：自动跳到 Altare 主站的管理终端，避免登录时连不上服务器
+  if(API_BASE){ location.replace('https://gunfight.go.altare.global/?admin=1'); return; }
   window.__ADMIN_PAGE=true;   // 终端页不受维护跳转影响
   // 终端是操作面板，公告条会压住按钮：这里直接不挂
   const nb=document.getElementById('noticeBar'), mb=document.getElementById('maintBar');
@@ -13184,7 +13187,7 @@ bindBtn('btnShare', ()=>{
 });
 /* 设置面板 */
 bindBtn('btnSettings', ()=>{ menuScreen.classList.add('hidden'); settingsScreen.classList.remove('hidden'); try{ kbShow(); }catch(e){} });
-bindBtn('btnAdminOpen', ()=>{ sClick(); location.search='?admin=1'; });
+bindBtn('btnAdminOpen', ()=>{ sClick(); if(API_BASE){ location.href='https://gunfight.go.altare.global/?admin=1'; } else { location.search='?admin=1'; } });
 bindBtn('btnKbReset', ()=>{ KB=Object.assign({},KB_DEF); try{ lsSet('gunKeys',KB); }catch(e){}; kbRender(); refreshKeyHints(); const h=document.getElementById('kbHint'); if(h) h.textContent='已恢复默认键位'; });
 
 /* ---- 2.4 好友面板 / 明信片事件 ---- */
@@ -14184,7 +14187,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.82 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.83 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
