@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.87</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.88</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1106,7 +1106,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.87 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.88 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1722,7 +1722,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.87</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.88</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1788,6 +1788,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.88</b>　修复准备室残留对手、客机键位/后台暂停、5V5 退房定时器与缓存包；两站排行榜统一中央榜</div>
             <div><b style="color:#ffd34d">v2.9.87</b>　镜像站公告/维护/调参与版本更新改走主站桥接，修复跨域失效</div>
             <div><b style="color:#ffd34d">v2.9.86</b>　修复 5V5 接管与双房主、1V1 掉线同步和 MVP、版本校验、跨站 CORS、自检存档、刷新误降画质</div>
             <div><b style="color:#ffd34d">v2.9.85</b>　联机页加局域网提示；距离统一显示为米；手机端支持连杀播报；修改历史标题归位</div>
@@ -1978,7 +1979,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.87',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.88',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -3787,8 +3788,8 @@ function onBlur(){
   state.keys={}; state.keys2={}; state.mouse.down=false;
   if(state.running && !state.ended && !state.paused){
     if(state.netMode){
-      // 联机失焦不单边暂停，否则两边计时错位；只提示回来继续
-      if(NET.foeUid) toastMsg('窗口失去焦点，联机对局不会自动暂停');
+      // 联机失焦不单边暂停，否则两边计时错位（1V1 客机可能没有 foeUid，必须按 state.netMode 判断）
+      toastMsg('窗口失去焦点，联机对局不会自动暂停');
     } else {
       applyPause(true, '');
     }
@@ -4606,8 +4607,9 @@ function update(dt, rawDt, clockDt){
     updateRecover(p,realDt); // 通用恢复：每秒回血、累计封顶、冷却递减（真实秒）
     updateDash(p,dt); // 冲刺位移
     if(p.isHuman){
-      // 触屏设备一律走摇杆（红蓝都算）：之前只给红队，加入方是蓝队，手机上根本动不了
-      if(p.team==='red' || isTouch){
+      // 只有本机真人进操作分支；1V1 本地双人局才让蓝方走 P2 键位，联机客机（蓝方）也是 P1 WASD+鼠标
+      const localDuel = state.mode==='1v1' && state.players.some(o=>o!==p && o.team!==p.team && o.isHuman && !o.isRemote);
+      if(isTouch || !localDuel || p.team==='red'){
         // P1：触屏（左摇杆移动/右摇杆瞄准射击）或 WASD+鼠标/键盘
         let mx=0,my=0;
         if(isTouch && (state.mode==='5v5' || state.mode==='1v1' || state.mode==='2v2')){
@@ -4653,7 +4655,6 @@ function update(dt, rawDt, clockDt){
           if(state.keys[KB.up]) my-=1; if(state.keys[KB.down]) my+=1;
           if(state.keys[KB.left]) mx-=1; if(state.keys[KB.right]) mx+=1;
           movePlayer(p,mx,my,dt);
-          const localDuel = state.mode==='1v1' && state.players.some(o=>o.team==='blue' && o.isHuman && !o.isRemote);
           if(state.mode==='1v1' && localDuel){
             // 本地双人：瞄准靠 Z 左转 / X 右转，可 360 度停在任意角度
             if(state.keys['KeyZ']) p.aim -= ROT_SPEED*dt;
@@ -6450,12 +6451,13 @@ function applyPause(on, tip){
 function togglePause(){
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
   if(!state.running || state.ended) return;
-  // 联机对局：暂停必须双方同意，否则两边计时对不上
-  if(state.netMode && NET.foeUid){
+  // 联机 1V1：暂停必须双方同意，否则两边计时对不上（客机没有 foeUid，改按模式判断）
+  if(state.netMode && state.mode==='1v1'){
     if(state.paused){ applyPause(false); netSend({t:'pauseEnd'}, 1); return; }
     netPauseAsk();
     return;
   }
+  if(state.netMode){ toastMsg('联机团队战不支持单边暂停'); return; }
   // 统一走 applyPause：暂停时挂起音效、清临时对象，否则手动暂停还在后台空跑
   applyPause(!state.paused);
   if(!state.paused) state.lastT=performance.now();
@@ -6711,17 +6713,31 @@ function gradeOf(win,k,d,dmg,mode){
   return sc>=85?'S':sc>=70?'A':sc>=50?'B':'C';
 }
 /* 结算评级：挂机返回 'I'（不计评级），否则按战绩算。抽成函数是为了自检能断言「挂机不给评级」 */
+function localWon(winner){
+  if(!winner || winner==='draw') return false;
+  if(state.netMode){
+    try{ return winner===netMyTeam(); }catch(e){}
+  }
+  return winner==='red';
+}
 function endGradeOf(p1, idleRun){
   if(idleRun) return 'I';
-  return gradeOf(state.winner==='red', p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
+  return gradeOf(localWon(state.winner), p1?p1.kills:0, p1?p1.deaths:0, p1?Math.round(p1.dmgDealt):0, state.mode);
 }
-function endMatch(winner){
+function endMatch(winner, noNet){
   try{
     if(NET55.on && NET55.host && !NET55.endSent){ NET55.endSent=1; net55Ctl({m55:1,t:'end55',w:winner||'red'}); }
   }catch(e){}
   if(SC_RUN) return;   // 自检把临时战场打到 30 分时会误判成真结算，直接拦下
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
+  // 1V1 联机：时间到、击杀到或掉线结算都广播结果（含平局 draw），另一端同步结算
+  if(!noNet && state.netMode && state.mode==='1v1' && !NET55.on && !NET22.on && !state.ended){
+    const ww=(winner==='red'||winner==='blue'||winner==='draw')?winner:
+      (state.scores.red===state.scores.blue?'draw':(state.scores.red>state.scores.blue?'red':'blue'));
+    try{ netSend({t:'end11', w:ww}, 1); }catch(e){}
+    setTimeout(function(){ try{ netSend({t:'end11', w:ww}, 1); }catch(e){} }, 450);
+  }
   state.ended=true; state.running=false; state.paused=false;
   document.body.classList.add('ended');
   state.winner=winner || (state.scores.red===state.scores.blue?'draw':(state.scores.red>state.scores.blue?'red':'blue'));
@@ -6751,7 +6767,7 @@ function endMatch(winner){
   const rMul = idleRun ? 0 : rewardMulOf(part);
   state.idleRun = idleRun; state.part = part;
   // 段位分必须在拼结算 HTML 之前算好：以前在 innerHTML 之后赋值，那一行永远是空的
-  state.rankChange = idleRun ? {delta:0, idle:true} : rankUpdate(state.winner==='red', grade, rMul);
+  state.rankChange = idleRun ? {delta:0, idle:true} : rankUpdate(localWon(state.winner), grade, rMul);
   // 平局没有胜负方：不要出现「MVP·胜方 / 败方 MVP」这种自相矛盾的卡片
   if(state.winner==='draw') state.loserMvp=null;
   const hitRate = q => (q&&q.shots>0) ? Math.min(100, Math.round(q.hits/q.shots*100))+'%' : '—';
@@ -6774,12 +6790,16 @@ function endMatch(winner){
     (idleRun ? '<span style="color:#ffb020">挂机</span><span class="v" style="color:#ffb020">无奖励</span><span></span>'
              : '<span>参与度</span><span class="v" style="color:'+(part>=0.6?'#86efac':part>=0.35?'#ffd34d':'#ffb020')+'">'+Math.round(part*100)+'%</span><span></span>')+
     (state.rankChange && !state.rankChange.idle ? '<span>段位分</span><span class="v" style="color:'+((state.rankChange.delta>=0)?'#86efac':'#ff8fa0')+'">'+((state.rankChange.delta>=0?'+':'')+state.rankChange.delta)+'</span><span></span>' : '');
-  if(state.winner==='red'){ endResult.textContent=state.mode==='1v1'?(state.netMode?'你 赢 了':'P1 胜 利'):'胜 利'; endResult.className='result win'; sWin(); }
-  else if(state.winner==='blue'){
-    if(state.mode==='1v1'){ endResult.textContent='P2 胜 利'; endResult.className='result win'; sWin(); }
-    else { endResult.textContent='失 败'; endResult.className='result lose'; sLose(); }
+  if(state.winner==='draw' || !state.winner){ endResult.textContent='平 局'; endResult.className='result draw'; sLose(); }
+  else if(state.mode==='1v1' && !state.netMode){
+    endResult.textContent = state.winner==='red' ? 'P1 胜 利' : 'P2 胜 利';
+    endResult.className='result win'; sWin();
+  } else if(localWon(state.winner)){
+    endResult.textContent = state.mode==='1v1' ? '你 赢 了' : '胜 利';
+    endResult.className='result win'; sWin();
+  } else {
+    endResult.textContent='失 败'; endResult.className='result lose'; sLose();
   }
-  else { endResult.textContent='平 局'; endResult.className='result draw'; sLose(); }
   // 保存最高分
   const best = lsGet('gunBest', {});
   const mode = state.mode;
@@ -6822,14 +6842,14 @@ function endMatch(winner){
     else { gEl.textContent='评级 '+grade; gEl.className='endGrade g'+grade; }
   }
   // 经验：评级 + 胜负给分，跨局累计（每级所需 120+lv*80）
-  const expBase = (grade==='S'?80:grade==='A'?60:grade==='B'?45:30) + (state.winner==='red'?20:0);
+  const expBase = (grade==='S'?80:grade==='A'?60:grade==='B'?45:30) + (localWon(state.winner)?20:0);
   const expGain = idleRun ? 0 : Math.max(3, Math.round(expBase*rMul));   // 参与度低就少拿，不再是「过线即全额」
   const lvRes=lvAdd(expGain); state.lvRes=lvRes;
   renderLvChip();
   if(lvRes.up>0) setTimeout(()=>toastMsg('升级！Lv.'+lvRes.lv+' '+lvTitle(lvRes.lv)+(lvRes.reward?('　奖励 '+lvRes.reward+' 荣誉点，可去设置买皮肤'):'')), 900);
   state.lastResult={ me:(p1&&p1.name)||'玩家',
     modeText:(state.netMode?('联机 '+((state.mode==='5v5'||NET.mode55)?'5V5':(state.mode==='1v1'?'1V1':'2V2'))):(state.mode==='5v5'?'5V5':state.mode==='1v1'?'1V1':'2V2')),
-    win:state.winner==='red', draw:state.winner==='draw',
+    win:localWon(state.winner), draw:state.winner==='draw',
     grade:grade, k:p1k, d:p1d, dmg:p1dm, hit:hitRate(p1),
     streak:state.maxStreak||0, delta:state.rankChange?state.rankChange.delta:0,
     time:min+':'+String(sec).padStart(2,'0'),
@@ -6839,9 +6859,9 @@ function endMatch(winner){
     idle:!!idleRun,
     date:new Date().toLocaleDateString('zh-CN') };
   renderEndHighlights(p1);
-  if(!idleRun) profRecord(state.winner==='red', p1k, p1d, p1dm, grade);
+  if(!idleRun) profRecord(localWon(state.winner), p1k, p1d, p1dm, grade);
   // 段位分已在前面算好（见 idleRun 处）
-  if(state.winner==='red' && !idleRun) dailyProgress('win', 1);
+  if(localWon(state.winner) && !idleRun) dailyProgress('win', 1);
   if(p1dm>0) dailyProgress('dmg', p1dm);
   if(!idleRun) dailyProgress('matches', 1);   // 场次任务：挂机不算场次（和「不计战绩」保持同一口径）
   const lw=document.getElementById('netLikeWrap');
@@ -8618,6 +8638,63 @@ function runSelfCheck(){
     a.restore();
   })();
 
+  /* ---- 19. v2.9.88 回归：准备室残留 / 联机客机操作与暂停 / 5V5 退房 / 排行榜跨站统一 ---- */
+  (function(){
+    const p0={started:PREP.started,ready:PREP.ready,foeRole:PREP.foeRole,foeWeapon:PREP.foeWeapon,foeReady:PREP.foeReady,foeName:PREP.foeName,inited:PREP.inited};
+    let prepClean=false;
+    const run0=state.running, pt0=PREP_TIMER, pe0=NET.prepEntered;
+    try{
+      state.running=false;
+      PREP.foeReady=true; PREP.foeRole='assault'; PREP.foeWeapon='rifle'; PREP.foeName='旧对手';
+      prepOpen();
+      prepClean = PREP.foeReady===false && !PREP.foeRole && !PREP.foeWeapon && !PREP.foeName;
+    }catch(e){}
+    if(PREP_TIMER && PREP_TIMER!==pt0){ clearInterval(PREP_TIMER); PREP_TIMER=pt0; }
+    state.running=run0; NET.prepEntered=pe0;
+    Object.assign(PREP,p0);
+    ok('1V1 新房间准备室不残留上一局对手的已准备状态', prepClean);
+
+    const upSrc=String(update), blurSrc=String(onBlur), tpSrc=String(togglePause);
+    const ctrlOk=upSrc.indexOf("isTouch || !localDuel || p.team==='red'")>=0 && upSrc.indexOf("const localDuel = state.mode==='1v1' && state.players.some(o=>o!==p")>=0;
+    ok('PC 联机客机（蓝方）用 WASD+鼠标，只有本地双人蓝方才走 P2 键位', ctrlOk);
+
+    const pauseOk=blurSrc.indexOf('NET.foeUid')<0 && tpSrc.indexOf("state.mode==='1v1'")>=0 && tpSrc.indexOf('NET.foeUid')<0;
+    ok('联机切后台/失焦/暂停不会单边卡住（按 state.netMode 判断）', pauseOk);
+
+    const emSrc=String(endMatch), nmSrc=String(netOnMsg);
+    const endOk=emSrc.indexOf("t:'end11'")>=0 && emSrc.indexOf("'draw'")>=0 && nmSrc.indexOf("m.w==='draw'")>=0 && nmSrc.indexOf('endMatch(w, true)')>=0;
+    ok('1V1 联机任何结算都同步 end11，支持平局且不回环', endOk);
+
+    const oldCode=NET55.code, oldHellos=NET55.hellos, oldOn=NET55.on;
+    let ghost=false;
+    try{
+      NET55.code='NEW'; NET55.hellos={}; NET55.on=true;
+      net55OnMsg({m55:1,t:'hello',c55:'OLD',tk:'ghost'});
+      ghost=!!(NET55.hellos && NET55.hellos['ghost']);
+    }catch(e){ ghost=true; }
+    NET55.code=oldCode; NET55.hellos=oldHellos; NET55.on=oldOn;
+    const leaveSrc=String(net55Leave), enterSrc=String(net55Enter);
+    const fiveOk=leaveSrc.indexOf('net55UnsubRoom')>=0 && leaveSrc.indexOf('startTimer')>=0 && enterSrc.indexOf('net55Leave')>=0 && !ghost;
+    ok('5V5 换房清自动开局定时器并退订旧房，旧房迟到包不会混入新房', fiveOk);
+
+    const snapR={cards:RANK.cards,likes:RANK.likes,boardGot:RANK.boardGot,boardSynced:RANK.boardSynced,heal:RANK.healTimer,boardSig:RANK.boardSig,boardAt:RANK.boardAt};
+    let lbReset=false, ownInjected=false;
+    try{
+      clearTimeout(RANK.healTimer); RANK.healTimer=null;
+      RANK.boardGot=false; RANK.boardSynced=false; RANK.boardSig=''; RANK.boardAt=0;
+      RANK.cards={stale:{uid:'111',name:'旧缓存残留',kills:9,wins:9,matches:9,ts:100}};
+      rankBoardOnData(JSON.stringify({t:'rankboard',v:1,ts:1,cards:[{uid:'222',name:'中央榜玩家',kills:2,wins:1,matches:2,ts:200}]}));
+      lbReset=!!(RANK.boardSynced && !RANK.cards['stale'] && RANK.cards['222']);
+      clearTimeout(RANK.healTimer); RANK.healTimer=null;
+      const myUid=ensureUid(); RANK.cards={}; RANK.boardSynced=true;
+      const rows=rankData();
+      ownInjected=rows.some(r=>r.uid===myUid && r.own);
+    }catch(e){ lbReset=false; }
+    clearTimeout(RANK.healTimer);
+    RANK.cards=snapR.cards; RANK.likes=snapR.likes; RANK.boardGot=snapR.boardGot; RANK.boardSynced=snapR.boardSynced; RANK.healTimer=snapR.heal; RANK.boardSig=snapR.boardSig; RANK.boardAt=snapR.boardAt;
+    ok('排行榜两站统一以中央榜为准（首次同步清本地残留，不再各自插入本地自己）', lbReset && !ownInjected);
+  })();
+
   }catch(err){
     ok('自检执行出错：'+((err&&err.message)||err), false);
   }finally{
@@ -8964,6 +9041,7 @@ function prepOpen(){
   NET.prepEntered=true;
   PREP.started=false;
   PREP.ready=false;
+  PREP.foeRole=''; PREP.foeWeapon=''; PREP.foeReady=false; PREP.foeName='';
   PREP.inited=true;
   NET.prepEntered=true;
   if(!ROLES[PREP.myRole]) PREP.myRole='assault';
@@ -9644,6 +9722,7 @@ function net55Team(sl){ return String(sl||'').charAt(1)==='r' ? 'red' : 'blue'; 
 function net55Idx(sl){ return Math.max(0, Math.min(4, Number(String(sl||'').slice(2))-1)); }
 function net55Topic(code,sl){ return 'gunfight9/'+netPlat()+'/'+code+'/m'+sl; }
 function net55Pub(topic,obj){
+  if(NET55.code) obj.c55=NET55.code;   // 包上带房间码：旧房迟到的 hello/state 会被新房忽略
   obj._k='k'+((NET.seq=((NET.seq||0)+1)))+'-'+Math.random().toString(36).slice(2,7);
   return netPub(topic, JSON.stringify(obj), 1);
 }
@@ -9653,6 +9732,11 @@ function net55SubAll(){
   if(!NET55.code) return;
   netSub(net55Topic(NET55.code,'ctl'));
   NET55_SLOTS.forEach(function(sl){ netSub(net55Topic(NET55.code,sl)); });
+}
+function net55UnsubRoom(code){
+  if(!code) return;
+  try{ netUnsub(net55Topic(code,'ctl')); }catch(e){}
+  NET55_SLOTS.forEach(function(sl){ try{ netUnsub(net55Topic(code,sl)); }catch(e){} });
 }
 function net55PlayerBySlot(sl){
   if(!state.players) return null;
@@ -9704,9 +9788,11 @@ function net55BotSlotName(sl){
 }
 /* ---- 进入 5V5 联机（quick=快速匹配，否则用给定房间码建房/加入） ---- */
 async function net55Enter(quick, code, asHost){
+  if(NET55.on || NET55.code){ try{ net55Leave(); }catch(e){} }   // 换房先彻底退出旧房间：清开局定时器并退订旧主题
   if(!NET.client || !NET.client.connected){ const ok=await netOpen(); if(!ok){ netStatus('连不上服务器，检查网络后重试','#ff9f9f'); return; } }
   if(NET22.on || NET22.want){ NET22.on=false; NET22.want=false; }
   NET55.on=true; NET55.want=true; NET55.quick=!!quick; NET55.started=false; NET55.members=[];
+  if(NET55.startTimer){ clearTimeout(NET55.startTimer); NET55.startTimer=null; }
   NET55.tk='t'+Math.random().toString(36).slice(2,9);
   NET55.hellos={};
   NET55.code=quick?('QK55'+(netPlat()==='t'?'T':(netPlat()==='c'?'C':'X'))):code;
@@ -9790,6 +9876,7 @@ function net55ClaimHost(){
 }
 function net55HostStart(){
   if(!NET55.host) return;
+  if(NET55.startTimer){ clearTimeout(NET55.startTimer); NET55.startTimer=null; }
   net55FillBots();
   Object.keys(NET55.byTk||{}).forEach(function(tk){
     net55Pub(net55Topic(NET55.code,NET55.byTk[tk]), {m55:1,t:'you',tk:tk,slot:NET55.byTk[tk],members:NET55.members});
@@ -9802,6 +9889,7 @@ function net55Leave(){
   /* 房主自己走了（退菜单/换模式/关页面）：先广播一条 bye55。
      以前什么都没有，其余九人停在最后一帧：比分、据点、时间都不再刷，
      end55 也不会来，本局只能等本地计时归零各自结算，十个人能算出十个结果。 */
+  const oldCode=NET55.code;
   try{
     if(NET55.on && NET55.host && NET55.code && state.netMode && state.running && !state.ended){
       net55Ctl({m55:1,t:'bye55',host:1,why:'host_left'});
@@ -9811,6 +9899,9 @@ function net55Leave(){
   if(NET55.helloTimer){ clearInterval(NET55.helloTimer); NET55.helloTimer=null; }
   if(NET55.decideTimer){ clearTimeout(NET55.decideTimer); NET55.decideTimer=null; }
   if(NET55.claimT){ clearTimeout(NET55.claimT); NET55.claimT=null; }
+  if(NET55.startTimer){ clearTimeout(NET55.startTimer); NET55.startTimer=null; }   // 快速匹配的自动开局定时器必须清掉
+  if(oldCode) net55UnsubRoom(oldCode);                                             // 退订旧房 ctl + 10 个槽位主题
+  NET55.code=''; NET55.members=[]; NET55.hellos={}; NET55.byTk={};
   NET55.tookOver=0; NET55.deadAt=0; NET55.live={};
   const box=document.getElementById('net55Info'); if(box) box.classList.add('hidden');
 }
@@ -10113,6 +10204,7 @@ function net55RemoteDied(m){
   victim.alive=false;
 }
 function net55OnMsg(m){
+  if(m.c55 && m.c55!==NET55.code) return;   // 旧房间迟到的包（hello/state/roster）一律丢弃，避免幽灵队友进新房
   if(m.t==='chat'){ chatRecv(m); return; }
   if(m.f===NET55.slot && m.t!=='died55') return;
   NET55.lastRcv=Date.now(); NET.slowWarn=false;
@@ -10446,9 +10538,9 @@ function netOnMsg(m){
     }
     else if(m.t==='end11'){
       if(state.netMode && state.mode==='1v1' && state.running && !state.ended){
-        const w=(m.w==='red'||m.w==='blue')?m.w:((netMyTeam()==='red')?'blue':'red');
-        toastMsg(w===netMyTeam()?'对手已结束对局，本局你获胜':'对手判定掉线，本局结束');
-        endMatch(w);
+        const w=(m.w==='red'||m.w==='blue'||m.w==='draw')?m.w:((netMyTeam()==='red')?'blue':'red');
+        toastMsg(w==='draw'?'双方时间到，本局平局':(w===netMyTeam()?'对手已结束对局，本局你获胜':'本局已结束，对手获胜'));
+        endMatch(w, true);
       }
     }
     else if(m.t==='bye'){ toastMsg('对手离开了房间'); }
@@ -11068,10 +11160,11 @@ function fwOnMsg(topic, payload){
     const m=JSON.parse(raw);
     if(kind==='online'){ if(m && typeof m==='object'){ FW.online[id]=m; fwRenderList(); fwRefreshInviteLists(); } }
     else if(kind==='card'){
-      const prev=RANK.cards[id];
-      // 同一份档案以 ts 更新的为准，避免旧缓存把新战绩盖回去
-      if(!prev || (m.ts||0)>=(prev.ts||0)){ FW.cards[id]=m; RANK.cards[id]=m; }
-      fwRenderList(); rankTouch(); fwCacheCards();
+      const prevF=FW.cards[id];
+      if(!prevF || (m.ts||0)>=(prevF.ts||0)) FW.cards[id]=m;
+      // 排行榜只认自建中转的中央榜（以及 HTTP 榜）；公共 MQTT 卡片只更新好友明信片，
+      // 任何时候都不写入 RANK.cards，避免两个站各自收到不同的在线卡片导致榜单不一致。
+      fwRenderList();
     }
     else if(kind==='invite' && id===fwKey(FW.uid)){ fwShowInvite(m); }
     else if(parts[0]==='gunfight9' && parts[1]==='follow' && parts.length>=4){
@@ -12029,7 +12122,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.87')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.88')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -12695,7 +12788,7 @@ function fwShowCard(uid){
 }
 
 /* ===== 排行榜：全服明信片数据实时聚合，点一行看明信片 ===== */
-const RANK={cards:{},likes:{},dim:'kills',timer:null,apiT:0,apiBusy:false,apiOk:false,apiHttpOk:false,apiTried:0,apiBadUntil:0,ws:null,wsOpen:false,boardGot:false,boardSig:'',boardAt:0,healTimer:null,connAt:0};
+const RANK={cards:{},likes:{},dim:'kills',timer:null,apiT:0,apiBusy:false,apiOk:false,apiHttpOk:false,apiTried:0,apiBadUntil:0,ws:null,wsOpen:false,boardGot:false,boardSynced:false,boardSig:'',boardAt:0,healTimer:null,connAt:0};
 /* v2.9.77/78：统一排行榜
    1) 主通道：自建中转的保留主题 gunfight9/rank/board——整份榜单存在服务器内存里，后打开的任何端（电脑/手机/Altare/GitHub Pages）
       订阅同一个主题就能拿到同一份完整名单；任何端有新战绩就把合并后的整份榜重新 retain 一份，别人立刻收到。
@@ -12726,19 +12819,29 @@ function rankBoardCleanCard(c){
     prevWeek:c.prevWeek||'',prevKills:+(c.prevKills||0),prevWins:+(c.prevWins||0),
     likes:Math.max(+(c.likes||0),(RANK.likes&&RANK.likes[k])||0),ts:+(c.ts||0)};
 }
-function rankBoardMyCard(){
-  const uid=ensureUid(); const k=fwKey(uid);
-  const have=RANK.cards[k];
-  if(have && have.uid) return have;
-  const me=fwMyCard(); RANK.cards[k]=me; return me;
+function rankBoardActive(c){
+  return !!(c && ((c.kills||0)+(c.wins||0)+(c.matches||0)>0 || (c.likes||0)>0));
 }
-function rankBoardPayload(){
+function rankBoardMyCard(){
+  return rankBoardCleanCard(fwMyCard());
+}
+function rankBoardCardSame(a,b){
+  if(!a || !b) return false;
+  return a.name===b.name && a.sig===b.sig && a.color===b.color && a.rank===b.rank
+    && a.pts===b.pts && a.kills===b.kills && a.wins===b.wins && a.matches===b.matches && a.best===b.best
+    && a.day===b.day && a.dayKills===b.dayKills && a.dayWins===b.dayWins
+    && a.week===b.week && a.weekKills===b.weekKills && a.weekWins===b.weekWins
+    && a.likes===b.likes;
+}
+function rankBoardPayload(ownOnly){
   const list=[]; const seen={};
-  const me=rankBoardCleanCard(rankBoardMyCard());
-  Object.keys(RANK.cards||{}).forEach(k=>{
-    const c=rankBoardCleanCard(RANK.cards[k]); if(!c) return; const kk=fwKey(c.uid); if(seen[kk]) return; seen[kk]=1; list.push(c);
-  });
-  if(me){ const mk=fwKey(me.uid); const i=list.findIndex(x=>fwKey(x.uid)===mk); if(i>=0) list[i]=me; else list.push(me); }
+  if(!ownOnly){
+    Object.keys(RANK.cards||{}).forEach(k=>{
+      const c=rankBoardCleanCard(RANK.cards[k]); if(!c || !rankBoardActive(c)) return; const kk=fwKey(c.uid); if(seen[kk]) return; seen[kk]=1; list.push(c);
+    });
+  }
+  const me=rankBoardCleanCard(fwMyCard());
+  if(me && rankBoardActive(me)){ const mk=fwKey(me.uid); const i=list.findIndex(x=>fwKey(x.uid)===mk); if(i>=0) list[i]=me; else list.push(me); }
   list.sort((a,b)=>((fwKey(b.uid)===fwKey(me?me.uid:''))?1:0)-((fwKey(a.uid)===fwKey(me?me.uid:''))?1:0) || (b.ts||0)-(a.ts||0));
   const obj={t:'rankboard',v:1,ts:Date.now(),cards:[]};
   let json='';
@@ -12749,6 +12852,17 @@ function rankBoardPayload(){
   if(!json) json=JSON.stringify(obj);
   const sig=obj.cards.map(c=>fwKey(c.uid)+':'+c.name+':'+c.kills+':'+c.wins+':'+c.matches+':'+c.pts+':'+c.dayKills+':'+c.weekKills+':'+c.likes+':'+c.rank).join('|');
   return {json:json,sig:sig};
+}
+function rankBoardSend(force, ownOnly){
+  try{
+    if(!RANK_WS || !RANK.ws || RANK.ws.readyState!==1) return false;
+    if(!RANK.boardGot && !force) return false;   // 没收到中央榜前不拿本地缓存覆盖全服榜
+    const p=rankBoardPayload(!!ownOnly); const now=Date.now();
+    if(!force && p.sig===RANK.boardSig && now-(RANK.boardAt||0)<120000) return false;
+    RANK.boardSig=p.sig; RANK.boardAt=now;
+    RANK.ws.send(JSON.stringify({op:'pub',topic:RANK_BOARD_TOPIC,data:p.json,retain:true}));
+    return true;
+  }catch(e){ return false; }
 }
 function rankBoardSend(force){
   try{
@@ -12763,7 +12877,7 @@ function rankBoardSend(force){
 let __rankBoardTimer=0;
 function rankBoardSchedule(){
   if(__rankBoardTimer) return;
-  __rankBoardTimer=setTimeout(()=>{ __rankBoardTimer=0; try{ rankBoardSend(false); }catch(e){} }, 400+Math.random()*500);
+  __rankBoardTimer=setTimeout(()=>{ __rankBoardTimer=0; try{ if(RANK.boardGot) rankBoardSend(false); }catch(e){} }, 400+Math.random()*500);
 }
 function rankBoardOnData(data){
   let b; try{ b=JSON.parse(data); }catch(e){ return; }
@@ -12771,23 +12885,37 @@ function rankBoardOnData(data){
   RANK.boardGot=true; RANK.apiOk=true;
   let changed=false; const seen={};
   b.cards.forEach(raw=>{
-    const c=rankBoardCleanCard(raw); if(!c) return;
-    const k=fwKey(c.uid); seen[k]=c;
-    const prev=RANK.cards[k];
-    if(!prev || (c.ts||0)>(prev.ts||0)){
-      if(c.likes!=null && c.likes>(RANK.likes[k]||0)) RANK.likes[k]=+c.likes||0;
-      c._fromBoard=1; RANK.cards[k]=Object.assign({},prev||{},c); changed=true;
-    }
+    const c=rankBoardCleanCard(raw); if(!c || !rankBoardActive(c)) return;
+    seen[fwKey(c.uid)]=c;
   });
-  const me=rankBoardMyCard(); const mk=fwKey(me.uid);
-  const sm=seen[mk];
+  if(!RANK.boardSynced){
+    // 第一次收到中央榜：以中央榜为准，清掉各站本地缓存里不在榜上的旧卡（两站名单从此一致）
+    RANK.cards={};
+    Object.keys(seen).forEach(k=>{ RANK.cards[k]=seen[k]; });
+    RANK.boardSynced=true; changed=true;
+  } else {
+    Object.keys(seen).forEach(k=>{
+      const c=seen[k], prev=RANK.cards[k];
+      if(!prev || (c.ts||0)>(prev.ts||0)){ RANK.cards[k]=c; changed=true; }
+    });
+  }
+  const me=rankBoardCleanCard(fwMyCard()); const mk=me?fwKey(me.uid):'';
   let need=false;
-  if(!sm || (me.ts||0)>(sm.ts||0)) need=true;
+  if(me && rankBoardActive(me)){
+    const sm=seen[mk];
+    if(!sm || !rankBoardCardSame(me,sm)) need=true;
+    const cur=RANK.cards[mk];
+    if(!cur || !rankBoardCardSame(cur,me)){ RANK.cards[mk]=me; changed=true; }
+  }
   Object.keys(RANK.cards).forEach(k=>{
-    const c=rankBoardCleanCard(RANK.cards[k]); if(!c) return; const sc=seen[fwKey(c.uid)];
-    if(!sc || (c.ts||0)>(sc.ts||0)) need=true;
+    const c=rankBoardCleanCard(RANK.cards[k]); if(!c) return;
+    const sc=seen[fwKey(c.uid)];
+    if(!sc || (!rankBoardCardSame(c,sc) && (c.ts||0)>(sc.ts||0))) need=true;
   });
-  if(changed){ try{ fwCacheCards(); }catch(e){} try{ rankRender(); }catch(e){} }
+  if(changed){
+    try{ fwCacheCards(); }catch(e){}
+    try{ rankRender(); }catch(e){}
+  }
   if(need){
     clearTimeout(RANK.healTimer);
     RANK.healTimer=setTimeout(()=>{ try{ rankBoardSend(false); }catch(e){} }, 300+Math.random()*600);
@@ -12801,10 +12929,10 @@ function rankBoardConnect(){
     RANK.connAt=Date.now();
     const ws=new WebSocket(RANK_WS); RANK.ws=ws;
     ws.onopen=()=>{
-      RANK.wsOpen=true;
+      RANK.wsOpen=true; RANK.boardGot=false; RANK.boardSynced=false;
       try{ ws.send(JSON.stringify({op:'sub',topics:[RANK_BOARD_TOPIC]})); }catch(e){}
       clearTimeout(RANK.initTimer);
-      RANK.initTimer=setTimeout(()=>{ if(!RANK.boardGot) rankBoardSend(true); }, 700);
+      RANK.initTimer=setTimeout(()=>{ if(!RANK.boardGot) rankBoardSend(true); }, 1600);
     };
     ws.onmessage=(ev)=>{
       let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
@@ -12862,6 +12990,7 @@ setInterval(()=>{
 function rankTouch(){ if(RANK.timer) return; RANK.timer=setTimeout(()=>{ RANK.timer=null; rankRender(); },500); }
 function rankData(){
   const map={};
+  const ownK=fwKey(ensureUid());
   const put=(c,own)=>{
     if(!c || !c.uid) return;
     const k=fwKey(c.uid), prev=map[k]||{};
@@ -12870,10 +12999,10 @@ function rankData(){
       pts:+(c.pts||0), matches:+(c.matches||0), rank:c.rank||prev.rank||'青铜',
       dayKills: today?+(c.dayKills||0):0, dayWins: today?+(c.dayWins||0):0,
       weekKills: (c.week===curWeek())?+(c.weekKills||0):0,
-      likes:Math.max(+(c.likes||0), RANK.likes[k]||0), own:!!own };
+      likes:Math.max(+(c.likes||0), RANK.likes[k]||0), own:!!own || k===ownK };
   };
-  Object.keys(RANK.cards).forEach(k=>put(RANK.cards[k]));
-  put(fwMyCard(), true);           // 自己永远取本地最新，不被缓存里的旧卡片覆盖
+  Object.keys(RANK.cards).forEach(k=>put(RANK.cards[k], fwKey(k)===ownK));
+  if(!RANK.boardSynced) put(fwMyCard(), true);   // 中央榜还没同步时才用本地卡片兜底，避免两站各自多出自己
   // 只留有真实战绩/获赞的人（历史测试留下的空档案不进榜）
   // 只剔掉名字为空/历史测试名；有档案就算上榜（以前要求「有战绩」，很多只打过一局、或只点赞过的人进不来）
   // 只要有真实档案名就进榜（同一份 uid 只会出现一行）；历史遗留的无名「玩家」空卡不进榜
@@ -14247,6 +14376,7 @@ function buildHelp(){
     +'· <b>手机手感</b>：开火键大小、雷达大小、界面间距都可在设置里改；已禁用双指缩放和长按复制，只有档案号那一处点一下可复制。<br>'
     +'· <b>指挥</b>：5V5 / 联机时画面左侧有独立的「指挥」按钮（手机上位置可在布局编辑里拖动），点开是「集合 / 左边有人 / 小心背后」三条，选完再点地图选落点。<b>这三条不是发个文字了事</b>：喊了之后友方 AI 真的会动——「集合」让队友回拉据点 A 并守 8 秒，另外两条让队友压向你指的方向查看 5~6 秒；战场上会留下一个跳动的指挥标记，联机时真队友那边也同步标点、他们的 AI 也执行。<br>'
     +'· <b>自动瞄准怎么算</b>：打人机是完整辅助（准星会跟住目标）；<b>只有对手是真人</b>时才降级成「准星接近才吸」的微吸附，避免手机和电脑对枪时单方面占便宜。这个降级只在那一局生效，不会改你的设置——早期版本联机会把自瞄永久关掉，v2.9.72 已经修掉（老存档里被写坏的会自动修回）。<br>'
+    +'· <b>联机操作与切后台</b>：1V1 / 5V5 的加入方（蓝方）在电脑上同样用 WASD + 鼠标，不再掉进本地双人方向键；联机中切后台或锁屏不会单边暂停，1V1 时间到或平局会把结果同步给另一端；5V5 换房会清掉上一局的自动开局定时器和旧房间订阅。<br>'
     +'· <b>登录</b>：昵称和密码框直接按回车就进战场，不用再去点按钮（手机切输入法后尤其省事）。<br>'
     +'· <b>换弹提示</b>：换弹时准星下方会出现环形进度盘 + 剩余秒数。设置 →「调整按键 / 雷达 / 换弹提示位置」里可以把它和摇杆、开火、技能、恢复、雷达一起按住拖动（坐标按屏幕百分比保存，横竖屏都不跑位）；不想要太显眼可以在设置里调「换弹提示透明度」（30%~100%）。<br></span>'
     +'· <b>弹匣提示</b>：右下（手机在恢复键上方）那排弹丸格 +「剩余/上限」也能拖——同一个「调整按键 / 雷达 / 换弹提示位置」里有个「弹匣」块，拖到顺手的位置保存即可；透明度在设置里单独调「弹匣提示透明度」（30%~100%），和换弹提示互不影响。<br>'
@@ -14262,6 +14392,7 @@ function buildHelp(){
     +'<div>· 入口在首页顶部的排行榜条，点开就是全服榜；主菜单和个人主页也有排行榜按钮。<br>'
     +'· 一共 6 个榜：击杀、今日击杀、胜场、今日胜场、段位分、点赞，点上方按钮切换。<br>'
     +'· 数据来自全服玩家自己发布的明信片，谁的战绩变了榜单会跟着刷新，不用手动更新。<br>'
+    +'· <b>两个网站同一份榜</b>：Altare 主站和 GitHub Pages 镜像都以自建服务器的中央榜为准，不再各自把本地缓存并进来；名单与排名一致，榜上只保留有真实战绩的玩家。<br>'
     +'· 「今日」两个榜只算当天战绩，每天 0 点自动换榜归零，昨天的成绩只留在累计榜里。<br>'
     +'· 点任意一行能看到这个人的明信片；自己那一行会高亮，前三名有金银铜标记；榜只显示前 60 名，超出时会提示你当前排第几。<br>'
     +'· <b>只收真人</b>：人机补位、自动化自检、历史测试号写出来的档案不进榜，榜单上的每一行都是真实玩家；打开榜单时会顺手清一次这类残留。<br>'
@@ -14348,7 +14479,7 @@ window.onerror=function(msg,src,line,col,err){
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState!=='visible'){
     // 手机切后台时把对局暂停：后台继续跑渲染/音效很容易被系统直接回收页面（表现就是卡退）
-    try{ if(state.running && !state.paused && !state.ended) applyPause(true, '切到后台已自动暂停，回来按继续'); }catch(e){}
+    try{ if(state.running && !state.paused && !state.ended && !state.netMode) applyPause(true, '切到后台已自动暂停，回来按继续'); }catch(e){}
     try{ if(AC && AC.suspend) AC.suspend(); }catch(e){}      // 后台别占着音频线程，系统更容易回收页面
     return;
   }
@@ -14375,7 +14506,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.87 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.88 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;

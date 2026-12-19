@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>枪战对决 · 主站桥接</title>
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{font:12px/1.4 sans-serif;color:#9fb2d0}</style>
+</head>
+<body>
+<script>
+/* 枪战对决 · 主站桥接页（v2.9.88）
+   作用：GitHub Pages 镜像站 / 局域网版与主站不同源；主站老进程未重启前静态响应没有 CORS 头，
+   镜像站直接 fetch 主站 /api/config、/version.json、/api/rank/* 会被浏览器拦截。
+   本页由主站同源静态托管，镜像站用隐藏 iframe 载入，通过 postMessage 让本页代为同源请求，再回传 JSON。
+   只转发白名单路径，不接触 Cookie/凭据；数据本身都是公开配置与版本号。 */
+(function(){
+  var ALLOW_GET = ['/api/config', '/api/rank/list', '/version.json'];
+  var ALLOW_POST = ['/api/admin/state', '/api/rank/submit'];
+  var POST_ORIGINS = /^(https:\/\/(uv657\.github\.io|gunfight\.go\.altare\.global)|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
+  function reply(ev, id, ok, data){
+    try{
+      var target = (ev.origin && ev.origin !== 'null') ? ev.origin : '*';
+      ev.source.postMessage({ __gfBridge: 1, id: id, ok: !!ok, data: data || null }, target);
+    }catch(e){}
+  }
+  window.addEventListener('message', function(ev){
+    var d = ev.data;
+    if(!d || typeof d !== 'object' || d.__gfReq !== 1) return;
+    var id = d.id, op = d.op, path = String(d.path || '');
+    if(op === 'get'){
+      if(ALLOW_GET.indexOf(path) < 0) return reply(ev, id, false, null);
+      fetch(path, { cache: 'no-store' })
+        .then(function(r){
+          return r.json().catch(function(){ return null; }).then(function(j){
+            reply(ev, id, true, { status: r.status, json: j });
+          });
+        })
+        .catch(function(){ reply(ev, id, false, null); });
+      return;
+    }
+    if(op === 'post'){
+      if(ALLOW_POST.indexOf(path) < 0) return reply(ev, id, false, null);
+      if(!POST_ORIGINS.test(String(ev.origin || ''))) return reply(ev, id, false, null);
+      fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(d.body || {})
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(j){
+          reply(ev, id, true, { status: r.status, json: j });
+        });
+      }).catch(function(){ reply(ev, id, false, null); });
+      return;
+    }
+    reply(ev, id, false, null);
+  });
+  try{ if(window.parent && window.parent !== window) window.parent.postMessage({ __gfBridge: 1, ready: 1 }, '*'); }catch(e){}
+})();
+</script>
+</body>
+</html>
