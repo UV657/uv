@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.88</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.89</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1106,7 +1106,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.88 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.89 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1722,7 +1722,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.88</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.89</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1788,6 +1788,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.89</b>　修复排行榜旧缓存与测试卡回流：中央榜为唯一权威，双站名单一致</div>
             <div><b style="color:#ffd34d">v2.9.88</b>　修复准备室残留对手、客机键位/后台暂停、5V5 退房定时器与缓存包；两站排行榜统一中央榜</div>
             <div><b style="color:#ffd34d">v2.9.87</b>　镜像站公告/维护/调参与版本更新改走主站桥接，修复跨域失效</div>
             <div><b style="color:#ffd34d">v2.9.86</b>　修复 5V5 接管与双房主、1V1 掉线同步和 MVP、版本校验、跨站 CORS、自检存档、刷新误降画质</div>
@@ -1979,7 +1980,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.88',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.89',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -8678,7 +8679,7 @@ function runSelfCheck(){
     ok('5V5 换房清自动开局定时器并退订旧房，旧房迟到包不会混入新房', fiveOk);
 
     const snapR={cards:RANK.cards,likes:RANK.likes,boardGot:RANK.boardGot,boardSynced:RANK.boardSynced,heal:RANK.healTimer,boardSig:RANK.boardSig,boardAt:RANK.boardAt};
-    let lbReset=false, ownInjected=false;
+    let lbReset=false, lbPrune=false, ownInjected=false, lbGuard=false;
     try{
       clearTimeout(RANK.healTimer); RANK.healTimer=null;
       RANK.boardGot=false; RANK.boardSynced=false; RANK.boardSig=''; RANK.boardAt=0;
@@ -8686,13 +8687,20 @@ function runSelfCheck(){
       rankBoardOnData(JSON.stringify({t:'rankboard',v:1,ts:1,cards:[{uid:'222',name:'中央榜玩家',kills:2,wins:1,matches:2,ts:200}]}));
       lbReset=!!(RANK.boardSynced && !RANK.cards['stale'] && RANK.cards['222']);
       clearTimeout(RANK.healTimer); RANK.healTimer=null;
+      // 已同步后再收到中央榜：本地多出来的旧卡/测试卡也必须清掉，不能靠并集回流
+      RANK.cards['extra']={uid:'extra',name:'旧缓存回流',kills:5,wins:1,matches:2,ts:300};
+      rankBoardOnData(JSON.stringify({t:'rankboard',v:1,ts:2,cards:[{uid:'222',name:'中央榜玩家',kills:2,wins:1,matches:2,ts:200}]}));
+      lbPrune=!RANK.cards['extra'] && !RANK.cards['stale'] && !!RANK.cards['222'];
+      const sb=String(rankBoardSend);
+      lbGuard=sb.indexOf('!RANK.boardGot && !force')>=0 && sb.indexOf('ownOnly')>=0 && sb.indexOf('function rankBoardSend(force){')<0;
+      clearTimeout(RANK.healTimer); RANK.healTimer=null;
       const myUid=ensureUid(); RANK.cards={}; RANK.boardSynced=true;
       const rows=rankData();
       ownInjected=rows.some(r=>r.uid===myUid && r.own);
     }catch(e){ lbReset=false; }
     clearTimeout(RANK.healTimer);
     RANK.cards=snapR.cards; RANK.likes=snapR.likes; RANK.boardGot=snapR.boardGot; RANK.boardSynced=snapR.boardSynced; RANK.healTimer=snapR.heal; RANK.boardSig=snapR.boardSig; RANK.boardAt=snapR.boardAt;
-    ok('排行榜两站统一以中央榜为准（首次同步清本地残留，不再各自插入本地自己）', lbReset && !ownInjected);
+    ok('排行榜两站统一以中央榜为准（首次与后续同步都清本地残留，发送带中央榜守卫/仅自己兜底，不再各自插入本地自己）', lbReset && lbPrune && lbGuard && !ownInjected);
   })();
 
   }catch(err){
@@ -12122,7 +12130,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.88')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.89')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -12813,6 +12821,8 @@ function rankBoardCleanCard(c){
   try{ if(typeof isTestName==='function' && isTestName(c.name)) return null; }catch(e){}
   try{ if(typeof isBotUid==='function' && isBotUid(c.uid)) return null; }catch(e){}
   const k=fwKey(c.uid);
+  // 过滤历史自动化测试/人机批次档案号（形如 100000000x、910000000x），避免旧缓存把测试卡带回中央榜
+  if(/^(?:100000000|910000000)[0-9]$/.test(k)) return null;
   return {uid:String(c.uid),name:String(c.name).slice(0,16),sig:String(c.sig||'').slice(0,40),color:c.color||'cyan',rank:c.rank||'青铜',
     pts:+(c.pts||0),kills:+(c.kills||0),wins:+(c.wins||0),matches:+(c.matches||0),best:+(c.best||0),
     day:c.day||'',dayKills:+(c.dayKills||0),dayWins:+(c.dayWins||0),week:c.week||'',weekKills:+(c.weekKills||0),weekWins:+(c.weekWins||0),
@@ -12864,16 +12874,6 @@ function rankBoardSend(force, ownOnly){
     return true;
   }catch(e){ return false; }
 }
-function rankBoardSend(force){
-  try{
-    if(!RANK_WS || !RANK.ws || RANK.ws.readyState!==1) return false;
-    const p=rankBoardPayload(); const now=Date.now();
-    if(!force && p.sig===RANK.boardSig && now-(RANK.boardAt||0)<120000) return false;
-    RANK.boardSig=p.sig; RANK.boardAt=now;
-    RANK.ws.send(JSON.stringify({op:'pub',topic:RANK_BOARD_TOPIC,data:p.json,retain:true}));
-    return true;
-  }catch(e){ return false; }
-}
 let __rankBoardTimer=0;
 function rankBoardSchedule(){
   if(__rankBoardTimer) return;
@@ -12883,35 +12883,29 @@ function rankBoardOnData(data){
   let b; try{ b=JSON.parse(data); }catch(e){ return; }
   if(!b || b.t!=='rankboard' || !Array.isArray(b.cards)) return;
   RANK.boardGot=true; RANK.apiOk=true;
-  let changed=false; const seen={};
+  let dropped=false;
+  const seen={};
   b.cards.forEach(raw=>{
-    const c=rankBoardCleanCard(raw); if(!c || !rankBoardActive(c)) return;
+    const c=rankBoardCleanCard(raw); if(!c || !rankBoardActive(c)){ dropped=true; return; }
     seen[fwKey(c.uid)]=c;
   });
-  if(!RANK.boardSynced){
-    // 第一次收到中央榜：以中央榜为准，清掉各站本地缓存里不在榜上的旧卡（两站名单从此一致）
-    RANK.cards={};
-    Object.keys(seen).forEach(k=>{ RANK.cards[k]=seen[k]; });
-    RANK.boardSynced=true; changed=true;
-  } else {
-    Object.keys(seen).forEach(k=>{
-      const c=seen[k], prev=RANK.cards[k];
-      if(!prev || (c.ts||0)>(prev.ts||0)){ RANK.cards[k]=c; changed=true; }
-    });
-  }
+  // 中央榜是唯一权威：本地缓存里不在中央榜上的旧卡全部剔除，不再回流污染榜单；
+  // 每个客户端只补充自己的最新卡片（以及清掉中央榜里的无效/测试卡）。
+  const next={};
+  Object.keys(seen).forEach(k=>{ next[k]=seen[k]; });
   const me=rankBoardCleanCard(fwMyCard()); const mk=me?fwKey(me.uid):'';
-  let need=false;
+  let need=!!dropped;
   if(me && rankBoardActive(me)){
     const sm=seen[mk];
     if(!sm || !rankBoardCardSame(me,sm)) need=true;
-    const cur=RANK.cards[mk];
-    if(!cur || !rankBoardCardSame(cur,me)){ RANK.cards[mk]=me; changed=true; }
+    const cur=next[mk];
+    if(!cur || !rankBoardCardSame(cur,me)) next[mk]=me;
   }
-  Object.keys(RANK.cards).forEach(k=>{
-    const c=rankBoardCleanCard(RANK.cards[k]); if(!c) return;
-    const sc=seen[fwKey(c.uid)];
-    if(!sc || (!rankBoardCardSame(c,sc) && (c.ts||0)>(sc.ts||0))) need=true;
-  });
+  const before=JSON.stringify(RANK.cards||{});
+  const after=JSON.stringify(next);
+  const changed=!RANK.boardSynced || before!==after;
+  RANK.cards=next;
+  RANK.boardSynced=true;
   if(changed){
     try{ fwCacheCards(); }catch(e){}
     try{ rankRender(); }catch(e){}
@@ -12932,7 +12926,7 @@ function rankBoardConnect(){
       RANK.wsOpen=true; RANK.boardGot=false; RANK.boardSynced=false;
       try{ ws.send(JSON.stringify({op:'sub',topics:[RANK_BOARD_TOPIC]})); }catch(e){}
       clearTimeout(RANK.initTimer);
-      RANK.initTimer=setTimeout(()=>{ if(!RANK.boardGot) rankBoardSend(true); }, 1600);
+      RANK.initTimer=setTimeout(()=>{ if(!RANK.boardGot) rankBoardSend(true, true); }, 1600);   // 空榜时只登记自己，不把本地旧缓存倒进中央榜
     };
     ws.onmessage=(ev)=>{
       let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
@@ -14506,7 +14500,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.88 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.89 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
