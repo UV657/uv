@@ -891,7 +891,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.83</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.84</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1104,7 +1104,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.83 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.84 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1719,7 +1719,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.83</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.84</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1784,6 +1784,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+            <div><b style="color:#ffd34d">v2.9.84</b>　修复命中率超过 100%：技能/爆炸/贯穿伤害按弹丸去重计数</div>
             <div><b style="color:#ffd34d">v2.9.83</b>　镜像站管理终端自动跳主站；修复账号改名；精简修改历史</div>
             <div><b style="color:#ffd34d">v2.9.82</b>　修复账号改名失效（取消次数限制）</div>
             <div><b style="color:#ffd34d">v2.9.81</b>　好友在线/邀请修复；指挥可点雷达落点；视野锁定以角色为中心；手机结算完整显示</div>
@@ -1971,7 +1972,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.83',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.84',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -2967,6 +2968,7 @@ function explodeBullet(b, hitPlayer){
     spawnParticle(x,y,Math.cos(a)*sp,Math.sin(a)*sp,'#ffcf6a',0.3+rng()*0.25,3); }
   state.shake=Math.max(state.shake||0,5);
   sHit();
+  let hitEnemy=false;
   for(const q of state.players){
     if(!q.alive) continue;
     if(q!==own && q.team===b.team) continue;             // 不误伤队友，只炸敌人和自己
@@ -2983,8 +2985,13 @@ function explodeBullet(b, hitPlayer){
       addFloater(q.x,q.y-18,'-'+dmg,'#ffb020');
       if(q.hp<=0) killPlayer(q, own);
     }
-    if(own){ own.hits=(own.hits||0)+1; own.dmgDealt=(own.dmgDealt||0)+dmg; }
+    if(own && q!==own){
+      own.dmgDealt=(own.dmgDealt||0)+dmg;
+      hitEnemy=true;
+    }
   }
+  // 命中率按「弹丸/炮弹」计数：一发榴弹炸到多人也只算 1 次命中，且自伤不算命中
+  if(own && hitEnemy && !b.hitCounted){ b.hitCounted=true; own.hits=(own.hits||0)+1; }
 }
 
 /* ================= 5. 技能 ================= */
@@ -4008,7 +4015,10 @@ function damagePlayer(victim, bullet){
     // 伤害由攻击方判定并下发，本地只做即时视觉反馈，避免两边各扣一次
     netHitTo(victim, Math.round(bullet.dmg), (bullet.slowHit||0));
     if(bullet.slowHit) victim.slowT=Math.max(victim.slowT||0, bullet.slowHit);
-    if(bullet.owner){ bullet.owner.hits++; bullet.owner.dmgDealt += Math.round(bullet.dmg); }
+    if(bullet.owner){
+      bullet.owner.dmgDealt += Math.round(bullet.dmg);
+      if(!bullet.skill && !bullet.hitCounted){ bullet.hitCounted=true; bullet.owner.hits++; }
+    }
     addFloater(victim.x,victim.y-16,'-'+Math.round(bullet.dmg),'#ffd34d');
     spawnParticle(bullet.x,bullet.y,(rng()-0.5)*120,(rng()-0.5)*120,'#ffe9a8',0.25,3);
     spawnRing(bullet.x,bullet.y,'#ffd34d',26);
@@ -4043,9 +4053,9 @@ function damagePlayer(victim, bullet){
     victim.spottedT=Math.max(victim.spottedT||0, VISION.spotT);   // 中弹即暴露：雷达上亮 2.5 秒
     addFloater(victim.x,victim.y-16,'-'+Math.round(dmg),victim.team==='red'?'#ff5b6e':'#4dc3ff');
   }
-  if(bullet.owner){ // 统计：命中次数 + 造成的总伤害（护盾吸收也算造成伤害）
-    bullet.owner.hits++;
+  if(bullet.owner){ // 统计：穿透弹同一发只算 1 次命中；突刺等技能不占弹丸命中率
     bullet.owner.dmgDealt += Math.round(bullet.dmg);
+    if(!bullet.skill && !bullet.hitCounted){ bullet.hitCounted=true; bullet.owner.hits++; }
   }
   spawnParticle(bullet.x,bullet.y,(rng()-0.5)*120,(rng()-0.5)*120,'#ffe9a8',0.25,3);
   spawnRing(bullet.x,bullet.y,victim.team==='red'?'#ff5b6e':'#4dc3ff',26); // 命中冲击波
@@ -5256,7 +5266,7 @@ function boomBomb(b){
       addFloater(q.x,q.y-18,'-'+dmg,'#ffb020');
       if(q.hp<=0) killPlayer(q, b.owner);
     }
-    if(b.owner){ b.owner.hits=(b.owner.hits||0)+1; b.owner.dmgDealt=(b.owner.dmgDealt||0)+dmg; }
+    if(b.owner && q!==b.owner){ b.owner.dmgDealt=(b.owner.dmgDealt||0)+dmg; }
   }
   if(state.netMode && b.owner && b.owner.isHuman) netSend({t:'boom', x:Math.round(b.x), y:Math.round(b.y)}, 1);
 }
@@ -6737,7 +6747,7 @@ function endMatch(winner){
   state.rankChange = idleRun ? {delta:0, idle:true} : rankUpdate(state.winner==='red', grade, rMul);
   // 平局没有胜负方：不要出现「MVP·胜方 / 败方 MVP」这种自相矛盾的卡片
   if(state.winner==='draw') state.loserMvp=null;
-  const hitRate = q => (q&&q.shots>0) ? Math.round(q.hits/q.shots*100)+'%' : '—';
+  const hitRate = q => (q&&q.shots>0) ? Math.min(100, Math.round(q.hits/q.shots*100))+'%' : '—';
   const netLbl = state.netMode ? {a:'你', b:'对手'} : {a:'P1', b:'P2'};
   const p1k=p1?p1.kills:0, p1d=p1?p1.deaths:0, p1dm=p1?Math.round(p1.dmgDealt):0;
   const p2dm=p2?Math.round(p2.dmgDealt):0;
@@ -11845,7 +11855,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.83')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.84')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -14036,7 +14046,7 @@ function buildHelp(){
     '· <b>爆炸枪的真实伤害</b>：破障、火箭筒卡片上写的是「直击 DPS + 爆炸伤害」——炮弹落点半径内还有 0.5~0.9 倍弹体伤害，直击数字低不代表枪废。<br>'+
     '· <b>恢复</b>：所有角色通用，独立按键/按钮。按下后 5 秒内持续回血，总量为<b>基础生命的 40%</b>（每 0.5 秒回 4%），最多补到满血即停；只作用于自己，不治疗队友；冷却 38 秒，血满时按下无效。通用恢复明显弱于医疗兵(4/秒)、守护者(4.5/秒)、重装(5/秒)，支援位才有存在意义。<b>恢复期间不是无敌</b>——被集火打到血量归零照样阵亡，死亡瞬间恢复立即中断。<br>'+
     '· <b>参与者与挂机</b>：结算按<b>参与度</b>给奖励（伤害 50% + 击杀 30% + 守点 20%，<b>不再计存活时长</b>）。没有击杀、守点不到 '+IDLE_CAP_SEC+' 秒、伤害不到 '+IDLE_MIN_DMG+'、参与度又低于 12% 才算挂机（踩一下圈就走照样算挂机）、不给经验与段位分；其它情况按 35%~100% 比例发放，打两枪也不再是「全白干」或「直接全额」。<br>'
-    +'· 结算界面展示双方伤害、命中率、参与度与全场最佳 MVP。</div>'
+    +'· 结算界面展示双方伤害、命中率、参与度与全场最佳 MVP。命中率按实际飞出的弹丸计（霰弹按弹丸数），爆炸和突刺等技能不虚增命中；命中数不会超过开火数。</div>'
     +'<h5>六、账号与名字</h5>'
     +'<div>· <b>昵称全网唯一</b>：先注册先得，一个名字只能用一次，别人再输同一个名字会被直接拒绝。<br>'
     +'· <b>档案号</b>（10 位纯数字，形如 4829137560）是你的身份凭证，改名不影响战绩归属；别人搜你时输名字或档案号都可以。<br>'
@@ -14187,7 +14197,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.83 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.84 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
