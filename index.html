@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.86</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.87</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1106,7 +1106,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.86 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.87 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1722,7 +1722,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.86</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.87</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1788,8 +1788,9 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.87</b>　镜像站公告/维护/调参与版本更新改走主站桥接，修复跨域失效</div>
             <div><b style="color:#ffd34d">v2.9.86</b>　修复 5V5 接管与双房主、1V1 掉线同步和 MVP、版本校验、跨站 CORS、自检存档、刷新误降画质</div>
-            <div><b style="color:#ffd34d">v2.9.86</b>　联机页加局域网提示；距离统一显示为米；手机端支持连杀播报；修改历史标题归位</div>
+            <div><b style="color:#ffd34d">v2.9.85</b>　联机页加局域网提示；距离统一显示为米；手机端支持连杀播报；修改历史标题归位</div>
             <div><b style="color:#ffd34d">v2.9.84</b>　修复命中率超过 100%：技能/爆炸/贯穿伤害按弹丸去重计数</div>
             <div><b style="color:#ffd34d">v2.9.83</b>　镜像站管理终端自动跳主站；修复账号改名；精简修改历史</div>
             <div><b style="color:#ffd34d">v2.9.82</b>　修复账号改名失效（取消次数限制）</div>
@@ -1977,7 +1978,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.86',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.87',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -11476,6 +11477,68 @@ const API_BASE=(function(){
   if(/^(localhost|127\.|\[::1\])$/.test(h) || /(^|\.)altare\.global$/i.test(h)) return '';
   return 'https://gunfight.go.altare.global';
 })();
+/* ===== 镜像站 / 局域网版 → 主站 的同源桥接（v2.9.87） =====
+   主站老 Node 进程未重启前，静态响应没有 Access-Control-Allow-Origin，镜像站直接 fetch 主站
+   /api/config、/version.json、/api/rank/* 会被浏览器 CORS 拦截（控制台刷红 + 公告/封禁/调参/维护与版本提示全部静默失效）。
+   这里用主站同源的 bridge.html 隐藏 iframe 代取公开 JSON，再 postMessage 回来，完全不依赖跨域响应头。
+   主站本身与 localhost 同源时仍直接 fetch，不经过 iframe。 */
+const GF_BRIDGE_URL='https://gunfight.go.altare.global/bridge.html';
+const GF_BRIDGE={win:null, seq:1, wait:{}, ready:false};
+window.addEventListener('message', function(ev){
+  const d=ev.data;
+  if(!d || d.__gfBridge!==1) return;
+  if(d.ready){ GF_BRIDGE.ready=true; return; }
+  const cb=GF_BRIDGE.wait[d.id];
+  if(cb){ delete GF_BRIDGE.wait[d.id]; try{ cb(d); }catch(e){} }
+});
+function gfBridgeEnsure(){
+  if(GF_BRIDGE.win && GF_BRIDGE.win.isConnected) return GF_BRIDGE.win;
+  try{
+    const f=document.createElement('iframe');
+    f.id='gfMainBridge'; f.title='main-bridge'; f.tabIndex=-1; f.setAttribute('aria-hidden','true');
+    f.style.cssText='position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+    f.src=GF_BRIDGE_URL;
+    (document.body || document.documentElement).appendChild(f);
+    GF_BRIDGE.win=f;
+  }catch(e){ GF_BRIDGE.win=null; }
+  return GF_BRIDGE.win;
+}
+function gfBridgeReq(op, payload, timeout){
+  return new Promise(function(resolve){
+    const f=gfBridgeEnsure();
+    if(!f) return resolve(null);
+    const id='gfb'+(GF_BRIDGE.seq++);
+    let done=false;
+    const timer=setTimeout(function(){ if(done) return; done=true; delete GF_BRIDGE.wait[id]; resolve(null); }, timeout||8000);
+    GF_BRIDGE.wait[id]=function(d){ if(done) return; done=true; clearTimeout(timer); resolve(d); };
+    const fire=function(){
+      if(done) return;
+      try{ f.contentWindow.postMessage(Object.assign({__gfReq:1, id:id, op:op}, payload||{}), '*'); }catch(e){}
+    };
+    if(GF_BRIDGE.ready) fire();
+    else {
+      try{ f.addEventListener('load', function(){ setTimeout(fire, 30); }, {once:true}); }catch(e){}
+      setTimeout(fire, 600);   // 已经加载完但没收到 ready 的兜底
+    }
+  });
+}
+async function gfMainReq(method, path, body, timeout){
+  /* 返回 {status, ok, json}；同源走普通 fetch，跨源走主站 bridge.html */
+  if(!API_BASE){
+    try{
+      const r=await fetch(path+(method==='GET'?('?t='+Date.now()):''), method==='GET'
+        ? {cache:'no-store'}
+        : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body||{})});
+      const j=await r.json().catch(function(){ return null; });
+      return {status:r.status, ok:r.ok, json:j};
+    }catch(e){ return {status:0, ok:false, json:null}; }
+  }
+  const d=await gfBridgeReq(method==='GET'?'get':'post', method==='GET'?{path:path}:{path:path, body:body||{}}, timeout||8000);
+  const r=(d && d.ok && d.data) ? d.data : null;
+  if(!r) return {status:0, ok:false, json:null};
+  const st=Number(r.status)||0;
+  return {status:st, ok:(st>=200 && st<300), json:r.json||null};
+}
 function cfgToken(){ return ADM_TOKEN||''; }   // 只有终端登录成功后才有值
 let cfgLast=0;
 let CFG_CACHE={ok:false, data:null, at:0};
@@ -11485,9 +11548,9 @@ async function cfgSnapshot(force){
   const now=Date.now();
   if(!force && CFG_CACHE.ok && now-CFG_CACHE.at<4000) return CFG_CACHE;
   try{
-    const r=await fetch(API_BASE+'/api/config',{cache:'no-store'});
+    const r=await gfMainReq('GET','/api/config',null,7000);
     if(!r.ok) throw new Error('http_'+r.status);
-    const j=await r.json();
+    const j=r.json;
     CFG_CACHE={ok:!!(j&&j.ok), data:(j&&j.data)||{}, at:Date.now()};
   }catch(e){ CFG_CACHE={ok:false, data:null, at:Date.now()}; }
   return CFG_CACHE;
@@ -11500,9 +11563,8 @@ async function cfgGet(key){
 async function cfgSet(key, val){
   if(!ADM_TOKEN) return {ok:false, err:'no_token'};
   try{
-    const r=await fetch(API_BASE+'/api/admin/state',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({token:ADM_TOKEN, key:key, val:val})});
-    const j=await r.json().catch(function(){ return {}; });
+    const r=await gfMainReq('POST','/api/admin/state',{token:ADM_TOKEN, key:key, val:val},8000);
+    const j=r.json||{};
     if(r.status===403) return {ok:false, err:'bad_token'};
     if(!r.ok) return {ok:false, err:'http_'+r.status};
     CFG_CACHE={ok:false, data:null, at:0};   // 下一轮重新拉，读到的是服务器刚存下的那份
@@ -11967,7 +12029,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.86')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.87')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -12760,21 +12822,22 @@ function rankBoardRefresh(){
   } else rankBoardConnect();
 }
 function rankApiSubmit(card){
-  if(!RANK_BASE || !card || !card.uid) return;
+  if(!card || !card.uid) return;
   try{ if(typeof isTestName==='function' && isTestName(card.name)) return; }catch(e){}
   try{
-    fetch(RANK_BASE+'/api/rank/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({card:card}),keepalive:true}).catch(()=>{});
+    gfMainReq('POST','/api/rank/submit',{card:card},5000).catch(function(){});
   }catch(e){}
 }
 /* 统一榜单拉取：自建中转保留主题为主，HTTP 接口为辅；所有端同一份名单 */
 function rankApiPull(force){
   rankBoardConnect();
-  if(!RANK_BASE || RANK.apiBusy) return Promise.resolve(false);
+  if(RANK.apiBusy) return Promise.resolve(false);
   const now=Date.now();
   if(!force && now-(RANK.apiT||0)<8000) return Promise.resolve(false);
   RANK.apiBusy=true;
-  return fetch(RANK_BASE+'/api/rank/list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  return gfMainReq('GET','/api/rank/list',null,7000).then(function(r){
     RANK.apiBusy=false; RANK.apiT=Date.now();
+    const j=(r && r.ok) ? r.json : null;
     if(!j || !j.ok || !Array.isArray(j.cards)) return false;
     RANK.apiOk=true;
     let changed=false;
@@ -13437,10 +13500,9 @@ document.getElementById('btnCheckUpdate').addEventListener('click', async ()=>{
     verLine.textContent='版本检查中…';
     // 两条路子同时跑，谁先拿到版本号就用谁：轻量版本文件（几百字节）／本页首页（缓存命中时也很快）
     const jobVerFile=(async()=>{
-      const vr=await fetch(VER_PROBE+'?t='+Date.now(), {cache:'no-store'});
-      if(!vr.ok) throw new Error('ver.json '+vr.status);
-      const vj=await vr.json();
-      if(!vj || !vj.v) throw new Error('empty ver.json');
+      const vr=await gfMainReq('GET','/version.json',null,8000);
+      const vj=vr && vr.ok ? vr.json : null;
+      if(!vj || !vj.v) throw new Error('ver.json '+(vr?vr.status:'offline'));
       return String(vj.v).replace(/^v/,'');
     })();
     const jobSelf=(async()=>{
@@ -14175,7 +14237,7 @@ function buildHelp(){
     +'· <b>手机开火</b>：右下红色大键，按下即开火并自动瞄准最近敌人；按住可连发。<br>'
     +'· <b>手机技能</b>：开火键上方的黄色小键，冷却好了会亮起；技能可设为朝敌人放或跟摇杆方向放（设置里切换）。<br>'
     +'· <b>手机恢复</b>：右下开火键上方那颗绿色键，点一下持续回血（回 40% 基础生命）；恢复中显示剩余可回量，冷却时显示秒数。<br>'
-    +'· <b>手机退出</b>：左上角 ✕ 随时退出本局回主菜单；暂停需要双方同意；对手连续 12 秒没消息会提示网络慢，60 秒开始确认，68 秒仍没消息才判掉线并同步结算；自己断网不判你输、会自动重连。双方版本不一致会提示刷新后再进。<br>'
+    +'· <b>手机退出</b>：左上角 ✕ 随时退出本局回主菜单；暂停需要双方同意；对手连续 12 秒没消息会提示网络慢，60 秒开始确认，68 秒仍没消息才判掉线并同步结算；自己断网不判你输、会自动重连。双方版本不一致会提示刷新后再进。镜像站（GitHub Pages）会自动同步主站的公告、封禁/调参/维护状态和最新版本号。<br>'
     +'· <b>2V2 人机</b>：房主在准备室点「＋加人机 / 一键补满」把空位补上，人不够也能直接开打。<br>'
     +'· <b>手机显示</b>：竖屏拿起来会自动转横屏；顶部左右两侧是双方角色与血量，血条绿>黄>红；雷达在左上角，只显示你自己和已探测到的对手。<br>'
     +'· <b>镜头跟随</b>：横屏和竖屏现在都是镜头跟着你走，不再把整张地图一次性铺满——横屏最多看到约 80% 地图宽、竖屏约 72%，屏幕外的人不画、只在雷达和边缘提示里出现。想看清远处就把枪换成带倍镜的（视野条会变长）。<b>电脑端</b>把鼠标贴到屏幕边缘，镜头会往那个方向偏一点（用户要求的鼠标贴边视野）；<b>手机端</b>用独立「视野」键自己拖，松手回自己。<br>'
@@ -14310,7 +14372,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.86 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.87 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
@@ -14405,7 +14467,7 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
   function t_version(out){
     try{
       if(!/^https?:$/.test(location.protocol)) return;
-      fetch(VER_PROBE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      gfMainReq('GET','/version.json',null,6000).then(function(r){ return r && r.ok ? r.json : null; }).then(function(j){
         if(!j || !j.v) return;
         var cur=String((typeof CFG!=='undefined'&&CFG.version)||'v2.9.75').replace(/^v/,'').split('.').map(Number);
         var rem=String(j.v).replace(/^v/,'').split('.').map(Number);
