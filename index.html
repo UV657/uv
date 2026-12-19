@@ -155,6 +155,8 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
 /* 得分横幅：击杀时中央弹出 */
 .scoreBanner{position:absolute;top:20%;left:50%;transform:translateX(-50%);font-size:clamp(30px,6vh,44px);font-weight:900;letter-spacing:3px;z-index:8;pointer-events:none;color:#ffd34d;text-shadow:0 0 24px rgba(255,211,77,.9),0 2px 6px rgba(0,0,0,.6);animation:scoreBanner .9s cubic-bezier(.2,1,.4,1) forwards}
 .scoreBanner.blue{color:#4dc3ff;text-shadow:0 0 24px rgba(77,195,255,.9),0 2px 6px rgba(0,0,0,.6)}
+body.is-touch .scoreBanner{top:30%;width:max-content;max-width:92%;white-space:nowrap;text-align:center;font-size:clamp(24px,7.6vw,36px)!important;letter-spacing:2px!important;text-shadow:0 0 18px rgba(255,211,77,.95),0 2px 6px rgba(0,0,0,.8)!important}
+body.is-touch .scoreBanner.blue{text-shadow:0 0 18px rgba(77,195,255,.95),0 2px 6px rgba(0,0,0,.8)!important}
 @keyframes scoreBanner{0%{opacity:0;transform:translate(-50%,18px) scale(.5)}25%{opacity:1;transform:translate(-50%,0) scale(1.18)}55%{transform:translate(-50%,-4px) scale(1)}100%{opacity:0;transform:translate(-50%,-34px) scale(.94)}}
 /* 全屏边缘闪光：击杀(红/蓝) / 胜利(金) */
 #screenFlash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:7}
@@ -891,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.84</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.85</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1104,7 +1106,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.84 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.85 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1554,6 +1556,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
     <div class="overlay hidden" id="netScreen">
       <div class="netWrap">
         <div class="netTitle">联机对战</div>
+        <div style="font-size:12px;font-weight:700;color:#5eead4;margin:2px 0 4px;letter-spacing:.5px">在学校游玩时使用局域网</div>
         <div class="netHint" id="netHint">和真人对枪 · 公共中转，无需服务器</div>
         <div class="rowBtns" style="margin-bottom:8px">
           <button class="btn ghost netModeChip sel" id="netMode1v1" style="font-size:13px">1V1 单挑</button>
@@ -1719,7 +1722,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.84</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.85</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1784,6 +1787,8 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+          <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.85</b>　联机页加局域网提示；距离统一显示为米；手机端支持连杀播报；修改历史标题归位</div>
             <div><b style="color:#ffd34d">v2.9.84</b>　修复命中率超过 100%：技能/爆炸/贯穿伤害按弹丸去重计数</div>
             <div><b style="color:#ffd34d">v2.9.83</b>　镜像站管理终端自动跳主站；修复账号改名；精简修改历史</div>
             <div><b style="color:#ffd34d">v2.9.82</b>　修复账号改名失效（取消次数限制）</div>
@@ -1798,7 +1803,6 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
             <div><b style="color:#ffd34d">v2.9.73</b>　联机能看到对面人机的子弹</div>
             <div><b style="color:#ffd34d">v2.9.72</b>　指挥可指挥 AI 并显示标记；手机自瞄不再消失</div>
             <div><b style="color:#ffd34d">v2.9.71</b>　房主掉线自动交接；服务端校验伤害与位置</div>
-          <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
           <div style="line-height:1.8">
             <div><b style="color:#ffd34d">v2.9.70</b>　指挥收进独立按钮；排行榜只收真人</div>
             <div><b style="color:#ffd34d">v2.9.69</b>　管理终端接入游戏服务器；5V5 联机修复</div>
@@ -1972,7 +1976,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.84',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.85',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -2020,6 +2024,10 @@ const CFG = {
 /* 难度表：影响 AI 的瞄准误差、射速、点射长度、波后停顿与预判（1V1 的人机对手同样生效） */
 /* 难度不只是「手速倍率」：strafe = 走位强度（0 站桩对射）、retreat = 残血是否退回掩体、
    flank = 看不见目标时是否绕侧，避免三档只是同一套行为的快慢缩放。 */
+/* 画面内的坐标单位是像素（px）；给玩家看的距离统一换算成米，比例 40px = 1米 */
+const PX_PER_M = 40;
+function pxToM(px){ return Math.max(0, Number(px)||0) / PX_PER_M; }
+function fmtDist(px){ return pxToM(px).toFixed(1)+'米'; }
 const DIFFS = {
   easy:   { aimError:0.22, aimPx:26, fireMul:1.45, engageMin:150, burstMin:2, burstMax:3, restMin:1.0, restMax:1.6, lead:0.0, strafe:0.55, retreat:false, flank:false },
   normal: { aimError:0.13, aimPx:15, fireMul:1.02, engageMin:150, burstMin:2, burstMax:4, restMin:0.7, restMax:1.1, lead:0.5, strafe:1.0, retreat:false, flank:true },
@@ -2319,13 +2327,13 @@ function weaponAudit(){
 /* 说明书里的武器段：从表里现算，改数值不会再出现「说明写 130、实际 78」 */
 function weaponRangeHtml(){
   const rows=weaponAudit();
-  const bands=[['贴脸 · 420px 内',0,420],['近距 · 420~720px',420,720],['中距 · 720~1000px',720,1000],
-    ['远距 · 1000~1400px',1000,1400],['超远 · 1400px 以上',1400,99999]];
+  const bands=[['贴脸 · 10.5米内',0,420],['近距 · 10.5~18米',420,720],['中距 · 18~25米',720,1000],
+    ['远距 · 25~35米',1000,1400],['超远 · 35米以上',1400,99999]];
   return bands.map(function(b){
     const list=rows.filter(function(x){ return x.range>=b[1] && x.range<b[2]; });
     if(!list.length) return '';
-    return b[0]+'：'+list.map(function(x){ return x.name+'('+Math.round(x.dps)+'/'+Math.round(x.range)+')'; }).join('、');
-  }).filter(Boolean).join('；')+'。括号里是「每秒伤害 / 射程」，功率按同一把尺子换算（P=DPS×(射程/800)^0.55 恒定），所以贴脸枪的 DPS 只在自己那段距离兑现。';
+    return b[0]+'：'+list.map(function(x){ return x.name+'('+Math.round(x.dps)+'/'+fmtDist(x.range)+')'; }).join('、');
+  }).filter(Boolean).join('；')+'。括号里是「每秒伤害 / 射程」，功率按同一把尺子换算，所以贴脸枪的 DPS 只在自己那段距离兑现。';
 }
 function weaponSustainHtml(){
   const rows=weaponAudit().slice().sort(function(a,b){ return b.sustain-a.sustain; });
@@ -4068,10 +4076,9 @@ function damagePlayer(victim, bullet){
   if(victim.isHuman || (bullet.owner && bullet.owner.isHuman)) sHit(); // 只有命中人类相关才响命中音
   if(victim.hp<=0) killPlayer(victim,bullet.owner);
 }
-/* 电脑端连杀全屏特效：复用原本闲置的 #screenFlash 与 .scoreBanner 样式。
-   手机端屏幕小，保持原来的朴素连杀小字，不触发全屏闪光/大横幅。 */
+/* 连杀全屏播报（手机端 + 电脑端共用）：#screenFlash 边缘闪光 + .scoreBanner 大横幅。
+   手机端通过 body.is-touch 的响应式字号适配，不再退回朴素小字。 */
 function playKillFx(team,streak){
-  if(isTouch) return;
   const flash=document.getElementById('screenFlash');
   if(flash){
     // 连杀重入：先清类+强制 reflow，保证每次都从头播放 0.4s 动画
@@ -4192,18 +4199,9 @@ function killPlayer(victim,killer){
     spawnParticle(victim.x,victim.y,Math.cos(a)*sp,Math.sin(a)*sp,killer.team==='red'?'#ff5b6e':'#4dc3ff',0.6+rng()*0.4,4+rng()*4); }
   spawnRing(victim.x,victim.y,'#ffffff',80);
   spawnRing(victim.x,victim.y, killer.isHuman ? (currentSkin().main||'#ff5b6e') : (killer.team==='red'?'#ff5b6e':'#4dc3ff'), 50);
-  // 连杀提示
+  // 连杀提示：手机端与电脑端统一播报风格（全屏闪光 + 大横幅）
   if(killer.isHuman){
-    if(killer.streak>=2){
-      if(isTouch){
-        // 手机端：保持原来的朴素小字，不加全屏特效
-        const ov=document.createElement('div');
-        ov.style.cssText='position:fixed;top:25%;left:50%;transform:translateX(-50%);font-size:28px;font-weight:900;color:#ffd700;text-shadow:0 0 20px rgba(255,200,0,.8);z-index:80;animation:popScale .4s ease';
-        ov.textContent = killer.streak>=5 ? '★ 无情收割 ★' : killer.streak>=3 ? '🔥 三连杀！' : '双杀！';
-        document.body.appendChild(ov);
-        setTimeout(()=>ov.remove(),1200);
-      } else playKillFx(killer.team,killer.streak); // 电脑端：全屏闪光 + 大横幅（替代小字，避免重复刷屏）
-    }
+    if(killer.streak>=2) playKillFx(killer.team,killer.streak);
   }
   /* 升级：人机与玩家同一套规则。以前这段写在 killer.isHuman 里，AI 永远 100 血 1 倍伤害，
      15 杀后玩家 200 血 1.47 倍伤害打 100 血的 AI，后半局彻底单向。现在双方都能升，收益有硬上限。 */
@@ -6915,7 +6913,7 @@ function shareCardMake(){
     c.fillStyle='rgba(255,255,255,.05)'; c.fillRect(48,by,W-96,74);
     c.fillStyle='#67e8f9'; c.font='700 13px sans-serif'; c.fillText('我的最远击杀',64,by+26);
     c.fillStyle='#e8f0ff'; c.font='600 15px sans-serif';
-    c.fillText(fitTxt(c,'击杀 '+r.best.v+' · 距离 '+r.best.d+'m'+(r.best.w?(' · '+r.best.w):''),W-96-32),64,by+54);
+    c.fillText(fitTxt(c,'击杀 '+r.best.v+' · 距离 '+fmtDist(r.best.d)+(r.best.w?(' · '+r.best.w):''),W-96-32),64,by+54);
   } else if(r.k>0){
     const by=yy+4*34+18;
     c.fillStyle='rgba(255,255,255,.05)'; c.fillRect(48,by,W-96,74);
@@ -6975,12 +6973,12 @@ function renderEndHighlights(p1){
     +'<span>最高连杀</span><b style="color:#ffd34d">'+((state.maxStreak||0)>1?('×'+state.maxStreak):'—')+'</b></div>';
   if(best){
     html+='<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#9fb2d0;padding:2px 0">'
-      +'<span>你的最远击杀</span><b style="color:#a5f3fc">'+esc(best.k)+' → '+esc(best.v)+' · '+best.d+'px</b></div>';
+      +'<span>你的最远击杀</span><b style="color:#a5f3fc">'+esc(best.k)+' → '+esc(best.v)+' · '+fmtDist(best.d)+'</b></div>';
   }
   if(!log.length) html+='<div style="font-size:11.5px;color:#8fa1bf;padding:4px 0 0">本局没有产生击杀记录（时间到或提前结束）</div>';
   if(mine.length){
     html+='<div style="font-size:11.5px;color:#9fb2d0;padding:4px 0 0;line-height:1.7">你最后的击杀：'
-      + mine.slice(-3).map(x=>esc(x.v)+'（'+x.d+'px · '+esc(x.w)+'）').join('；') +'</div>';
+      + mine.slice(-3).map(x=>esc(x.v)+'（'+fmtDist(x.d)+' · '+esc(x.w)+'）').join('；') +'</div>';
   }
   if(lv){
     html+='<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)">'
@@ -7029,7 +7027,7 @@ function renderEndHighlights(p1){
           +'<span style="flex:none;color:#8fa1bf;font-variant-numeric:tabular-nums">'+mm+':'+ss+'</span>'
           +'<span style="flex:1;min-width:0;font-weight:800;color:#e8f0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
           +'<b style="color:'+col+'">'+esc(k.k)+'</b> <span style="color:#8fa1bf">→</span> '+esc(k.v)+'</span>'
-          +'<span style="flex:none;color:#8fa1bf;font-size:10.5px">'+(k.d||0)+'px'+(k.w?(' · '+esc(k.w)):'')+'</span></div>';
+          +'<span style="flex:none;color:#8fa1bf;font-size:10.5px">'+fmtDist(k.d||0)+(k.w?(' · '+esc(k.w)):'')+'</span></div>';
       }).join('');
       wrap.appendChild(cv); wrap.appendChild(legend); wrap.appendChild(list);
       box.innerHTML=html; box.style.display='block';
@@ -7096,7 +7094,7 @@ function updateSelSkillTip(){
   const sk=r.skill||{};
   const wpk=(currentWeapon()||WEAPONS.rifle).id, w=WEAPONS[wpk]||WEAPONS.rifle;
   el.textContent='当前技能：'+(sk.name||'—')+'（冷却 '+String(sk.cd||0)+' 秒）'+(isTouch?' · 点技能按钮释放':' · 按 E 释放')
-    +'　|　'+w.name+'：'+wpDps(wpk)+' DPS · 有效射程 '+wpEffRange(wpk)+' · 弹匣 '+(w.mag||30);
+    +'　|　'+w.name+'：'+wpDps(wpk)+' DPS · 有效射程 '+fmtDist(wpEffRange(wpk))+' · 弹匣 '+(w.mag||30);
 }
 function selectRole(rowId, roleId, cls){
   const row=document.getElementById(rowId);
@@ -7274,9 +7272,9 @@ function buildWeaponChips(){
   rowWeapon.innerHTML = WEAPON_IDS.map(k=>{
     const w=WEAPONS[k];
     return '<button class="diffChip wpChip'+(w.id===cur?' sel':'')+'" data-w="'+w.id+'">'+w.name
-      +'<span class="chipSub">'+wpDpsTag(k)+' · 射程'+wpEffRange(k)+(WEAPONS[k].optics?(' · 视野'+wpVision(k)):'')+'</span>'
+      +'<span class="chipSub">'+wpDpsTag(k)+' · 射程'+fmtDist(wpEffRange(k))+(WEAPONS[k].optics?(' · 视野'+fmtDist(wpVision(k))):'')+'</span>'
       // 只给带倍镜的枪（真狙击）补一行：说明弹道被视野截断，别让玩家以为能打 2000 多米
-      +((WEAPONS[k].optics && wpRange(k)>wpEffRange(k)+1)?('<span class="chipSub2">有效射程 '+wpEffRange(k)+'（弹道 '+wpRange(k)+'，超出视野看不见）</span>'):'')
+      +((WEAPONS[k].optics && wpRange(k)>wpEffRange(k)+1)?('<span class="chipSub2">有效射程 '+fmtDist(wpEffRange(k))+'（弹道 '+fmtDist(wpRange(k))+'，超出视野看不见）</span>'):'')
       +'</button>';
   }).join('');
 }
@@ -8221,7 +8219,7 @@ function runSelfCheck(){
     ok('玩法说明写清参与度权重（不再是 200 伤害一刀切）', txt.indexOf('参与度')>=0 && txt.indexOf('50%')>=0, '说明里有 50/30/20 权重');
     ok('玩法说明与选枪卡都写了倍镜视野', txt.indexOf('带倍镜的枪看得更远')>=0 && wpVision('falcon')>wpVision('rifle'),
       '猎隼视野 '+wpVision('falcon')+'px / 步枪 '+wpVision('rifle')+'px');
-    ok('玩法说明的武器数值和公式一致', txt.indexOf(String(wpDps('shotgun'))+'/'+wpRange('shotgun'))>=0 && txt.indexOf(String(wpDps('rifle'))+'/'+wpRange('rifle'))>=0,
+    ok('玩法说明的武器数值和公式一致', txt.indexOf(String(wpDps('shotgun'))+'/'+fmtDist(wpRange('shotgun')))>=0 && txt.indexOf(String(wpDps('rifle'))+'/'+fmtDist(wpRange('rifle')))>=0,
       '霰弹 '+wpDps('shotgun')+'/'+wpRange('shotgun')+'、步枪 '+wpDps('rifle')+'/'+wpRange('rifle'));
   })();
 
@@ -8975,7 +8973,7 @@ function prepRender(){
   if(wrow) wrow.innerHTML=WEAPON_IDS.map(k=>{
     const w=WEAPONS[k];
     return '<button class="diffChip'+(k===PREP.myWeapon?' sel':'')+'" data-prep-w="'+k+'" style="line-height:1.35">'+w.name+
-      '<br><span style="font-size:9.5px;opacity:.72">'+wpDps(k)+'DPS 射程'+wpEffRange(k)+' 弹'+(w.mag||30)+'</span></button>';
+      '<br><span style="font-size:9.5px;opacity:.72">'+wpDps(k)+'DPS 射程'+fmtDist(wpEffRange(k))+' 弹'+(w.mag||30)+'</span></button>';
   }).join('');
   const foe=prepEl('prepFoe');
   if(foe){
@@ -11855,7 +11853,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.84')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.85')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -13989,6 +13987,7 @@ function buildHelp(){
     '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房，<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
     '<div><b>版本不一致怎么办</b>：进房时会带上规则集与版本号。房主发现规则集不同（两边伤害/射速口径都可能不一样）会直接拒房并提示刷新；只差小版本则照常开局，但会写明「本局按房主规则结算」。遇到提示刷新就刷新一次，别在规则不一致的房间里打。</div>'+
     '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
+    '<div><b>在学校游玩时使用局域网</b>：在学校和同学一起玩时，请在联机对战页顶部切到「局域网」标签（同 WiFi 免安装）。</div>'+
     '<div><b>同 WiFi 房间（局域网，免安装）</b>：联机页顶部第四个标签「局域网」。任何玩家直接打开网页就行，不用装任何东西：房主在自己页面点「开 5V5 房 / 开 2V2 房 / 开 1V1 房」创建房间后，房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签，会在「同 WiFi 房间」列表里自动看到房主开的房，点一下直接加入。如果学校/公共 WiFi 出口 IP 不一样导致搜不到，两边在「组名」里填相同的字（如 class32）点启用，就能互相发现。想用官方匹配就在顶部切回 1V1 / 2V2 / 5V5。另有「手动连接局域网主机」保留给运行了局域网版服务端的房主，普通玩家不用管。</div>'+
     '<div><b>1V1 / 2V2 怎么匹配</b>：1V1 点「快速匹配」会先盯 3 轮公告板（约 4 秒）看看有没有人也在等，找到就直接进对方的房，找不到才自己开房挂上去等人；两个人前后脚点匹配也会被认成同一间房，不会各开一间各等各的。2V2 点「创建房间」拿到 5 位房间码，队友输码进房，人不够就在准备室点「一键补满」加人机，然后各自点「准备」开局。</div>'+
     '<div><b>联机里看得到的子弹</b>：队友和对手（包括对面人机）开火时，你屏幕上会同步飞出同色弹头（红队红、蓝队蓝），打到墙/掩体就停。v2.9.73 修过一个问题：以前只同步真人玩家的开火，房主本机模拟的人机开火不广播，所以「对面人机的子弹看不见」。</div>'+
@@ -14026,7 +14025,7 @@ function buildHelp(){
     '<div><b>后台体检（自动，已无「运行自检」UI）</b>：进入主菜单后会在后台静默检查本机存档、布局坐标、设置、核心组件和线上版本，不占屏、不出声、对局中不跑；发现异常时设置齿轮挂红点并弹窗列出问题，能修的（存档损坏、布局坐标失效、自瞄被旧版误关、有新版本）点「一键修复」即可，修完自动复查。设置里的按钮只有「检查版本更新」，玩家端和作者终端都不再有「运行自检」按钮或自检面板。</div>'+
     '<h5>五、规则说明</h5>'+
     '<div>· 每人 100 点血量，阵亡后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。复活等待从 '+CFG.respawnTime.toFixed(1)+' 秒起，<b>每多死一次 +0.35 秒，最多 6 秒</b>；阵亡时顶部显示倒计时，镜头自动切到活着的队友，点「切换队友」可以挨个看（手机端同样直接点，v2.9.74 修了触摸时点不动的问题）。<br>'
-    +'· <b>视野</b>：只看得见 '+VISION.range+'px 以内、中间没有掩体的敌人（<b>带倍镜的枪看得更远</b>：猎隼 +560、电磁炮 +520、连发狙击 +360、十字弩 +300、精确步枪 +260、左轮 +140；倍镜只扩视野，不放宽射程）；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，但雷达上的点<b>不透视墙</b>——画面上还是得自己看见才画得出来。所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
+    +'· <b>视野</b>：只看得见 '+fmtDist(VISION.range)+' 以内、中间没有掩体的敌人（<b>带倍镜的枪看得更远</b>：猎隼 +14米、电磁炮 +13米、连发狙击 +9米、十字弩 +7.5米、精确步枪 +6.5米、左轮 +3.5米；倍镜只扩视野，不放宽射程）；视野外的敌人不会出现在画面和雷达上。<b>被打中的人会在雷达上亮 '+VISION.spotT+' 秒</b>，但雷达上的点<b>不透视墙</b>——画面上还是得自己看见才画得出来。所以减速、持续伤害的枪能当半个探点用。看不见不代表安全——对手同样看不见你，绕后、卡墙、探点才有意义。<br>'
     +'· <b>雷达怎么看</b>：像王者的小地图——<b>亮的地方才是你看得见的地方</b>（带倍镜范围更大），其余整块压暗；<b>掩体背后会拉出阴影</b>，也就是说墙后面的人即便在亮圈范围内你其实也看不到。亮区跟着你移动，亮区边缘不画白圈线，明暗直接过渡；雷达位置/大小/透明度都能在设置或布局里改。亮区外的点只是情报（队友看到的、被打中暴露的、以及敌人开火的橙色火光），不代表你看得见人。<br>'
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     '· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
@@ -14034,12 +14033,12 @@ function buildHelp(){
     '· <b>据点读数</b>：进度条上方写「我方 x · 敌方 y / '+CAPTURE_WIN+'」，下方写圈内实况——「圈内我方 3 人 · 推进中」「圈内 2 对 2 · 人数相等，进度冻结」「圈内敌方 2 人 · 被反推」「圈内没人 · 进度回落」，僵持超过 2 秒还会标出僵持秒数。视野会藏住圈里的敌人，这里只给人数，不给位置。<b>小地图上也有据点标记</b>（圆圈 A + 进度弧 + 两边据点分圆点画在圈内下沿，冷却时变黄；标记整块裁在小地图里，不会溢到面板外面），据点不在画面里也能一眼找到方向和谁在推。面板在顶栏下方，不再压住下路交火。<br>'+
     '· <b>5V5 联机怎么算</b>：房主端算<b>比分、据点进度、据点分、剩余时间</b>，其余九端只读，所以十个人看到同一个数字；客机的据点进度在两包之间按同一套速率外推，不会出现两端差半格。房主退菜单或直接关页面会广播「房主已离开」，其余人 3 秒内看到提示、再 2 秒按当前比分结算（不会卡在最后一帧，也不会各自算出不同结果）。入房要<b>规则集一致</b>，版本不同的客户端会被房主当场拒房并显示双方版本；房间满员或已经开局，新人只会看到「房间已满 / 已开局」，不会自己另开一间。<b>人机状态 2Hz、血量不变不重发</b>，满编局的上行只有原来的一半左右。<br>'
     +'· <b>房主掉线怎么办</b>：5V5 的比分、据点、计时由房主统一广播；房主 3.5 秒没有包，按槽位顺序（xr1→xr2→…→xb5）由下一位在线真人接管，人机也一起交给新房子继续跑，不会再出现「一排静止靶」；只有全桌只剩你一个时才按当前比分结算。<br>'
-    +'· <b>服务器会查位置和伤害</b>：上报坐标超过合法移速（620px/s）会被拉回原位，单发伤害超 130、或同一人 1 秒内累计超 260 会被整包丢掉；这两条在服务器进程里跑，改客户端也绕不过去。血量与击杀仍在客户端结算（见「十、数值与规则」）。<br>'
+    +'· <b>服务器会查位置和伤害</b>：上报坐标超过合法移速（15.5米/秒）会被拉回原位，单发伤害超 130、或同一人 1 秒内累计超 260 会被整包丢掉；这两条在服务器进程里跑，改客户端也绕不过去。血量与击杀仍在客户端结算（见「十、数值与规则」）。<br>'
     +'· <b>管理终端的规则也是服务器下发的</b>：公告、维护模式、封禁/禁言、角色调参、武器与换弹调参，全部存在游戏服务器上（不是只存你这台设备）；玩家一进游戏、之后每 45 秒各拉一次，终端改完全服下一局就跟着变，断网或换设备都不会回到旧数值。<br>'
     +'· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（'+WEAPON_IDS.map(function(k){return WEAPONS[k].name+' '+WEAPONS[k].mag;}).join('、')+'），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
     '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
-    '· <b>武器视野</b>：选枪卡上的「视野」= 拿这把枪能识别敌人的距离（基础 '+VISION.range+'px + 倍镜）。带倍镜的枪看得更远，但同样要视线不被掩体挡住。视野外的人不画，<b>他打出来的子弹也不画</b>——只会在雷达上亮一个火光点，不再出现「看不见人却看得见弹道」的白送测向。<br>'
+    '· <b>武器视野</b>：选枪卡上的「视野」= 拿这把枪能识别敌人的距离（基础 '+fmtDist(VISION.range)+' + 倍镜）。带倍镜的枪看得更远，但同样要视线不被掩体挡住。视野外的人不画，<b>他打出来的子弹也不画</b>——只会在雷达上亮一个火光点，不再出现「看不见人却看得见弹道」的白送测向。<br>'
     +'· <b>计时口径</b>：倒计时、复活等待、换弹、技能冷却都按真实秒数走，低帧率设备也不会变慢；结算「用时」也是真实时间，不会再出现「用时超过限时」。物理步长仍钳在 33ms，掉帧时移动不会穿墙。<br>'+
     '· <b>武器射程</b>：'+weaponRangeHtml()+'<br>'+
     '· <b>爆发 ≠ 持续</b>：'+weaponSustainHtml()+'<br>'+
@@ -14092,10 +14091,10 @@ function buildHelp(){
     +'<div style="font-size:12px;color:#9fb2d0;margin-bottom:6px">当前版本 '+((document.getElementById('verTag')||{}).textContent||'')+'，下表由游戏内实际数值现场生成，改一次数值这里跟着变，不会出现说明书和实战对不上的情况。</div>'
     +'<div class="tblWrap"><table style="font-size:12.5px;'+(narrow?'min-width:0;width:100%':'')+'"><tr><th>武器</th><th>DPS</th><th>有效射程</th><th>弹匣</th><th>换弹</th>'+(narrow?'':'<th>特点</th>')+'</tr>'+
       WEAPON_IDS.map(k=>{const w=WEAPONS[k];
-        return '<tr><td style="white-space:nowrap">'+w.name+'</td><td>'+wpDps(k)+'</td><td>'+wpEffRange(k)+'</td><td>'+(w.mag||30)+'</td><td>'+((w.reload||2).toFixed(1))+'s</td>'+(narrow?'':'<td style="text-align:left">'+w.desc+'</td>')+'</tr>';
+        return '<tr><td style="white-space:nowrap">'+w.name+'</td><td>'+wpDps(k)+'</td><td>'+fmtDist(wpEffRange(k))+'</td><td>'+(w.mag||30)+'</td><td>'+((w.reload||2).toFixed(1))+'s</td>'+(narrow?'':'<td style="text-align:left">'+w.desc+'</td>')+'</tr>';
       }).join('')+'</table></div>'
     +'<div style="font-size:12px;color:#9fb2d0;margin-top:4px">武器特点：'+WEAPON_IDS.map(k=>WEAPONS[k].name+'——'+WEAPONS[k].desc).join('；')+'。</div>'
-    +'<div style="font-size:12px;color:#9fb2d0;line-height:1.8"><b>有效射程 = min(弹道射程, 视野)</b>：看不见就打不着，所以表里写的是真正能交火的距离；猎隼弹道 2278、视野 1000，有效射程就是 1000。DPS 与射程以突击手（12 伤 / 0.28 秒射速 / 760 弹速 / 1.2 秒弹道寿命）为基准，别的角色按自身伤害与射速等比换算：<b>射程越远 DPS 越低</b>，近距离枪打不到中距离，远距离枪也压不住贴脸。</div>'
+    +'<div style="font-size:12px;color:#9fb2d0;line-height:1.8"><b>有效射程 = min(弹道射程, 视野)</b>：看不见就打不着，所以表里写的是真正能交火的距离；猎隼弹道 '+fmtDist(wpRange('falcon'))+'、视野 '+fmtDist(wpVision('falcon'))+'，有效射程就是 '+fmtDist(wpEffRange('falcon'))+'。DPS 与射程以突击手（12 伤 / 0.28 秒射速 / 760 弹速 / 1.2 秒弹道寿命）为基准，别的角色按自身伤害与射速等比换算：<b>射程越远 DPS 越低</b>，近距离枪打不到中距离，远距离枪也压不住贴脸。</div>'
     +'<div>· <b>弹药与换弹</b>：打空自动换弹，按 R 可提前换；换弹期间不能开火，所以别把弹匣打空再找掩体。换弹时准星下方出现环形进度盘，外圈走完即完成。<br>'
     +'· <b>换弹时间可调</b>：管理终端 →「换弹速度」——全局倍率（0.3~3 倍）或单独给某把枪指定秒数，点「同步全服」后所有玩家生效；上面武器表显示的就是当前生效值。<br>'
     +'· <b>精度</b>：散布 = 基础散布 ×（1+跑动比例×1.2）×（1+后坐累积×2）+ 跑动附加 0.055 弧度。附加项是加法，所以<b>基础散布接近 0 的狙击跑起来一样飘</b>，站定才准；连续开火后坐会一直累积到停火。<br>'
@@ -14197,7 +14196,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.84 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.85 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
