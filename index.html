@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.85</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.86</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1106,7 +1106,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.85 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.86 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1722,7 +1722,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.85</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.86</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1788,7 +1788,8 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
-            <div><b style="color:#ffd34d">v2.9.85</b>　联机页加局域网提示；距离统一显示为米；手机端支持连杀播报；修改历史标题归位</div>
+            <div><b style="color:#ffd34d">v2.9.86</b>　修复 5V5 接管与双房主、1V1 掉线同步和 MVP、版本校验、跨站 CORS、自检存档、刷新误降画质</div>
+            <div><b style="color:#ffd34d">v2.9.86</b>　联机页加局域网提示；距离统一显示为米；手机端支持连杀播报；修改历史标题归位</div>
             <div><b style="color:#ffd34d">v2.9.84</b>　修复命中率超过 100%：技能/爆炸/贯穿伤害按弹丸去重计数</div>
             <div><b style="color:#ffd34d">v2.9.83</b>　镜像站管理终端自动跳主站；修复账号改名；精简修改历史</div>
             <div><b style="color:#ffd34d">v2.9.82</b>　修复账号改名失效（取消次数限制）</div>
@@ -1976,7 +1977,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.85',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.86',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -4495,6 +4496,10 @@ function runMarkSave(on){
   try{ lsSet(RUN_KEY,{t:Date.now(), on:on?1:0, mode:state.mode||'', tier:PERF.tier,
     fps:Math.round(PERF.fps||0), heap:heap, parts:state.particles.length, dpr:+(VIEW.dpr||0).toFixed(2)}); }catch(e){}
 }
+function runMarkCleanExit(){
+  runMarkAt=0;
+  try{ const m=lsGet(RUN_KEY,null); if(m && m.on) lsSet(RUN_KEY, Object.assign({}, m, {on:0, clean:1, t:Date.now()})); }catch(e){}
+}
 function runMarkCheck(){
   let m=null; try{ m=lsGet(RUN_KEY,null); }catch(e){}
   if(!m || !m.on) return;
@@ -6729,6 +6734,9 @@ function endMatch(winner){
     state.loserMvp=calcMVP(state.winner==='red'?'blue':(state.winner==='blue'?'red':null)) ||
       calcMVP(state.scores.red>=state.scores.blue?'blue':'red');
   }
+  // 挂机 0/0/0 不评 MVP（1V1 / 5V5 同一口径）：以前 1V1 把 0 杀玩家硬塞成金色最佳射手
+  if(state.mvp && !loserMvpValid(state.mvp)) state.mvp=null;
+  if(state.loserMvp && !loserMvpValid(state.loserMvp)) state.loserMvp=null;
   // 用时取实际对局时长（以前取配置时长，115 秒结束也显示 3:00）
   const _elapsed=Math.max(0, Math.round((performance.now()-(state.matchT0||performance.now()))/1000));
   const min=Math.floor(_elapsed/60), sec=_elapsed%60;
@@ -6789,13 +6797,15 @@ function endMatch(winner){
   const isDraw = state.winner==='draw';
   const soloMvp = state.mode==='1v1' || isDraw;
   const mvpTag='最佳射手'+(soloMvp?'':' · '+(state.mvp&&state.mvp.team==='red'?'红队':'蓝队'));
-  mvpWrap.innerHTML = state.mvp ? mvpCardHTML(state.mvp, soloMvp?'MVP':'MVP · 胜方', mvpTag, true) : '';
+  mvpWrap.innerHTML = state.mvp ? mvpCardHTML(state.mvp, soloMvp?'MVP':'MVP · 胜方', mvpTag, true)
+    : '<div class="mvpCard loser empty"><div style="color:#8fa1bf;font-size:12px;text-align:center;line-height:1.6">本局没有有效战绩<br><span style="font-size:10.5px;opacity:.8">0 杀 0 伤害不评 MVP</span></div></div>';
   const dupMvp = !!(state.mvp && state.loserMvp && state.mvp===state.loserMvp);
   // 败方 MVP 必须真有战绩：以前败方全员 0 杀 0 死 0 伤害时也会随便挑一个人发「虽败犹荣」，
   // 卡片上写着 0/0/0，看起来像统计出错。
   const loserValid = loserMvpValid(state.loserMvp);
-  loserWrap.innerHTML = (loserValid && !dupMvp) ? mvpCardHTML(state.loserMvp,'败方 MVP','虽败犹荣', false)
-    : '<div class="mvpCard loser empty"><div style="color:#8fa1bf;font-size:12px;text-align:center;line-height:1.6">败方本局没有有效战绩<br><span style="font-size:10.5px;opacity:.8">0 杀 0 伤害不评 MVP</span></div></div>';
+  loserWrap.innerHTML = (state.mvp===null) ? ''
+    : ((loserValid && !dupMvp) ? mvpCardHTML(state.loserMvp,'败方 MVP','虽败犹荣', false)
+      : '<div class="mvpCard loser empty"><div style="color:#8fa1bf;font-size:12px;text-align:center;line-height:1.6">败方本局没有有效战绩<br><span style="font-size:10.5px;opacity:.8">0 杀 0 伤害不评 MVP</span></div></div>');
   confetti();
   document.querySelectorAll('.recordBadge').forEach(e=>e.remove());
   // 结算内容比视口高时给出「下滑」提示，别让按钮静默躺在屏幕外
@@ -7959,14 +7969,18 @@ function runSelfCheck(){
       const lx=el.style.getPropertyValue('--lx')||'', ly=el.style.getPropertyValue('--ly')||'';
       const moved = lx.indexOf('33')>=0 && ly.indexOf('47')>=0;
       L.reload=old; layApply();
-      // 透明度：写进设置后 applySettings 必须真的改到元素上
+      // 透明度：写进设置后 applySettings 必须真的改到元素上（跑完原样还原存档，不能留下测试值）
       const gs=lsGet('gunSettings',{})||{};
-      const keep=JSON.stringify(gs);
-      lsSet('gunSettings', Object.assign({}, gs, {reloadAlpha:55}));
-      applySettings();
-      const op=parseFloat(el.style.opacity);
-      lsSet('gunSettings', JSON.parse(keep));
-      applySettings();
+      const oldRaw=localStorage.getItem('gunSettings');
+      let op=0;
+      try{
+        lsSet('gunSettings', Object.assign({}, gs, {reloadAlpha:55}));
+        applySettings();
+        op=parseFloat(el.style.opacity);
+      } finally {
+        try{ if(oldRaw===null) localStorage.removeItem('gunSettings'); else localStorage.setItem('gunSettings', oldRaw); }catch(e){}
+        try{ applySettings(); }catch(e){}
+      }
       ok('换弹提示可拖动（坐标存进布局）+ 透明度可调', !!chip && !!L.reload && moved && Math.abs(op-0.55)<0.02,
         '拖动坐标 '+(lx||'-')+'/'+(ly||'-')+'，透明度 '+el.style.opacity+'（测试值 55%）');
     })();
@@ -7981,12 +7995,16 @@ function runSelfCheck(){
       const moved = lx.indexOf('62')>=0 && ly.indexOf('35')>=0;
       L.mag=old; layApply();
       const gs=lsGet('gunSettings',{})||{};
-      const keep=JSON.stringify(gs);
-      lsSet('gunSettings', Object.assign({}, gs, {magAlpha:60}));
-      applySettings();
-      const op=parseFloat(el.style.opacity);
-      lsSet('gunSettings', JSON.parse(keep));
-      applySettings();
+      const oldRaw=localStorage.getItem('gunSettings');
+      let op=0;
+      try{
+        lsSet('gunSettings', Object.assign({}, gs, {magAlpha:60}));
+        applySettings();
+        op=parseFloat(el.style.opacity);
+      } finally {
+        try{ if(oldRaw===null) localStorage.removeItem('gunSettings'); else localStorage.setItem('gunSettings', oldRaw); }catch(e){}
+        try{ applySettings(); }catch(e){}
+      }
       ok('弹匣提示可拖动 + 透明度独立可调', !!chip && !!L.mag && moved && Math.abs(op-0.60)<0.02,
         '拖动坐标 '+(lx||'-')+'/'+(ly||'-')+'，透明度 '+el.style.opacity+'（测试值 60%）');
     })();
@@ -8079,7 +8097,7 @@ function runSelfCheck(){
 
     /* 房主接管：选举 + 人机归属 */
     const S={members:NET55.members, live:NET55.live, slot:NET55.slot, host:NET55.host,
-      code:NET55.code, hostTk:NET55.hostTk, tookOver:NET55.tookOver, players:state.players};
+      code:NET55.code, hostTk:NET55.hostTk, tookOver:NET55.tookOver, players:state.players, tk:NET55.tk};
     try{
       NET55.code=''; NET55.host=false;
       NET55.members=[{slot:'xr1',name:'甲',bot:0},{slot:'xr2',name:'乙',bot:0},
@@ -8099,10 +8117,19 @@ function runSelfCheck(){
       ok('接管后房主代发的人机改由本机模拟（人不会站着不动）',
         NET55.host===true && fake[1].isRemote===false && fake[1].isHuman===false,
         'host='+NET55.host+'，人机 isRemote='+fake[1].isRemote);
+      // 旧房主回来收到 host2 必须让位，并把本机跑着的人机改回远端（否则两端两套人机）
+      NET55.members=[{slot:'xr1',name:'甲',bot:0},{slot:'xr2',name:'乙',bot:0},{slot:'xr3',name:'人机·灰狼',bot:1}];
+      NET55.slot='xr1'; NET55.host=true; NET55.tookOver=0; NET55.tk='tkA'; NET55.code='T1';
+      const fake2=[{netSlot:'xr1',isHuman:true,isRemote:false},{netSlot:'xr3',isRemote:false,isHuman:false}];
+      state.players=fake2;
+      net55OnMsg({m55:1,t:'host2',tk:'tkB',slot:'xr2',members:NET55.members});
+      ok('旧房主收到 host2 会让位且人机交还远端（不再两套 AI）',
+        NET55.host===false && NET55.hostTk==='tkB' && fake2[1].isRemote===true && fake2[1].isHuman===false,
+        'host='+NET55.host+'，hostTk='+NET55.hostTk+'，人机 isRemote='+fake2[1].isRemote);
     }finally{
       state.players=S.players;
       NET55.members=S.members; NET55.live=S.live; NET55.slot=S.slot; NET55.host=S.host;
-      NET55.code=S.code; NET55.hostTk=S.hostTk; NET55.tookOver=S.tookOver;
+      NET55.code=S.code; NET55.hostTk=S.hostTk; NET55.tookOver=S.tookOver; NET55.tk=S.tk;
     }
 
     /* 5V5 版本/规则集校验：房主必须拒掉不同 ruleset 的人 */
@@ -8186,17 +8213,24 @@ function runSelfCheck(){
         'capDuty='+!!b1.capDuty+' hunt='+(b1.huntX!=null));
     } finally { state.netMode=oldNet; }
     arena.restore();
-    /* 自瞄存档：老版本联机写坏的 off 会被修回，用户自己关的仍然尊重 */
+    /* 自瞄存档：老版本联机写坏的 off 会被修回，用户自己关的仍然尊重；跑完原样还原，不能污染玩家存档 */
     try{
-      const oldAim=state.autoAim, oldMark=lsGet('gunAimUserOff',null);
-      lsSet('gunAimUserOff',0);
-      lsSet('gunSettings', Object.assign({}, lsGet('gunSettings',{})||{}, {autoAim:'off'}));
-      applySettings();
-      ok('老存档里被联机写死的「自动瞄准关闭」会自动修回开启', state.autoAim===true);
-      lsSet('gunAimUserOff',1); applySettings();
-      ok('用户自己在设置里关掉的自动瞄准仍然保持关闭', state.autoAim===false);
-      if(oldMark===null) lsSet('gunAimUserOff',0); else lsSet('gunAimUserOff',oldMark);
-      state.autoAim=oldAim===false?false:true;
+      const oldAim=state.autoAim;
+      const oldSetRaw=localStorage.getItem('gunSettings');
+      const oldMarkRaw=localStorage.getItem('gunAimUserOff');
+      try{
+        lsSet('gunAimUserOff',0);
+        lsSet('gunSettings', Object.assign({}, lsGet('gunSettings',{})||{}, {autoAim:'off'}));
+        applySettings();
+        ok('老存档里被联机写死的「自动瞄准关闭」会自动修回开启', state.autoAim===true);
+        lsSet('gunAimUserOff',1); applySettings();
+        ok('用户自己在设置里关掉的自动瞄准仍然保持关闭', state.autoAim===false);
+      }finally{
+        try{ if(oldSetRaw===null) localStorage.removeItem('gunSettings'); else localStorage.setItem('gunSettings', oldSetRaw); }catch(e){}
+        try{ if(oldMarkRaw===null) localStorage.removeItem('gunAimUserOff'); else localStorage.setItem('gunAimUserOff', oldMarkRaw); }catch(e){}
+        state.autoAim=oldAim;
+        try{ applySettings(); }catch(e){ state.autoAim=oldAim; }
+      }
     }catch(e){}
   })();
 
@@ -8436,6 +8470,11 @@ function runSelfCheck(){
     ok('联机入房带版本号，房主按规则集拒/放',
       /t:'join'[^}]*rs:CFG\.rulesetId/.test(String(netJoinByLobby)) || src.indexOf('m.rs!==CFG.rulesetId')>=0,
       'join 包带 rs/ver，房主收包时比对');
+    ok('版本不一致不再混房（5V5 hello / 1V1 join 都校验 ver）',
+      String(net55OnMsg).indexOf('m.ver')>=0 && String(netOnMsg).indexOf('m.ver!==CFG.version')>=0,
+      '5V5 和 1V1 都会拒绝版本不一致的对手');
+    ok('1V1 掉线判胜会广播 end11 让对手同步结算', String(netTick).indexOf("t:'end11'")>=0 && src.indexOf("m.t==='end11'")>=0);
+    ok('结算 0/0/0 不评 MVP（1V1/5V5 同口径）', String(endMatch).indexOf('loserMvpValid(state.mvp)')>=0);
   })();
 
   /* ---- 16. 难度是行为差异，不只是手速系数 ---- */
@@ -9024,7 +9063,7 @@ function prepGo(){
   // 房主宣布开局：把最终地图一起发给加入方，两边同时倒计时
   if(prepIsHost()){
     PREP.map=(PREP.map|0);
-    netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1), rs:CFG.rulesetId}, 1);
+    netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1), rs:CFG.rulesetId, ver:(CFG.version||'')}, 1);
     // 公共中转偶尔丢包：补发两次。客机没收到 'go' 就会停在准备室，房主视角看起来像“对方挂机”
     setTimeout(()=>{ try{ netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1)}, 1); }catch(e){} }, 500);
     setTimeout(()=>{ try{ netSend({t:'go', map:PREP.map, cap:(PREP.cap|0), time:(typeof PREP.time==='number'?PREP.time:-1)}, 1); }catch(e){} }, 1300);
@@ -9673,6 +9712,7 @@ async function net55Enter(quick, code, asHost){
   NET55.host=!!asHost && !quick;
   NET55.byTk={}; NET55.hostAt=0; NET55.startAt=0; NET55.lastSend=0; NET55.lastRcv=Date.now();
   NET55.seenHost=0; NET55.byeLeft=0; NET55.lostAt=0; NET55.endSentLocal=0; NET55.capSnap=null;
+  NET55.tookOver=0; NET55.hostTk=NET55.host?NET55.tk:''; NET55.deadAt=0;
   NET.role='a'; NET.isHost=true; NET.code=NET55.code;
   net55SubAll();
   if(NET55.host){
@@ -9820,7 +9860,7 @@ function startNet55Match(){
   NET55.lastSend=0; NET55.lastRcv=Date.now(); NET55.botT=0; NET55.metaT=0; NET55.endSent=0;
   NET55.byeLeft=0; NET55.lostAt=0; NET55.endSentLocal=0; NET55.watchT=0; NET55.capSnap=null;
   NET55.seenHost=1;                 // 自己这局已经有房主了
-  NET55.lastMeta=Date.now(); NET55.live={}; NET55.deadAt=0;
+  NET55.lastMeta=Date.now(); NET55.live={}; NET55.deadAt=0; NET55.tookOver=0;
   if(NET55.host) NET55.hostTk=NET55.tk;
   state.players.forEach(function(pp){ pp._txLast=null; pp.netQ=undefined; });
   NET.lastRcv=performance.now(); NET.peerWarn=false; NET.lastSend=0; window.__dropped=false;
@@ -9843,20 +9883,51 @@ function net55LiveHumans(){
   return out;
 }
 function net55Successor(){ const h=net55LiveHumans(); return h.length?h[0]:''; }
+/* 5V5 房主切换：人机归谁模拟只由 NET55.host 决定。
+   以前接管时把 isRemote 单向改成 false，旧房主让位时没有改回 true，结果两端各跑一套人机。 */
+function net55SyncBotOwnership(){
+  let local=0, changed=0;
+  if(!state.players) return {local:local, changed:changed};
+  for(const p of state.players){
+    if(!p.netSlot || p.netSlot===NET55.slot) continue;
+    const mem=(NET55.members||[]).find(function(x){ return x.slot===p.netSlot; });
+    const localBot=!!(NET55.host && mem && mem.bot);
+    p.isHuman=false;
+    const wantRemote=!localBot;
+    if(!!p.isRemote!==wantRemote){ p.isRemote=wantRemote; changed++; }
+    p.netTX=undefined; p.netTY=undefined;
+    if(localBot) local++;
+  }
+  return {local:local, changed:changed};
+}
+/* 旧房主让位：确定性交还控制权，并把本机原先在跑的人机全部改回远端 */
+function net55YieldHost(newTk, newSlot, quiet){
+  if(!NET55.host) return false;
+  NET55.host=false; NET55.hostTk=newTk||''; NET55.tookOver=0;
+  NET55.hostAt=0; NET55.startAt=0;
+  if(NET55.startTimer){ clearTimeout(NET55.startTimer); NET55.startTimer=null; }
+  NET55.seenHost=1; NET55.deadAt=0; NET55.lastMeta=Date.now();
+  const r=net55SyncBotOwnership();
+  if(!quiet){
+    const nm=(function(){ const x=(NET55.members||[]).find(function(q){ return q.slot===(newSlot||''); }); return x?x.name:(newSlot||'新房主'); })();
+    toastMsg('房主已切换给「'+nm+'」，本机交还控制权'+(r.changed?('（'+r.changed+' 个人机转为远端）'):''));
+  }
+  net55RenderMembers();
+  return true;
+}
 /* 接过房主的活：人机、据点、计时、比分都在本机内存里，直接接着跑，没人会回到静止靶 */
 function net55TakeOver(){
   if(NET55.host) return;
   NET55.host=true; NET55.hostTk=NET55.tk; NET55.tookOver=Date.now();
   NET55.seenHost=1; NET55.deadAt=0; NET55.lastMeta=Date.now();
-  let n=0;
-  for(const p of state.players){
-    const mem=(NET55.members||[]).find(function(x){ return x.slot===p.netSlot; });
-    if(p.netSlot && mem && mem.bot && p.isRemote){ p.isRemote=false; p.isHuman=false; p.netTX=undefined; n++; }
-  }
-  net55Ctl({m55:1,t:'host2',tk:NET55.tk,slot:NET55.slot,members:NET55.members});
+  const r=net55SyncBotOwnership();
+  const h2={m55:1,t:'host2',tk:NET55.tk,slot:NET55.slot,members:NET55.members};
+  net55Ctl(h2);
+  // 补发一次：旧房主从后台回来时可能错过第一条
+  setTimeout(function(){ try{ if(NET55.on && NET55.host && NET55.hostTk===NET55.tk) net55Ctl(h2); }catch(e){} }, 650);
   net55PushRoster(); net55RenderMembers();
   NET55.botT=0; NET55.metaT=0;
-  toastMsg('房主掉线，本机接管本局'+(n?('（'+n+' 个人机继续行动）'):''));
+  toastMsg('房主掉线，本机接管本局'+(r.local?('（'+r.local+' 个人机继续行动）'):''));
 }
 function net55Tick(dt){
   if(!state.netMode || !NET55.on || !NET.client) return;
@@ -9934,7 +10005,7 @@ function net55Tick(dt){
       if(NET55.metaT>=metaGap){
         NET55.metaT=0;
         const cap=cap0;
-        net55Ctl({m55:1,t:'meta55',host:NET55.tk,
+        net55Ctl({m55:1,t:'meta55',host:NET55.tk,slot:NET55.slot,
           sc:[state.scores.red|0, state.scores.blue|0],
           cs:[(state.capScore&&state.capScore.red)|0, (state.capScore&&state.capScore.blue)|0],
           cp:+(cap.p||0).toFixed(3), cd:+(cap.cd||0).toFixed(2), hold:+(cap.hold||0).toFixed(2),
@@ -10056,6 +10127,13 @@ function net55OnMsg(m){
       net55Pub(net55Topic(NET55.code,'ctl'), {m55:1,t:'reject55',tk:m.tk,why:'rs',rs:CFG.rulesetId,ver:CFG.version});
       return;
     }
+    if(NET55.host && (m.ver||'') !== (CFG.version||'')){
+      // 版本不一致也会混房：和规则集一样当场拒绝，提示双方刷新对齐
+      NET55.badVer=(NET55.badVer||0)+1;
+      if(NET55.badVer===1) toastMsg('对方版本 '+(m.ver||'未知')+' 与本机 '+CFG.version+' 不一致，已拒绝：请双方刷新页面后再进');
+      net55Pub(net55Topic(NET55.code,'ctl'), {m55:1,t:'reject55',tk:m.tk,why:'ver',ver:CFG.version,peerVer:m.ver||'未知'});
+      return;
+    }
     if(NET55.host && NET55.started){
       net55Pub(net55Topic(NET55.code,'ctl'), {m55:1,t:'busy55',tk:m.tk});
       return;
@@ -10106,9 +10184,10 @@ function net55OnMsg(m){
   }
   if(m.t==='reject55'){
     if(m.tk && m.tk!==NET55.tk) return;
-    NET55.seenHost=1; NET55.blocked='rs';
+    NET55.seenHost=1; NET55.blocked=m.why||'rs';
     if(NET55.decideTimer){ clearTimeout(NET55.decideTimer); NET55.decideTimer=null; }
-    toastMsg('对手版本 '+(m.ver||'较旧')+' / 本机 '+CFG.version+'，请刷新页面再来');
+    if(m.why==='ver') toastMsg('双方版本不一致（对方 '+(m.peerVer||m.ver||'未知')+' / 本机 '+CFG.version+'），请双方刷新页面后再进');
+    else toastMsg('对手版本 '+(m.ver||'较旧')+' / 本机 '+CFG.version+'，请刷新页面再来');
     net55Leave();
     return;
   }
@@ -10138,10 +10217,22 @@ function net55OnMsg(m){
   }
   if(m.t==='host2'){
     if(!m.tk || m.tk===NET55.tk) return;
-    NET55.hostTk=m.tk; NET55.seenHost=1; NET55.deadAt=0; NET55.lastMeta=Date.now();
+    if(NET55.host){
+      const mine=NET55_SLOTS.indexOf(NET55.slot), his=NET55_SLOTS.indexOf(m.slot||'');
+      // 原房主回来收到接管通知：无条件让位；若两人同时接管，按固定槽位顺序（xr1→xb5）裁决，不再比随机 tk
+      const yieldNow = !NET55.tookOver || (his>=0 && (mine<0 || his<mine));
+      if(yieldNow){
+        if(m.members) NET55.members=m.members;
+        net55YieldHost(m.tk, m.slot||'', false);
+        return;
+      }
+      return;
+    }
+    NET55.hostTk=m.tk; NET55.seenHost=1; NET55.deadAt=0; NET55.lastMeta=Date.now(); NET55.tookOver=0;
     if(m.members) NET55.members=m.members;
+    net55SyncBotOwnership();
     net55RenderMembers();
-    const nm=(function(){ const x=(NET55.members||[]).find(function(q){ return q.slot===(m.slot||''); }); return x?x.name:(m.slot||'新房子'); })();
+    const nm=(function(){ const x=(NET55.members||[]).find(function(q){ return q.slot===(m.slot||''); }); return x?x.name:(m.slot||'新房主'); })();
     toastMsg('房主已切换给「'+nm+'」，本局继续');
     return;
   }
@@ -10154,14 +10245,15 @@ function net55OnMsg(m){
   if(m.t==='meta55'){
     NET55.seenHost=1;                           // 房主在广播，自己不再抢
     NET55.lastMeta=Date.now(); NET55.deadAt=0;
-    if(m.host) NET55.hostTk=m.host;
     if(NET55.host){
-      // 双房主自我纠正：别人 tk 更小说明他是合法房主，我让位，免得两套比分同时广播
-      if(m.host && m.host!==NET55.tk && String(m.host)<String(NET55.tk)){
-        NET55.host=false; NET55.hostTk=m.host;
-        toastMsg('检测到原房主在线，本机交还控制权');
+      if(m.host && m.host!==NET55.tk){
+        const mine=NET55_SLOTS.indexOf(NET55.slot), his=NET55_SLOTS.indexOf(m.slot||'');
+        // 原房主回来发现别人已在广播：让位；同时接管则按固定槽位裁决（不比较随机 tk）
+        const yieldNow = !NET55.tookOver || (his>=0 && (mine<0 || his<mine));
+        if(yieldNow){ net55YieldHost(m.host, m.slot||'', false); }
+        else return;
       } else return;
-    }
+    } else if(m.host){ NET55.hostTk=m.host; }
     if(m.sc) state.scores={red:m.sc[0]|0, blue:m.sc[1]|0};
     if(m.cs) state.capScore={red:m.cs[0]|0, blue:m.cs[1]|0};
     if(state.cap){ state.cap.p=m.cp||0; state.cap.cd=m.cd||0; state.cap.hold=m.hold||0; state.cap.r=m.r||0; state.cap.b=m.b||0; }
@@ -10297,7 +10389,10 @@ function netOnMsg(m){
         return;
       }
       if(m.ver && CFG.version && m.ver!==CFG.version){
-        toastMsg('对手是 '+m.ver+'（你是 '+CFG.version+'）：本局按房主规则结算，退出重进可对齐');
+        NET.badVer=(NET.badVer||0)+1;
+        toastMsg('对手版本是 '+m.ver+'（你是 '+CFG.version+'），版本不一致，本局已拒绝：请双方刷新页面后再进');
+        try{ netPub(netTopic(NET.code,'b'), JSON.stringify({t:'reject', why:'ver', rs:CFG.rulesetId, ver:(CFG.version||''), peerVer:m.ver}), 1); }catch(e){}
+        return;
       }
       NET.foeUid=m.uid||null; NET.foeName=m.name||'对手';
       PREP.foeName=m.name||'对手'; PREP.foeRole=''; PREP.foeWeapon=''; PREP.foeReady=false; PREP.ready=false;
@@ -10323,10 +10418,15 @@ function netOnMsg(m){
       if(PREP.ready && PREP.foeReady){ prepSend(); prepGo(); }
     }
     else if(m.t==='go'){
-      // 规则集不再只是装饰：两边版本不同（比如一边还是老缓存）直接拦下，别打了半局才发现判定不一样
+      // 规则集/版本号不再只是装饰：两边版本不同（比如一边还是老缓存）直接拦下，别打了半局才发现判定不一样
       if(m.rs && m.rs!==CFG.rulesetId){
         NET.badRs=(NET.badRs||0)+1;
         if(NET.badRs<=2) toastMsg('对方版本与你不一致（'+m.rs+' ≠ '+CFG.rulesetId+'），请双方刷新页面后再开');
+        return;
+      }
+      if(m.ver && CFG.version && m.ver!==CFG.version){
+        NET.badVer=(NET.badVer||0)+1;
+        if(NET.badVer<=2) toastMsg('对方版本 '+m.ver+' 与本机 '+CFG.version+' 不一致，请双方刷新页面后再开');
         return;
       }
       if(typeof m.map==='number' && MAPS['1v1'][m.map]) PREP.map=m.map;
@@ -10335,20 +10435,30 @@ function netOnMsg(m){
       prepGo();
     }
     else if(m.t==='reject'){
-      // 房主拒房（规则集不一致）：别让客机一直等，直接退回联机页并说明原因
-      toastMsg(m.why==='rs' ? '房主版本与你不一致（'+((m.rs)||'?')+'），本局开不了：刷新页面再来' : '房主拒绝了这次进房');
+      // 房主拒房（规则集/版本不一致）：别让客机一直等，直接退回联机页并说明原因
+      toastMsg(m.why==='ver' ? '房主版本与你不一致（房主 '+((m.ver)||'?')+' / 本机 '+CFG.version+'），本局开不了：请双方刷新页面后再进'
+        : (m.why==='rs' ? '房主版本与你不一致（'+((m.rs)||'?')+'），本局开不了：刷新页面再来' : '房主拒绝了这次进房'));
       NET.prepEntered=false;
       try{ document.getElementById('prepScreen').classList.add('hidden'); }catch(e){}
       try{ document.getElementById('netScreen').classList.remove('hidden'); }catch(e){}
       try{ lobbyClear(); }catch(e){}
     }
+    else if(m.t==='end11'){
+      if(state.netMode && state.mode==='1v1' && state.running && !state.ended){
+        const w=(m.w==='red'||m.w==='blue')?m.w:((netMyTeam()==='red')?'blue':'red');
+        toastMsg(w===netMyTeam()?'对手已结束对局，本局你获胜':'对手判定掉线，本局结束');
+        endMatch(w);
+      }
+    }
     else if(m.t==='bye'){ toastMsg('对手离开了房间'); }
 }
 window.addEventListener('beforeunload', ()=>{
+  try{ runMarkCleanExit(); }catch(e){}
   try{ if(NET55.on && NET55.host && NET55.code) net55Ctl({m55:1,t:'bye55',host:1,why:'host_unload'}); }catch(e){}
   try{ lobbyClear(); }catch(e){}
 });
 window.addEventListener('pagehide', ()=>{
+  try{ runMarkCleanExit(); }catch(e){}
   try{ if(NET55.on && NET55.host && NET55.code) net55Ctl({m55:1,t:'bye55',host:1,why:'host_hide'}); }catch(e){}
 });
 setInterval(()=>{
@@ -10618,7 +10728,7 @@ function netTick(dt){
   // 心跳：3 秒一条纯 ping，状态包被中转限流丢掉时也能证明"人还在"
   NET.pingT=(NET.pingT||0)+dt;
   if(NET.pingT>=3){ NET.pingT=0; netSend({t:'ping'}, 1); }
-  // 掉线判定：20 秒收不到任何消息才判胜；我方链路也断了说明是网络问题，不判对手输
+  // 掉线判定：12 秒提示网络慢；60 秒开始探针确认；68 秒仍收不到任何消息才判胜并同步通知对手；我方链路也断了说明是网络问题，不判对手输
   if(state.running && !state.ended && !window.__dropped){
     const since = NET.lastRcv ? (performance.now()-NET.lastRcv) : (performance.now()-(NET.startedAt||performance.now()));
     const myUp = !!(NET.clients && NET.clients.length);
@@ -10634,8 +10744,12 @@ function netTick(dt){
       }
       if(since > 68000){
         window.__dropped=true;
+        const winTeam=netMyTeam();
+        // 必须同步通知对手：以前只有判胜方自己结算，被判负方回来还在打
+        const sendEnd11=function(){ try{ netSend({t:'end11', w:winTeam}, 1); }catch(e){} };
+        sendEnd11(); setTimeout(sendEnd11, 500);
         toastMsg('对手掉了，本局判你获胜');
-        endMatch(netMyTeam());
+        endMatch(winTeam);
         return;
       }
     } else if(since > 12000 && !NET.slowWarn){
@@ -11853,7 +11967,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.85')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.86')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -14061,7 +14175,7 @@ function buildHelp(){
     +'· <b>手机开火</b>：右下红色大键，按下即开火并自动瞄准最近敌人；按住可连发。<br>'
     +'· <b>手机技能</b>：开火键上方的黄色小键，冷却好了会亮起；技能可设为朝敌人放或跟摇杆方向放（设置里切换）。<br>'
     +'· <b>手机恢复</b>：右下开火键上方那颗绿色键，点一下持续回血（回 40% 基础生命）；恢复中显示剩余可回量，冷却时显示秒数。<br>'
-    +'· <b>手机退出</b>：左上角 ✕ 随时退出本局回主菜单；暂停需要双方同意；对手连续 20 秒没消息才判掉线，自己断网不判你输、会自动重连。<br>'
+    +'· <b>手机退出</b>：左上角 ✕ 随时退出本局回主菜单；暂停需要双方同意；对手连续 12 秒没消息会提示网络慢，60 秒开始确认，68 秒仍没消息才判掉线并同步结算；自己断网不判你输、会自动重连。双方版本不一致会提示刷新后再进。<br>'
     +'· <b>2V2 人机</b>：房主在准备室点「＋加人机 / 一键补满」把空位补上，人不够也能直接开打。<br>'
     +'· <b>手机显示</b>：竖屏拿起来会自动转横屏；顶部左右两侧是双方角色与血量，血条绿>黄>红；雷达在左上角，只显示你自己和已探测到的对手。<br>'
     +'· <b>镜头跟随</b>：横屏和竖屏现在都是镜头跟着你走，不再把整张地图一次性铺满——横屏最多看到约 80% 地图宽、竖屏约 72%，屏幕外的人不画、只在雷达和边缘提示里出现。想看清远处就把枪换成带倍镜的（视野条会变长）。<b>电脑端</b>把鼠标贴到屏幕边缘，镜头会往那个方向偏一点（用户要求的鼠标贴边视野）；<b>手机端</b>用独立「视野」键自己拖，松手回自己。<br>'
@@ -14196,7 +14310,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.85 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.86 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
