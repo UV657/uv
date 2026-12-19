@@ -1788,7 +1788,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
-            <div><b style="color:#ffd34d">v2.9.90</b>　修复跨模式串房、5V5 快速匹配死锁、2V2 结算同步与开局锁房/版本校验、1V1 对手名、房码残留</div>
+            <div><b style="color:#ffd34d">v2.9.90</b>　修复跨模式串房、5V5 快速匹配死锁/拦截粘连与退出补位、2V2 结算同步与锁房/版本校验、1V1 对手名、房码残留；局域网 5V5 统一跨端池与房间发现</div>
             <div><b style="color:#ffd34d">v2.9.89</b>　修复排行榜旧缓存与测试卡回流：中央榜为唯一权威，双站名单一致</div>
             <div><b style="color:#ffd34d">v2.9.88</b>　修复准备室残留对手、客机键位/后台暂停、5V5 退房定时器与缓存包；两站排行榜统一中央榜</div>
             <div><b style="color:#ffd34d">v2.9.87</b>　镜像站公告/维护/调参与版本更新改走主站桥接，修复跨域失效</div>
@@ -8740,6 +8740,11 @@ function runSelfCheck(){
     const sm=String(startNetMatch);
     ok('1V1 客机开局读取对手名字，不再固定显示“对手”', sm.indexOf("foe.name=(NET.foeName||PREP.foeName||'对手')")>=0 && nm.indexOf('NET.foeName=m.name')>=0);
     ok('切房/开局清理 netStatus 旧房码文案', String(netHideStatus).indexOf('netStatus')>=0 && String(startNet22Match).indexOf('netHideStatus')>=0 && String(startNetMatch).indexOf('netHideStatus')>=0);
+    const en55=String(net55Enter), lv55=String(net55Leave), msg55=String(net55OnMsg);
+    ok('5V5 快速匹配拦截标志在重进/离房时清零（不再本次会话永远当不了房主）',
+      en55.indexOf("NET55.blocked=''")>=0 && lv55.indexOf("NET55.blocked=''")>=0 && en55.indexOf('NET55.seenHost=0')>=0);
+    ok('5V5 队友退出回收槽位：开局前删名、开战后转人机并同步',
+      msg55.indexOf("t==='bye55'")>=0 && msg55.indexOf('bot:1')>=0 && msg55.indexOf('net55SyncBotOwnership()')>=0 && lv55.indexOf("t:'bye55'")>=0);
   })();
 
   }catch(err){
@@ -9879,6 +9884,7 @@ function net55BotSlotName(sl){
 /* ---- 进入 5V5 联机（quick=快速匹配，否则用给定房间码建房/加入） ---- */
 async function net55Enter(quick, code, asHost){
   if(NET55.on || NET55.code){ try{ net55Leave(); }catch(e){} }   // 换房先彻底退出旧房间：清开局定时器并退订旧主题
+  NET55.blocked='';   // 上次收到 busy/full/reject 的拦截只对那次匹配有效，重新匹配/换房必须清掉，否则本页面再也当不了房主
   if(!NET.client || !NET.client.connected){ const ok=await netOpen(); if(!ok){ netStatus('连不上服务器，检查网络后重试','#ff9f9f'); return; } }
   if(NET22.on || NET22.code){ try{ net22Leave(); }catch(e){} }
   NET22.on=false; NET22.want=false;
@@ -9892,7 +9898,7 @@ async function net55Enter(quick, code, asHost){
   NET55.code=quick?('QK55'+(netPlat()==='t'?'T':(netPlat()==='c'?'C':'X'))):code;
   NET55.host=!!asHost && !quick;
   NET55.byTk={}; NET55.hostAt=0; NET55.startAt=0; NET55.lastSend=0; NET55.lastRcv=Date.now();
-  NET55.seenHost=0; NET55.byeLeft=0; NET55.lostAt=0; NET55.endSentLocal=0; NET55.capSnap=null;
+  NET55.seenHost=0; NET55.blocked=''; NET55.byeLeft=0; NET55.lostAt=0; NET55.endSentLocal=0; NET55.capSnap=null;
   NET55.tookOver=0; NET55.hostTk=NET55.host?NET55.tk:''; NET55.deadAt=0;
   NET.role='a'; NET.isHost=true; NET.code=NET55.code;
   net55SubAll();
@@ -10001,8 +10007,10 @@ function net55Leave(){
   try{
     if(NET55.on && NET55.code && NET55.quick && !NET55.started){
       net55Ctl({m55:1,t:'bye55',host:NET55.host?1:0,quick:1,tk:NET55.tk});
-    } else if(NET55.on && NET55.host && NET55.code && state.netMode && state.running && !state.ended){
-      net55Ctl({m55:1,t:'bye55',host:1,why:'host_left'});
+    } else if(NET55.on && NET55.code && state.netMode && state.running && !state.ended){
+      // 对局中：房主走是 host_left，普通队员走也要报自己的 tk，房主才能把他的槽位换成会动的人机
+      if(NET55.host) net55Ctl({m55:1,t:'bye55',host:1,why:'host_left'});
+      else net55Ctl({m55:1,t:'bye55',host:0,quick:NET55.quick?1:0,tk:NET55.tk});
     }
   }catch(e){}
   NET55.on=false; NET55.want=false; NET55.started=false; NET55.slot=''; NET55.host=false;
@@ -10013,6 +10021,7 @@ function net55Leave(){
   if(NET55.startTimer){ clearTimeout(NET55.startTimer); NET55.startTimer=null; }   // 快速匹配的自动开局定时器必须清掉
   if(oldCode) net55UnsubRoom(oldCode);                                             // 退订旧房 ctl + 10 个槽位主题
   NET55.code=''; NET55.members=[]; NET55.hellos={}; NET55.byTk={};
+  NET55.blocked=''; NET55.seenHost=0;
   NET55.tookOver=0; NET55.deadAt=0; NET55.live={};
   const box=document.getElementById('net55Info'); if(box) box.classList.add('hidden');
 }
@@ -10404,8 +10413,40 @@ function net55OnMsg(m){
     return;
   }
   if(m.t==='bye55'){
+    var btk=String(m.tk||'');
+    if(m.quick && btk && NET55.hellos) delete NET55.hellos[btk];
+    if(NET55.host && btk && NET55.byTk && NET55.byTk[btk]){
+      // 房主把「已经排进名单、但开战前/对局中退出」的槽位彻底回收：
+      // 开局前从名单删掉；已开战就把这个槽位改成人机并立刻在本机模拟，不能再留一个站着不动的幽灵真人
+      var bsl=NET55.byTk[btk]; delete NET55.byTk[btk];
+      var bm=NET55.members||[], bi=-1;
+      for(var bj=0;bj<bm.length;bj++){ if(bm[bj] && bm[bj].slot===bsl){ bi=bj; break; } }
+      if(bi>=0){
+        var oldm=bm[bi];
+        if(NET55.started && state.netMode && state.running && !state.ended){
+          var bsi=NET55_SLOTS.indexOf(bsl);
+          var bname='人机·'+(NET55_BOTS[(bsi>=0?bsi:0)%NET55_BOTS.length]||'补位');
+          bm[bi]={slot:bsl, name:bname, role:oldm.role||'assault', weapon:oldm.weapon||'rifle', ready:1, bot:1};
+          var bp=net55PlayerBySlot(bsl);
+          if(bp){
+            bp.isHuman=false; bp.isRemote=false; bp.name=bname;
+            bp.netTX=undefined; bp.netTY=undefined; bp.netPrevX=undefined; bp.netPrevY=undefined; bp.netInit=false; bp.netQ=undefined;
+            bp.alive=true; bp.hp=bp.maxHp=CFG.maxHp; bp.cooldown=0; bp.reloadT=0; bp.slowT=0;
+            var sps=(net55Team(bsl)==='red'?state.world.redSpawn:state.world.blueSpawn)||[];
+            var spi=net55Idx(bsl);
+            if(sps.length){ var sp0=sps[spi%sps.length]; bp.x=sp0.x; bp.y=sp0.y; }
+          }
+          try{ net55SyncBotOwnership(); }catch(e){}
+          toastMsg((oldm.name||'队友')+' 已离开，位置改由人机接管');
+        } else {
+          bm.splice(bi,1);
+          toastMsg((oldm.name||'队友')+' 已离开房间');
+        }
+        net55PushRoster(); net55RenderMembers();
+      }
+      return;
+    }
     if(m.quick){
-      if(m.tk && NET55.hellos) delete NET55.hellos[m.tk];
       if(NET55.on && NET55.quick && !NET55.host && !NET55.slot && !NET55.started && !NET55.seenHost){
         if(NET55.quickRetryT) clearTimeout(NET55.quickRetryT);
         NET55.quickRetryT=setTimeout(function(){
@@ -14418,11 +14459,11 @@ function buildHelp(){
     '<div><b>1V1 单挑</b>：你单人对战一名 AI 对手，每人 100 血，默认先到 5 杀（可改 1–500），或限时到点（默认 2 分钟）击杀多者胜；开局前可选角色、地图、击杀目标与限时。<span class="pc-only">操作与 5V5 相同，鼠标瞄准、左键开火。</span><span class="mobile-only">操作与 5V5 相同，左摇杆移动、右下开火键射击。</span></div>'+
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
     '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，1V1 开局后双方都能看到对手昵称；2V2 是 4 人（红蓝各 2）满员后房主点准备才开局，开局后会锁房不再接受新加入，结算结果由房主同步给四端，一起弹出结算画面。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。</div>'+
-    '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房（两个人同时点快速匹配会自动裁决出一个房主并合房，不会互相等待），<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
+    '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房（两个人同时点快速匹配会自动裁决出一个房主并合房，不会互相等待），<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。快速匹配偶尔收到「房间已开局/已满」后，退出或重新匹配会自动清掉拦截，不会卡死到刷新页面；队友在倒计时内退出会从名单移除，开战后退出则立即改成会动的人机，不会留下原地不动的幽灵队友。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
     '<div><b>版本不一致怎么办</b>：进房时会带上规则集与版本号。1V1 / 2V2 / 5V5 联机只要规则集或版本号不一致，房主会直接拒房并提示刷新，避免两套数值打半局才发现对不上；遇到提示就双方一起刷新页面再进房。</div>'+
     '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
     '<div><b>在学校游玩时使用局域网</b>：在学校和同学一起玩时，请在联机对战页顶部切到「局域网」标签（同 WiFi 免安装）。</div>'+
-    '<div><b>同 WiFi 房间（局域网，免安装）</b>：联机页顶部第四个标签「局域网」。任何玩家直接打开网页就行，不用装任何东西：房主在自己页面点「开 5V5 房 / 开 2V2 房 / 开 1V1 房」创建房间后，房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签，会在「同 WiFi 房间」列表里自动看到房主开的房，点一下直接加入。如果学校/公共 WiFi 出口 IP 不一样导致搜不到，两边在「组名」里填相同的字（如 class32）点启用，就能互相发现。想用官方匹配就在顶部切回 1V1 / 2V2 / 5V5。另有「手动连接局域网主机」保留给运行了局域网版服务端的房主，普通玩家不用管。</div>'+
+    '<div><b>同 WiFi 房间（局域网，免安装）</b>：联机页顶部第四个标签「局域网」。任何玩家直接打开网页就行，不用装任何东西：房主在自己页面点「开 5V5 房 / 开 2V2 房 / 开 1V1 房」创建房间后，房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签，会在「同 WiFi 房间」列表里自动看到房主开的房，点一下直接加入。如果学校/公共 WiFi 出口 IP 不一样导致搜不到，两边在「组名」里填相同的字（如 class32）点启用，就能互相发现。想用官方匹配就在顶部切回 1V1 / 2V2 / 5V5。另有「手动连接局域网主机」保留给运行了局域网版服务端的房主，普通玩家不用管。进入局域网模式后手机和电脑自动统一到同一联机池，5V5 房主建好房后，同 WiFi 其他设备点「局域网」就能看到并加入，不会因为一端开着跨端、另一端没开而互相收不到。</div>'+
     '<div><b>1V1 / 2V2 怎么匹配</b>：1V1 点「快速匹配」会先盯 3 轮公告板（约 4 秒）看看有没有人也在等，找到就直接进对方的房，找不到才自己开房挂上去等人；两个人前后脚点匹配也会被认成同一间房，不会各开一间各等各的。2V2 点「创建房间」拿到 5 位房间码，队友输码进房，人不够就在准备室点「一键补满」加人机，然后各自点「准备」开局。</div>'+
     '<div><b>联机里看得到的子弹</b>：队友和对手（包括对面人机）开火时，你屏幕上会同步飞出同色弹头（红队红、蓝队蓝），打到墙/掩体就停。v2.9.73 修过一个问题：以前只同步真人玩家的开火，房主本机模拟的人机开火不广播，所以「对面人机的子弹看不见」。</div>'+
     '<div><b>联机进房后先确认场上有人</b>：进对局后如果比分是 0:0 且屏幕上一个角色都没有，说明这一局没开起来，退出房间重连一次即可（v2.9.66 已修掉这个拦截）。</div>'+
@@ -14811,7 +14852,8 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
    * 同一 WiFi 下所有设备访问外网共用同一个公网出口 IP。页面把出口 IP 在本机做哈希当“网络房间号”，
    * 房主建房后在公共 MQTT 保留主题广播房间（每 3 秒续期），同一出口 IP 的其他人打开联机页自动订阅同一前缀，
    * 就能看到彼此的房间并点击加入；不依赖任何一方电脑当服务器。出口 IP 只在本机参与哈希，不显示不保存明文。 */
-  var IP_URLS=['https://api.ipify.org?format=json','https://ipwho.is/','https://api.ip.sb/geoip','https://ipapi.co/json/','https://api.myip.com'];
+  /* 只查 IPv4，且按固定顺序逐个回退：以前 5 个服务并发抢答，同一 WiFi 下可能一台拿到 IPv4、一台拿到 IPv6/被代理改写，算出的房间号不同就互相看不到房 */
+  var IP_URLS=['https://api.ipify.org?format=json','https://ipv4.icanhazip.com','https://v4.ident.me','https://api.ipify.org'];
   var CLOUD={started:false,loading:false,gen:0,key:'',ip:'',clients:[],rooms:{},subT:'',pubCode:'',pubMode:'',pubAt:0};
   function netKeyFromIp(ip){
     var h=2166136261>>>0, str='gf|'+ip;
@@ -14820,11 +14862,14 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
   }
   function oneIp(u){
     return new Promise(function(res){
-      var done=false, ctl=null, tm=setTimeout(function(){ if(done) return; done=true; try{ ctl&&ctl.abort(); }catch(e){} res(''); },3500);
+      var done=false, ctl=null, tm=setTimeout(function(){ if(done) return; done=true; try{ ctl&&ctl.abort(); }catch(e){} res(''); },2200);
       try{ ctl=new AbortController(); }catch(e){}
-      fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){ return r.json(); }).then(function(j){
-        if(done) return; var ip=(j && typeof j.ip==='string')?j.ip.trim():'';
-        if(!/^[0-9a-fA-F:.]{7,45}$/.test(ip)) ip='';
+      fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){ return r.text(); }).then(function(txt){
+        if(done) return;
+        var ip='';
+        try{ var j=JSON.parse(txt); ip=(j && typeof j.ip==='string')?j.ip.trim():String(txt||'').trim(); }
+        catch(e){ ip=String(txt||'').trim(); }
+        if(!/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(ip)) ip='';
         done=true; clearTimeout(tm); res(ip);
       }).catch(function(){ if(done) return; done=true; clearTimeout(tm); res(''); });
     });
@@ -14834,15 +14879,16 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
     return new Promise(function(resolve){
       var g=lanGroupGet();
       if(g){ CLOUD.ip=''; resolve(netKeyFromIp('group:'+g)); return; }
-      try{ var ck=sessionStorage.getItem('gunLanNetKey')||''; if(ck){ resolve(ck); return; } }catch(e){}
-      var left=IP_URLS.length, fin=false;
-      IP_URLS.forEach(function(u){
-        oneIp(u).then(function(ip){
-          if(fin) return;
-          if(ip){ fin=true; CLOUD.ip=ip; var kk=netKeyFromIp(ip); try{ sessionStorage.setItem('gunLanNetKey',kk); }catch(e){} resolve(kk); return; }
-          left--; if(left<=0){ fin=true; resolve(''); }
+      try{ var ck=sessionStorage.getItem('gunLanNetKeyV2')||''; if(ck){ resolve(ck); return; } }catch(e){}
+      var i=0;
+      var next=function(){
+        if(i>=IP_URLS.length){ CLOUD.ip=''; resolve(''); return; }
+        oneIp(IP_URLS[i++]).then(function(ip){
+          if(ip){ CLOUD.ip=ip; var kk=netKeyFromIp(ip); try{ sessionStorage.setItem('gunLanNetKeyV2',kk); }catch(e){} resolve(kk); return; }
+          next();
         });
-      });
+      };
+      next();
     });
   }
   function cloudPubRaw(topic,data,retain){
@@ -14883,7 +14929,7 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
     if(CLOUD.pubCode && CLOUD.key) cloudPubRaw('gunfight9/lan2/'+CLOUD.key+'/rooms/'+CLOUD.pubCode,'',true);
     (CLOUD.clients||[]).forEach(function(c){ try{ c.end(true); }catch(e){} });
     CLOUD.clients=[]; CLOUD.started=false; CLOUD.loading=false; CLOUD.key=''; CLOUD.rooms={}; CLOUD.pubCode=''; CLOUD.subT='';
-    try{ sessionStorage.removeItem('gunLanNetKey'); }catch(e){}
+    try{ sessionStorage.removeItem('gunLanNetKey'); sessionStorage.removeItem('gunLanNetKeyV2'); }catch(e){}
     cloudEnsure();
   }
   function cloudEnsure(){
@@ -14980,7 +15026,7 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
     api('/api/info',{timeout:2500}).then(function(j){
       LAN.isLan=!!(j && j.app==='gunfight-lan');
       LAN.checked=true;
-      if(LAN.isLan){ try{ if(localStorage.getItem('gunCross')===null) localStorage.setItem('gunCross','1'); }catch(e){} }
+      if(LAN.isLan){ try{ localStorage.setItem('gunCross','1'); var cbLan=$('setNetCross'); if(cbLan) cbLan.checked=true; }catch(e){} }
       renderLan();
     });
   } else {
@@ -15124,6 +15170,8 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
       if(lanChip) lanChip.classList.add('sel');
       ['netMode1v1','netMode2v2','netMode55'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('sel'); });
       LAN.tab=true;
+      // 局域网联机强制跨端池：同一 WiFi 里手机和电脑必须订阅同一个主题池，否则 5V5 房间码互相收不到
+      try{ localStorage.setItem('gunCross','1'); var cbLan2=$('setNetCross'); if(cbLan2) cbLan2.checked=true; }catch(e){}
       try{ if(typeof netStatus==='function') netStatus('局域网联机：同 WiFi 直连 / 自动发现房间；上方切 1V1 / 2V2 / 5V5 回官方在线联机','#5eead4'); }catch(e){}
       renderLan();
       cloudEnsure();
