@@ -883,7 +883,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.75</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.76</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1574,8 +1574,27 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
             <button class="btn ghost" id="btnLanScan" style="padding:5px 10px;font-size:12px;width:auto;margin:0">重新扫描</button>
           </div>
           <div id="lanList" style="margin-top:8px;font-size:12px;color:#9fb2d0;line-height:1.7"></div>
+          <div id="lanCloudBox" style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.14)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <b style="color:#8fe9ff;font-size:12.5px">同 WiFi 房间 · 点开网页自动发现</b>
+              <button class="btn ghost" id="btnLanCloudRefresh" style="padding:5px 10px;font-size:12px;width:auto;margin:0">刷新</button>
+            </div>
+            <div id="lanCloudList" style="margin-top:8px;font-size:12px;color:#9fb2d0;line-height:1.7">正在搜索同一 WiFi 下其他玩家开的房间…</div>
+            <div style="margin-top:8px;font-size:11px;color:#8fa1bf;line-height:1.6">想让同学看到你的房间：点下面按钮创建，房间会自动出现在同一 WiFi 所有人的列表里，任何人都不需要安装东西。</div>
+            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+              <button class="btn primary" id="lanHost55" style="flex:1;min-width:88px;padding:8px 6px;font-size:12px">开 5V5 房</button>
+              <button class="btn" id="lanHost22" style="flex:1;min-width:88px;padding:8px 6px;font-size:12px">开 2V2 房</button>
+              <button class="btn primary" id="lanHost11" style="flex:1;min-width:88px;padding:8px 6px;font-size:12px">开 1V1 房</button>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px">
+              <input id="lanGroupIn" maxlength="20" placeholder="搜不到？大家填相同组名（如 class32）" style="flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e8eefc;font-size:12px;outline:none">
+              <button class="btn ghost" id="btnLanGroupSet" style="padding:8px 10px;font-size:12px;width:auto;margin:0;flex:none">启用</button>
+            </div>
+            <div id="lanCloudMe" style="margin-top:8px;font-size:12px;line-height:1.7"></div>
+          </div>
+          <div id="lanManualWrap" style="margin-top:8px"><button class="btn ghost" id="btnLanManual" style="padding:5px 10px;font-size:11.5px;width:auto;margin:0">找不到房间？手动连接局域网主机</button></div>
           <div id="lanDirect" style="margin-top:8px;display:none">
-            <div style="font-size:11.5px;color:#9fb2d0;line-height:1.7;margin-bottom:8px">房主电脑开好局域网主机后，把他的地址填在下面，点一下就能直接进他的房间（其他人不用装包）；上方 1V1 / 2V2 / 5V5 是官方在线联机，两种方式并存。</div>
+            <div style="font-size:11.5px;color:#9fb2d0;line-height:1.7;margin-bottom:8px">如果房主电脑上运行了「局域网版」服务端（安装包），可以把他的地址填在下面直连；没运行局域网版服务端就不用管这里，用上面的「同 WiFi 房间」即可。</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <input id="lanAddr" maxlength="60" placeholder="房主地址 如 192.168.1.8:8787" style="flex:1;min-width:150px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8eefc;font-size:13px;outline:none">
               <input id="lanCodeIn" maxlength="5" placeholder="房间码(可选)" style="width:104px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8eefc;font-size:13px;text-align:center;text-transform:uppercase;outline:none">
@@ -1707,7 +1726,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.75</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.76</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1765,13 +1784,14 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div><b style="color:#e8eefc">制作人</b>　刘伟骏</div>
         <div style="margin-top:6px">独立开发者。一个人从零写的网页枪战游戏，纯 HTML 单文件，没用任何游戏引擎。从画第一个圆点开始，一步一步改到现在。</div>
         <div style="margin-top:6px"><b style="color:#e8eefc">技术</b>　Canvas 2D · 原生 JS · MQTT 公网联机 · PWA 可装到桌面</div>
-        <button class="btn ghost" id="btnCheckUpdate" style="width:100%;margin-top:10px;padding:7px;font-size:12px">检查更新 + 自检（一键）</button>
+        <button class="btn ghost" id="btnCheckUpdate" style="width:100%;margin-top:10px;padding:7px;font-size:12px">检查版本更新</button>
         <div id="updHint" style="font-size:11.5px;color:#9fb2d0;margin-top:6px;line-height:1.7"></div>
         <button class="btn ghost" id="btnHistory" style="width:100%;margin-top:10px;padding:7px;font-size:12px">查看修改历史</button>
         <button class="btn ghost" id="btnFeedback" style="width:100%;margin-top:8px;padding:7px;font-size:12px">问题反馈</button>
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+            <div><b style="color:#ffd34d">v2.9.76</b>　<b>同 WiFi 网页房间自动发现（免安装）+ 自检 UI 精简 + 战绩卡修复</b>：①联机页「局域网」升级为<b>同 WiFi 房间</b>：任何玩家直接打开网页（不用装任何包），房主在页面点「开 5V5 / 2V2 / 1V1 房」后房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签就能在列表里看到房间、点一下直接加入；搜不到时大家填相同「组名」也能互相发现；原来需要局域网版服务端的直连方式收进「手动连接」里保留。②设置里的「检查更新 + 自检」改成纯「检查版本更新」——自检已全部在进入主菜单后后台静默完成（有问题才弹窗 + 设置齿轮红点，可一键修复），不再占玩家界面。③修复战绩卡：挂机局不再显示评级字母而标明「挂机 · 不计评级」；「最远一击」只统计自己打死的目标（以前可能取到队友/敌人的击杀），改为「我的最远击杀」显示目标 + 距离；超长昵称自动省略不再压到评级徽章；联机模式标题显示「联机 5V5/2V2/1V1」。 </div>
             <div><b style="color:#ffd34d">v2.9.75</b>　<b>后台体检 + 指挥独立 UI + 手机全 UI 自定义 + 主站局域网直连</b>：①新的<b>后台体检</b>：进主菜单后用浏览器空闲时间在后台静默检查（不出声、不占屏、不改玩法），查出本机存档损坏 / 布局坐标失效 / 自瞄被旧版本误关 / 线上有新版本等问题时，用弹窗 + 设置齿轮红点提示，可一键自动修复。②<b>指挥</b>做成独立面板，默认挪到左侧，不再和击杀播报、弹匣挤在右侧。③手机端布局编辑新增可拖控件：<b>指挥、击杀播报、自己的血条面板、阵亡观战面板</b>，局内 UI 都能自己摆。④联机页新增<b>局域网</b>入口：主站也能用（填房主电脑地址直连进房），与官方 1V1/2V2/5V5 在线联机并存。⑤修：横屏手机雷达默认位置和弹匣 UI 叠在一起（雷达改到左侧空档）；手机快速连点按钮不再被防双击缩放吞掉点击。 </div>
             <div><b style="color:#ffd34d">v2.9.74</b>　<b>手机「切换队友」能点了 + 雷达去掉白圈</b>：①以前手机端一开局，全局 touchstart 会把所有触摸都 preventDefault，只绑 click 的按钮根本收不到点击——阵亡后的「切换队友 ›」和右下角「指挥」都点不动；现在手指落在按钮上不再拦默认行为，触摸可正常点按，摇杆/开火不受影响。②雷达视野亮区边缘原来描了一条淡白圆圈线（明暗交界处），现已去掉，明暗直接靠渐变过渡。 </div>
             <div><b style="color:#ffd34d">v2.9.73</b>　<b>联机能看到对面人机的子弹</b>：以前联机状态包只带真人玩家的开火事件，房主本机模拟的人机开火从不广播——客机（手机）看不到对面人机的子弹飞过来，像对面没开枪。现在本机模拟的人机开火也随状态包同步（每包最多 6 发），红蓝两边的弹头轨迹都看得到；弹头仍是实心圆点，打到掩体就停。另：局域网版可选「打开游戏.bat」快捷启动。 </div>
@@ -1951,7 +1971,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.75',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.76',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -6421,14 +6441,15 @@ function endMatch(winner){
   renderLvChip();
   if(lvRes.up>0) setTimeout(()=>toastMsg('升级！Lv.'+lvRes.lv+' '+lvTitle(lvRes.lv)+(lvRes.reward?('　奖励 '+lvRes.reward+' 荣誉点，可去设置买皮肤'):'')), 900);
   state.lastResult={ me:(p1&&p1.name)||'玩家',
-    modeText:(state.netMode?'联机':(state.mode==='5v5'?'5V5':state.mode==='1v1'?'1V1':'2V2')),
+    modeText:(state.netMode?('联机 '+((state.mode==='5v5'||NET.mode55)?'5V5':(state.mode==='1v1'?'1V1':'2V2'))):(state.mode==='5v5'?'5V5':state.mode==='1v1'?'1V1':'2V2')),
     win:state.winner==='red', draw:state.winner==='draw',
     grade:grade, k:p1k, d:p1d, dmg:p1dm, hit:hitRate(p1),
     streak:state.maxStreak||0, delta:state.rankChange?state.rankChange.delta:0,
     time:min+':'+String(sec).padStart(2,'0'),
     map:(document.getElementById('mapName').textContent||''),
     lv:lvRes.lv, title:lvTitle(lvRes.lv), expGain:lvRes.gain,
-    best:(state.killLog||[]).slice().sort((a,b)=>b.d-a.d)[0]||null,
+    best:(function(){ const mn=(p1&&p1.name)||''; const my=(state.killLog||[]).filter(function(x){return x && x.k===mn;}); return my.length?my.slice().sort((a,b)=>b.d-a.d)[0]:null; })(),
+    idle:!!idleRun,
     date:new Date().toLocaleDateString('zh-CN') };
   renderEndHighlights(p1);
   if(!idleRun) profRecord(state.winner==='red', p1k, p1d, p1dm, grade);
@@ -6451,7 +6472,8 @@ function endMatch(winner){
 }
 /* ===== 战绩分享图：纯 canvas 现画，数据全部来自刚结束的这一局 ===== */
 function shareCardMake(){
-  const r=state.lastResult||{me:'玩家',modeText:'5V5',win:false,draw:false,grade:'C',k:0,d:0,dmg:0,hit:'—',streak:0,delta:0,time:'0:00',map:'',lv:1,title:'新兵',expGain:0,best:null,date:''};
+  const r=state.lastResult||{me:'玩家',modeText:'5V5',win:false,draw:false,grade:'C',k:0,d:0,dmg:0,hit:'—',streak:0,delta:0,time:'0:00',map:'',lv:1,title:'新兵',expGain:0,best:null,idle:false,date:''};
+  const fitTxt=function(ctx,text,maxW){ text=String(text==null?'':text); if(ctx.measureText(text).width<=maxW) return text; var t=text; while(t.length>1 && ctx.measureText(t+'…').width>maxW) t=t.slice(0,-1); return t+'…'; };
   const W=720,H=1040;                       // 逻辑画布尺寸（绘制坐标都按这个来）
   const small=(typeof isTouch!=='undefined' && isTouch) && ((typeof PERF!=='undefined' && PERF.tier===0) || LOW_DEV);
   // 导出倍率：以前直接按 540×780 出图，在 1080 宽的手机上放大近 2 倍，字和边框全糊。
@@ -6473,8 +6495,8 @@ function shareCardMake(){
   c.fillStyle='rgba(143,161,191,.9)'; c.font='13px sans-serif'; c.fillText('GUNFIGHT · 战绩卡',48,114);
   c.textAlign='right'; c.fillStyle='#8fa1bf'; c.fillText(r.modeText+(r.map?(' · '+r.map.replace(/^.*· /,'')):''),W-48,88);
   c.fillStyle='#8fa1bf'; c.fillText(r.date,W-48,110); c.textAlign='left';
-  // 昵称 / 等级
-  c.fillStyle='#e8f0ff'; c.font='800 26px "PingFang SC","Microsoft YaHei",sans-serif'; c.fillText(r.me,48,180);
+  // 昵称 / 等级（过长自动省略，不压到右侧评级徽章）
+  c.fillStyle='#e8f0ff'; c.font='800 26px "PingFang SC","Microsoft YaHei",sans-serif'; c.fillText(fitTxt(c,r.me,W-48-48),48,180);
   c.fillStyle='#ffd34d'; c.font='700 15px sans-serif'; c.fillText('Lv.'+r.lv+'  '+r.title,48,208);
   // 结果
   const win=!!r.win, draw=!!r.draw;
@@ -6482,15 +6504,15 @@ function shareCardMake(){
   c.font='900 66px "PingFang SC","Microsoft YaHei",sans-serif';
   c.fillText(draw?'平 局':(win?'胜 利':'失 败'),48,300);
   c.fillStyle='rgba(232,240,255,.55)'; c.font='13px sans-serif';
-  c.fillText(draw?'双方战至最后一刻':(win?'这一局你压住了对手':'再打一局把节奏找回来'),48,332);
+  c.fillText(r.idle?'本局挂机 · 不计评级、不计战绩':(draw?'双方战至最后一刻':(win?'这一局你压住了对手':'再打一局把节奏找回来')),48,332);
   // 评级徽章
   c.beginPath(); c.arc(W-100,272,52,0,Math.PI*2);
   const gg=c.createRadialGradient(W-100,272,8,W-100,272,52);
   gg.addColorStop(0,'rgba(103,232,249,.35)'); gg.addColorStop(1,'rgba(34,211,238,.05)');
   c.fillStyle=gg; c.fill();
   c.strokeStyle='rgba(103,232,249,.7)'; c.lineWidth=2; c.stroke();
-  c.textAlign='center'; c.fillStyle='#a5f3fc'; c.font='900 40px sans-serif'; c.fillText(r.grade,W-100,286);
-  c.font='11px sans-serif'; c.fillStyle='#8fa1bf'; c.fillText('评级',W-100,306); c.textAlign='left';
+  c.textAlign='center'; c.fillStyle='#a5f3fc'; c.font='900 40px sans-serif'; c.fillText(r.idle?'—':r.grade,W-100,286);
+  c.font='11px sans-serif'; c.fillStyle='#8fa1bf'; c.fillText(r.idle?'挂机':'评级',W-100,306); c.textAlign='left';
   // 数据格
   const cells=[['击杀',String(r.k)],['死亡',String(r.d)],['伤害',String(r.dmg)],['命中率',String(r.hit)]];
   const gy=390, cw=(W-96-24)/2, ch=104;
@@ -6509,13 +6531,18 @@ function shareCardMake(){
     c.fillStyle='#8fa1bf'; c.font='14px sans-serif'; c.fillText(x[0],48,yy+i*34);
     c.textAlign='right'; c.fillStyle='#e8f0ff'; c.font='700 15px sans-serif'; c.fillText(x[1],W-48,yy+i*34); c.textAlign='left';
   });
-  // 最远一击
+  // 最远一击（只统计本局里“你打死的”，显示 目标 + 距离 + 距离单位）
   if(r.best){
     const by=yy+4*34+18;
     c.fillStyle='rgba(255,255,255,.05)'; c.fillRect(48,by,W-96,74);
-    c.fillStyle='#67e8f9'; c.font='700 13px sans-serif'; c.fillText('最远一击',64,by+26);
+    c.fillStyle='#67e8f9'; c.font='700 13px sans-serif'; c.fillText('我的最远击杀',64,by+26);
     c.fillStyle='#e8f0ff'; c.font='600 15px sans-serif';
-    c.fillText(r.best.k+' → '+r.best.v+'   '+r.best.d,64,by+54);
+    c.fillText(fitTxt(c,'击杀 '+r.best.v+' · 距离 '+r.best.d+'m'+(r.best.w?(' · '+r.best.w):''),W-96-32),64,by+54);
+  } else if(r.k>0){
+    const by=yy+4*34+18;
+    c.fillStyle='rgba(255,255,255,.05)'; c.fillRect(48,by,W-96,74);
+    c.fillStyle='#67e8f9'; c.font='700 13px sans-serif'; c.fillText('我的最远击杀',64,by+26);
+    c.fillStyle='#8fa1bf'; c.font='600 14px sans-serif'; c.fillText('本局没有记录到远距离击杀',64,by+54);
   }
   // 底部
   c.fillStyle='#8fa1bf'; c.font='13px sans-serif'; c.fillText('gunfight.go.altare.global',48,H-56);
@@ -12692,21 +12719,13 @@ document.addEventListener('click', (e)=>{
 document.getElementById('btnCheckUpdate').addEventListener('click', async ()=>{
   sClick();
   const hint=document.getElementById('updHint');
-  hint.innerHTML='<span style="color:#9fd0ff">正在自检 + 检查版本…</span>';
-  // 第一步：先跑完整自检（点一次就能顺手把功能体检做了）
-  let selfList=[], selfErr='';
-  try{ selfList=runSelfCheck(); }catch(e){ selfErr=(e&&e.message)||String(e); }
-  const bad=selfList.filter(x=>!x.ok);
-  const pass=selfList.filter(x=>x.ok).length;
-  const selfLine = selfErr ? ('<b style="color:#ff9f9f">自检执行出错：'+selfErr+'</b>')
-    : (bad.length ? ('<b style="color:#ffd34d">自检 '+selfList.length+' 项，'+bad.length+' 项没通过：'+bad.slice(0,3).map(x=>x.n).join('、')+(bad.length>3?' 等':'')+'</b>')
-      : ('<b style="color:#86efac">自检 '+selfList.length+' 项全部通过</b>'));
-  // 第二步：比对线上版本号（自检结果先落地，别让用户干等）
+  hint.innerHTML='<span style="color:#9fd0ff">正在检查版本…</span>';
+  // 后台体检已在进主菜单时静默完成；这里只做版本号比对
   const cur=(document.getElementById('verTag').textContent||'').trim().replace(/^v/,'');
   const verLine=document.createElement('div');
   verLine.id='updVerLine'; verLine.style.cssText='margin-top:5px;color:#9fb2d0';
   verLine.textContent='版本检查中…（线上整页较大，通常需要几秒）';
-  hint.innerHTML=selfLine;
+  hint.innerHTML='';
   hint.appendChild(verLine);
   const setVer=(html)=>{ if(verLine.isConnected) verLine.innerHTML=html; };
   try{
@@ -12742,14 +12761,6 @@ document.getElementById('btnCheckUpdate').addEventListener('click', async ()=>{
       verLine.parentNode && verLine.appendChild(b);
     } else {
       setVer('<b style="color:#86efac">已是最新版（v'+cur+'）</b>');
-    }
-    // 自检有失败项时给一个“看详情”入口，直接跳到逐项列表
-    if(bad.length && !selfErr){
-      const bd=document.createElement('button');
-      bd.className='btn ghost'; bd.style.cssText='width:100%;margin-top:6px;padding:7px;font-size:12px';
-      bd.textContent='查看自检详情（'+bad.length+' 项未过）';
-      bd.onclick=()=>{ try{ showSelfCheck(); }catch(e){} };
-      hint.appendChild(bd);
     }
   }catch(e){
     setVer('版本检查失败：'+(e&&e.name==='AbortError' ? '超时（线上页面较大）' : e.message)+'（网络或文件协议限制）');
@@ -13387,7 +13398,7 @@ function buildHelp(){
     '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房，<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
     '<div><b>版本不一致怎么办</b>：进房时会带上规则集与版本号。房主发现规则集不同（两边伤害/射速口径都可能不一样）会直接拒房并提示刷新；只差小版本则照常开局，但会写明「本局按房主规则结算」。遇到提示刷新就刷新一次，别在规则不一致的房间里打。</div>'+
     '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
-    '<div><b>局域网联机（与官方联机并存）</b>：联机页顶部第四个标签「局域网」。同一 WiFi 下房主电脑开着局域网主机时，其他人点开主站页面 → 联机对战 → 局域网 → 填房主地址（如 192.168.1.8:8787）就能直接进房，不用装包；若页面本身是由局域网服务器打开的，会直接显示同网段房间列表，点一下加入。想用官方服务器就在顶部切回 1V1 / 2V2 / 5V5。注意：浏览器网页本身不能监听端口，所以房主那台电脑仍需运行局域网主机服务。</div>'+
+    '<div><b>同 WiFi 房间（局域网，免安装）</b>：联机页顶部第四个标签「局域网」。任何玩家直接打开网页就行，不用装任何东西：房主在自己页面点「开 5V5 房 / 开 2V2 房 / 开 1V1 房」创建房间后，房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签，会在「同 WiFi 房间」列表里自动看到房主开的房，点一下直接加入。如果学校/公共 WiFi 出口 IP 不一样导致搜不到，两边在「组名」里填相同的字（如 class32）点启用，就能互相发现。想用官方匹配就在顶部切回 1V1 / 2V2 / 5V5。另有「手动连接局域网主机」保留给运行了局域网版服务端的房主，普通玩家不用管。</div>'+
     '<div><b>1V1 / 2V2 怎么匹配</b>：1V1 点「快速匹配」会先盯 3 轮公告板（约 4 秒）看看有没有人也在等，找到就直接进对方的房，找不到才自己开房挂上去等人；两个人前后脚点匹配也会被认成同一间房，不会各开一间各等各的。2V2 点「创建房间」拿到 5 位房间码，队友输码进房，人不够就在准备室点「一键补满」加人机，然后各自点「准备」开局。</div>'+
     '<div><b>联机里看得到的子弹</b>：队友和对手（包括对面人机）开火时，你屏幕上会同步飞出同色弹头（红队红、蓝队蓝），打到墙/掩体就停。v2.9.73 修过一个问题：以前只同步真人玩家的开火，房主本机模拟的人机开火不广播，所以「对面人机的子弹看不见」。</div>'+
     '<div><b>联机进房后先确认场上有人</b>：进对局后如果比分是 0:0 且屏幕上一个角色都没有，说明这一局没开起来，退出房间重连一次即可（v2.9.66 已修掉这个拦截）。</div>'+
@@ -13593,7 +13604,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.75 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.76 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
@@ -13768,6 +13779,164 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
   'use strict';
   var $=function(id){return document.getElementById(id);};
   var LAN={isLan:false,checked:false,rooms:[],busy:false,lastScan:0,regCode:'',regMode:'',needForce:false,tab:false};
+  /* ---- 同 WiFi 网页自动发现（免安装）----
+   * 同一 WiFi 下所有设备访问外网共用同一个公网出口 IP。页面把出口 IP 在本机做哈希当“网络房间号”，
+   * 房主建房后在公共 MQTT 保留主题广播房间（每 3 秒续期），同一出口 IP 的其他人打开联机页自动订阅同一前缀，
+   * 就能看到彼此的房间并点击加入；不依赖任何一方电脑当服务器。出口 IP 只在本机参与哈希，不显示不保存明文。 */
+  var IP_URLS=['https://api.ipify.org?format=json','https://ipwho.is/','https://api.ip.sb/geoip','https://ipapi.co/json/','https://api.myip.com'];
+  var CLOUD={started:false,loading:false,gen:0,key:'',ip:'',clients:[],rooms:{},subT:'',pubCode:'',pubMode:'',pubAt:0};
+  function netKeyFromIp(ip){
+    var h=2166136261>>>0, str='gf|'+ip;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+    return h.toString(36);
+  }
+  function oneIp(u){
+    return new Promise(function(res){
+      var done=false, ctl=null, tm=setTimeout(function(){ if(done) return; done=true; try{ ctl&&ctl.abort(); }catch(e){} res(''); },3500);
+      try{ ctl=new AbortController(); }catch(e){}
+      fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){ return r.json(); }).then(function(j){
+        if(done) return; var ip=(j && typeof j.ip==='string')?j.ip.trim():'';
+        if(!/^[0-9a-fA-F:.]{7,45}$/.test(ip)) ip='';
+        done=true; clearTimeout(tm); res(ip);
+      }).catch(function(){ if(done) return; done=true; clearTimeout(tm); res(''); });
+    });
+  }
+  function lanGroupGet(){ try{ return String(localStorage.getItem('gunLanGroup')||'').trim().slice(0,20); }catch(e){ return ''; } }
+  function fetchNetIp(){
+    return new Promise(function(resolve){
+      var g=lanGroupGet();
+      if(g){ CLOUD.ip=''; resolve(netKeyFromIp('group:'+g)); return; }
+      try{ var ck=sessionStorage.getItem('gunLanNetKey')||''; if(ck){ resolve(ck); return; } }catch(e){}
+      var left=IP_URLS.length, fin=false;
+      IP_URLS.forEach(function(u){
+        oneIp(u).then(function(ip){
+          if(fin) return;
+          if(ip){ fin=true; CLOUD.ip=ip; var kk=netKeyFromIp(ip); try{ sessionStorage.setItem('gunLanNetKey',kk); }catch(e){} resolve(kk); return; }
+          left--; if(left<=0){ fin=true; resolve(''); }
+        });
+      });
+    });
+  }
+  function cloudPubRaw(topic,data,retain){
+    (CLOUD.clients||[]).forEach(function(c){ if(c && c.connected){ try{ c.publish(topic,data,{qos:1,retain:!!retain}); }catch(e){} } });
+  }
+  function cloudOnMsg(topic,payload){
+    var code=String(topic||'').split('/').pop()||'';
+    if(!/^[A-Z0-9]{4,8}$/.test(code)) return;
+    var txt=String(payload==null?'':payload);
+    if(!txt){ delete CLOUD.rooms[code]; if(LAN.tab) renderCloud(); return; }
+    var m=null; try{ m=JSON.parse(txt); }catch(e){ return; }
+    if(!m || !m.code) return;
+    var cd=String(m.code).toUpperCase();
+    if(cd!==code) return;
+    var mode=(m.mode==='5v5'||m.mode==='2v2'||m.mode==='1v1')?m.mode:'1v1';
+    CLOUD.rooms[cd]={code:cd, mode:mode, name:String(m.name||'房主').slice(0,12), players:+m.players||1, ts:+m.ts||Date.now()};
+    if(LAN.tab) renderCloud();
+  }
+  function cloudPubNow(){
+    if(!CLOUD.started || !CLOUD.key) return;
+    var r=null; try{ r=curRoom(); }catch(e){}
+    if(r){
+      var topic='gunfight9/lan2/'+CLOUD.key+'/rooms/'+r.code;
+      if(CLOUD.pubCode && CLOUD.pubCode!==r.code) cloudPubRaw('gunfight9/lan2/'+CLOUD.key+'/rooms/'+CLOUD.pubCode,'',true);
+      CLOUD.pubCode=r.code; CLOUD.pubMode=r.mode; CLOUD.pubAt=Date.now();
+      var nick=''; try{ nick=(typeof currentNick==='function'?currentNick():'')||''; }catch(e){}
+      var msg=JSON.stringify({code:r.code, mode:r.mode, name:nick||'房主', players:r.players||1, ts:Date.now(), host:1});
+      cloudPubRaw(topic,msg,true);
+      delete CLOUD.rooms[r.code];
+    } else if(CLOUD.pubCode){
+      cloudPubRaw('gunfight9/lan2/'+CLOUD.key+'/rooms/'+CLOUD.pubCode,'',true);
+      CLOUD.pubCode=''; CLOUD.pubMode='';
+    }
+    if(LAN.tab) renderCloud();
+  }
+  function cloudReset(){
+    CLOUD.gen++;
+    if(CLOUD.pubCode && CLOUD.key) cloudPubRaw('gunfight9/lan2/'+CLOUD.key+'/rooms/'+CLOUD.pubCode,'',true);
+    (CLOUD.clients||[]).forEach(function(c){ try{ c.end(true); }catch(e){} });
+    CLOUD.clients=[]; CLOUD.started=false; CLOUD.loading=false; CLOUD.key=''; CLOUD.rooms={}; CLOUD.pubCode=''; CLOUD.subT='';
+    try{ sessionStorage.removeItem('gunLanNetKey'); }catch(e){}
+    cloudEnsure();
+  }
+  function cloudEnsure(){
+    if(CLOUD.started || CLOUD.loading) return;
+    var gen=++CLOUD.gen;
+    CLOUD.loading=true; if(LAN.tab) renderCloud();
+    fetchNetIp().then(function(key){
+      if(gen!==CLOUD.gen) return;
+      if(!key){ CLOUD.loading=false; if(LAN.tab) renderCloud(); return; }
+      CLOUD.key=key; CLOUD.subT='gunfight9/lan2/'+key+'/rooms/#';
+      loadMqttLib().then(function(mq){
+        if(gen!==CLOUD.gen) return;
+        var cid='gflan_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+        var arr=[];
+        MQTT_BROKERS.forEach(function(url,i){
+          var cli=null;
+          try{ cli=mq.connect(url,{clientId:cid+i,clean:true,connectTimeout:5200,reconnectPeriod:4000,keepalive:30}); }catch(e){ return; }
+          cli.__ok=false; arr.push(cli);
+          cli.on('connect',function(){
+            if(gen!==CLOUD.gen){ try{ cli.end(true); }catch(e){} return; }
+            cli.__ok=true;
+            try{ cli.subscribe(CLOUD.subT,{qos:1}); }catch(e){}
+            cloudPubNow();
+            if(LAN.tab) renderCloud();
+          });
+          cli.on('message',function(topic,payload){ if(gen===CLOUD.gen) cloudOnMsg(topic,payload); });
+          cli.on('error',function(){});
+          cli.on('close',function(){ cli.__ok=false; });
+        });
+        CLOUD.clients=arr; CLOUD.started=true; CLOUD.loading=false;
+        if(LAN.tab) renderCloud();
+      }).catch(function(){ if(gen===CLOUD.gen){ CLOUD.loading=false; if(LAN.tab) renderCloud(); } });
+    });
+  }
+  function renderCloud(){
+    var box=$('lanCloudList'), cat=$('lanCloudMe');
+    if(!box) return;
+    if(CLOUD.pubCode){
+      if(cat){
+        var tagm=({'5v5':'5V5','2v2':'2V2','1v1':'1V1'})[CLOUD.pubMode]||'';
+        cat.innerHTML='<div style="padding:7px 9px;border-radius:8px;background:rgba(94,234,212,.10);border:1px solid rgba(94,234,212,.35)"><b style="color:#5eead4">你的房间已广播：</b><b style="letter-spacing:1px">'+esc2(CLOUD.pubCode)+'</b> <span style="color:#9fb2d0">'+tagm+' · 同一 WiFi 的同学打开本页就能在列表里看到并点进来</span></div>';
+      }
+    } else if(cat) cat.innerHTML='';
+    if(!CLOUD.started){
+      box.innerHTML='<span style="color:#8fa1bf">'+(CLOUD.loading?'正在识别当前网络并连接同 WiFi 发现服务…':'点「刷新」开始搜索同 WiFi 房间')+'</span>';
+      return;
+    }
+    if(!CLOUD.key){
+      box.innerHTML='<span style="color:#ffb3c0">识别不到当前网络出口（可能网络拦截了 IP 查询），请检查网络后点「刷新」重试</span>';
+      return;
+    }
+    var now=Date.now(), arr=[];
+    for(var k in CLOUD.rooms){ var r=CLOUD.rooms[k]; if(!r) continue; if(now-(r.ts||0)>16000){ delete CLOUD.rooms[k]; continue; } if(r.code===CLOUD.pubCode) continue; arr.push(r); }
+    if(!arr.length){
+      box.innerHTML='<span style="color:#8fa1bf">同一 WiFi 暂时还没看到别人开的房：让同学点下面「开 5V5 / 2V2 / 1V1 房」，房间会自动出现在这里。</span>';
+      return;
+    }
+    arr.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+    box.innerHTML=arr.map(function(r){
+      var tag=r.mode==='5v5'?'5V5':(r.mode==='2v2'?'2V2':'1V1');
+      var col=r.mode==='5v5'?'#ffd34d':(r.mode==='2v2'?'#7dd3fc':'#5eead4');
+      return '<div data-cloud-code="'+esc2(r.code)+'" style="display:flex;align-items:center;gap:8px;padding:7px 9px;margin-top:6px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);cursor:pointer">'
+        +'<b style="color:'+col+';font-size:11px;border:1px solid '+col+'55;border-radius:5px;padding:1px 5px">'+tag+'</b>'
+        +'<span style="color:#e8eefc;font-weight:700;letter-spacing:1px">'+esc2(r.code)+'</span>'
+        +'<span style="flex:1;color:#9fb2d0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc2(r.name||'房主')+' · '+(r.players||1)+' 人</span>'
+        +'<span style="color:#5eead4;flex:none">加入 ›</span></div>';
+    }).join('');
+  }
+  setInterval(function(){
+    if(!CLOUD.started){
+      var r=null; try{ r=curRoom(); }catch(e){}
+      if(r) cloudEnsure();
+    } else {
+      cloudPubNow();
+    }
+  }, 3000);
+  window.addEventListener('pagehide',function(){
+    if(CLOUD.started && CLOUD.pubCode) cloudPubRaw('gunfight9/lan2/'+CLOUD.key+'/rooms/'+CLOUD.pubCode,'',true);
+  });
+  (function(){ var gi=$('lanGroupIn'); if(gi){ var g=lanGroupGet(); if(g) gi.value=g; } })();
+  window.__lanCloud=function(){ return {started:CLOUD.started,loading:CLOUD.loading,key:CLOUD.key,clients:(CLOUD.clients||[]).map(function(c){return {ok:!!c.__ok,conn:!!c.connected};}),rooms:CLOUD.rooms,pub:CLOUD.pubCode,pubMode:CLOUD.pubMode,sub:CLOUD.subT}; };
   function api(path,opt){
     opt=opt||{};
     var ctl=null,tm=null;
@@ -13893,20 +14062,24 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
     location.href=url;
   }
   function renderLan(){
-    var list=$('lanList'), direct=$('lanDirect'), scan=$('btnLanScan'), title=$('lanTitle');
+    var list=$('lanList'), direct=$('lanDirect'), scan=$('btnLanScan'), title=$('lanTitle'), manual=$('lanManualWrap');
     if(!list) return;
     if(LAN.isLan){
+      list.style.display='block';
       if(direct) direct.style.display='none';
+      if(manual) manual.style.display='none';
       if(scan) scan.style.display='';
-      if(title) title.textContent='局域网房间 · 同 WiFi 自动发现';
+      if(title) title.textContent='同 WiFi 房间 · 点开网页自动发现';
       renderRooms();
     } else {
-      if(direct) direct.style.display='block';
+      list.style.display='none';
+      if(direct) direct.style.display='none';
+      if(manual) manual.style.display='block';
       if(scan) scan.style.display='none';
-      if(title) title.textContent='局域网直连 · 同一 WiFi';
-      list.innerHTML='<span style="color:#8fa1bf">当前打开的是主站（云端）；真正的局域网主机在房主电脑上。填房主地址即可直连，不需要装包。</span>';
+      if(title) title.textContent='同 WiFi 房间 · 点开网页自动发现';
       renderHist();
     }
+    renderCloud();
   }
 
   /* ---- 联机页 tab 切换：官方联机 <-> 局域网 ---- */
@@ -13920,6 +14093,7 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
       LAN.tab=true;
       try{ if(typeof netStatus==='function') netStatus('局域网联机：同 WiFi 直连 / 自动发现房间；上方切 1V1 / 2V2 / 5V5 回官方在线联机','#5eead4'); }catch(e){}
       renderLan();
+      cloudEnsure();
       if(LAN.isLan){ LAN.busy=false; lanScan(true); }
     } else {
       b.classList.remove('net-lan-mode');
@@ -13941,6 +14115,23 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
   document.addEventListener('click', function(e){
     var t=e.target; if(!t || !t.closest) return;
     if(t.closest('#btnLanScan')){ LAN.busy=false; lanScan(true); return; }
+    if(t.closest('#btnLanCloudRefresh')){ try{ sClick(); }catch(_e){} if(!CLOUD.started){ CLOUD.loading=false; } cloudEnsure(); renderCloud(); return; }
+    var cc=t.closest('[data-cloud-code]');
+    if(cc){ var code=cc.getAttribute('data-cloud-code'); var croom=CLOUD.rooms[code]; if(croom){ try{ sClick(); }catch(_e){} lanJoin(croom); } return; }
+    var hb=t.closest('#lanHost55, #lanHost22, #lanHost11');
+    if(hb){ try{ sClick(); }catch(_e){}
+      var md=hb.id==='lanHost55'?'5v5':(hb.id==='lanHost22'?'2v2':'1v1');
+      var chip=$(md==='5v5'?'netMode55':(md==='2v2'?'netMode2v2':'netMode1v1')); if(chip) chip.click();
+      var hostBtn=$('btnNetHost'); if(hostBtn) hostBtn.click();
+      cloudEnsure(); return;
+    }
+    if(t.closest('#btnLanGroupSet')){
+      try{ sClick(); }catch(_e){}
+      var gi=$('lanGroupIn'); var gv=String((gi&&gi.value)||'').trim().slice(0,20);
+      try{ if(gv) localStorage.setItem('gunLanGroup',gv); else localStorage.removeItem('gunLanGroup'); }catch(e){}
+      cloudReset(); return;
+    }
+    if(t.closest('#btnLanManual')){ var dd=$('lanDirect'); if(dd) dd.style.display=(dd.style.display==='none'?'block':'none'); return; }
     var row=t.closest('[data-lan-i]');
     if(row){ var r=(LAN.rooms||[])[+row.getAttribute('data-lan-i')]; if(r) lanJoin(r); return; }
     var hx=t.closest('[data-lan-h]');
