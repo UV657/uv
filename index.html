@@ -12695,7 +12695,7 @@ function fwShowCard(uid){
 }
 
 /* ===== 排行榜：全服明信片数据实时聚合，点一行看明信片 ===== */
-const RANK={cards:{},likes:{},dim:'kills',timer:null,apiT:0,apiBusy:false,apiOk:false,ws:null,wsOpen:false,boardGot:false,boardSig:'',boardAt:0,healTimer:null,connAt:0};
+const RANK={cards:{},likes:{},dim:'kills',timer:null,apiT:0,apiBusy:false,apiOk:false,apiHttpOk:false,apiTried:0,apiBadUntil:0,ws:null,wsOpen:false,boardGot:false,boardSig:'',boardAt:0,healTimer:null,connAt:0};
 /* v2.9.77/78：统一排行榜
    1) 主通道：自建中转的保留主题 gunfight9/rank/board——整份榜单存在服务器内存里，后打开的任何端（电脑/手机/Altare/GitHub Pages）
       订阅同一个主题就能拿到同一份完整名单；任何端有新战绩就把合并后的整份榜重新 retain 一份，别人立刻收到。
@@ -12823,6 +12823,7 @@ function rankBoardRefresh(){
 }
 function rankApiSubmit(card){
   if(!card || !card.uid) return;
+  if(!RANK.apiHttpOk) return;   // 先由 rankApiPull 探测 HTTP 榜接口是否可用，旧服务没有该接口时不再反复 404 刷红
   try{ if(typeof isTestName==='function' && isTestName(card.name)) return; }catch(e){}
   try{
     gfMainReq('POST','/api/rank/submit',{card:card},5000).catch(function(){});
@@ -12833,13 +12834,15 @@ function rankApiPull(force){
   rankBoardConnect();
   if(RANK.apiBusy) return Promise.resolve(false);
   const now=Date.now();
+  if(now<(RANK.apiBadUntil||0)) return Promise.resolve(false);
   if(!force && now-(RANK.apiT||0)<8000) return Promise.resolve(false);
-  RANK.apiBusy=true;
+  RANK.apiBusy=true; RANK.apiTried=1;
   return gfMainReq('GET','/api/rank/list',null,7000).then(function(r){
     RANK.apiBusy=false; RANK.apiT=Date.now();
+    if(r && r.status===404){ RANK.apiBadUntil=Date.now()+300000; return false; }
     const j=(r && r.ok) ? r.json : null;
     if(!j || !j.ok || !Array.isArray(j.cards)) return false;
-    RANK.apiOk=true;
+    RANK.apiOk=true; RANK.apiHttpOk=true;
     let changed=false;
     j.cards.forEach(c=>{ if(c && c.uid && c.name){ const k=fwKey(c.uid); const prev=RANK.cards[k]; if(!prev || (c.ts||0)>(prev.ts||0)){ RANK.cards[k]=c; changed=true; } } });
     try{ fwCacheCards(); }catch(e){}
@@ -14716,12 +14719,17 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
   function lsGetJ(k,d){ try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
   function toast(t){ try{ if(typeof toastMsg==='function') toastMsg(t); }catch(e){} }
 
-  api('/api/info',{timeout:2500}).then(function(j){
-    LAN.isLan=!!(j && j.app==='gunfight-lan');
-    LAN.checked=true;
-    if(LAN.isLan){ try{ if(localStorage.getItem('gunCross')===null) localStorage.setItem('gunCross','1'); }catch(e){} }
-    renderLan();
-  });
+  if(location.protocol==='http:'){
+    api('/api/info',{timeout:2500}).then(function(j){
+      LAN.isLan=!!(j && j.app==='gunfight-lan');
+      LAN.checked=true;
+      if(LAN.isLan){ try{ if(localStorage.getItem('gunCross')===null) localStorage.setItem('gunCross','1'); }catch(e){} }
+      renderLan();
+    });
+  } else {
+    /* 主站 / GitHub Pages 是 HTTPS 静态站，没有 /api/info；跳过探测避免每次进页面刷一条 404 红错 */
+    LAN.isLan=false; LAN.checked=true;
+  }
 
   /* ---- 房主登记房间（只有局域网服务器打开时才有意义） ---- */
   function curRoom(){
