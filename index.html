@@ -841,6 +841,7 @@ body.layout-free #netChatBar.lay-flip #netChatPanel{left:auto;right:calc(100% + 
 /* ===== v2.9.77：独立视野移动 UI + 指挥落点提示 ===== */
 #viewPad{position:fixed;left:50%;bottom:calc(120px + var(--uiGap,10px) * .4);transform:translate(-50%,50%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:54px;border-radius:50%;background:rgba(14,40,60,.82);border:2px solid rgba(103,232,249,.65);color:#bff4ff;font-family:inherit;cursor:pointer;z-index:64;touch-action:none;pointer-events:auto;user-select:none;-webkit-user-select:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 body.in-game #viewPad{display:flex}
+body:not(.is-touch) #viewPad{display:none !important}   /* v2.9.78：端游不用视野键，改鼠标贴屏幕边缘移动视野 */
 #viewPad .vpIcon{font-size:18px;line-height:1}
 #viewPad .vpTxt{font-size:9px;font-weight:800;letter-spacing:1px;line-height:1}
 #viewPad.on{background:rgba(20,82,108,.95);border-color:#a5f3fc;box-shadow:0 0 18px rgba(103,232,249,.55)}
@@ -885,7 +886,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.77</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.78</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1098,7 +1099,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台</div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.78 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1713,7 +1714,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.77</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.78</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1778,6 +1779,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnAdminOpen" style="width:100%;margin-top:8px;padding:7px;font-size:12px;color:#ffd34d;border-color:rgba(255,211,77,.35)">管理终端（作者专用）</button>
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+            <div><b style="color:#ffd34d">v2.9.78</b>　<b>结算战绩图显示谁击杀谁 + 端游鼠标贴边视野 + 指挥/换弹进入自定义键位 + 统一排行榜改用自建中转保留主题 + 管理终端版本同步</b>：①结算页击杀图每个击杀点都有编号，下面逐条列出「编号 / 时间 / 击杀者 → 被击杀者 / 距离 / 武器」，整局击杀可滚动查看，不再只有没有名字的点。②端游暂时不用「视野」键，改为<b>鼠标贴屏幕边缘移动视野</b>：鼠标贴哪条边镜头就往那边偏，移开自动回到以自己为中心；手机端继续用「视野」键自己拖、也能在布局编辑里调整位置。③电脑端「自定义设置 → 电脑键位」新增<b>指挥面板</b>与<b>换弹</b>，默认 C / R，可自行改键；玩法说明键位表实时跟着变。④统一排行榜改为<b>自建中转保留主题</b>一份完整名单：电脑、手机、Altare、GitHub Pages 打开都拉同一份榜，保留消息在服务器进程里，后打开的设备也能看到完整名单；HTTP 榜单接口恢复后自动合并双保险。⑤管理终端顶栏显示当前版本号并与游戏同步更新（v2.9.78）；手机端全 UI 自定义继续包含指挥、视野、血条、观战面板等全部控件。</div>
             <div><b style="color:#ffd34d">v2.9.77</b>　<b>镜头始终以自己为中心 + 独立视野键（可拖看别处/点小地图）+ 指挥可点地图落点（桌面 C 键）+ 端游/手游统一排行榜 + 彻底删除运行自检 UI + 去掉桌面画面白线边</b>：①桌面端游戏画面四周那条细白线边已去掉；镜头贴地图边缘也不再把自己挤到屏幕边上，始终尽量以自己为中心。②新增独立「视野」键：按住拖动镜头跟着手指上下左右移动，松手回到自己；小地图也可以按住查看地图任意位置；不动摇杆/瞄准键，可三指同时操作。③指挥选完短语后改为<b>点地图选落点</b>，不再固定据点/自己身旁；桌面端指挥按钮固定在可见位置并新增键盘快捷键 <b>C</b>。④排行榜改由自建服务器保存统一名单：端游、手游、Altare 与 GitHub Pages 打开的是同一份榜，所有维度名单一致（不再这台少一个、那台少一个）。⑤普通玩家和作者终端里的「运行自检」UI 全部删除，后台体检仍静默运行并在查出问题时弹窗。</div>
             <div><b style="color:#ffd34d">v2.9.76</b>　<b>同 WiFi 网页房间自动发现（免安装）+ 自检 UI 精简 + 战绩卡修复</b>：①联机页「局域网」升级为<b>同 WiFi 房间</b>：任何玩家直接打开网页（不用装任何包），房主在页面点「开 5V5 / 2V2 / 1V1 房」后房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签就能在列表里看到房间、点一下直接加入；搜不到时大家填相同「组名」也能互相发现；原来需要局域网版服务端的直连方式收进「手动连接」里保留。②设置里的「检查更新 + 自检」改成纯「检查版本更新」——自检已全部在进入主菜单后后台静默完成（有问题才弹窗 + 设置齿轮红点，可一键修复），不再占玩家界面。③修复战绩卡：挂机局不再显示评级字母而标明「挂机 · 不计评级」；「最远一击」只统计自己打死的目标（以前可能取到队友/敌人的击杀），改为「我的最远击杀」显示目标 + 距离；超长昵称自动省略不再压到评级徽章；联机模式标题显示「联机 5V5/2V2/1V1」。 </div>
             <div><b style="color:#ffd34d">v2.9.75</b>　<b>后台体检 + 指挥独立 UI + 手机全 UI 自定义 + 主站局域网直连</b>：①新的<b>后台体检</b>：进主菜单后用浏览器空闲时间在后台静默检查（不出声、不占屏、不改玩法），查出本机存档损坏 / 布局坐标失效 / 自瞄被旧版本误关 / 线上有新版本等问题时，用弹窗 + 设置齿轮红点提示，可一键自动修复。②<b>指挥</b>做成独立面板，默认挪到左侧，不再和击杀播报、弹匣挤在右侧。③手机端布局编辑新增可拖控件：<b>指挥、击杀播报、自己的血条面板、阵亡观战面板</b>，局内 UI 都能自己摆。④联机页新增<b>局域网</b>入口：主站也能用（填房主电脑地址直连进房），与官方 1V1/2V2/5V5 在线联机并存。⑤修：横屏手机雷达默认位置和弹匣 UI 叠在一起（雷达改到左侧空档）；手机快速连点按钮不再被防双击缩放吞掉点击。 </div>
@@ -1959,7 +1961,7 @@ window.addEventListener('unhandledrejection', function(e){
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
   rulesetId: 'rs-gunfight-2972',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.77',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  version: 'v2.9.78',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -3316,6 +3318,12 @@ window.addEventListener('pointerup', e=>{
   state.mouse.down=false;
 });
 stage.addEventListener('contextmenu', e=>e.preventDefault());
+/* v2.9.78：端游鼠标贴屏幕边缘移动视野（手机端不用，手机继续用「视野」键自己拖） */
+if(!isTouch){
+  window.addEventListener('pointermove', e=>{ if(e.pointerType==='touch') return; state.mouseCX=e.clientX; state.mouseCY=e.clientY; }, {passive:true});
+  window.addEventListener('mouseout', e=>{ if(!e.relatedTarget) { state.mouseCX=null; state.mouseCY=null; } });
+}
+VIEW.edgeX=0; VIEW.edgeY=0;
 
 /* ===== v2.9.77：独立「视野」按钮 + 可点小地图查看别处 =====
    按住视野键拖动：镜头按手指移动方向上下左右平移（世界位移≈手指在屏幕上的位移），
@@ -3623,14 +3631,14 @@ window.addEventListener('keydown', e=>{
   }
   if(e.code==='Escape' && CMD55.place){ cmd55CancelPlace(); return; }
   if(e.code==='Escape' && state.running && !state.ended && !state.paused){ backToMenu(); return; } // Esc：中途退出对局
-  if(e.code==='KeyC' && !e.repeat && state.running && !state.ended && !state.paused && (state.mode==='5v5' || state.netMode)){
+  if(e.code===KB.cmd && !e.repeat && state.running && !state.ended && !state.paused && (state.mode==='5v5' || state.netMode)){
     cmdToggleCmdPanel(); return;
   }
   if(e.code===KB.pause){ togglePause(); return; }
   if(e.code===KB.mute){ state.muted=!state.muted; return; }
   // 回车不再触发开局：登录页/启动页/主菜单必须点按钮进入，避免界面外“后台开局”
   // （P2 本地双人的 Enter 射击仍由下面的 state.keys[e.code] 处理，不受影响）
-  if(e.code==='KeyR' && !state.ended && state.running){ const _p=localP(); if(_p) startReload(_p); return; }
+  if(e.code===KB.reload && !state.ended && state.running){ const _p=localP(); if(_p) startReload(_p); return; }
   if(e.code==='KeyR' && state.ended){ restartGame(); return; }
   if(!e.repeat) state.keys[e.code]=true;
   // 技能键：P1=E；P2=数字键 1（主键盘或小键盘）
@@ -4626,8 +4634,8 @@ function lsSet(key, obj){
 function lsGetRaw(key){ try{ return localStorage.getItem(key)||''; }catch(e){ return ''; } }
 
 /* ---- 电脑键位：可在自定义设置里改，存本机 ---- */
-const KB_DEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',fire:'Space',skill:'KeyE',recover:'KeyF',pause:'KeyP',mute:'KeyM'};
-const KB_LABEL={up:'前进',down:'后退',left:'左移',right:'右移',fire:'射击',skill:'技能',recover:'恢复',pause:'暂停',mute:'静音'};
+const KB_DEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',fire:'Space',skill:'KeyE',recover:'KeyF',reload:'KeyR',cmd:'KeyC',pause:'KeyP',mute:'KeyM'};
+const KB_LABEL={up:'前进',down:'后退',left:'左移',right:'右移',fire:'射击',skill:'技能',recover:'恢复',reload:'换弹',cmd:'指挥面板',pause:'暂停',mute:'静音'};
 let KB=(function(){ try{ const o=lsGet('gunKeys',{}); return Object.assign({},KB_DEF,(o&&typeof o==='object')?o:{}); }catch(e){ return Object.assign({},KB_DEF); } })();
 let KB_CATCH=null;
 function kbName(code){
@@ -4637,7 +4645,7 @@ function kbName(code){
 }
 function kbRender(){
   const box=document.getElementById('kbRows'); if(!box) return;
-  box.innerHTML=Object.keys(KB_LABEL).map(k=>'<div style="display:flex;align-items:center;gap:8px;line-height:1.4;margin:3px 0"><span style="flex:0 0 44px;font-size:12.5px">'+KB_LABEL[k]+'</span><span style="flex:1;font-weight:800;font-size:12.5px;color:#7dd3fc">'+kbName(KB[k])+'</span><button class="btn ghost" data-kb="'+k+'" style="flex:0 0 auto;padding:3px 12px;font-size:12px">改</button></div>').join('');
+  box.innerHTML=Object.keys(KB_LABEL).map(k=>'<div style="display:flex;align-items:center;gap:8px;line-height:1.4;margin:3px 0"><span style="flex:0 0 58px;font-size:12.5px;white-space:nowrap">'+KB_LABEL[k]+'</span><span style="flex:1;font-weight:800;font-size:12.5px;color:#7dd3fc">'+kbName(KB[k])+'</span><button class="btn ghost" data-kb="'+k+'" style="flex:0 0 auto;padding:3px 12px;font-size:12px">改</button></div>').join('');
   box.querySelectorAll('button[data-kb]').forEach(btn=>{
     btn.addEventListener('click', ()=>{ KB_CATCH=btn.dataset.kb; const h=document.getElementById('kbHint'); if(h) h.textContent='按下要绑给「'+KB_LABEL[KB_CATCH]+'」的键（Esc 取消）'; });
   });
@@ -4832,6 +4840,24 @@ function render(){
     // 玩家死亡期间镜头停在原地（不要滑回地图中心，复活会瞬移回来）
     if(!hero && VIEW.cx!==undefined && !VIEW.looking){ tx=VIEW.cx; ty=VIEW.cy; }
     if(VIEW.looking && VIEW.lookCX!==undefined){ tx=VIEW.lookCX; ty=VIEW.lookCY; }
+    // v2.9.78：端游视野跟随鼠标边缘——鼠标贴到屏幕哪条边，镜头就往哪个方向偏一点；离开边缘自动回到以自己为中心。
+    // 手机端不启用（手机用独立「视野」键 / 点小地图）。
+    const nowE=performance.now();
+    const dsE=Math.min(0.10, Math.max(0.001,(nowE-(VIEW.edgeT||nowE-16.7))/1000));
+    VIEW.edgeT=nowE;
+    let ex=0, ey=0;
+    if(hero && !isTouch && !VIEW.looking && state.mouseCX!=null && state.mouseCY!=null && !state.ended && !state.paused){
+      const sw=window.innerWidth||1, sh=window.innerHeight||1;
+      const th=Math.min(54, Math.max(26, Math.min(sw,sh)*0.07));
+      if(state.mouseCX<th) ex=-(1-state.mouseCX/th); else if(state.mouseCX>sw-th) ex=(state.mouseCX-(sw-th))/th;
+      if(state.mouseCY<th) ey=-(1-state.mouseCY/th); else if(state.mouseCY>sh-th) ey=(state.mouseCY-(sh-th))/th;
+      ex=clamp(ex,-1,1); ey=clamp(ey,-1,1);
+    }
+    const maxEX=Math.min(vw,W)*0.34, maxEY=Math.min(vh,H)*0.34;
+    const kEX=1-Math.pow(1-0.12, dsE*60);
+    VIEW.edgeX=(VIEW.edgeX||0)+((ex*maxEX)-(VIEW.edgeX||0))*kEX;
+    VIEW.edgeY=(VIEW.edgeY||0)+((ey*maxEY)-(VIEW.edgeY||0))*kEX;
+    if(hero && !VIEW.looking){ tx+=VIEW.edgeX||0; ty+=VIEW.edgeY||0; }
     // 平滑跟随，避免每一帧硬切造成画面跳动。
     // 以前是「每帧乘 0.14」：60fps 约 0.1 秒追平，30fps 要 0.2 秒，低帧率相机更拖、准星和角色的相对位移更大。
     // 现在按真实帧间隔换算，任何帧率下都是同样的跟随手感。
@@ -6761,34 +6787,51 @@ function renderEndHighlights(p1){
       +'<span style="color:#9fb2d0">经验 +'+lv.gain+' · Lv.'+lv.lv+' '+lvTitle(lv.lv)+(lv.up>0?'（升级！）':'')+(lv.reward?'　<b style="color:#ffd34d">+'+lv.reward+' 荣誉点</b>':'')+'</span>'
       +'<span style="color:#8fa1bf">'+lv.exp+'/'+lv.need+'</span></div>';
   }
-  // 击杀热区：用本局真实击杀坐标画一张战场散点，代替做不了的视频回放
+  // v2.9.78：击杀热图升级——每个点带编号，下面列出「编号 / 时间 / 击杀者 → 被击杀者 / 距离 / 武器」，
+  // 不再只有没有名字的点；最多画最近 24 次击杀的编号点，文字列表可滚动查看整局全部击杀。
   try{
     if(log.length){
-      const cv=document.createElement('canvas'); cv.width=300; cv.height=176;
-      cv.style.cssText='width:100%;max-width:420px;height:auto;border-radius:8px;margin:8px auto 0;display:block;background:#070d18';
+      const shown=log.slice(-24), base=log.length-shown.length;
+      const allNames={};
+      log.forEach(function(x){ allNames[x.k]=(x.kt==='red'?'#ff7a8c':'#6fd0ff'); });
+      const cv=document.createElement('canvas'); cv.width=340; cv.height=196;
+      cv.style.cssText='width:100%;max-width:440px;height:auto;border-radius:8px;margin:8px auto 0;display:block;background:#070d18';
       const c=cv.getContext('2d');
       const W=state.world.W, H=state.world.H;
-      const sc=Math.min(292/W, 168/H), ox=(300-W*sc)/2, oy=(176-H*sc)/2;
+      const sc=Math.min(326/W, 184/H), ox=(340-W*sc)/2, oy=(196-H*sc)/2;
       c.strokeStyle='rgba(103,232,249,.35)'; c.lineWidth=1; c.strokeRect(ox,oy,W*sc,H*sc);
       c.fillStyle='rgba(255,255,255,.06)'; c.fillRect(ox+W*sc/2,oy,1,H*sc);
-      // 同位置多次击杀合并成一个更大的点：以前 17 次击杀全挤在同一个出生点，
-      // 看起来只有 1 个点，和「共 17 次」对不上。
-      heatCells(log).forEach(function(h){
-        c.beginPath();
-        c.arc(ox+h.x*sc, oy+h.y*sc, 3.2+Math.min(9,(h.n-1)*2.2), 0, Math.PI*2);
-        c.fillStyle = (h.kt==='red') ? 'rgba(255,91,110,.78)' : 'rgba(77,195,255,.78)';
-        c.fill();
-        if(h.n>1){
-          c.fillStyle='rgba(8,20,32,.95)'; c.font='700 9px sans-serif'; c.textAlign='center'; c.textBaseline='middle';
-          c.fillText(h.n, ox+h.x*sc, oy+h.y*sc);
-        }
+      // 同位置多次击杀时做一点环形错位，编号不会全部叠在同一个点上
+      const slot={};
+      shown.forEach(function(k,i){
+        const gx=Math.round((k.x||0)/40), gy=Math.round((k.y||0)/40), key=gx+'_'+gy;
+        const j=slot[key]=(slot[key]===undefined?0:slot[key]+1);
+        const ang=j*2.399, rad=j?Math.min(36,20+(j-1)*6):0;
+        const px=ox+clamp((k.x||0)+Math.cos(ang)*rad,0,W)*sc, py=oy+clamp((k.y||0)+Math.sin(ang)*rad,0,H)*sc;
+        const col=(k.kt==='red')?'#ff5b6e':'#4dc3ff';
+        c.beginPath(); c.arc(px,py,7.2,0,Math.PI*2);
+        c.fillStyle=col; c.fill();
+        c.lineWidth=1.2; c.strokeStyle='rgba(6,14,26,.9)'; c.stroke();
+        c.fillStyle='#06101e'; c.font='800 8.5px sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+        c.fillText(String(base+i+1), px, py+0.4);
       });
-      const lh=document.createElement('div'); lh.style.cssText='font-size:10.5px;color:#8fa1bf;margin:6px auto 4px;line-height:1.6;max-width:420px';
-      lh.innerHTML='<span style="color:#ff5b6e">●</span> 红方击杀　<span style="color:#4dc3ff">●</span> 蓝方击杀　共 '+log.length+' 次<br><span style="color:#5b6b85">点越大＝同一位置击杀越多</span>';
-      const wrap=document.createElement('div');
-      wrap.style.marginTop='8px';
-      wrap.appendChild(cv); wrap.appendChild(lh);
-      html+='';
+      const wrap=document.createElement('div'); wrap.style.marginTop='8px';
+      const legend=document.createElement('div'); legend.style.cssText='font-size:10.5px;color:#8fa1bf;margin:0 auto 5px;line-height:1.6;max-width:440px';
+      legend.innerHTML='<span style="color:#ff5b6e">●</span> 红方击杀　<span style="color:#4dc3ff">●</span> 蓝方击杀　共 '+log.length+' 次'
+        +(base>0?('（图上编号为最近 '+shown.length+' 次，下面列出全部）'):'（编号对应下方击杀名单）');
+      const list=document.createElement('div');
+      list.style.cssText='max-width:440px;margin:0 auto;max-height:190px;overflow:auto;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)';
+      list.innerHTML=log.map(function(k,i){
+        const mm=Math.floor((k.t||0)/60), ss=String(Math.max(0,(k.t||0)%60)).padStart(2,'0');
+        const col=(k.kt==='red')?'#ff5b6e':'#4dc3ff';
+        return '<div style="display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:11.5px;line-height:1.45;border-bottom:1px solid rgba(255,255,255,.05)">'
+          +'<span style="flex:none;width:20px;height:20px;border-radius:50%;background:'+col+';color:#06101e;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center">'+(i+1)+'</span>'
+          +'<span style="flex:none;color:#8fa1bf;font-variant-numeric:tabular-nums">'+mm+':'+ss+'</span>'
+          +'<span style="flex:1;min-width:0;font-weight:800;color:#e8f0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
+          +'<b style="color:'+col+'">'+esc(k.k)+'</b> <span style="color:#8fa1bf">→</span> '+esc(k.v)+'</span>'
+          +'<span style="flex:none;color:#8fa1bf;font-size:10.5px">'+(k.d||0)+'px'+(k.w?(' · '+esc(k.w)):'')+'</span></div>';
+      }).join('');
+      wrap.appendChild(cv); wrap.appendChild(legend); wrap.appendChild(list);
       box.innerHTML=html; box.style.display='block';
       box.appendChild(wrap);
       return;
@@ -10614,6 +10657,8 @@ function fwPublishCard(){
   FW.cards[fwKey(c.uid)]=c;          // 自己也记一份，搜索时立刻能返回
   // v2.9.77：先提交到自建服务器的统一榜（端游/手游/两个站点共用一份名单）
   try{ if(typeof rankApiSubmit==='function') rankApiSubmit(c); }catch(e){}
+  // v2.9.78：提交到自建中转的保留主题（整份榜单），端游/手游/所有站点打开都拉同一份
+  try{ RANK.cards[fwKey(c.uid)]=c; if(typeof rankBoardConnect==='function'){ rankBoardConnect(); rankBoardSchedule(); } }catch(e){}
   if(!FWEachReady()){ try{ rankTouch(); }catch(e){} return; }
   const payload=JSON.stringify(c);
   fwEach(cl=>{
@@ -11548,6 +11593,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.78')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -12204,15 +12250,132 @@ function fwShowCard(uid){
 }
 
 /* ===== 排行榜：全服明信片数据实时聚合，点一行看明信片 ===== */
-const RANK={cards:{},likes:{},dim:'kills',timer:null,apiT:0,apiBusy:false,apiOk:false};
-/* v2.9.77：统一排行榜走自建服务器（Altare）；本地测试可用 window.__GUN_RANK_BASE 覆盖 */
+const RANK={cards:{},likes:{},dim:'kills',timer:null,apiT:0,apiBusy:false,apiOk:false,ws:null,wsOpen:false,boardGot:false,boardSig:'',boardAt:0,healTimer:null,connAt:0};
+/* v2.9.77/78：统一排行榜
+   1) 主通道：自建中转的保留主题 gunfight9/rank/board——整份榜单存在服务器内存里，后打开的任何端（电脑/手机/Altare/GitHub Pages）
+      订阅同一个主题就能拿到同一份完整名单；任何端有新战绩就把合并后的整份榜重新 retain 一份，别人立刻收到。
+   2) 自建 HTTP 榜 /api/rank/list 能通时也合并进来（服务器重启后接口生效则双保险）。
+   所有端都以这两份中心数据为准，不再各看各的本地缓存。 */
 const RANK_BASE=(function(){
   try{ if(window.__GUN_RANK_BASE!==undefined) return String(window.__GUN_RANK_BASE||''); }catch(e){}
   const h=String(location.hostname||'');
   if(/^(localhost|127\.|\[::1\])$/.test(h)) return '';
   return 'https://gunfight.go.altare.global';
 })();
+const RANK_WS=(function(){
+  try{ if(window.__GUN_RANK_WS!==undefined) return String(window.__GUN_RANK_WS||''); }catch(e){}
+  const h=String(location.hostname||'');
+  if(/^(localhost|127\.|\[::1\])$/.test(h)) return '';
+  return 'wss://gunfight.go.altare.global/ws';
+})();
+const RANK_BOARD_TOPIC=(function(){ try{ if(window.__GUN_RANK_BOARD_TOPIC!==undefined) return String(window.__GUN_RANK_BOARD_TOPIC||''); }catch(e){} return 'gunfight9/rank/board'; })();
 const RANK_DIMS=[['kills','击杀'],['dayKills','今日击杀'],['weekKills','本周击杀'],['wins','胜场'],['dayWins','今日胜场'],['pts','段位分'],['likes','点赞']];
+function rankBoardCleanCard(c){
+  if(!c || !c.uid || !c.name) return null;
+  try{ if(typeof isTestName==='function' && isTestName(c.name)) return null; }catch(e){}
+  try{ if(typeof isBotUid==='function' && isBotUid(c.uid)) return null; }catch(e){}
+  const k=fwKey(c.uid);
+  return {uid:String(c.uid),name:String(c.name).slice(0,16),sig:String(c.sig||'').slice(0,40),color:c.color||'cyan',rank:c.rank||'青铜',
+    pts:+(c.pts||0),kills:+(c.kills||0),wins:+(c.wins||0),matches:+(c.matches||0),best:+(c.best||0),
+    day:c.day||'',dayKills:+(c.dayKills||0),dayWins:+(c.dayWins||0),week:c.week||'',weekKills:+(c.weekKills||0),weekWins:+(c.weekWins||0),
+    prevWeek:c.prevWeek||'',prevKills:+(c.prevKills||0),prevWins:+(c.prevWins||0),
+    likes:Math.max(+(c.likes||0),(RANK.likes&&RANK.likes[k])||0),ts:+(c.ts||0)};
+}
+function rankBoardMyCard(){
+  const uid=ensureUid(); const k=fwKey(uid);
+  const have=RANK.cards[k];
+  if(have && have.uid) return have;
+  const me=fwMyCard(); RANK.cards[k]=me; return me;
+}
+function rankBoardPayload(){
+  const list=[]; const seen={};
+  const me=rankBoardCleanCard(rankBoardMyCard());
+  Object.keys(RANK.cards||{}).forEach(k=>{
+    const c=rankBoardCleanCard(RANK.cards[k]); if(!c) return; const kk=fwKey(c.uid); if(seen[kk]) return; seen[kk]=1; list.push(c);
+  });
+  if(me){ const mk=fwKey(me.uid); const i=list.findIndex(x=>fwKey(x.uid)===mk); if(i>=0) list[i]=me; else list.push(me); }
+  list.sort((a,b)=>((fwKey(b.uid)===fwKey(me?me.uid:''))?1:0)-((fwKey(a.uid)===fwKey(me?me.uid:''))?1:0) || (b.ts||0)-(a.ts||0));
+  const obj={t:'rankboard',v:1,ts:Date.now(),cards:[]};
+  let json='';
+  for(const c of list){
+    obj.cards.push(c); json=JSON.stringify(obj);
+    if(json.length>14800){ obj.cards.pop(); json=JSON.stringify(obj); break; }
+  }
+  if(!json) json=JSON.stringify(obj);
+  const sig=obj.cards.map(c=>fwKey(c.uid)+':'+c.name+':'+c.kills+':'+c.wins+':'+c.matches+':'+c.pts+':'+c.dayKills+':'+c.weekKills+':'+c.likes+':'+c.rank).join('|');
+  return {json:json,sig:sig};
+}
+function rankBoardSend(force){
+  try{
+    if(!RANK_WS || !RANK.ws || RANK.ws.readyState!==1) return false;
+    const p=rankBoardPayload(); const now=Date.now();
+    if(!force && p.sig===RANK.boardSig && now-(RANK.boardAt||0)<120000) return false;
+    RANK.boardSig=p.sig; RANK.boardAt=now;
+    RANK.ws.send(JSON.stringify({op:'pub',topic:RANK_BOARD_TOPIC,data:p.json,retain:true}));
+    return true;
+  }catch(e){ return false; }
+}
+let __rankBoardTimer=0;
+function rankBoardSchedule(){
+  if(__rankBoardTimer) return;
+  __rankBoardTimer=setTimeout(()=>{ __rankBoardTimer=0; try{ rankBoardSend(false); }catch(e){} }, 400+Math.random()*500);
+}
+function rankBoardOnData(data){
+  let b; try{ b=JSON.parse(data); }catch(e){ return; }
+  if(!b || b.t!=='rankboard' || !Array.isArray(b.cards)) return;
+  RANK.boardGot=true; RANK.apiOk=true;
+  let changed=false; const seen={};
+  b.cards.forEach(raw=>{
+    const c=rankBoardCleanCard(raw); if(!c) return;
+    const k=fwKey(c.uid); seen[k]=c;
+    const prev=RANK.cards[k];
+    if(!prev || (c.ts||0)>(prev.ts||0)){
+      if(c.likes!=null && c.likes>(RANK.likes[k]||0)) RANK.likes[k]=+c.likes||0;
+      c._fromBoard=1; RANK.cards[k]=Object.assign({},prev||{},c); changed=true;
+    }
+  });
+  const me=rankBoardMyCard(); const mk=fwKey(me.uid);
+  const sm=seen[mk];
+  let need=false;
+  if(!sm || (me.ts||0)>(sm.ts||0)) need=true;
+  Object.keys(RANK.cards).forEach(k=>{
+    const c=rankBoardCleanCard(RANK.cards[k]); if(!c) return; const sc=seen[fwKey(c.uid)];
+    if(!sc || (c.ts||0)>(sc.ts||0)) need=true;
+  });
+  if(changed){ try{ fwCacheCards(); }catch(e){} try{ rankRender(); }catch(e){} }
+  if(need){
+    clearTimeout(RANK.healTimer);
+    RANK.healTimer=setTimeout(()=>{ try{ rankBoardSend(false); }catch(e){} }, 300+Math.random()*600);
+  }
+}
+function rankBoardConnect(){
+  if(!RANK_WS) return;
+  try{
+    if(RANK.ws && (RANK.ws.readyState===0 || RANK.ws.readyState===1)) return;
+    if(Date.now()-(RANK.connAt||0)<4000) return;
+    RANK.connAt=Date.now();
+    const ws=new WebSocket(RANK_WS); RANK.ws=ws;
+    ws.onopen=()=>{
+      RANK.wsOpen=true;
+      try{ ws.send(JSON.stringify({op:'sub',topics:[RANK_BOARD_TOPIC]})); }catch(e){}
+      clearTimeout(RANK.initTimer);
+      RANK.initTimer=setTimeout(()=>{ if(!RANK.boardGot) rankBoardSend(true); }, 700);
+    };
+    ws.onmessage=(ev)=>{
+      let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
+      if(m && m.op==='msg' && m.topic===RANK_BOARD_TOPIC) rankBoardOnData(m.data);
+    };
+    ws.onclose=()=>{ if(RANK.ws===ws){ RANK.ws=null; RANK.wsOpen=false; } clearTimeout(RANK.initTimer); RANK.connAt=Date.now(); };
+    ws.onerror=()=>{ try{ ws.close(); }catch(e){} };
+  }catch(e){ RANK.connAt=Date.now(); }
+}
+function rankBoardRefresh(){
+  if(!RANK_WS) return;
+  if(RANK.ws && RANK.ws.readyState===1){
+    try{ RANK.ws.send(JSON.stringify({op:'sub',topics:[RANK_BOARD_TOPIC]})); }catch(e){}
+    rankBoardSchedule();
+  } else rankBoardConnect();
+}
 function rankApiSubmit(card){
   if(!RANK_BASE || !card || !card.uid) return;
   try{ if(typeof isTestName==='function' && isTestName(card.name)) return; }catch(e){}
@@ -12220,32 +12383,31 @@ function rankApiSubmit(card){
     fetch(RANK_BASE+'/api/rank/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({card:card}),keepalive:true}).catch(()=>{});
   }catch(e){}
 }
-/* 拉服务器统一名单：所有端以这一份为准，保证榜单人员完全一致（不再各端缓存各看到一半） */
+/* 统一榜单拉取：自建中转保留主题为主，HTTP 接口为辅；所有端同一份名单 */
 function rankApiPull(force){
+  rankBoardConnect();
   if(!RANK_BASE || RANK.apiBusy) return Promise.resolve(false);
   const now=Date.now();
   if(!force && now-(RANK.apiT||0)<8000) return Promise.resolve(false);
   RANK.apiBusy=true;
-  return fetch(RANK_BASE+'/api/rank/list',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  return fetch(RANK_BASE+'/api/rank/list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
     RANK.apiBusy=false; RANK.apiT=Date.now();
     if(!j || !j.ok || !Array.isArray(j.cards)) return false;
     RANK.apiOk=true;
-    const next={};
-    j.cards.forEach(c=>{ if(c && c.uid){ const k=fwKey(c.uid); next[k]=c; } });
-    const me=fwMyCard(); next[fwKey(me.uid)]=me;   // 自己永远取本地最新，不被服务器旧数据盖回去
-    RANK.cards=next;
+    let changed=false;
+    j.cards.forEach(c=>{ if(c && c.uid && c.name){ const k=fwKey(c.uid); const prev=RANK.cards[k]; if(!prev || (c.ts||0)>(prev.ts||0)){ RANK.cards[k]=c; changed=true; } } });
     try{ fwCacheCards(); }catch(e){}
-    try{ rankRender(); }catch(e){}
+    if(changed) try{ rankRender(); }catch(e){}
     return true;
   }).catch(()=>{ RANK.apiBusy=false; RANK.apiT=Date.now(); return false; });
 }
 let __rankPingT=0;
 setInterval(()=>{
   try{
-    if(!RANK_BASE) return;
+    rankBoardConnect();
     const rs=document.getElementById('rankScreen');
     if(rs && !rs.classList.contains('hidden')){ rankApiPull(true); rankApiSubmit(fwMyCard()); }
-    else if(Date.now()-__rankPingT>60000 && typeof currentNick==='function'){ __rankPingT=Date.now(); rankApiSubmit(fwMyCard()); }
+    else if(Date.now()-__rankPingT>60000 && typeof currentNick==='function'){ __rankPingT=Date.now(); rankApiSubmit(fwMyCard()); rankBoardSend(false); }
   }catch(e){}
 }, 8000);
 function rankTouch(){ if(RANK.timer) return; RANK.timer=setTimeout(()=>{ RANK.timer=null; rankRender(); },500); }
@@ -12259,7 +12421,7 @@ function rankData(){
       pts:+(c.pts||0), matches:+(c.matches||0), rank:c.rank||prev.rank||'青铜',
       dayKills: today?+(c.dayKills||0):0, dayWins: today?+(c.dayWins||0):0,
       weekKills: (c.week===curWeek())?+(c.weekKills||0):0,
-      likes:RANK.likes[k]||0, own:!!own };
+      likes:Math.max(+(c.likes||0), RANK.likes[k]||0), own:!!own };
   };
   Object.keys(RANK.cards).forEach(k=>put(RANK.cards[k]));
   put(fwMyCard(), true);           // 自己永远取本地最新，不被缓存里的旧卡片覆盖
@@ -12348,8 +12510,8 @@ function rankRender(){
 function rankOpen(){
   sClick();
   try{ if(typeof fwInit==='function') fwInit(); }catch(e){}
-  try{ rankApiSubmit(fwMyCard()); rankApiPull(true); }catch(e){}
-  setTimeout(()=>{ try{ fwAskBoard(); rankApiPull(true); rankRender(); }catch(e){} }, 900);
+  try{ rankBoardConnect(); rankBoardRefresh(); rankApiSubmit(fwMyCard()); rankApiPull(true); }catch(e){}
+  setTimeout(()=>{ try{ rankBoardRefresh(); fwAskBoard(); rankApiPull(true); rankRender(); }catch(e){} }, 900);
   menuScreen.classList.add('hidden');
   document.querySelectorAll('.overlay').forEach(ov=>{ if(ov.id!=='rankScreen') ov.classList.add('hidden'); });
   document.getElementById('rankScreen').classList.remove('hidden');
@@ -13544,8 +13706,9 @@ function buildHelp(){
     '<tr><td>射击</td><td>鼠标左键 或 '+kbName(KB.fire)+'</td><td>按住连发（可在设置里关掉长按）</td></tr>'+
     '<tr><td>技能</td><td>'+kbName(KB.skill)+'</td><td>角色技能，冷却好了才能按</td></tr>'+
     '<tr><td>恢复</td><td>'+kbName(KB.recover)+'</td><td>持续回血约 5 秒，冷却 38 秒</td></tr>'+
-    '<tr><td>换弹</td><td>R</td><td>打空会自动换弹</td></tr>'+
-    '<tr><td>战术指挥</td><td>C 键 / 左侧「指挥」按钮</td><td>选短语后点地图选落点，Esc 取消</td></tr>'+
+    '<tr><td>换弹</td><td>'+kbName(KB.reload)+'</td><td>打空会自动换弹（可在自定义键位里改）</td></tr>'+
+    '<tr><td>战术指挥</td><td>'+kbName(KB.cmd)+' / 左侧「指挥」按钮</td><td>选短语后点地图选落点，Esc 取消（可在自定义键位里改）</td></tr>'+
+    '<tr><td>移动视野（端游）</td><td>鼠标贴屏幕边缘</td><td>鼠标靠到屏幕上/下/左/右边缘，镜头往对应方向移动；移开自动回到以自己为中心（端游不显示视野键）</td></tr>'+
     '<tr><td>暂停 / 继续</td><td>'+kbName(KB.pause)+'</td><td>联机要对手同意</td></tr>'+
     '<tr><td>静音</td><td>'+kbName(KB.mute)+'</td><td>一键关音效</td></tr>'+
     '<tr><td>退出对局</td><td>Esc</td><td>直接回主菜单</td></tr>'+
@@ -13558,8 +13721,9 @@ function buildHelp(){
     '<tr><td>瞄准</td><td>自动瞄准最近敌人，或右摇杆手动</td></tr>'+
     '<tr><td>视野</td><td>按住「视野」键拖动可上下左右看别处，松手回自己；也可按住小地图查看别处（可三指同时移动/开火）</td></tr>'+
     '<tr><td>退出</td><td>左上角 ✕</td></tr></table></div>'+
-    '<div><b>指挥（独立面板 + 自选落点）</b>：5V5 / 联机时画面左侧有一个独立的「指挥」按钮（桌面也可按 <b>C</b> 键开合），点开是三条短语（集合 / 左边有人 / 小心背后）。选完短语后<b>再点地图任意位置</b>决定指挥标记落点，不再固定死在据点或自己身边；按 Esc 可取消。它和击杀播报、开火键分开摆放，不叠在一起；手机端在布局编辑里可以把它和「视野」键拖到任意位置。</div>'+
-    '<div><b>手机端全 UI 自定义</b>：设置 →「调整按键 / 雷达 / 换弹提示位置（可拖动）」里，摇杆、开火、技能、恢复、雷达、视野、换弹提示、弹匣、退出键、指挥、击杀播报、自己的血条面板、阵亡观战面板全部可以按住拖动，保存后横竖屏都不跑位。</div>'+
+    '<div><b>指挥（独立面板 + 自选落点）</b>：5V5 / 联机时画面左侧有一个独立的「指挥」按钮（桌面默认按 <b>'+kbName(KB.cmd)+'</b> 键开合，可在「自定义设置 → 电脑键位」里改键），点开是三条短语（集合 / 左边有人 / 小心背后）。选完短语后<b>再点地图任意位置</b>决定指挥标记落点，不再固定死在据点或自己身边；按 Esc 可取消。它和击杀播报、开火键分开摆放，不叠在一起；手机端在布局编辑里可以把「指挥」和「视野」键拖到任意位置。</div>'+
+    '<div><b>手机端全 UI 自定义 + 电脑自定义键位</b>：设置 →「调整按键 / 雷达 / 换弹提示位置（可拖动）」里，摇杆、开火、技能、恢复、雷达、视野、换弹提示、弹匣、退出键、指挥、击杀播报、自己的血条面板、阵亡观战面板全部可以按住拖动，保存后横竖屏都不跑位。电脑端「自定义设置 → 电脑键位」可改前进/后退/左移/右移/射击/技能/恢复/<b>换弹</b>/<b>指挥面板</b>/暂停/静音，新增功能都会放进对应自定义入口。</div>'+
+    '<div><b>管理终端</b>：顶栏显示当前版本号（与游戏同步更新），在「自定义设置 → 关于我们 → 管理终端」或 <b>?admin=1</b> 进入，公告、封禁、对局参数/武器/换弹/单人调参都在同一后台。</div>'+
     '<div><b>后台体检（自动，已无「运行自检」UI）</b>：进入主菜单后会在后台静默检查本机存档、布局坐标、设置、核心组件和线上版本，不占屏、不出声、对局中不跑；发现异常时设置齿轮挂红点并弹窗列出问题，能修的（存档损坏、布局坐标失效、自瞄被旧版误关、有新版本）点「一键修复」即可，修完自动复查。设置里的按钮只有「检查版本更新」，玩家端和作者终端都不再有「运行自检」按钮或自检面板。</div>'+
     '<h5>五、规则说明</h5>'+
     '<div>· 每人 100 点血量，阵亡后<b>回到出生点</b>复活（不是原地），复活后短暂无敌、弹匣补满。复活等待从 '+CFG.respawnTime.toFixed(1)+' 秒起，<b>每多死一次 +0.35 秒，最多 6 秒</b>；阵亡时顶部显示倒计时，镜头自动切到活着的队友，点「切换队友」可以挨个看（手机端同样直接点，v2.9.74 修了触摸时点不动的问题）。<br>'
@@ -13602,9 +13766,9 @@ function buildHelp(){
     +'· <b>手机退出</b>：左上角 ✕ 随时退出本局回主菜单；暂停需要双方同意；对手连续 20 秒没消息才判掉线，自己断网不判你输、会自动重连。<br>'
     +'· <b>2V2 人机</b>：房主在准备室点「＋加人机 / 一键补满」把空位补上，人不够也能直接开打。<br>'
     +'· <b>手机显示</b>：竖屏拿起来会自动转横屏；顶部左右两侧是双方角色与血量，血条绿>黄>红；雷达在左上角，只显示你自己和已探测到的对手。<br>'
-    +'· <b>镜头跟随</b>：横屏和竖屏现在都是镜头跟着你走，不再把整张地图一次性铺满——横屏最多看到约 80% 地图宽、竖屏约 72%，屏幕外的人不画、只在雷达和边缘提示里出现。想看清远处就把枪换成带倍镜的（视野条会变长）。<br>'
+    +'· <b>镜头跟随</b>：横屏和竖屏现在都是镜头跟着你走，不再把整张地图一次性铺满——横屏最多看到约 80% 地图宽、竖屏约 72%，屏幕外的人不画、只在雷达和边缘提示里出现。想看清远处就把枪换成带倍镜的（视野条会变长）。<b>电脑端</b>把鼠标贴到屏幕边缘，镜头会往那个方向偏一点（用户要求的鼠标贴边视野）；<b>手机端</b>用独立「视野」键自己拖，松手回自己。<br>'
     +'· <b>手机手感</b>：开火键大小、雷达大小、界面间距都可在设置里改；已禁用双指缩放和长按复制，只有档案号那一处点一下可复制。<br>'
-    +'· <b>指挥</b>：联机对局时右侧只有一个「指挥」按钮（在恢复键上方），点开是「集合 / 左边有人 / 小心背后」三条。<b>这三条不是发个文字了事</b>：喊了之后友方 AI 真的会动——「集合」让队友回拉据点 A 并守 8 秒，另外两条让队友压向你指的方向查看 5~6 秒；战场上会留下一个跳动的指挥标记，联机时真队友那边也同步标点、他们的 AI 也执行。<br>'
+    +'· <b>指挥</b>：5V5 / 联机时画面左侧有独立的「指挥」按钮（手机上位置可在布局编辑里拖动），点开是「集合 / 左边有人 / 小心背后」三条，选完再点地图选落点。<b>这三条不是发个文字了事</b>：喊了之后友方 AI 真的会动——「集合」让队友回拉据点 A 并守 8 秒，另外两条让队友压向你指的方向查看 5~6 秒；战场上会留下一个跳动的指挥标记，联机时真队友那边也同步标点、他们的 AI 也执行。<br>'
     +'· <b>自动瞄准怎么算</b>：打人机是完整辅助（准星会跟住目标）；<b>只有对手是真人</b>时才降级成「准星接近才吸」的微吸附，避免手机和电脑对枪时单方面占便宜。这个降级只在那一局生效，不会改你的设置——早期版本联机会把自瞄永久关掉，v2.9.72 已经修掉（老存档里被写坏的会自动修回）。<br>'
     +'· <b>登录</b>：昵称和密码框直接按回车就进战场，不用再去点按钮（手机切输入法后尤其省事）。<br>'
     +'· <b>换弹提示</b>：换弹时准星下方会出现环形进度盘 + 剩余秒数。设置 →「调整按键 / 雷达 / 换弹提示位置」里可以把它和摇杆、开火、技能、恢复、雷达一起按住拖动（坐标按屏幕百分比保存，横竖屏都不跑位）；不想要太显眼可以在设置里调「换弹提示透明度」（30%~100%）。<br></span>'
@@ -13641,9 +13805,9 @@ function buildHelp(){
     +'· <b>头顶那一行怎么看</b>：从左到右依次是「等级圆环 → 角色徽章 → 名字」，下面是血条。圆环中间的数字是等级、外圈是本级还差几杀的进度；徽章里的字是角色（突/重/神/医/堡/铁/静/幽/炮/铆/鹰/守/捕/狂/愈）。电脑手机同一个位置，跟着角色走。<b>每 3 杀升一级，最高 Lv.4</b>（3 杀 Lv.2、6 杀 Lv.3、9 杀 Lv.4）；每级 +6 最大生命、+4% 伤害，玩家与 AI 同一套规则，AI 也会升级。升级不再往屏幕中间弹大字，只让圆圈跳一下。<br>'
     +'· <b>账号经验与等级</b>：每局按评级结算经验——S 80 / A 60 / B 45 / C 30，胜利额外 +20；挂机（同时满足 0 击杀、守点不足 <b>'+IDLE_CAP_SEC+' 秒</b>、伤害 <b>'+IDLE_MIN_DMG+'</b>、参与度 <b>12%</b>）不给经验。升级需求逐级 +80：Lv.1→2 需 200、Lv.2→3 需 280、Lv.3→4 需 360……升到下一级统一是 <b>120 + 当前等级 × 80</b>（例：Lv.10→11 需 920）。等级只影响显示的称号（5 老兵 / 10 精英 / 15 王牌 / 20 传奇），每升到 5 的倍数额外给 200 荣誉点。<br>'
     +'· <b>恢复</b>：所有角色通用，一次回 40% 基础生命、冷却 38 秒（约 1 HP/s）；医疗兵 4、守护者 4.5、重装 5，支援位更强。<br>'
-    +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀。<br>'
+    +'· <b>结算</b>：用时取真实对局时长；段位分按胜负与评级计算；「你的最远击杀」只统计你参与的击杀；<b>结算战绩图</b>每个击杀点带编号，下方逐条列出「编号 / 时间 / 击杀者 → 被击杀者 / 距离 / 武器」，整局击杀可滚动查看。<br>'
     +'· <b>挂机</b>：四个条件<b>同时</b>成立才算——0 击杀、没在据点守满 '+IDLE_CAP_SEC+' 秒、伤害不足 '+IDLE_MIN_DMG+'、参与度低于 12%；结算标「挂机 · 不计评级、不计战绩」，不给经验、段位分和任务进度，也不会记一场败仗（以前同一页写着「无奖励」却照给「评级 C」、战绩照记）。守点不杀人（只要真守满 '+IDLE_CAP_SEC+' 秒）、或者打出 '+IDLE_MIN_DMG+'+ 伤害都不算挂机（这就是为什么把「存活时长」从参与度里删掉了；踩圈 2 秒就跑不算守点）。<br>'
-    +'· <b>排行榜数据（统一榜）</b>：端游、手游、Altare 和 GitHub Pages 共用自建服务器上同一份名单，各端打开排行榜都会拉同一份数据，各个维度（击杀/今日/本周/胜场/段位/点赞）看到的人完全一致；你打完一局会自动把最新明信片提交上去。<br>'
+    +'· <b>排行榜数据（统一榜）</b>：端游、手游、Altare 和 GitHub Pages 共用<b>自建中转保留主题</b>里同一份完整名单（服务器进程里保存，后打开的设备订阅同一个主题就能拿到全部人），各端打开排行榜都会拉同一份数据，各个维度（击杀/今日/本周/胜场/段位/点赞）看到的人完全一致；你打完一局会自动把最新明信片合并进榜单再发布。<br>'
     +'· <b>2V2 人机房</b>：房里除了你全是人机时不做掉线判定——以前没人发状态包，十几秒就提示有人掉线、一分钟直接判胜，等于没法打。<br>'
     +'· <b>联机公平</b>：联机时手机与电脑节奏完全一致，手机自动瞄准在联机中关闭；收到的伤害按当前武器表推算的上限校验（单发 ≤'+netGuardCaps().hit+'、每秒 ≤'+netGuardCaps().per+'），既能挡掉控制台伪造的一发秒人，也不会把猎隼这种高伤枪削成普通步枪。伤害包还带开枪者的位置、朝向和枪械，接收端会对着「自己看到的对手位置 + 该枪射程 + 掩体视线 + 该枪射速」四项核对，对不上直接丢；位置同步也会按「上次位置 + 时间 × 最大速度」夹一次，改客户端瞬移到背后会被拽回可信范围。没有权威服务器，锁血这类自己改自己血量的作弊只能靠单发/每秒上限和结算数据兜着。<br>'
     +'· <b>匹配池</b>：手机和电脑默认分开匹配（房间码也是分池的，输同一个码进不去），联机页勾「允许手机和电脑同房」且双方都勾，才会进同一个跨端池。<br>'
@@ -13734,7 +13898,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.77 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.78 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
