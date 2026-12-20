@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.93</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.94</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1043,6 +1043,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn ghost" id="btnRank">排行榜</button>
         <button class="btn ghost" id="btnFriends">好友 <span id="fwBadge" style="color:#5eead4;font-weight:800"></span></button>
         <button class="btn ghost" id="btnShare">分享给好友</button>
+        <button class="btn ghost" id="btnTrain">训练场</button>
       </div>
     </div>
 
@@ -1106,7 +1107,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.93 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.94 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1722,7 +1723,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.93</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.94</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1788,6 +1789,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.94</b>　修复 1V1 对局中退出对手不收通知；新增武器最佳射程带/衰减、5V5 三据点轮转+补给、连杀护甲与连死保护、训练场、个人阵亡战报</div>
             <div><b style="color:#ffd34d">v2.9.93</b>　修复 1V1 准备室退出无效：离开会真正退订并清房号/心跳/公告板，不再被拉回僵尸房或房主残留挂牌</div>
             <div><b style="color:#ffd34d">v2.9.92</b>　修复 2V2 队友退出后留下幽灵队友：离开会通知房主，准备室删名、开战后转人机，房主离开自动关房/结束</div>
             <div><b style="color:#ffd34d">v2.9.91</b>　修复退出对局/返回菜单不退 5V5 与 2V2 房间、补位人机重名、自检污染 5V5 匹配槽位</div>
@@ -1983,8 +1985,8 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2975',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.93',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  rulesetId: 'rs-gunfight-2976',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  version: 'v2.9.94',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -2936,12 +2938,16 @@ function shoot(p){
   const spreadNow=(wp.spread||0.02)*(1+moveF*1.2)*heatMul + moveF*MOVE_SPREAD;
   p.recoilHeat=Math.min(1.4,(p.recoilHeat||0)+(wp.recoil||0.1));
   p.fireHeld=true;
+  // 弹道实际射程与最佳区间（按这把枪的比例换算，狙击预备招也会跟着放大）
+  const shotFull=Math.max(1,Math.round(spd*life)), bf=wpBandF(wp.id);
+  const rMin=Math.round(shotFull*bf[0]), rMax=Math.round(shotFull*bf[1]);
   // 散射：每颗弹丸独立随机偏角，霰弹一枪撒 5 颗
   for(let i=0;i<(wp.pellets||1);i++){
     const a2 = ang + (rng()-0.5)*spreadNow*2;
-    state.bullets.push({ x:sx,y:sy,vx:Math.cos(a2)*spd,vy:Math.sin(a2)*spd,
+    state.bullets.push({ x:sx,y:sy,sx:sx,sy:sy,vx:Math.cos(a2)*spd,vy:Math.sin(a2)*spd,
       r:CFG.bulletRadius, team:p.team, dmg:Math.max(1,Math.round(dmg)), life, owner:p,
-      wid:wp.id, slowHit:(wp.slowHit||0), explode:(wp.explode||null), pierce:(wp.pierce||0) });
+      wid:wp.id, rFull:shotFull, rMin:rMin, rMax:rMax,
+      slowHit:(wp.slowHit||0), explode:(wp.explode||null), pierce:(wp.pierce||0) });
   }
   if(p.isHuman && p.mag<=0) startReload(p);   // 打空自动换弹
   // 子弹硬上限：霰弹 + 十人混战极端情况下不设上限会堆到几百颗，碰撞检测会拖慢整帧
@@ -4027,22 +4033,26 @@ function updateAI(p,dt){
 /* ================= 8. 战斗结算 ================= */
 function damagePlayer(victim, bullet){
   if(!victim.alive || victim.invuln>0) return;
+  const _bd = Math.hypot((bullet.x||0)-(bullet.sx!=null?bullet.sx:(bullet.x||0)), (bullet.y||0)-(bullet.sy!=null?bullet.sy:(bullet.y||0)));
+  const _rf = bulletRangeFactor(bullet, _bd);
+  const _rawDmg = Math.max(1, bullet.dmg * _rf);
   if(victim.isRemote){
     // 伤害由攻击方判定并下发，本地只做即时视觉反馈，避免两边各扣一次
-    netHitTo(victim, Math.round(bullet.dmg), (bullet.slowHit||0));
+    const _sendDmg = Math.max(1, Math.round(_rawDmg));
+    netHitTo(victim, _sendDmg, (bullet.slowHit||0));
     if(bullet.slowHit) victim.slowT=Math.max(victim.slowT||0, bullet.slowHit);
     if(bullet.owner){
-      bullet.owner.dmgDealt += Math.round(bullet.dmg);
+      bullet.owner.dmgDealt += _sendDmg;
       if(!bullet.skill && !bullet.hitCounted){ bullet.hitCounted=true; bullet.owner.hits++; }
     }
-    addFloater(victim.x,victim.y-16,'-'+Math.round(bullet.dmg),'#ffd34d');
+    addFloater(victim.x,victim.y-16,'-'+_sendDmg+( _rf<0.82 ? ' 衰减' : ''),'#ffd34d');
     spawnParticle(bullet.x,bullet.y,(rng()-0.5)*120,(rng()-0.5)*120,'#ffe9a8',0.25,3);
     spawnRing(bullet.x,bullet.y,'#ffd34d',26);
     victim.flash=1;
     sHit();
     return;
   }
-  let dmg=bullet.dmg;
+  let dmg=_rawDmg;
   // 狂战士血怒：持续时间内受到的伤害减少
   if(victim.rageT>0 && victim.role.skill){
     const dr=victim.role.skill.rageDr||0; if(dr>0){ dmg=dmg*(1-dr); addFloater(victim.x,victim.y-32,'血怒减伤','#ff7a6b'); }
@@ -4067,10 +4077,10 @@ function damagePlayer(victim, bullet){
   if(dmg>0){
     victim.hp-=dmg;
     victim.spottedT=Math.max(victim.spottedT||0, VISION.spotT);   // 中弹即暴露：雷达上亮 2.5 秒
-    addFloater(victim.x,victim.y-16,'-'+Math.round(dmg),victim.team==='red'?'#ff5b6e':'#4dc3ff');
+    addFloater(victim.x,victim.y-16,'-'+Math.round(dmg)+( _rf<0.82 ? ' 衰减' : ''),victim.team==='red'?'#ff5b6e':'#4dc3ff');
   }
   if(bullet.owner){ // 统计：穿透弹同一发只算 1 次命中；突刺等技能不占弹丸命中率
-    bullet.owner.dmgDealt += Math.round(bullet.dmg);
+    bullet.owner.dmgDealt += Math.round(_rawDmg);
     if(!bullet.skill && !bullet.hitCounted){ bullet.hitCounted=true; bullet.owner.hits++; }
   }
   spawnParticle(bullet.x,bullet.y,(rng()-0.5)*120,(rng()-0.5)*120,'#ffe9a8',0.25,3);
@@ -4202,6 +4212,8 @@ function killPlayer(victim,killer){
   }catch(e){}
   popChip(killer.team==='red'?scoreRed:scoreBlue); // 比分弹跳动画
   victim.streak=0; victim.level=victim.level||1; // 死亡清空连杀计数
+  victim.deathStreak=(victim.deathStreak||0)+1;   // 连续阵亡计数：2 次起下一次复活多 1.5 秒保护
+  if(killer) killer.deathStreak=0;
   pushFeed(playerName(killer)+' 击败 '+playerName(victim), killer.team);
   for(let i=0;i<30;i++){ const a=rng()*Math.PI*2, sp=60+rng()*200;
     spawnParticle(victim.x,victim.y,Math.cos(a)*sp,Math.sin(a)*sp,killer.team==='red'?'#ff5b6e':'#4dc3ff',0.6+rng()*0.4,4+rng()*4); }
@@ -4223,6 +4235,13 @@ function killPlayer(victim,killer){
       killer.lvPop=1;   // 画布上角色血条旁的等级圆环扩散一下
       addFloater(killer.x, killer.y-40, 'Lv.'+killer.level, '#ffd34d');
     }
+  }
+  // 连杀奖励：每 3 连杀给 25 点护甲（持续 8 秒），打得更凶也有回报；3 连杀本身不给永久加成，避免滚雪球
+  if(killer.streak>0 && killer.streak%3===0){
+    killer.shield=Math.max(killer.shield||0,25);
+    killer.shieldTimer=Math.max(killer.shieldTimer||0,8);
+    addFloater(killer.x,killer.y-56,'连杀奖励 护甲+25','#7dd3fc');
+    if(killer.isHuman && !SC_RUN) toastMsg(killer.streak+' 连杀奖励：护甲 +25（持续 8 秒）');
   }
   if(killer.isHuman || victim.isHuman) state.shake=6;
   if(killer.isHuman){ sKill(); vibe(40); } else if(victim.isHuman){ sDie(); vibe(20); }
@@ -4294,11 +4313,21 @@ function updateCapture(dt){
   else if(r===0) cap.p += (cap.p>0?-1:1)*Math.min(Math.abs(cap.p), dt*0.10);
   if(cap.p>=1 || cap.p<=-1){
     const t=cap.p>=1?'red':'blue';
+    const town=capLetter(), oldx=CAPTURE.x, oldy=CAPTURE.y;
     state.capScore=state.capScore||{red:0,blue:0};
     state.capScore[t]=(state.capScore[t]||0)+1;   // 据点分单独记：以前直接塞进 30 杀计数器，结算两行就成了「我方击杀」骗人
     cap.p=0; cap.cd=CAPTURE.cd;
-    addFloater(CAPTURE.x, CAPTURE.y-70, (t==='red'?'我方':'敌方')+'占领据点（'+state.capScore[t]+'/'+CAPTURE_WIN+'）','#ffd34d');
-    spawnRing(CAPTURE.x,CAPTURE.y, t==='red'?'#ff5b6e':'#4dc3ff', CAPTURE.r*1.3);
+    // 占满后原地生成 10 秒补给站，给占领方回血/减冷却，然后轮转到下一点
+    state.supplies=state.supplies||[];
+    state.supplies.push({x:oldx,y:oldy,team:t,r:CAPTURE.r,life:10});
+    if(state.supplies.length>4) state.supplies.shift();
+    if(state.netMode && typeof NET55!=='undefined' && NET55.host && typeof net55Ctl==='function'){
+      try{ net55Ctl({m55:1,t:'capSup',x:oldx,y:oldy,team:t,r:CAPTURE.r,life:10}); }catch(e){}
+    }
+    advanceCapturePoint();
+    addFloater(oldx, oldy-70, (t==='red'?'我方':'敌方')+'占领据点'+town+'（'+state.capScore[t]+'/'+CAPTURE_WIN+'）','#ffd34d');
+    addFloater(CAPTURE.x, CAPTURE.y-70, '下一目标：据点 '+capLetter(), '#9fe8ff');
+    spawnRing(oldx,oldy, t==='red'?'#ff5b6e':'#4dc3ff', CAPTURE.r*1.3);
     if(localP() && localP().team===t && localP().isHuman) sCap();
     checkWin();
   }
@@ -4329,7 +4358,7 @@ function drawCapZone(){
   ctx2d.strokeStyle=(cap.p>0.02)?'rgba(255,91,110,.9)':(cap.p<-0.02?'rgba(77,195,255,.9)':'rgba(160,200,255,.55)');
   ctx2d.lineWidth=2; ctx2d.beginPath(); ctx2d.arc(x,y,20,0,Math.PI*2); ctx2d.stroke();
   ctx2d.fillStyle='#dbeafe'; ctx2d.font='900 15px system-ui,sans-serif';
-  ctx2d.textAlign='center'; ctx2d.textBaseline='middle'; ctx2d.fillText('A', x, y+1);
+  ctx2d.textAlign='center'; ctx2d.textBaseline='middle'; ctx2d.fillText(capLetter(), x, y+1);
   ctx2d.restore();
 }
 /* 据点状态一行字：圈内双方人数 + 为什么不动（纯函数，自检直接断言这里）
@@ -4386,7 +4415,7 @@ function drawCapBar(){
   ctx2d.fillStyle='rgba(236,244,255,.98)';
   ctx2d.font='800 '+Math.round(13*dpr)+'px system-ui,sans-serif';
   ctx2d.textAlign='center'; ctx2d.textBaseline='bottom';
-  ctx2d.fillText('据点 A　我方 '+(csx.red||0)+' · 敌方 '+(csx.blue||0)+' / '+CAPTURE_WIN+(cap.cd>0?('　'+Math.ceil(cap.cd)+'s'):''), x+half, y-Math.round(3*dpr));
+  ctx2d.fillText('据点 '+capLetter()+'　我方 '+(csx.red||0)+' · 敌方 '+(csx.blue||0)+' / '+CAPTURE_WIN+(cap.cd>0?('　'+Math.ceil(cap.cd)+'s'):''), x+half, y-Math.round(3*dpr));
   // 第二行：圈内人数 + 僵持原因（视野藏住圈里敌人，这里只给数字，不泄露位置）
   const why=capStatusText(cap, csx);
   const stall=(cap.hold||0)>=2;
@@ -4600,7 +4629,12 @@ function update(dt, rawDt, clockDt){
       if(p.recoverCD>0) p.recoverCD=Math.max(0,p.recoverCD-dt);
       p.respawn-=realDt; // 复活等待按真实秒数算，手机端不再被拖成 3 秒多
       if(p.respawn<=0){ const s=(p.team==='red'?state.world.redSpawn:state.world.blueSpawn)[p.idx];
-        p.x=s.x; p.y=s.y; p.hp=p.maxHp||CFG.maxHp; p.alive=true; p.invuln=CFG.spawnProtect; p.shield=0;
+        p.x=s.x; p.y=s.y; p.hp=p.maxHp||CFG.maxHp; p.alive=true;
+        p.invuln=CFG.spawnProtect + ((p.deathStreak||0)>=2 ? 1.5 : 0); p.shield=0;
+        if((p.deathStreak||0)>=2){
+          addFloater(p.x,p.y-36,'逆境保护 +1.5秒','#9fe8ff');
+          if(p.isHuman && !SC_RUN) toastMsg('连续阵亡保护：本次复活保护 +1.5 秒');
+        }
         p.regenT=0; p.regenTick=0; // 复活时打断上一次的持续恢复，避免刚出生就跳治疗数字
         p.recoverLeft=0; p.recoverTick=0; p.recoverRate=0; p.recoverTotal=0; // 只清掉没用完的治疗量，冷却按原时间继续走（不刷新）
         p.mag=(p.weapon&&p.weapon.mag)||30; p.reloadT=0; p.heat=0; p.recoilHeat=0; // 复活补满弹匣
@@ -4920,7 +4954,7 @@ function drawRadar(){
     ctx2d.fillStyle= cd>0 ? '#ffd34d' : '#eaf3ff';
     ctx2d.font='900 '+Math.max(7,Math.round(7*dpr))+'px system-ui,sans-serif';
     ctx2d.textAlign='center'; ctx2d.textBaseline='middle';
-    ctx2d.fillText('A', cpx, cpy+0.5*dpr);
+    ctx2d.fillText(capLetter(), cpx, cpy+0.5*dpr);
     // 据点分：圆点排在圈下方（红左蓝右），不用低头看进度条也知道几比几
     const cs2=state.capScore||{red:0,blue:0};
     const dot=Math.max(1.5*dpr,1.8*dpr), gap=dot*2.4;
@@ -5439,7 +5473,8 @@ for(const _k in OPTICS){ if(WEAPONS[_k]) WEAPONS[_k].optics=OPTICS[_k]; }
 const VISION = { range: 440, spotT: 2.5 };
 /* ---- 5V5 中心据点：站着不动也能赢，逼队形分散、避免全图对狙 ----
    只有 5V5 单机人机局生效（联机保持纯击杀，不改房主规则）。 */
-const CAPTURE = { x:640, y:186, r:96, rate:0.07, cd:7 };   // 单人约 12.5 秒、双人约 9 秒占满；2 次获胜才不会 10 秒就打完
+const CAPTURE = { x:640, y:186, r:96, rate:0.07, cd:7, idx:0, points:[] };   // 单人约 12.5 秒、双人约 9 秒占满；5 次获胜
+const CAPTURE_LETTERS = ['A','B','C'];
 /* 据点占满几次获胜：2 次 45 秒就结束、3 次在争夺下约 110 秒，都把 30 杀（约 135 秒）压成陪衬。
    改成 5 次后，被争夺的据点一次约 35 秒，占满 5 次要接近整局，30 杀和据点才真正同时在场上竞争。 */
 const CAPTURE_WIN = 5;
@@ -5455,10 +5490,10 @@ function capClearOf(obs,x,y,r){
   }
   return true;
 }
-function pickCapture(obs,W,H,r){
+function pickCapture(obs,W,H,r,anchors,avoid){
   // 候选起点：地图中线上方（据点要在中路附近才有争夺价值），再退到正中
-  const anchors=[[W/2,H*0.26],[W/2,H*0.34],[W/2,H*0.5],[W/2,H*0.66],[W*0.4,H*0.45],[W*0.6,H*0.45]];
-  for(const a of anchors){
+  const list=anchors || [[W/2,H*0.26],[W/2,H*0.34],[W/2,H*0.5],[W/2,H*0.66],[W*0.4,H*0.45],[W*0.6,H*0.45]];
+  for(const a of list){
     for(let rad=0;rad<=Math.max(W,H)*0.5;rad+=14){
       let best=null;
       const steps=Math.max(10,Math.round(rad/14)*10);
@@ -5467,14 +5502,33 @@ function pickCapture(obs,W,H,r){
         const x=Math.round(clamp(a[0]+Math.cos(ang)*rad, r+16, W-r-16));
         const y=Math.round(clamp(a[1]+Math.sin(ang)*rad, r+16, H-r-16));
         if(!capClearOf(obs,x,y,r)) continue;
+        if(avoid && avoid.some(function(q){ return Math.hypot(x-q.x,y-q.y)<r*1.7; })) continue;
         const d=Math.hypot(x-a[0],y-a[1]);
         if(!best || d<best.d) best={x,y,d};
       }
       if(best) return {x:best.x,y:best.y};
     }
   }
+  if(avoid) return pickCapture(obs,W,H,r,anchors,null);
   return {x:Math.round(W/2), y:Math.round(H*0.45)};
 }
+/* 三据点轮转：A 中路上方、B 左下、C 右下；每次占满后换下一点，占点后旧点留 10 秒补给站（每 3 秒回 15 血并减 2 秒技能冷却） */
+function setupCapturePoints(obs,W,H){
+  const r=CAPTURE.r;
+  const A=pickCapture(obs,W,H,r);
+  const B=pickCapture(obs,W,H,r,[[W*0.28,H*0.72],[W*0.30,H*0.56],[W*0.38,H*0.78],[W*0.25,H*0.44]],[A]);
+  const C=pickCapture(obs,W,H,r,[[W*0.72,H*0.72],[W*0.70,H*0.56],[W*0.62,H*0.78],[W*0.25,H*0.44],[W*0.76,H*0.44]],[A,B]);
+  CAPTURE.points=[A,B,C]; CAPTURE.idx=0; CAPTURE.x=A.x; CAPTURE.y=A.y;
+  return CAPTURE.points;
+}
+function applyCapturePoint(i){
+  const pts=CAPTURE.points||[]; if(!pts.length) return;
+  const n=pts.length;
+  CAPTURE.idx=((i|0)%n+n)%n;
+  const p=pts[CAPTURE.idx]||pts[0]; CAPTURE.x=p.x; CAPTURE.y=p.y;
+}
+function capLetter(){ return CAPTURE_LETTERS[CAPTURE.idx||0]||'A'; }
+function advanceCapturePoint(){ applyCapturePoint((CAPTURE.idx||0)+1); }
 function visionTeam(){
   const me=localP();
   if(me) return me.team;
@@ -6412,7 +6466,7 @@ function startGame(){
   state.capScore={red:0,blue:0};
   state.spectate=null;
   state.cap={p:0,cd:0,hold:0};
-  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
+  { setupCapturePoints(state.world.obs, state.world.W, state.world.H); }
   state.ended=false; state.running=false; state.paused=false; window.__dropped=false; state.winner=null; state.shake=0;
   state.mvp=null; state.loserMvp=null;
   document.querySelectorAll('.confetti').forEach(e=>e.remove()); // 新局清掉上一局的彩带
@@ -6630,9 +6684,11 @@ function backToMenu(){
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
   // 退出对局/返回菜单必须真正离开 5V5/2V2/1V1 房间：否则会留下幽灵队友、僵尸房主或旧房号/订阅
+  // 1V1 对局中必须发 bye 通知对手判胜：先缓存「此刻正在 1V1 对局里」，因为下面 net55Leave/net22Leave 会把 state.running 置 false
+  const _in11 = !!(state.netMode && state.running && !NET55.on && !NET22.on && typeof NET!=='undefined' && NET.code);
   try{ if(typeof net55Leave==='function') net55Leave(); }catch(e){}
   try{ if(typeof net22Leave==='function') net22Leave(); }catch(e){}
-  try{ if(typeof net11Leave==='function') net11Leave(!(state.netMode && state.running && !NET55.on && !NET22.on)); }catch(e){}
+  try{ if(typeof net11Leave==='function') net11Leave(!_in11); }catch(e){}
   state.running=false; state.ended=false;
   if(state.netMode){
     state.netMode=false;
@@ -7067,6 +7123,31 @@ function renderEndHighlights(p1){
       const legend=document.createElement('div'); legend.style.cssText='font-size:10.5px;color:#8fa1bf;margin:0 auto 5px;line-height:1.6;max-width:440px';
       legend.innerHTML='<span style="color:#ff5b6e">●</span> 红方击杀　<span style="color:#4dc3ff">●</span> 蓝方击杀　共 '+log.length+' 次'
         +(base>0?('（图上编号为最近 '+shown.length+' 次，下面列出全部）'):'（编号对应下方击杀名单）');
+      // 个人阵亡时间线：单独画一张小地图 + 每次死亡的时间/凶手/距离，方便复盘怎么死的
+      const myDeaths=meName?log.filter(function(x){ return x.v===meName; }):[];
+      if(myDeaths.length){
+        const dw=document.createElement('div'); dw.style.cssText='max-width:440px;margin:0 auto 8px';
+        const dh=document.createElement('div'); dh.style.cssText='font-size:11px;font-weight:800;color:#ff9fb0;margin:4px 0 4px';
+        dh.textContent='你的阵亡时间线（× 为阵亡位置，共 '+myDeaths.length+' 次）';
+        const dc=document.createElement('canvas'); dc.width=340; dc.height=130;
+        dc.style.cssText='width:100%;max-width:440px;height:auto;border-radius:8px;display:block;background:#0a0710;border:1px solid rgba(255,110,130,.18)';
+        const g=dc.getContext('2d');
+        const dsc=Math.min(322/W,116/H), dox=(340-W*dsc)/2, doy=(130-H*dsc)/2;
+        g.fillStyle='rgba(255,255,255,.04)'; g.fillRect(dox,doy,W*dsc,H*dsc);
+        g.strokeStyle='rgba(255,130,150,.35)'; g.lineWidth=1; g.strokeRect(dox,doy,W*dsc,H*dsc);
+        myDeaths.forEach(function(k,i){
+          const px=dox+clamp(k.x||0,0,W)*dsc, py=doy+clamp(k.y||0,0,H)*dsc;
+          g.strokeStyle='#ff6b80'; g.lineWidth=2; g.beginPath(); g.moveTo(px-4,py-4); g.lineTo(px+4,py+4); g.moveTo(px+4,py-4); g.lineTo(px-4,py+4); g.stroke();
+          g.fillStyle='#ffd7de'; g.font='700 8px sans-serif'; g.textAlign='left'; g.textBaseline='bottom'; g.fillText(String(i+1),px+5,py-3);
+        });
+        const dl=document.createElement('div'); dl.style.cssText='font-size:10.5px;color:#c9b4bd;line-height:1.7;margin-top:3px';
+        dl.innerHTML=myDeaths.map(function(k,i){
+          const mm=Math.floor((k.t||0)/60), ss=String(Math.max(0,(k.t||0)%60)).padStart(2,'0');
+          return '<span style="color:#ff8a9a;font-weight:800">'+ (i+1) +'</span> '+mm+':'+ss+' 被 <b style="color:#f2d8df">'+esc(k.k)+'</b> 击杀 · '+fmtDist(k.d||0)+(k.w?(' · '+esc(k.w)):'');
+        }).join('　|　');
+        dw.appendChild(dh); dw.appendChild(dc); dw.appendChild(dl);
+        wrap.appendChild(dw);
+      }
       const list=document.createElement('div');
       list.style.cssText='max-width:440px;margin:0 auto;max-height:190px;overflow:auto;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)';
       list.innerHTML=log.map(function(k,i){
@@ -7121,6 +7202,40 @@ function wpRange(k){
 /* 有效射程 = min(弹道射程, 视野)：看不见就打不着，弹道再远也是纸上数字。
    猎隼弹道 2278 但视野只有 1000，真正能交火的距离就是 1000。 */
 function wpEffRange(k){ return Math.min(wpRange(k), wpVision(k)); }
+/* 每把枪的「最佳射程区间」= 基础射程的比例段：区间内 100% 伤害，区间外衰减（远端最低 42%，贴脸过近最低 82%）。
+   这样选枪不只看 DPS：贴脸枪在中远距离打不动，狙击贴脸也会吃亏。 */
+const WEAPON_BAND_F = {
+  shotgun:[0,0.48], db:[0,0.45], flamer:[0,0.42], scatter:[0,0.46], mp9:[0,0.50], smg:[0,0.55],
+  twin:[0,0.55], rivetgun:[0,0.58], pistol:[0.05,0.65], revolver:[0.12,0.80], carbine:[0.08,0.72],
+  lmg:[0.12,0.78], rifle:[0.18,0.85], tesla:[0.18,0.82], slug:[0.15,0.78], crossbow:[0.25,0.95],
+  dmr:[0.30,1.0], falcon:[0.35,1.0], railgun:[0.30,1.0], repeater:[0.28,1.0], breaker:[0.12,0.75], rocket:[0.15,0.80]
+};
+function wpBandF(k){ const w=WEAPONS[k]||WEAPONS.rifle; return WEAPON_BAND_F[w.id]||[0.12,0.80]; }
+/* 选枪卡/说明书显示的基准口径（突击手 + 有效射程） */
+function wpBand(k){
+  const f=wpBandF(k), full=wpRange(k), eff=wpEffRange(k);
+  let min=Math.round(full*f[0]), max=Math.round(full*f[1]);
+  min=Math.max(0,Math.min(min,eff)); max=Math.max(min,Math.min(max,eff));
+  return {min:min, max:max, full:full, eff:eff};
+}
+function wpBandText(k){ const b=wpBand(k); return (b.min/40).toFixed(1)+'~'+(b.max/40).toFixed(1)+'米'; }
+/* 子弹按飞行距离算射程衰减：rMin~rMax 内 1.0；过近线性到 0.82，超过 rMax 线性降到 0.42 */
+function bulletRangeFactor(b, dist){
+  if(!b || !b.rFull) return 1;
+  const min=b.rMin||0, max=b.rMax||b.rFull, full=Math.max(max, b.rFull);
+  let f=1;
+  if(min>0 && dist<min) f=0.82+0.18*Math.max(0,dist/min);
+  else if(dist>max) f=1-0.55*Math.min(1,(dist-max)/Math.max(1,full-max));
+  return Math.max(0.42,Math.min(1,f));
+}
+function wpBandBarHtml(k){
+  const b=wpBand(k), eff=Math.max(1,b.eff);
+  const a=Math.max(0,Math.min(100,b.min/eff*100)), z=Math.max(a+8,Math.min(100,b.max/eff*100));
+  return '<span style="display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.13);margin-top:5px;position:relative;overflow:hidden">'
+    +'<span style="position:absolute;left:'+a.toFixed(0)+'%;width:'+(z-a).toFixed(0)+'%;top:0;bottom:0;background:#ffd34d"></span>'
+    +'<span style="position:absolute;left:0;width:100%;height:1px;top:2px;background:rgba(255,255,255,.18)"></span></span>'
+    +'<span class="chipSub2" style="color:#ffd98a">最佳 '+wpBandText(k)+' · 区间外伤害衰减</span>';
+}
 function roleCardHTML(r){
   const role=ROLES[r], sk=role.skill||{};
   // 选人页给出可比较的数字：移速 / 单发伤害 / 射速 / 技能冷却，不用再翻说明书去猜
@@ -7144,7 +7259,7 @@ function updateSelSkillTip(){
   const sk=r.skill||{};
   const wpk=(currentWeapon()||WEAPONS.rifle).id, w=WEAPONS[wpk]||WEAPONS.rifle;
   el.textContent='当前技能：'+(sk.name||'—')+'（冷却 '+String(sk.cd||0)+' 秒）'+(isTouch?' · 点技能按钮释放':' · 按 E 释放')
-    +'　|　'+w.name+'：'+wpDps(wpk)+' DPS · 有效射程 '+fmtDist(wpEffRange(wpk))+' · 弹匣 '+(w.mag||30);
+    +'　|　'+w.name+'：'+wpDps(wpk)+' DPS · 有效射程 '+fmtDist(wpEffRange(wpk))+' · 最佳 '+wpBandText(wpk)+' · 弹匣 '+(w.mag||30);
 }
 function selectRole(rowId, roleId, cls){
   const row=document.getElementById(rowId);
@@ -7325,6 +7440,7 @@ function buildWeaponChips(){
       +'<span class="chipSub">'+wpDpsTag(k)+' · 射程'+fmtDist(wpEffRange(k))+(WEAPONS[k].optics?(' · 视野'+fmtDist(wpVision(k))):'')+'</span>'
       // 只给带倍镜的枪（真狙击）补一行：说明弹道被视野截断，别让玩家以为能打 2000 多米
       +((WEAPONS[k].optics && wpRange(k)>wpEffRange(k)+1)?('<span class="chipSub2">有效射程 '+fmtDist(wpEffRange(k))+'（弹道 '+fmtDist(wpRange(k))+'，超出视野看不见）</span>'):'')
+      +wpBandBarHtml(k)
       +'</button>';
   }).join('');
 }
@@ -7670,7 +7786,7 @@ function scArena(opt){
   state.mode=opt.mode||'5v5'; state.netMode=false; state.running=true; state.ended=false; state.paused=false;
   state.timeLeft=9999; state.scores={red:0,blue:0}; state.capScore={red:0,blue:0}; state.spectate=null; state.cap={p:0,cd:0,hold:0}; state.killLog=[]; state.maxStreak=0; state.lvRes=null;
   state.autoFire=false; state.fireDown=false; state.fireBurst=0; state.supplies=[]; state.cap={p:0,cd:0,hold:0,r:0,b:0};
-  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
+  { setupCapturePoints(state.world.obs, state.world.W, state.world.H); }
   state.bullets=[]; state.particles=[]; state.floaters=[]; state.mines=[]; state.bombs=[]; state.killFeed=[];
   state.keys={}; state.mouse=state.mouse||{}; state.mouse.down=false;
   state.players=[];
@@ -8508,7 +8624,7 @@ function runSelfCheck(){
   (function(){
     // 雷达必须画据点：源码要引用 CAPTURE，否则横屏跟随后据点常年在画面外
     const src=String(drawRadar);
-    ok('小地图画了据点标记', src.indexOf('CAPTURE')>=0 && src.indexOf("'A'")>=0);
+    ok('小地图画了据点标记', src.indexOf('CAPTURE')>=0 && src.indexOf('capLetter')>=0);
     const hud=String(drawCapBar);
     ok('据点面板不再压在下缘正中', hud.indexOf('canvas.height-Math.round(56*dpr)')<0 && hud.indexOf('74*dpr')>=0);
   })();
@@ -8855,6 +8971,42 @@ function runSelfCheck(){
 
     const stm=String(startNetMatch), jl=String(netJoinByLobby);
     ok('1V1 开局与匹配超时兜底带退房守卫', stm.indexOf('!NET.code || !NET.role')>=0 && jl.indexOf("NET.code!==hit.code")>=0);
+  })();
+
+
+  /* ---- 22. v2.9.94 回归：1V1 对局中点退出通知对手 + 玩法升级 ---- */
+  (function(){
+    const bm=String(backToMenu);
+    ok('1V1 对局中返回菜单先缓存状态再离开：对手能收到 bye 并判胜',
+      bm.indexOf('const _in11')>=0 && bm.indexOf('const _in11')>=0 && bm.indexOf('const _in11')<bm.indexOf('try{ if(typeof net55Leave') && bm.indexOf('net11Leave(!_in11)')>=0);
+
+    const bSm=wpBand('smg'), bFa=wpBand('falcon');
+    ok('武器最佳射程区间：贴脸枪近、狙击远，且区间外伤害会衰减',
+      bSm.max < bFa.min && bulletRangeFactor({rFull:1000,rMin:200,rMax:800},500)===1
+      && bulletRangeFactor({rFull:1000,rMin:200,rMax:800},950)<0.8
+      && String(wpBandBarHtml).indexOf('最佳')>=0 && String(shoot).indexOf('rFull:shotFull')>=0);
+
+    const cl=String(killPlayer), upd=String(update);
+    ok('连杀奖励与连续阵亡保护已接入',
+      cl.indexOf('killer.streak%3===0')>=0 && cl.indexOf('连杀奖励 护甲+25')>=0 && cl.indexOf('deathStreak')>=0 && upd.indexOf('逆境保护')>=0);
+
+    let capOk=false;
+    try{
+      const sv={pts:CAPTURE.points.slice(), idx:CAPTURE.idx, x:CAPTURE.x, y:CAPTURE.y};
+      const pts=setupCapturePoints(state.world.obs, state.world.W, state.world.H);
+      const distinct=pts.length===3 && pts[0].x!==pts[1].x && pts[0].y!==pts[1].y && pts[1].x!==pts[2].x;
+      advanceCapturePoint(); const i1=CAPTURE.idx;
+      advanceCapturePoint(); const i2=CAPTURE.idx; advanceCapturePoint();
+      capOk=distinct && i1===1 && i2===2 && CAPTURE.idx===0 && capLetter()==='A';
+      CAPTURE.points=sv.pts; CAPTURE.idx=sv.idx; CAPTURE.x=sv.x; CAPTURE.y=sv.y;
+    }catch(e){ capOk=false; }
+    ok('5V5 三据点 A→B→C 轮转，占点后生成补给并同步客机',
+      capOk && String(updateCapture).indexOf('advanceCapturePoint')>=0 && String(updateCapture).indexOf('capSup')>=0
+      && String(net55OnMsg).indexOf("m.t==='capSup'")>=0 && String(net55Tick).indexOf('ci:(CAPTURE.idx|0)')>=0);
+
+    ok('训练场与个人阵亡战报入口已加入',
+      String(openTraining).indexOf('function openTraining')>=0 && document.getElementById('btnTrain')!==null
+      && document.getElementById('btnTrain')!==null && String(renderEndHighlights).indexOf('你的阵亡时间线')>=0);
   })();
 
   }catch(err){
@@ -9563,7 +9715,7 @@ function startNet22Match(){
     p.netTX=undefined;
   }
   state.scores={red:0,blue:0}; state.capScore={red:0,blue:0}; state.spectate=null;
-  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
+  { setupCapturePoints(state.world.obs, state.world.W, state.world.H); }
   setupModeHUD(); updateHUD();
   state.running=true; state.lastT=performance.now();
   try{ runMarkSave(true); }catch(e){}
@@ -10271,7 +10423,7 @@ function startNet55Match(){
     p.cooldown=0; p.skillCD=0; p.kills=0; p.deaths=0; p.dmgDealt=0; p.shots=0; p.hits=0; p.netTX=undefined;
   }
   state.scores={red:0,blue:0}; state.capScore={red:0,blue:0}; state.spectate=null;
-  { const cp=pickCapture(state.world.obs, state.world.W, state.world.H, CAPTURE.r); CAPTURE.x=cp.x; CAPTURE.y=cp.y; }
+  { setupCapturePoints(state.world.obs, state.world.W, state.world.H); }
   setupModeHUD(); updateHUD();
   state.running=true; state.lastT=performance.now();
   try{ runMarkSave(true); }catch(e){}
@@ -10427,7 +10579,7 @@ function net55Tick(dt){
           sc:[state.scores.red|0, state.scores.blue|0],
           cs:[(state.capScore&&state.capScore.red)|0, (state.capScore&&state.capScore.blue)|0],
           cp:+(cap.p||0).toFixed(3), cd:+(cap.cd||0).toFixed(2), hold:+(cap.hold||0).toFixed(2),
-          r:cap.r|0, b:cap.b|0, tl:+((state.timeLeft||0).toFixed(1))});
+          r:cap.r|0, b:cap.b|0, ci:(CAPTURE.idx|0), tl:+((state.timeLeft||0).toFixed(1))});
       }
     }
   }
@@ -10719,9 +10871,17 @@ function net55OnMsg(m){
     if(m.sc) state.scores={red:m.sc[0]|0, blue:m.sc[1]|0};
     if(m.cs) state.capScore={red:m.cs[0]|0, blue:m.cs[1]|0};
     if(state.cap){ state.cap.p=m.cp||0; state.cap.cd=m.cd||0; state.cap.hold=m.hold||0; state.cap.r=m.r||0; state.cap.b=m.b||0; }
+    if(!NET55.host && typeof m.ci==='number'){ try{ applyCapturePoint(m.ci); }catch(e){} }
     // 记一份快照：0.5 秒才来一包，两包之间按同一套速率外推，两端进度条就不会差 4%~7%
     NET55.capSnap={p:m.cp||0, r:m.r||0, b:m.b||0, cd:m.cd||0, at:Date.now()};
     if(typeof m.tl==='number' && m.tl>0 && state.timeLeft>m.tl+1.5) state.timeLeft=m.tl;
+    return;
+  }
+  if(m.t==='capSup'){
+    if(NET55.host) return;
+    state.supplies=state.supplies||[];
+    state.supplies.push({x:m.x|0,y:m.y|0,team:(m.team==='blue'?'blue':'red'),r:m.r||CAPTURE.r,life:m.life||10});
+    if(state.supplies.length>4) state.supplies.shift();
     return;
   }
   if(m.t==='cmd55'){
@@ -12560,7 +12720,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.93')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.94')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -13920,6 +14080,146 @@ document.getElementById('btnLoginBack').addEventListener('click', ()=>{
   document.getElementById('menuScreen').classList.remove('hidden'); renderRankBar();
 });
 /* 手机操作说明弹窗 */
+
+/* ================= 训练场（单机，不联网） =================
+ * 移动靶 + 20 把枪试射 + 15 个角色主动技能练习，独立 Canvas overlay，不影响对局与联机。
+ * 黄色双环 = 该枪最佳射程区间；环内全伤害，环外会衰减并显示伤害数字。 */
+const TRAIN={open:false,raf:0,w:'rifle',role:'assault',shots:0,hits:0,cd:0,last:0,mx:320,my:220,
+  bullets:[],floats:[],targets:[],msg:'',flash:0,shieldT:0};
+function trainResetTargets(){
+  TRAIN.targets=[
+    {x:150,y:150,base:150,amp:90,spd:1.05,ph:0,hp:100,r:27},
+    {x:320,y:105,base:320,amp:140,spd:0.72,ph:1.8,hp:100,r:30},
+    {x:490,y:175,base:490,amp:80,spd:1.35,ph:3.4,hp:100,r:24}
+  ];
+}
+function openTraining(){
+  if(TRAIN.open) return;
+  TRAIN.open=true; TRAIN.shots=0; TRAIN.hits=0; TRAIN.cd=0; TRAIN.bullets=[]; TRAIN.floats=[]; TRAIN.msg='';
+  if(!TRAIN.targets.length) trainResetTargets();
+  const ov=document.createElement('div'); ov.id='trainOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:140;background:#060b14;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;overflow:auto;font-family:system-ui,sans-serif;color:#e8f0ff';
+  ov.innerHTML='<div style="width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-between">'
+    +'<div style="font-size:17px;font-weight:900;letter-spacing:1px;color:#9fe8ff">训练场 <span style="font-size:11px;color:#7d8aa8;font-weight:400">单机 · 移动靶 / 试枪 / 技能</span></div>'
+    +'<button id="trainClose" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#cdd9f0;font-size:16px;cursor:pointer">✕</button></div>'
+    +'<div style="font-size:11px;color:#9fb2d0">选枪</div><div id="trainWRow" style="display:flex;gap:6px;overflow-x:auto;width:100%;max-width:640px;padding-bottom:3px"></div>'
+    +'<div style="font-size:11px;color:#9fb2d0">选角色</div><div id="trainRRow" style="display:flex;gap:6px;overflow-x:auto;width:100%;max-width:640px;padding-bottom:3px"></div>'
+    +'<div id="trainInfo" style="font-size:11.5px;color:#cfe0ff;text-align:center;line-height:1.6"></div>'
+    +'<canvas id="trainCv" width="640" height="400" style="width:100%;max-width:640px;height:auto;border-radius:10px;border:1px solid rgba(120,180,255,.25);background:#08111f;touch-action:none;display:block"></canvas>'
+    +'<div style="width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
+    +'<button id="trainSkill" class="btn primary" style="font-size:12.5px;padding:9px 14px">技能</button>'
+    +'<span style="font-size:11px;color:#8fa1bf;text-align:right">点/按画面中的靶子射击 · 黄环内满伤，环外衰减</span></div>';
+  document.body.appendChild(ov);
+  const cv=ov.querySelector('#trainCv'), ctx=cv.getContext('2d');
+  const wrow=ov.querySelector('#trainWRow'), rrow=ov.querySelector('#trainRRow');
+  wrow.innerHTML=WEAPON_IDS.map(function(k){ return '<button data-w="'+k+'" style="flex:none;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dbeafe;font-size:11.5px;cursor:pointer">'+esc(WEAPONS[k].name)+'</button>'; }).join('');
+  rrow.innerHTML=ROLE_IDS.map(function(k){ return '<button data-r="'+k+'" style="flex:none;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dbeafe;font-size:11.5px;cursor:pointer">'+esc(ROLES[k].icon+' '+ROLES[k].name)+'</button>'; }).join('');
+  function refreshSel(){
+    wrow.querySelectorAll('button').forEach(function(b){ var on=b.dataset.w===TRAIN.w; b.style.borderColor=on?'#ffd34d':'rgba(255,255,255,.14)'; b.style.background=on?'rgba(255,211,77,.18)':'rgba(255,255,255,.05)'; });
+    rrow.querySelectorAll('button').forEach(function(b){ var on=b.dataset.r===TRAIN.role; b.style.borderColor=on?'#67e8f9':'rgba(255,255,255,.14)'; b.style.background=on?'rgba(103,232,249,.16)':'rgba(255,255,255,.05)'; });
+    const w=WEAPONS[TRAIN.w], b=wpBand(TRAIN.w), r=ROLES[TRAIN.role], sk=r.skill||{};
+    ov.querySelector('#trainInfo').innerHTML='<b style="color:#ffe9a8">'+esc(w.name)+'</b> · 最佳射程 '+wpBandText(TRAIN.w)+' · 弹匣 '+(w.mag||30)
+      +'　|　<b style="color:#9fe8ff">'+esc(r.name)+'</b> · 技能「'+esc(sk.name||'—')+'」冷却 '+String(sk.cd||0)+'秒　·　命中 '+TRAIN.hits+'/'+TRAIN.shots;
+    const sb=ov.querySelector('#trainSkill');
+    if(sb) sb.textContent=TRAIN.cd>0?((sk.name||'技能')+' '+TRAIN.cd.toFixed(1)+'s'):(sk.name||'技能');
+  }
+  wrow.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; TRAIN.w=b.dataset.w; refreshSel(); };
+  rrow.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; TRAIN.role=b.dataset.r; refreshSel(); };
+  ov.querySelector('#trainSkill').onclick=function(){
+    const sk=(ROLES[TRAIN.role]||{}).skill||{};
+    if(TRAIN.cd>0) return;
+    TRAIN.cd=Math.max(1, sk.cd||8);
+    TRAIN.msg='技能演示：'+(sk.name||'技能')+'（'+(sk.desc||'主动技能')+'）';
+    TRAIN.flash=1; if(sk.shield) TRAIN.shieldT=Math.max(TRAIN.shieldT||0,2.2);
+  };
+  ov.querySelector('#trainClose').onclick=function(){
+    TRAIN.open=false; if(TRAIN.raf) cancelAnimationFrame(TRAIN.raf); TRAIN.raf=0; ov.remove();
+  };
+  function fireAt(cx,cy){
+    const rect=cv.getBoundingClientRect(), sx=640/rect.width, sy=400/rect.height;
+    const mx=(cx-rect.left)*sx, my=(cy-rect.top)*sy;
+    TRAIN.mx=mx; TRAIN.my=my;
+    const px=320, py=360; // 玩家固定底部中间
+    const w=WEAPONS[TRAIN.w]||WEAPONS.rifle, r=ROLES[TRAIN.role]||ROLES.assault;
+    const ang=Math.atan2(my-py,mx-px);
+    const dmg0=Math.max(1,r.dmg*w.dmgMul), spd=Math.max(300,r.bulletSpeed*w.spdMul);
+    const life=Math.max(0.2,r.bulletLife*w.lifeMul);
+    const full=Math.max(1,Math.round(spd*life)), bf=wpBandF(w.id), rMin=Math.round(full*bf[0]), rMax=Math.round(full*bf[1]);
+    const pellets=Math.max(1,w.pellets||1);
+    for(let i=0;i<pellets;i++){
+      const a=ang+(rng()-0.5)*(w.spread||0.02)*2;
+      TRAIN.bullets.push({x:px,y:py,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,life:life,dmg:dmg0,wid:w.id,rFull:full,rMin:rMin,rMax:rMax});
+    }
+    TRAIN.shots+=pellets;
+    refreshSel();
+  }
+  cv.addEventListener('pointerdown',function(e){ e.preventDefault(); fireAt(e.clientX,e.clientY); });
+  refreshSel();
+  const t0=performance.now();
+  function draw(now){
+    if(!TRAIN.open) return;
+    TRAIN.raf=requestAnimationFrame(draw);
+    const dt=Math.min(0.05,Math.max(0.001,(now-(TRAIN.last||now))/1000)); TRAIN.last=now;
+    if(TRAIN.cd>0) TRAIN.cd=Math.max(0,TRAIN.cd-dt);
+    if(TRAIN.shieldT>0) TRAIN.shieldT=Math.max(0,TRAIN.shieldT-dt);
+    if(TRAIN.flash>0) TRAIN.flash=Math.max(0,TRAIN.flash-dt*1.8);
+    const w=WEAPONS[TRAIN.w]||WEAPONS.rifle, r=ROLES[TRAIN.role]||ROLES.assault, b=wpBand(TRAIN.w);
+    const px=320, py=360;
+    // 背景网格
+    ctx.clearRect(0,0,640,400);
+    ctx.fillStyle='#08111f'; ctx.fillRect(0,0,640,400);
+    ctx.strokeStyle='rgba(120,160,220,.09)'; ctx.lineWidth=1;
+    for(let x=40;x<640;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,400); ctx.stroke(); }
+    for(let y=40;y<400;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(640,y); ctx.stroke(); }
+    // 最佳射程环（黄色）
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,640,400); ctx.clip();
+    ctx.strokeStyle='rgba(255,211,77,.42)'; ctx.lineWidth=2; ctx.setLineDash([7,6]);
+    if(b.min>0){ ctx.beginPath(); ctx.arc(px,py,b.min,Math.PI*1.08,Math.PI*1.92); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(px,py,b.max,Math.PI*1.06,Math.PI*1.94); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    ctx.fillStyle='rgba(255,211,77,.6)'; ctx.font='700 10px sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText('最佳 '+wpBandText(TRAIN.w), 14, 22);
+    // 靶子
+    TRAIN.targets.forEach(function(t){
+      t.x=t.base+Math.sin(now/1000*t.spd+t.ph)*t.amp;
+      if(t.hp<=0) t.hp=t.maxHp||100;
+      t.maxHp=t.maxHp||100;
+      ctx.beginPath(); ctx.arc(t.x,t.y,t.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,91,110,.16)'; ctx.fill();
+      ctx.lineWidth=2.2; ctx.strokeStyle='#ff7a8c'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(t.x,t.y,t.r*0.45,0,Math.PI*2); ctx.fillStyle='rgba(255,122,140,.35)'; ctx.fill();
+      ctx.fillStyle='#e8f0ff'; ctx.font='800 10px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(Math.max(0,Math.round(t.hp)),t.x,t.y);
+      const dist=Math.hypot(t.x-px,t.y-py);
+      ctx.fillStyle='rgba(190,215,245,.7)'; ctx.font='600 9px sans-serif'; ctx.fillText((dist/40).toFixed(1)+'m',t.x,t.y+t.r+11);
+    });
+    // 子弹与命中
+    for(let i=TRAIN.bullets.length-1;i>=0;i--){
+      const bl=TRAIN.bullets[i]; bl.x+=bl.vx*dt; bl.y+=bl.vy*dt; bl.life-=dt;
+      let hit=null;
+      for(const t of TRAIN.targets){ if(Math.hypot(bl.x-t.x,bl.y-t.y)<=t.r+3){ hit=t; break; } }
+      if(hit){
+        const dist=Math.hypot(bl.x-px,bl.y-py), f=bulletRangeFactor({rFull:bl.rFull,rMin:bl.rMin,rMax:bl.rMax},dist);
+        const dmg=Math.max(1,Math.round(bl.dmg*f));
+        hit.hp-=dmg; TRAIN.hits++; TRAIN.floats.push({x:hit.x,y:hit.y-20,text:'-'+dmg+(f<0.82?' 衰减':''),life:0.8});
+        TRAIN.bullets.splice(i,1); refreshSel(); continue;
+      }
+      if(bl.life<=0 || bl.x<0||bl.x>640||bl.y<0||bl.y>400){ TRAIN.bullets.splice(i,1); continue; }
+      ctx.strokeStyle='rgba(255,225,140,.75)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(bl.x-bl.vx*0.012,bl.y-bl.vy*0.012); ctx.lineTo(bl.x,bl.y); ctx.stroke();
+    }
+    // 浮字
+    for(let i=TRAIN.floats.length-1;i>=0;i--){ const f=TRAIN.floats[i]; f.y-=22*dt; f.life-=dt; if(f.life<=0){ TRAIN.floats.splice(i,1); continue; } ctx.globalAlpha=Math.min(1,f.life*2); ctx.fillStyle='#ffe9a8'; ctx.font='800 12px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.text,f.x,f.y); ctx.globalAlpha=1; }
+    // 玩家与朝向
+    const ang=Math.atan2(TRAIN.my-py,TRAIN.mx-px);
+    ctx.save(); ctx.translate(px,py);
+    if(TRAIN.shieldT>0){ ctx.beginPath(); ctx.arc(0,0,38+Math.sin(now/120)*3,0,Math.PI*2); ctx.strokeStyle='rgba(103,232,249,.85)'; ctx.lineWidth=3; ctx.stroke(); }
+    if(TRAIN.flash>0){ ctx.beginPath(); ctx.arc(0,0,30+TRAIN.flash*40,0,Math.PI*2); ctx.strokeStyle='rgba(255,211,77,'+TRAIN.flash.toFixed(2)+')'; ctx.lineWidth=3; ctx.stroke(); }
+    ctx.rotate(ang); ctx.fillStyle='#67e8f9'; ctx.beginPath(); ctx.arc(0,0,13,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#dff7ff'; ctx.fillRect(10,-3,18,6); ctx.restore();
+    if(TRAIN.msg){ ctx.fillStyle='rgba(159,232,255,.9)'; ctx.font='700 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(TRAIN.msg,320,392); }
+  }
+  TRAIN.last=0; TRAIN.raf=requestAnimationFrame(draw);
+}
+bindBtn('btnTrain', function(){ openTraining(); });
+
 bindBtn('btnShare', ()=>{
   const url = window.location.href;
   if(navigator.share){
@@ -14716,7 +15016,7 @@ function buildHelp(){
   }).join('');
   document.getElementById('helpBody').innerHTML =
     '<h4>一、游戏模式</h4>'+
-    '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或<b>据点 A 占满 '+CAPTURE_WIN+' 次</b>直接获胜，或限时到点（默认 3 分钟）击杀多者胜；据点分单独计数，不混进击杀比分；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由你自己选（其余 4 名队友由 AI 按阵容互补补位），开局前还能选武器、难度、地图、击杀目标与限时。</div>'+
+    '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或<b>据点 A→B→C 轮流占满 '+CAPTURE_WIN+' 次</b>直接获胜，或限时到点（默认 3 分钟）击杀多者胜；据点分单独计数，不混进击杀比分；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由你自己选（其余 4 名队友由 AI 按阵容互补补位），开局前还能选武器、难度、地图、击杀目标与限时。</div>'+
     '<div><b>1V1 单挑</b>：你单人对战一名 AI 对手，每人 100 血，默认先到 5 杀（可改 1–500），或限时到点（默认 2 分钟）击杀多者胜；开局前可选角色、地图、击杀目标与限时。<span class="pc-only">操作与 5V5 相同，鼠标瞄准、左键开火。</span><span class="mobile-only">操作与 5V5 相同，左摇杆移动、右下开火键射击。</span></div>'+
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
     '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，1V1 开局后双方都能看到对手昵称；1V1 准备室点「离开房间」会真正退订房间并通知对方，不会被旧心跳拉回准备室，客机离开后房主可继续等新对手，房主离开则房间直接关闭；2V2 是 4 人（红蓝各 2）满员后房主点准备才开局，开局后会锁房不再接受新加入，结算结果由房主同步给四端，一起弹出结算画面。2V2 准备室或对局中有人退出会通知房主：准备室直接移除该成员，开战后该位置改由本机人机接管；房主自己退出会关闭房间（对局中按平局结算）。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。</div>'+
@@ -14765,21 +15065,25 @@ function buildHelp(){
     +'· <b>雷达怎么看</b>：像王者的小地图——<b>亮的地方才是你看得见的地方</b>（带倍镜范围更大），其余整块压暗；<b>掩体背后会拉出阴影</b>，也就是说墙后面的人即便在亮圈范围内你其实也看不到。亮区跟着你移动，亮区边缘不画白圈线，明暗直接过渡；雷达位置/大小/透明度都能在设置或布局里改。亮区外的点只是情报（队友看到的、被打中暴露的、以及敌人开火的橙色火光），不代表你看得见人。<br>'
     +'· <b>自己阵亡时</b>：画面和雷达切到全队情报（方便看队友怎么打、准备下一波），不会黑屏。<br>'+
     '· <b>出生点</b>：5V5 两队分别摊在自己那一整条边，不再挤在一个角；想压出生点连环收割，会被另一侧的人反打。<br>'
-    +'· <b>据点 A（5V5 人机局）</b>：地图中路上方的虚线圈（系统按当前地图自动挑空地，不会压在掩体里），圈内人多的一方推进进度条（单人约 14 秒、双人约 11 秒占满，人越多越快），占满记 1 次<b>据点分</b>（单独计数，不算击杀），<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，之后进入 3 秒冷却；圈里没人的时候进度会慢慢回落；双方人数相等时进度也会以更慢的速度回落（以前这种情况会原地冻死，看着像卡了）。所以 5V5 不是只有对枪——分人去踩点、留人卡枪线，节奏才对。<br>'+
+    +'· <b>据点轮转（5V5）</b>：地图上有 A（中路上方）、B（左下）、C（右下）三个据点，开局从 A 开始，每次占满后立刻轮到下一个（A→B→C→A…），系统会自动挑空地、不会压进掩体；圈内人多的一方推进进度条（单人约 14 秒、双人约 11 秒占满），占满记 1 次<b>据点分</b>，<b>占满 '+CAPTURE_WIN+' 次直接获胜</b>，随后进入 7 秒冷却；占满的旧据点会留下 <b>10 秒补给站</b>（占领方每 3 秒回 15 血并减 2 秒技能冷却）。圈里没人进度慢慢回落，双方人数相等也会缓慢回落；联机时客机同步看到当前据点字母、进度和补给站。所以 5V5 不是只有对枪——分人去踩点、转点、留人卡枪线，节奏才对。<br>'+
     '· <b>据点读数</b>：进度条上方写「我方 x · 敌方 y / '+CAPTURE_WIN+'」，下方写圈内实况——「圈内我方 3 人 · 推进中」「圈内 2 对 2 · 人数相等，进度冻结」「圈内敌方 2 人 · 被反推」「圈内没人 · 进度回落」，僵持超过 2 秒还会标出僵持秒数。视野会藏住圈里的敌人，这里只给人数，不给位置。<b>小地图上也有据点标记</b>（圆圈 A + 进度弧 + 两边据点分圆点画在圈内下沿，冷却时变黄；标记整块裁在小地图里，不会溢到面板外面），据点不在画面里也能一眼找到方向和谁在推。面板在顶栏下方，不再压住下路交火。<br>'+
     '· <b>5V5 联机怎么算</b>：房主端算<b>比分、据点进度、据点分、剩余时间</b>，其余九端只读，所以十个人看到同一个数字；客机的据点进度在两包之间按同一套速率外推，不会出现两端差半格。房主退菜单或直接关页面会广播「房主已离开」，其余人 3 秒内看到提示、再 2 秒按当前比分结算（不会卡在最后一帧，也不会各自算出不同结果）。入房要<b>规则集一致</b>，版本不同的客户端会被房主当场拒房并显示双方版本；房间满员或已经开局，新人只会看到「房间已满 / 已开局」，不会自己另开一间。<b>人机状态 2Hz、血量不变不重发</b>，满编局的上行只有原来的一半左右。<br>'
     +'· <b>房主掉线怎么办</b>：5V5 的比分、据点、计时由房主统一广播；房主 3.5 秒没有包，按槽位顺序（xr1→xr2→…→xb5）由下一位在线真人接管，人机也一起交给新房子继续跑，不会再出现「一排静止靶」；只有全桌只剩你一个时才按当前比分结算。<br>'
     +'· <b>服务器会查位置和伤害</b>：上报坐标超过合法移速（15.5米/秒）会被拉回原位，单发伤害超 130、或同一人 1 秒内累计超 260 会被整包丢掉；这两条在服务器进程里跑，改客户端也绕不过去。血量与击杀仍在客户端结算（见「十、数值与规则」）。<br>'
     +'· <b>管理终端的规则也是服务器下发的</b>：公告、维护模式、封禁/禁言、角色调参、武器与换弹调参，全部存在游戏服务器上（不是只存你这台设备）；玩家一进游戏、之后每 45 秒各拉一次，终端改完全服下一局就跟着变，断网或换设备都不会回到旧数值。<br>'
-    +'· 击杀对方得 1 分；技能有冷却时间，冷却结束前不能重复释放。<br>'+
+    +'· 击杀对方得 1 分；每人 15 个角色都有可主动释放的技能（冷却 5~14 秒，均不超过 20 秒；电脑按 E / 手机点技能按钮，HUD 显示技能名与冷却倒计时）——医疗兵群体治疗针、重装能量护盾/守护力场、指挥官集结号令、神射手狙击预备等，冷却结束前不能重复释放。<br>'+
+    '· <b>连杀/连死调节</b>：每 3 连杀奖励 25 点护甲（持续 8 秒，HUD 护盾光环可见）；连续阵亡 2 次后，下一次复活的无敌保护从 '+CFG.spawnProtect+' 秒增加到 '+(CFG.spawnProtect+1.5)+' 秒（显示「逆境保护 +1.5秒」），避免被压着打翻不了身。<br>'+
+    '· <b>训练场（单机）</b>：主菜单底部「训练场」可随时进——3 个左右移动靶、20 把枪逐把试射（显示最佳射程环、伤害与衰减）、15 个角色主动技能与冷却练习；不联网、不计战绩、不影响排位。<br>'+
     '· <b>弹药与换弹</b>：每把枪都有弹匣（'+WEAPON_IDS.map(function(k){return WEAPONS[k].name+' '+WEAPONS[k].mag;}).join('、')+'），打空自动换弹，也可以按 R 提前换；换弹期间不能开火，所以打空之前就该找掩体。跑动时散布会放大、连射会累积后坐，站定再点射更准。<br>'+
     '· <b>弹匣 UI</b>：屏幕右下（手机在恢复键上方）有一排弹丸格，亮着的格数就是剩余比例，右边写「剩余/上限」，下面标「弹匣 / 快空了 / 换弹中」；格数自适应（30 发步枪 10 格、3 发猎隼 3 格），剩 25% 以下整排变红。<br>'+
     '· <b>武器视野</b>：选枪卡上的「视野」= 拿这把枪能识别敌人的距离（基础 '+fmtDist(VISION.range)+' + 倍镜）。带倍镜的枪看得更远，但同样要视线不被掩体挡住。视野外的人不画，<b>他打出来的子弹也不画</b>——只会在雷达上亮一个火光点，不再出现「看不见人却看得见弹道」的白送测向。<br>'
     +'· <b>计时口径</b>：倒计时、复活等待、换弹、技能冷却都按真实秒数走，低帧率设备也不会变慢；结算「用时」也是真实时间，不会再出现「用时超过限时」。物理步长仍钳在 33ms，掉帧时移动不会穿墙。<br>'+
     '· <b>武器射程</b>：'+weaponRangeHtml()+'<br>'+
+    '· <b>最佳射程带（选枪卡有黄色射程条）</b>：每把枪都有「最佳射程区间」，区间内 100% 伤害；超出最佳区间越远伤害越低（最远降到 42%，命中数字旁会标「衰减」）；狙击/精确步枪贴脸过近也会降到 82%。选枪卡和开战前提示都会写「最佳 x~y 米」，按地图和交战距离选枪，而不是只看 DPS。<br>'+
     '· <b>爆发 ≠ 持续</b>：'+weaponSustainHtml()+'<br>'+
     '· <b>爆炸枪的真实伤害</b>：破障、火箭筒卡片上写的是「直击 DPS + 爆炸伤害」——炮弹落点半径内还有 0.5~0.9 倍弹体伤害，直击数字低不代表枪废。<br>'+
     '· <b>恢复</b>：所有角色通用，独立按键/按钮。按下后 5 秒内持续回血，总量为<b>基础生命的 40%</b>（每 0.5 秒回 4%），最多补到满血即停；只作用于自己，不治疗队友；冷却 38 秒，血满时按下无效。通用恢复明显弱于医疗兵(4/秒)、守护者(4.5/秒)、重装(5/秒)，支援位才有存在意义。<b>恢复期间不是无敌</b>——被集火打到血量归零照样阵亡，死亡瞬间恢复立即中断。<br>'+
+    '· <b>结算战报</b>：结算页除全场击杀热图和带编号的击杀名单（时间/击杀者→被击杀者/距离/武器）外，还会单独画出「你的阵亡时间线」小地图（× 标出每次阵亡位置、凶手与距离），方便复盘怎么死的。<br>'+
     '· <b>参与者与挂机</b>：结算按<b>参与度</b>给奖励（伤害 50% + 击杀 30% + 守点 20%，<b>不再计存活时长</b>）。没有击杀、守点不到 '+IDLE_CAP_SEC+' 秒、伤害不到 '+IDLE_MIN_DMG+'、参与度又低于 12% 才算挂机（踩一下圈就走照样算挂机）、不给经验与段位分；其它情况按 35%~100% 比例发放，打两枪也不再是「全白干」或「直接全额」。<br>'
     +'· 结算界面展示双方伤害、命中率、参与度与全场最佳 MVP。命中率按实际飞出的弹丸计（霰弹按弹丸数），爆炸和突刺等技能不虚增命中；命中数不会超过开火数。</div>'
     +'<h5>六、账号与名字</h5>'
@@ -14934,7 +15238,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.93 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.94 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
