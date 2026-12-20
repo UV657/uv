@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.92</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.93</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1106,7 +1106,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.92 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.93 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1722,7 +1722,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.92</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.93</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1788,6 +1788,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.93</b>　修复 1V1 准备室退出无效：离开会真正退订并清房号/心跳/公告板，不再被拉回僵尸房或房主残留挂牌</div>
             <div><b style="color:#ffd34d">v2.9.92</b>　修复 2V2 队友退出后留下幽灵队友：离开会通知房主，准备室删名、开战后转人机，房主离开自动关房/结束</div>
             <div><b style="color:#ffd34d">v2.9.91</b>　修复退出对局/返回菜单不退 5V5 与 2V2 房间、补位人机重名、自检污染 5V5 匹配槽位</div>
             <div><b style="color:#ffd34d">v2.9.90</b>　修复跨模式串房、5V5 快速匹配死锁/拦截粘连与退出补位、2V2 结算同步与锁房/版本校验、1V1 对手名、房码残留；局域网 5V5 统一跨端池与房间发现</div>
@@ -1982,8 +1983,8 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2974',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.92',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  rulesetId: 'rs-gunfight-2975',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  version: 'v2.9.93',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -6628,9 +6629,10 @@ function paintMenuBackdrop(){
 function backToMenu(){
   hideTut();   // 引导卡不能压在暂停/结算/菜单上
   try{ runMarkSave(false); }catch(e){}
-  // 退出对局/返回菜单必须真正离开 5V5/2V2 房间：否则会留下原地幽灵队友或僵尸房主拦死匹配池
+  // 退出对局/返回菜单必须真正离开 5V5/2V2/1V1 房间：否则会留下幽灵队友、僵尸房主或旧房号/订阅
   try{ if(typeof net55Leave==='function') net55Leave(); }catch(e){}
   try{ if(typeof net22Leave==='function') net22Leave(); }catch(e){}
+  try{ if(typeof net11Leave==='function') net11Leave(!(state.netMode && state.running && !NET55.on && !NET22.on)); }catch(e){}
   state.running=false; state.ended=false;
   if(state.netMode){
     state.netMode=false;
@@ -8785,6 +8787,76 @@ function runSelfCheck(){
     ok('2V2 补位人机名字不与名单重复', net22PickBotName([{slot:'a1',name:'人机 1',bot:1},{slot:'a2',name:'人机 2',bot:1}],'b1')==='人机 3');
   })();
 
+  /* ---- 21. v2.9.93 回归：1V1 准备室真正退房（不再被心跳拉回 / 公告板残留） ---- */
+  (function(){
+    const lv11=String(net11Leave), nm=String(netOnMsg);
+    let cleared=false;
+    try{
+      const sv={code:NET.code,role:NET.role,isHost:NET.isHost,prep:NET.prepEntered,solo:NET.soloTimer};
+      const svP={ready:PREP.ready,started:PREP.started,foeRole:PREP.foeRole,foeWeapon:PREP.foeWeapon,foeReady:PREP.foeReady,foeName:PREP.foeName};
+      const svRun=state.running, svCls=document.getElementById('prepScreen').className;
+      const oldUnsub=netUnsub, oldLobby=lobbyClear, oldHide=netHideStatus;
+      const unsubbed=[]; let lob=0;
+      try{
+        netUnsub=function(t){ unsubbed.push(t); };
+        lobbyClear=function(){ lob++; };
+        netHideStatus=function(){};
+        NET.code='ZZZZZ'; NET.role='a'; NET.isHost=true; NET.prepEntered=true;
+        NET.soloTimer=setTimeout(function(){},9999);
+        PREP.ready=true; PREP.started=false; PREP.foeName='对手';
+        if(PREP_TIMER){ clearInterval(PREP_TIMER); }
+        PREP_TIMER=setInterval(function(){},9999);
+        state.running=false;
+        net11Leave(true);
+        cleared = NET.code===null && NET.role===null && !NET.isHost && !NET.prepEntered && NET.soloTimer===null && PREP_TIMER===null && !PREP.ready && !PREP.foeName && lob>0 && unsubbed.indexOf(netTopic('ZZZZZ','a'))>=0 && unsubbed.indexOf(netTopic('ZZZZZ','b'))>=0;
+      }finally{
+        netUnsub=oldUnsub; lobbyClear=oldLobby; netHideStatus=oldHide;
+        NET.code=sv.code; NET.role=sv.role; NET.isHost=sv.isHost; NET.prepEntered=sv.prep;
+        if(NET.soloTimer && NET.soloTimer!==sv.solo) clearTimeout(NET.soloTimer);
+        NET.soloTimer=sv.solo;
+        Object.assign(PREP,svP); state.running=svRun;
+        if(PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; }
+        document.getElementById('prepScreen').className=svCls;
+      }
+    }catch(e){ cleared=false; }
+    ok('1V1 真正退房：清理房号/身份/定时器/订阅并撤掉公告板',
+      cleared && lv11.indexOf('netUnsub(netTopic')>=0 && lv11.indexOf('lobbyClear')>=0 && lv11.indexOf('NET.code=null')>=0);
+
+    let staleIgnored=false;
+    try{
+      const sv={code:NET.code,role:NET.role,prep:NET.prepEntered};
+      const svRun=state.running, svNet=state.netMode;
+      try{
+        NET.code=null; NET.role=null; NET.prepEntered=false; state.running=false; state.netMode=false;
+        netOnMsg({t:'prep',map:'x',role:'assault',weapon:'rifle',ready:1});
+        staleIgnored=!NET.prepEntered;
+      }finally{ Object.assign(NET,sv); state.running=svRun; state.netMode=svNet; }
+    }catch(e){ staleIgnored=false; }
+    ok('1V1 已退房后迟到 prep/joined/go 不再拉回准备室',
+      nm.indexOf("m.t==='joined'||m.t==='peer'||m.t==='prep'||m.t==='go'||m.t==='start'")>=0 && staleIgnored);
+
+    let hostBye=false;
+    try{
+      const svN={code:NET.code,role:NET.role,isHost:NET.isHost,trust:NET.trust,foeName:NET.foeName};
+      const svP={ready:PREP.ready,started:PREP.started,foeRole:PREP.foeRole,foeWeapon:PREP.foeWeapon,foeReady:PREP.foeReady,foeName:PREP.foeName};
+      const svRun=state.running, svNet=state.netMode;
+      const oldR=prepRender, oldT=toastMsg, oldS=netStatus;
+      try{
+        prepRender=function(){}; toastMsg=function(){}; netStatus=function(){};
+        NET.code='ZZZZZ'; NET.role='a'; NET.isHost=true; NET.trust='';
+        NET.foeName='对手'; PREP.foeName='对手'; PREP.foeRole='assault'; PREP.foeReady=true; PREP.ready=true;
+        state.running=false; state.netMode=false;
+        netOnMsg({t:'bye'});
+        hostBye=NET.code==='ZZZZZ' && !NET.foeName && !PREP.foeName && !PREP.ready && !PREP.foeReady;
+      }finally{ prepRender=oldR; toastMsg=oldT; netStatus=oldS; Object.assign(NET,svN); Object.assign(PREP,svP); state.running=svRun; state.netMode=svNet; }
+    }catch(e){ hostBye=false; }
+    ok('1V1 收到 bye：房主清对手继续等、客机彻底退房、对局中判对手离开',
+      hostBye && nm.indexOf("if(!prepIsHost())")>=0 && nm.indexOf('net11Leave(true)')>=0 && nm.indexOf('对手已离开，本局你获胜')>=0);
+
+    const stm=String(startNetMatch), jl=String(netJoinByLobby);
+    ok('1V1 开局与匹配超时兜底带退房守卫', stm.indexOf('!NET.code || !NET.role')>=0 && jl.indexOf("NET.code!==hit.code")>=0);
+  })();
+
   }catch(err){
     ok('自检执行出错：'+((err&&err.message)||err), false);
   }finally{
@@ -9146,7 +9218,7 @@ function prepOpen(){
   if(PREP_TIMER) clearInterval(PREP_TIMER);
   PREP_TIMER=setInterval(()=>{
     if(PREP.started) return;
-    if(!NET.prepEntered) return;
+    if(!NET.prepEntered || !NET.code || !NET.role){ if(!NET.prepEntered && PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; } return; }
     if(NET.client && NET.client.connected) prepSend();
     else if(NET.ws && NET.ws.readyState===1) prepSend();
   }, 1200);
@@ -9284,7 +9356,7 @@ document.addEventListener('click',(e)=>{
     // 2V2/5V5 准备室离开必须走各自退房函数，才能通知房主回收槽位并退订；1V1 才走旧 bye
     if(typeof NET22!=='undefined' && (NET22.on || NET22.code)){ try{ net22Leave(); }catch(e){} }
     else if(typeof NET55!=='undefined' && (NET55.on || NET55.code)){ try{ net55Leave(); }catch(e){} }
-    else { try{ netSend({t:'bye'},1); }catch(e){} }
+    else { try{ if(typeof net11Leave==='function') net11Leave(); else netSend({t:'bye'},1); }catch(e){} }
     PREP.ready=false; PREP.started=false; NET.prepEntered=false;
     if(PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; }
     try{ lobbyClear(); }catch(e){}
@@ -10694,6 +10766,8 @@ function netOnMsg(m){
   NET.lastRcv=performance.now(); NET.slowWarn=false; NET.dropProbe=0; NET.selfWarn=false;
   if(m && m.t==='chat'){ chatRecv(m); return; }
   if(m && m.t==='ping'){ return; }
+  // 已退房（NET.code/role 已清）后，迟到/补发的入房、准备室、开局包一律忽略，防止把人重新拉回僵尸准备室
+  if(m && (m.t==='joined'||m.t==='peer'||m.t==='prep'||m.t==='go'||m.t==='start') && (!NET.code || !NET.role)) return;
     if(m.t==='room'){ NET.code=m.code; NET.role='a'; NET.isHost=true; netShowCode(m.code,'把房间码发给好友，等他进来'); }
     else if(m.t==='joined'){ if(m.tg) NET.trust=m.tg;
       if(m.name){ NET.foeName=m.name; PREP.foeName=m.name; }
@@ -10847,7 +10921,30 @@ function netOnMsg(m){
         endMatch(w, true);
       }
     }
-    else if(m.t==='bye'){ toastMsg('对手离开了房间'); }
+    else if(m.t==='bye'){
+      if(!NET.code || !NET.role) return;
+      if(state.netMode && state.running && !state.ended){
+        toastMsg('对手已离开，本局你获胜');
+        try{ endMatch(netMyTeam(), true); }catch(e){}
+        return;
+      }
+      if(state.running || state.netMode) return;
+      if(!prepIsHost()){
+        // 客机收到房主离开：彻底退房回联机页，不再被对方残留心跳拉回准备室
+        try{ net11Leave(true); }catch(e){}
+        try{ const ns=document.getElementById('netScreen'); if(ns) ns.classList.remove('hidden'); }catch(e){}
+        try{ netStatus('房主已离开，房间已关闭，可重新创建或加入','#ff9f9f'); }catch(e){}
+        toastMsg('房主已离开，房间已关闭');
+      } else {
+        // 房主收到客机离开：清掉对手信息留在准备室等新对手，自己点离开也走 net11Leave，不会被锁死
+        PREP.foeName=''; PREP.foeRole=''; PREP.foeWeapon=''; PREP.foeReady=false; PREP.ready=false;
+        NET.foeName=''; NET.foeUid=null; NET.trust=''; NET.peerOnline=false;
+        try{ prepRender(); }catch(e){}
+        try{ netStatus('对手已离开，等待新对手加入','#ff9f9f'); }catch(e){}
+        toastMsg('对手离开了房间');
+      }
+      return;
+    }
 }
 window.addEventListener('beforeunload', ()=>{
   try{ runMarkCleanExit(); }catch(e){}
@@ -10952,7 +11049,7 @@ function netJoinByLobby(hit){
   }, d); });
   netShowCode(hit.code, '已匹配到 '+hit.nick+'，正在进房…');
   setTimeout(()=>{
-    if(state.netMode || NET.prepEntered) return;   // 已经进了准备室就别再自己开房
+    if(state.netMode || NET.prepEntered || NET.code!==hit.code) return;   // 已进准备室或已离开这一房，别再开新房
     toastMsg('没等到回应，改成自己开房等人');
     parkAsHost();                       // 公告板可能是别人没清掉的死房，不能一直干等
   }, 4800);
@@ -11033,6 +11130,7 @@ function netShowCode(code, tip){
 function startNetMatch(){
   // 双方各自触发开局时，可能有一边稍晚再调一次；对局已在跑就直接忽略，避免重置分数/站位
   if(state.netMode && state.running && !state.ended) return;
+  if(!NET.code || !NET.role) return;   // 已离开房间后，旧的倒计时/迟到 go 包不能把对局重新拉起来
   try{ lobbyClear(); }catch(e){}
   // 彻底关掉准备室和它的心跳：否则迟到的 prep 消息会把准备室重新弹回对局画面之上
   NET.prepEntered=false;
@@ -11108,6 +11206,36 @@ function netSend(obj, qos){
     return;
   }
   if(NET.ws && NET.ws.readyState===1) NET.ws.send(txt);
+}
+/* 1V1 真正退房：通知对手 + 停准备室心跳/匹配兜底/公告板 + 退订房间主题 + 清空房号与身份。
+   silent=true 用于收到对方 bye/关房后被动清理，避免回发离开包。 */
+function net11Leave(silent){
+  const code=NET.code, wasHost=prepIsHost();
+  if(!silent && code){
+    const msg={t:'bye',name:currentNick(),_k:'bye11-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)};
+    try{ netSend(Object.assign({},msg),1); }catch(e){}
+    if(NET.clients && NET.clients.length){
+      // 公共中转偶发丢包：同 _k 补发一次，接收端 netIsDup 会去重
+      setTimeout(function(){ try{ const m=Object.assign({},msg); m.tg=NET.tag; netPub(netTopic(code, wasHost?'b':'a'), JSON.stringify(m), 1); }catch(e){} }, 350);
+    }
+  }
+  if(PREP_TIMER){ clearInterval(PREP_TIMER); PREP_TIMER=null; }
+  if(NET.soloTimer){ clearTimeout(NET.soloTimer); NET.soloTimer=null; }
+  try{ lobbyClear(); }catch(e){}
+  const codes=[];
+  if(NET.code) codes.push(NET.code);
+  if(code && code!==NET.code) codes.push(code);
+  codes.forEach(function(c){
+    try{ netUnsub(netTopic(c,'a')); }catch(e){}
+    try{ netUnsub(netTopic(c,'b')); }catch(e){}
+  });
+  NET.code=null; NET.role=null; NET.isHost=false; NET.myTeam=null; NET.prepEntered=false;
+  NET.trust=''; NET.foeUid=null; NET.foeName=null; NET.peerOnline=false;
+  NET.lobbyTimer=null; NET.soloTimer=null;
+  PREP.ready=false; PREP.started=false; PREP.foeRole=''; PREP.foeWeapon=''; PREP.foeReady=false; PREP.foeName='';
+  try{ state.running=false; state.paused=false; }catch(e){}
+  try{ netHideStatus(); }catch(e){}
+  const ps=document.getElementById('prepScreen'); if(ps) ps.classList.add('hidden');
 }
 /* 手机切后台（看一眼微信、锁屏）时，浏览器会把 rAF / 定时器 / WebSocket 全部冻结，
    对手那边就会看到「十几秒没消息」→ 以前直接判掉线判负。这里把隐藏的时间从掉线计时里减掉，
@@ -12432,7 +12560,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.92')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.93')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -14591,7 +14719,7 @@ function buildHelp(){
     '<div><b>5V5 团队战</b>：红蓝各 5 人，每人 100 血；你带 4 名 AI 队友对战 5 名 AI 敌人，先到你设定的击杀数（默认 30 杀），或<b>据点 A 占满 '+CAPTURE_WIN+' 次</b>直接获胜，或限时到点（默认 3 分钟）击杀多者胜；据点分单独计数，不混进击杀比分；击杀数可选 5/10/20/30/50/100 或自己填（1–500），限时可设默认/3/5/10 分钟/不限时。角色由你自己选（其余 4 名队友由 AI 按阵容互补补位），开局前还能选武器、难度、地图、击杀目标与限时。</div>'+
     '<div><b>1V1 单挑</b>：你单人对战一名 AI 对手，每人 100 血，默认先到 5 杀（可改 1–500），或限时到点（默认 2 分钟）击杀多者胜；开局前可选角色、地图、击杀目标与限时。<span class="pc-only">操作与 5V5 相同，鼠标瞄准、左键开火。</span><span class="mobile-only">操作与 5V5 相同，左摇杆移动、右下开火键射击。</span></div>'+
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
-    '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，1V1 开局后双方都能看到对手昵称；2V2 是 4 人（红蓝各 2）满员后房主点准备才开局，开局后会锁房不再接受新加入，结算结果由房主同步给四端，一起弹出结算画面。2V2 准备室或对局中有人退出会通知房主：准备室直接移除该成员，开战后该位置改由本机人机接管；房主自己退出会关闭房间（对局中按平局结算）。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。</div>'+
+    '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，1V1 开局后双方都能看到对手昵称；1V1 准备室点「离开房间」会真正退订房间并通知对方，不会被旧心跳拉回准备室，客机离开后房主可继续等新对手，房主离开则房间直接关闭；2V2 是 4 人（红蓝各 2）满员后房主点准备才开局，开局后会锁房不再接受新加入，结算结果由房主同步给四端，一起弹出结算画面。2V2 准备室或对局中有人退出会通知房主：准备室直接移除该成员，开战后该位置改由本机人机接管；房主自己退出会关闭房间（对局中按平局结算）。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。</div>'+
     '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房（两个人同时点快速匹配会自动裁决出一个房主并合房，不会互相等待），<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。快速匹配偶尔收到「房间已开局/已满」后，退出或重新匹配会自动清掉拦截，不会卡死到刷新页面；队友在倒计时内退出会从名单移除，开战后退出则立即改成会动的人机，不会留下原地不动的幽灵队友。点「退出对局」或返回主菜单会立刻退出 5V5 房间并停止本局，不会留下僵尸房主把匹配池拦住；补位人机自动避开场上已有的名字。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
     '<div><b>版本不一致怎么办</b>：进房时会带上规则集与版本号。1V1 / 2V2 / 5V5 联机只要规则集或版本号不一致，房主会直接拒房并提示刷新，避免两套数值打半局才发现对不上；遇到提示就双方一起刷新页面再进房。</div>'+
     '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
@@ -14806,7 +14934,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.92 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.93 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
