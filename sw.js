@@ -1,6 +1,6 @@
 /* 枪战对决 PWA 缓存：核心页网络优先（保证每次都是最新版），拆分的脚本按版本 URL 缓存优先，断网也能进 */
-const CACHE = 'gunfight-core-v3004';
-const VER = '2.9.105';
+const CACHE = 'gunfight-core-v3005';
+const VER = '2.9.106';
 const CORE = ['./', './index.html', './manifest.json', './version.json', './icon.svg',
   './game-mqtt.js?v=v' + VER, './game-main.js?v=v' + VER, './game-boot.js?v=v' + VER, './game-lan.js?v=v' + VER];
 
