@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.97</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.98</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1107,7 +1107,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.97 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.98 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1723,7 +1723,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.97</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.98</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1789,6 +1789,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.98</b>　补强 5V5 自封房主时的规则集/版本校验；核心页请求绕过 HTTP 缓存并自动检测旧版本清缓存刷新</div>
             <div><b style="color:#ffd34d">v2.9.97</b>　修复 1V1 房主刚点准备被客机补发的 join 包清零导致双方卡准备室；已进准备室后不再补发，重复 join 只回状态不重置</div>
             <div><b style="color:#ffd34d">v2.9.96</b>　修复局域网开房后被切回官方页签看不到广播提示、1V1/2V2 房间人数固定显示 1；补全同 WiFi 搜不到时的排查提示</div>
             <div><b style="color:#ffd34d">v2.9.95</b>　修复联机护盾不吸收伤害、人机连杀不奖励、无击杀者/友伤漏算连死；局域网 5V5 加入十人准备室（选角色/武器、补人机、开始对战、退出关房）</div>
@@ -1988,8 +1989,8 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2979',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.97',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  rulesetId: 'rs-gunfight-2980',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  version: 'v2.9.98',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -9107,6 +9108,40 @@ function runSelfCheck(){
     ok('1V1 重复 join 包保留已点准备/角色/武器，已开局后迟到 join 不弹准备室', keepOk && runningIgnored);
   })();
 
+  /* ---- 26. v2.9.98 回归：5V5 自封房主也校验规则集/版本；版本不一致自动清缓存刷新一次 ---- */
+  (function(){
+    let claimOk=false;
+    const keys=['host','slot','byTk','hostTk','lastMeta','members','hellos','startAt','startTimer','seenHost','blocked','code','tk','quick','started'];
+    const S={}; keys.forEach(function(k){ S[k]=NET55[k]; });
+    const oldPub=net55Pub, oldCtl=net55Ctl, oldPush=net55PushRoster, oldRender=net55RenderMembers, oldStatus=netStatus;
+    try{
+      let rejects=[];
+      net55Pub=function(topic,obj){ if(obj && obj.t==='reject55') rejects.push(obj); };
+      net55Ctl=function(){ return true; };
+      net55PushRoster=function(){};
+      net55RenderMembers=function(){};
+      netStatus=function(){};
+      NET55.host=false; NET55.slot=''; NET55.byTk={}; NET55.seenHost=false; NET55.blocked=false; NET55.code='TST98'; NET55.tk='self98'; NET55.quick=true; NET55.started=false;
+      NET55.members=[]; NET55.startTimer=null;
+      const now=Date.now();
+      NET55.hellos={
+        bad:{name:'旧版',role:'assault',weapon:'rifle',at:now,rs:'rs-gunfight-2900',ver:'v2.9.50'},
+        good:{name:'同版',role:'medic',weapon:'sniper',at:now,rs:CFG.rulesetId,ver:CFG.version}
+      };
+      net55ClaimHost();
+      if(NET55.startTimer){ clearTimeout(NET55.startTimer); NET55.startTimer=null; }
+      claimOk=!!(NET55.host===true && NET55.byTk.good && !NET55.byTk.bad && rejects.some(function(x){ return x.tk==='bad' && x.why==='rs'; }))
+        && (NET55.members||[]).every(function(x){ return !/旧版/.test(x.name||''); });
+    }catch(e){ claimOk=false; }
+    net55Pub=oldPub; net55Ctl=oldCtl; net55PushRoster=oldPush; net55RenderMembers=oldRender; netStatus=oldStatus;
+    keys.forEach(function(k){ NET55[k]=S[k]; });
+    ok('5V5 自封房主时也拒掉旧规则集/旧版本，不把不同版本排进名单', claimOk);
+
+    const html=document.documentElement.innerHTML||'';
+    ok('线上版本检查发现旧缓存会清缓存并带版本参数刷新一次',
+      html.indexOf('gfVerAutoReload')>=0 && html.indexOf("fetch('version.json?cb='")>=0 && html.indexOf("cache: 'no-store'")>=0);
+  })();
+
   }catch(err){
     ok('自检执行出错：'+((err&&err.message)||err), false);
   }finally{
@@ -10561,6 +10596,15 @@ function net55ClaimHost(){
   }).sort();
   for(const tk of arr){
     const h=NET55.hellos[tk]; if(!h) continue;
+    // 自封房主时也要按同一口径校验规则集/版本（快速匹配里房主还没产生时 hello 已先互相收到）
+    const badRs=!h.rs || h.rs!==CFG.rulesetId;
+    const badVer=(h.ver||'') !== (CFG.version||'');
+    if(badRs || badVer){
+      if(badRs) NET.badRs=(NET.badRs||0)+1; else NET.badVer=(NET55.badVer||0)+1;
+      net55Pub(net55Topic(NET55.code,'ctl'), {m55:1,t:'reject55',tk:tk,why:badRs?'rs':'ver',rs:CFG.rulesetId,ver:CFG.version,peerVer:h.ver||'未知'});
+      delete NET55.hellos[tk];
+      continue;
+    }
     const free=net55FreeSlots(); if(!free.length) break;
     const sl=free[0];
     NET55.members.push({slot:sl, name:h.name||'玩家', role:h.role||'assault', weapon:h.weapon||'rifle', ready:1});
@@ -10933,7 +10977,7 @@ function net55OnMsg(m){
   NET55.lastRcv=Date.now(); NET.slowWarn=false;
   if(m.t==='hello'){
     if(m.tk===NET55.tk) return;
-    NET55.hellos[m.tk]={name:m.name, role:m.role, weapon:m.weapon, at:Date.now()};
+    NET55.hellos[m.tk]={name:m.name, role:m.role, weapon:m.weapon, at:Date.now(), rs:m.rs||'', ver:m.ver||''};
     /* 注意：只收到「别人也在敲门」不等于有房主——以前这里顺手把 seenHost 置 1，
        结果两端互听见 hello 就都不当房主，快速匹配永远开不了局。 */
 
@@ -13028,7 +13072,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.97')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.98')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -15332,7 +15376,7 @@ function buildHelp(){
     '<div><b>2V2 双人小队</b>：红蓝各 2 人，每人 100 血；你 + 1 名 AI 队友对战 2 名 AI 敌人，默认先到 10 杀（可改 1–500），或限时到点（默认 2 分 30 秒）击杀多者胜；开局前可选角色、难度、地图、击杀目标与限时。</div>'+
     '<div><b>联机对战</b>：和好友真人开房，支持 1V1 单挑与 2V2 组队两种。建房的房主拿到房间码，发给好友，好友在同一页输入房间码进房；1V1 是 2 人开局，1V1 开局后双方都能看到对手昵称；1V1 准备室点「离开房间」会真正退订房间并通知对方，不会被旧心跳拉回准备室，客机离开后房主可继续等新对手，房主离开则房间直接关闭；2V2 是 4 人（红蓝各 2）满员后房主点准备才开局，开局后会锁房不再接受新加入，结算结果由房主同步给四端，一起弹出结算画面。2V2 准备室或对局中有人退出会通知房主：准备室直接移除该成员，开战后该位置改由本机人机接管；房主自己退出会关闭房间（对局中按平局结算）。胜利条件由房主在准备室设定（击杀目标 + 限时），进房的人自动跟随，两边规则一致。手机端和电脑端可以进同一个房间；为了不让触屏的瞄准辅助变成单方面优势，<b>联机对局里自动瞄准一律关闭</b>，两端都靠手动瞄准。准备室里已经点好的「准备」和角色/武器不会因为客机补发入房包被清零，重复入房包只补发当前准备状态。</div>'+
     '<div><b>5V5 团队联机</b>：红蓝各 5 人，共 10 个位置。点「5V5 团队」后可以「快速匹配」，也可以建房把 5 位房间码发给好友。快速匹配会先把同时在线的人放进同一个匹配房（两个人同时点快速匹配会自动裁决出一个房主并合房，不会互相等待），<b>人不够 10 个就自动补人机直接开打</b>，人机名字前面带「人机·」，一眼能看出哪些是电脑；补进来的人机会自己抢点、守点、找人打，不是站着不动。快速匹配偶尔收到「房间已开局/已满」后，退出或重新匹配会自动清掉拦截，不会卡死到刷新页面；队友在倒计时内退出会从名单移除，开战后退出则立即改成会动的人机，不会留下原地不动的幽灵队友。点「退出对局」或返回主菜单会立刻退出 5V5 房间并停止本局，不会留下僵尸房主把匹配池拦住；补位人机自动避开场上已有的名字。联机 5V5 的据点进度、据点分、比分和剩余时间由房主统一计算再广播，其他端只显示不自己算，所以十个人看到的是同一个进度。5V5 的胜利条件沿用单机：击杀先到 30 或据点先占 5 次。</div>'+
-    '<div><b>版本不一致怎么办</b>：进房时会带上规则集与版本号。1V1 / 2V2 / 5V5 联机只要规则集或版本号不一致，房主会直接拒房并提示刷新，避免两套数值打半局才发现对不上；遇到提示就双方一起刷新页面再进房。</div>'+
+    '<div><b>版本不一致怎么办</b>：进房时会带上规则集与版本号。1V1 / 2V2 / 5V5 联机只要规则集或版本号不一致，房主会直接拒房并提示刷新，避免两套数值打半局才发现对不上；遇到提示就双方一起刷新页面再进房。页面加载后也会自动检查线上版本，发现本页是旧缓存会清掉旧缓存并自动刷新一次，减少 GitHub Pages 缓存导致的“一站新一站旧”。</div>'+
     '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
     '<div><b>在学校游玩时使用局域网</b>：在学校和同学一起玩时，请在联机对战页顶部切到「局域网」标签（同 WiFi 免安装）。</div>'+
     '<div><b>同 WiFi 房间（局域网，免安装）</b>：联机页顶部第四个标签「局域网」。任何玩家直接打开网页就行，不用装任何东西：房主在自己页面点「开 5V5 房 / 开 2V2 房 / 开 1V1 房」创建房间后，房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签，会在「同 WiFi 房间」列表里自动看到房主开的房，点一下直接加入。如果学校/公共 WiFi 出口 IP 不一样导致搜不到，两边在「组名」里填相同的字（如 class32）点启用，就能互相发现。想用官方匹配就在顶部切回 1V1 / 2V2 / 5V5。另有「手动连接局域网主机」保留给运行了局域网版服务端的房主，普通玩家不用管。进入局域网模式后手机和电脑自动统一到同一联机池，5V5 房主建好房后，同 WiFi 其他设备点「局域网」就能看到并加入，不会因为一端开着跨端、另一端没开而互相收不到。局域网 5V5 建房或加入后会先进入十人准备室：选好角色和武器、点准备，房主可以加减人机或一键补满，再点「开始对战」；房主退出会关闭房间并让所有人返回联机页。点「开 5V5 / 2V2 / 1V1 房」后会留在「局域网」页签，并显示「你的房间已广播：房码」；1V1/2V2 房间列表会显示真实人数。如果搜不到房间，请确认大家在同一 WiFi，或填相同组名（如 class32）点「启用」；仍找不到时房主可用「手动连接局域网主机」。</div>'+
@@ -15549,7 +15593,29 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.97 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.98 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+/* 线上版本自检：GitHub Pages 的 index 可能被 HTTP 缓存最多 10 分钟，若本页比 version.json 旧，清缓存并带版本参数刷新一次 */
+(function(){
+  if(location.protocol!=='http:' && location.protocol!=='https:') return;
+  if(navigator.onLine===false) return;
+  function normVer(v){ return String(v||'').trim().replace(/^v/i,'').replace(/-lan$/i,''); }
+  setTimeout(function(){
+    try{
+      fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+        if(!j || !j.v || !CFG.version) return;
+        var sv=normVer(j.v), cv=normVer(CFG.version);
+        if(!sv || sv===cv) return;
+        var lock=''; try{ lock=sessionStorage.getItem('gfVerAutoReload')||''; }catch(e){}
+        if(lock===sv) return;   // 已经自动刷新过一次，避免死循环
+        try{ sessionStorage.setItem('gfVerAutoReload',sv); }catch(e){}
+        try{ toastMsg('发现新版本 '+j.v+'，正在更新…'); }catch(e){}
+        var bump=function(){ try{ var u=new URL(location.href); u.searchParams.set('_v',sv); location.replace(u.toString()); }catch(e){ location.reload(); } };
+        if(window.caches && caches.keys){ caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }).catch(function(){}).then(bump); }
+        else bump();
+      }).catch(function(){});
+    }catch(e){}
+  }, 2500);
+})();
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;

@@ -1,5 +1,5 @@
 /* 枪战对决 PWA 缓存：核心页网络优先（保证每次都是最新版），其余缓存优先，断网也能进 */
-const CACHE = 'gunfight-core-v2997';
+const CACHE = 'gunfight-core-v2998';
 const CORE = ['./', './index.html', './manifest.json', './version.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   const core = /\/(index\.html)?$|\/version\.json$|\/manifest\.json$|\/icon\.svg$/.test(url.pathname);
   if (core) {
     e.respondWith(
-      fetch(req).then((r) => {
+      fetch(req, { cache: 'no-store' }).then((r) => {
         const cp = r.clone();
         caches.open(CACHE).then((c) => c.put(req, cp)).catch(() => {});
         return r;
