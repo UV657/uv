@@ -881,7 +881,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.103</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.104</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1102,7 +1102,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.103 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.104 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1718,7 +1718,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.103</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.104</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1784,6 +1784,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.104</b>　修复自检多次运行后联机发包函数被误置成空桩导致下一局卡「正在敲门」；联机断线重连保留房间订阅并加链路心跳；2V2 入房不再清空自身 NET.code；5V5 私房大号房码恢复显示；局域网服务确认包含中转组件</div>
             <div><b style="color:#ffd34d">v2.9.103</b>　修复自检二次运行误报 3 项失败；首次登录/回主菜单清掉残留联机与准备室遮罩；离房、失败、结算后自动复位联机提示，2V2 敲门超时自动退房；2V2 快速匹配退出后清掉 quick 标志；明确 1V1 与 2V2 房主中途退出判定</div>
             <div><b style="color:#ffd34d">v2.9.102</b>　修复快速匹配点完立刻返回后后台残留导致 5V5 私房错开 1V1；5V5 私房显示大号房间码；加入房间等按钮补齐空值保护；2V2 队友中途离开增加常驻播报；脚本拆分外置+MQTT 按需加载，慢镜像首屏不再白屏</div>
             <div><b style="color:#ffd34d">v2.9.101</b>　修复跨端池输入房间码一直卡在「正在敲门」（自动轮询手机/电脑/跨端池，仍无回应明确提示）；修复 1V1 联机结算伤害两端不一致；2V2 准备室显示队友是否已准备；快速匹配文案不再显示空房；2V2 与人机统一「人机·XX」命名</div>
@@ -1970,10 +1971,10 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script defer src="./game-main.js?v=2.9.103"></script>
+<script defer src="./game-main.js?v=2.9.104"></script>
 
-<script defer src="./game-boot.js?v=2.9.103"></script>
+<script defer src="./game-boot.js?v=2.9.104"></script>
 
-<script defer src="./game-lan.js?v=2.9.103"></script>
+<script defer src="./game-lan.js?v=2.9.104"></script>
 </body>
 </html>
