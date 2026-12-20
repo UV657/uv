@@ -893,7 +893,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.95</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.96</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1107,7 +1107,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.95 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.96 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1723,7 +1723,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.95</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.96</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1789,6 +1789,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.96</b>　修复局域网开房后被切回官方页签看不到广播提示、1V1/2V2 房间人数固定显示 1；补全同 WiFi 搜不到时的排查提示</div>
             <div><b style="color:#ffd34d">v2.9.95</b>　修复联机护盾不吸收伤害、人机连杀不奖励、无击杀者/友伤漏算连死；局域网 5V5 加入十人准备室（选角色/武器、补人机、开始对战、退出关房）</div>
             <div><b style="color:#ffd34d">v2.9.94</b>　修复 1V1 对局中退出对手不收通知；新增武器最佳射程带/衰减、5V5 三据点轮转+补给、连杀护甲与连死保护、训练场、个人阵亡战报</div>
             <div><b style="color:#ffd34d">v2.9.93</b>　修复 1V1 准备室退出无效：离开会真正退订并清房号/心跳/公告板，不再被拉回僵尸房或房主残留挂牌</div>
@@ -1986,8 +1987,8 @@ window.addEventListener('unhandledrejection', function(e){
 
 /* ================= 1. 配置与常量 ================= */
 const CFG = {
-  rulesetId: 'rs-gunfight-2977',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
-  version: 'v2.9.95',                // 联机入房会带这个号，两边不一致时由房主当场提示
+  rulesetId: 'rs-gunfight-2978',     // 与 #verTag 同口径：规则集不再挂一个和版本无关的 v3
+  version: 'v2.9.96',                // 联机入房会带这个号，两边不一致时由房主当场提示
   
   maxHp: 100,                        // 每人 100 血（用户硬约束，角色差异不走血量）
   playerRadius: 15,
@@ -9052,6 +9053,31 @@ function runSelfCheck(){
       && String(net55Leave).indexOf("t:'close55'")>=0 && String(net55OnMsg).indexOf("m.t==='close55'")>=0);
   })();
 
+  /* ---- 24. v2.9.96 回归：局域网建房留在局域网页签、1V1/2V2 人数真实统计、搜不到排查提示 ---- */
+  (function(){
+    let playersOk=false;
+    try{
+      const saveN={code:NET.code, role:NET.role, isHost:NET.isHost, mode55:NET.mode55, foeName:NET.foeName};
+      const save22={want:NET22.want, code:NET22.code, members:NET22.members};
+      const saveRun=state.running, saveNet=state.netMode, save55=NET55.on;
+      NET.code='ABCDE'; NET.role='a'; NET.isHost=true; NET.mode55=false; NET.foeName=null;
+      NET55.on=false; state.running=false; state.netMode=false;
+      NET22.want=false; NET22.code=''; NET22.members=[];
+      const r1=window.__lanCurRoom && window.__lanCurRoom();
+      NET.foeName='同学';
+      const r2=window.__lanCurRoom && window.__lanCurRoom();
+      NET22.want=true; NET22.code='ABCDE'; NET22.members=[{slot:'a1'},{slot:'a2'},{slot:'b1',bot:1},{slot:'b2',bot:1}];
+      const r3=window.__lanCurRoom && window.__lanCurRoom();
+      playersOk=!!(r1 && r1.players===1 && r2 && r2.players===2 && r3 && r3.mode==='2v2' && r3.players===2);
+      Object.assign(NET, saveN); Object.assign(NET22, save22); state.running=saveRun; state.netMode=saveNet; NET55.on=save55;
+    }catch(e){ playersOk=false; }
+    const lanEl=document.getElementById('lanScript');
+    const lanSrc=lanEl?lanEl.textContent:'';
+    ok('局域网 1V1/2V2 房间广播真实人数', playersOk);
+    ok('局域网建房后保持局域网页签并提示搜不到时的排查办法',
+      lanSrc.indexOf('try{ setLanMode(true); }')>=0 && lanSrc.indexOf('相同网络组名')>=0 && lanSrc.indexOf('setTimeout(function(){ try{ if(CLOUD.started) cloudPubNow(); }')>=0);
+  })();
+
   }catch(err){
     ok('自检执行出错：'+((err&&err.message)||err), false);
   }finally{
@@ -12957,7 +12983,7 @@ function admGateMode(on){
 }
 function adminShow(on){
   ADMIN.open=on;
-  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.95')+' · 与游戏同步';
+  const av=document.getElementById('admVer'); if(av) av.textContent=(typeof CFG!=='undefined'&&CFG.version?CFG.version:'v2.9.96')+' · 与游戏同步';
   const scr=document.getElementById('adminScreen');
   scr.classList.toggle('hidden', !on);
   const stage=document.getElementById('stage');
@@ -15261,7 +15287,7 @@ function buildHelp(){
     '<div><b>版本不一致怎么办</b>：进房时会带上规则集与版本号。1V1 / 2V2 / 5V5 联机只要规则集或版本号不一致，房主会直接拒房并提示刷新，避免两套数值打半局才发现对不上；遇到提示就双方一起刷新页面再进房。</div>'+
     '<div><b>联机走哪条通道</b>：1V1 / 2V2 / 5V5 都优先连官方自建中转服务器，连不上才退回公共 MQTT 通道，所以只有一个能上网的浏览器也能开局。掉线或对手退出时界面会提示，不会卡在等待里。</div>'+
     '<div><b>在学校游玩时使用局域网</b>：在学校和同学一起玩时，请在联机对战页顶部切到「局域网」标签（同 WiFi 免安装）。</div>'+
-    '<div><b>同 WiFi 房间（局域网，免安装）</b>：联机页顶部第四个标签「局域网」。任何玩家直接打开网页就行，不用装任何东西：房主在自己页面点「开 5V5 房 / 开 2V2 房 / 开 1V1 房」创建房间后，房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签，会在「同 WiFi 房间」列表里自动看到房主开的房，点一下直接加入。如果学校/公共 WiFi 出口 IP 不一样导致搜不到，两边在「组名」里填相同的字（如 class32）点启用，就能互相发现。想用官方匹配就在顶部切回 1V1 / 2V2 / 5V5。另有「手动连接局域网主机」保留给运行了局域网版服务端的房主，普通玩家不用管。进入局域网模式后手机和电脑自动统一到同一联机池，5V5 房主建好房后，同 WiFi 其他设备点「局域网」就能看到并加入，不会因为一端开着跨端、另一端没开而互相收不到。局域网 5V5 建房或加入后会先进入十人准备室：选好角色和武器、点准备，房主可以加减人机或一键补满，再点「开始对战」；房主退出会关闭房间并让所有人返回联机页。</div>'+
+    '<div><b>同 WiFi 房间（局域网，免安装）</b>：联机页顶部第四个标签「局域网」。任何玩家直接打开网页就行，不用装任何东西：房主在自己页面点「开 5V5 房 / 开 2V2 房 / 开 1V1 房」创建房间后，房间会自动广播；同一 WiFi 下其他玩家点开「局域网」标签，会在「同 WiFi 房间」列表里自动看到房主开的房，点一下直接加入。如果学校/公共 WiFi 出口 IP 不一样导致搜不到，两边在「组名」里填相同的字（如 class32）点启用，就能互相发现。想用官方匹配就在顶部切回 1V1 / 2V2 / 5V5。另有「手动连接局域网主机」保留给运行了局域网版服务端的房主，普通玩家不用管。进入局域网模式后手机和电脑自动统一到同一联机池，5V5 房主建好房后，同 WiFi 其他设备点「局域网」就能看到并加入，不会因为一端开着跨端、另一端没开而互相收不到。局域网 5V5 建房或加入后会先进入十人准备室：选好角色和武器、点准备，房主可以加减人机或一键补满，再点「开始对战」；房主退出会关闭房间并让所有人返回联机页。点「开 5V5 / 2V2 / 1V1 房」后会留在「局域网」页签，并显示「你的房间已广播：房码」；1V1/2V2 房间列表会显示真实人数。如果搜不到房间，请确认大家在同一 WiFi，或填相同组名（如 class32）点「启用」；仍找不到时房主可用「手动连接局域网主机」。</div>'+
     '<div><b>1V1 / 2V2 怎么匹配</b>：1V1 点「快速匹配」会先盯 3 轮公告板（约 4 秒）看看有没有人也在等，找到就直接进对方的房，找不到才自己开房挂上去等人；两个人前后脚点匹配也会被认成同一间房，不会各开一间各等各的。2V2 点「创建房间」拿到 5 位房间码，队友输码进房，人不够就在准备室点「一键补满」加人机，然后各自点「准备」开局。</div>'+
     '<div><b>联机里看得到的子弹</b>：队友和对手（包括对面人机）开火时，你屏幕上会同步飞出同色弹头（红队红、蓝队蓝），打到墙/掩体就停。v2.9.73 修过一个问题：以前只同步真人玩家的开火，房主本机模拟的人机开火不广播，所以「对面人机的子弹看不见」。</div>'+
     '<div><b>联机进房后先确认场上有人</b>：进对局后如果比分是 0:0 且屏幕上一个角色都没有，说明这一局没开起来，退出房间重连一次即可（v2.9.66 已修掉这个拦截）。</div>'+
@@ -15475,7 +15501,7 @@ try{
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 }catch(e){}
-console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.95 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
+console.log('[枪战对决] 规则集', CFG.rulesetId, '· 版本 v2.9.96 · 1V1/2V2/5V5 联机 · 自建中转 · 人机补位');
 
 /* 自动化验证钩子：?autostart=1 直接 5V5 开局；?autostart=1v1 直接 1V1；?debug=1 暴露状态 */
 const qs=location.search;
@@ -15641,7 +15667,7 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
 })();
 </script>
 
-<script>
+<script id="lanScript">
 /* ===== 局域网联机 v2.9.75（主站与局域网版共用）=====
  * ① 页面若由局域网服务器打开（/api/info 返回 app=gunfight-lan）：同网段自动发现房间、房主房自动登记、?join= 深链自动进房；
  * ② 页面由主站云地址打开：显示「局域网直连」——填房主电脑地址(如 192.168.1.8:8787)直接跳到那台电脑上的游戏并自动进房；
@@ -15780,13 +15806,13 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
       return;
     }
     if(!CLOUD.key){
-      box.innerHTML='<span style="color:#ffb3c0">识别不到当前网络出口（可能网络拦截了 IP 查询），请检查网络后点「刷新」重试</span>';
+      box.innerHTML='<span style="color:#ffb3c0">识别不到当前网络出口（可能网络拦截了 IP 查询），请检查网络后点「刷新」重试；也可以在上方填相同网络组名（如 class32）点「启用」再搜。</span>';
       return;
     }
     var now=Date.now(), arr=[];
     for(var k in CLOUD.rooms){ var r=CLOUD.rooms[k]; if(!r) continue; if(now-(r.ts||0)>16000){ delete CLOUD.rooms[k]; continue; } if(r.code===CLOUD.pubCode) continue; arr.push(r); }
     if(!arr.length){
-      box.innerHTML='<span style="color:#8fa1bf">同一 WiFi 暂时还没看到别人开的房：让同学点下面「开 5V5 / 2V2 / 1V1 房」，房间会自动出现在这里。</span>';
+      box.innerHTML='<span style="color:#8fa1bf">同一 WiFi 暂时还没看到别人开的房：让同学点下面「开 5V5 / 2V2 / 1V1 房」，房间会自动出现在这里。找不到时请确认在同一 WiFi，或大家填相同网络组名（如 class32）后点「启用」，房主也可用下方「手动连接局域网主机」。</span>';
       return;
     }
     arr.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
@@ -15813,6 +15839,7 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
   });
   (function(){ var gi=$('lanGroupIn'); if(gi){ var g=lanGroupGet(); if(g) gi.value=g; } })();
   window.__lanCloud=function(){ return {started:CLOUD.started,loading:CLOUD.loading,key:CLOUD.key,clients:(CLOUD.clients||[]).map(function(c){return {ok:!!c.__ok,conn:!!c.connected};}),rooms:CLOUD.rooms,pub:CLOUD.pubCode,pubMode:CLOUD.pubMode,sub:CLOUD.subT}; };
+  window.__lanCurRoom=function(){ return curRoom(); };
   function api(path,opt){
     opt=opt||{};
     var ctl=null,tm=null;
@@ -15843,8 +15870,16 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
         return {code:String(NET55.code).toUpperCase(), mode:'5v5', players:(typeof net55HumanCount==='function'?net55HumanCount():1)};
       }
       if(typeof NET!=='undefined' && NET && !NET.mode55 && NET.role==='a' && NET.isHost && NET.code && !state.netMode && !state.running){
-        var m=(typeof NET22!=='undefined' && NET22 && NET22.want && NET22.code===NET.code)?'2v2':'1v1';
-        return {code:String(NET.code).toUpperCase(), mode:m, players:1};
+        var is22=(typeof NET22!=='undefined' && NET22 && NET22.want && NET22.code===NET.code);
+        var m=is22?'2v2':'1v1';
+        var players=1;
+        if(is22){
+          var ms=(NET22.members||[]).filter(function(x){ return x && !x.bot; });
+          players=Math.max(1, ms.length);
+        } else if(NET.foeName){
+          players=2;
+        }
+        return {code:String(NET.code).toUpperCase(), mode:m, players:players};
       }
     }catch(e){}
     return null;
@@ -16008,7 +16043,11 @@ if(qs.indexOf('debug=1')>=0){ window.__game=state; window.__cfg=CFG; }
       window.__gfLan55=(md==='5v5');
       var chip=$(md==='5v5'?'netMode55':(md==='2v2'?'netMode2v2':'netMode1v1')); if(chip) chip.click();
       var hostBtn=$('btnNetHost'); if(hostBtn) hostBtn.click();
-      cloudEnsure(); return;
+      // 切模式芯片时会触发 LAN 退出，建房按钮是异步的：建房后要把「局域网」页签恢复，房主才能看到广播横幅
+      try{ setLanMode(true); }catch(_e){}
+      cloudEnsure();
+      [350,1300].forEach(function(ms){ setTimeout(function(){ try{ if(CLOUD.started) cloudPubNow(); }catch(_e){} }, ms); });
+      return;
     }
     if(t.closest('#btnLanGroupSet')){
       try{ sClick(); }catch(_e){}
