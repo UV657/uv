@@ -1,6 +1,6 @@
-/* 枪战对决 PWA 缓存 v2.9.109：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
-const CACHE = 'gunfight-core-v3008';
-const VER = '2.9.109';
+/* 枪战对决 PWA 缓存 v2.9.110：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
+const CACHE = 'gunfight-core-v3009';
+const VER = '2.9.110';
 const CORE = ['./index.html', './manifest.json', './version.json', './icon.svg',
   './game-mqtt.js?v=v' + VER, './game-main.js?v=v' + VER, './game-boot.js?v=v' + VER, './game-lan.js?v=v' + VER];
 const RETRY_MS = [0, 350, 900];

@@ -881,7 +881,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.109</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.110</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -910,7 +910,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 <script data-keep="1">
-(function(){ try{ if(!/github\.io$/i.test(location.hostname)) return; setTimeout(function(){ var el=document.getElementById('splashSlow'); if(el && document.getElementById('splashScreen')) el.style.display='block'; }, 6000); }catch(e){} })();
+(function(){ try{ if(!/github\.io$/i.test(location.hostname)) return; setTimeout(function(){ if(window.__gfSplashReady) return; var el=document.getElementById('splashSlow'); if(el && document.getElementById('splashScreen')) el.style.display='block'; }, 6000); }catch(e){} })();
 </script>
 <style>
 @keyframes splashGlowBtn{0%,100%{box-shadow:0 0 18px rgba(34,211,238,.45)}50%{box-shadow:0 0 34px rgba(34,211,238,.85)}}
@@ -1102,7 +1102,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.109 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.110 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1718,7 +1718,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.109</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.110</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1784,6 +1784,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.110</b>　镜像站脚本 503 自动重试并从 Altare 加载同版本兜底；启动页加载完成后收起慢加载提示；登录后强制回到主菜单；加固 1V1 对手退出/关页时房主胜利结算</div>
             <div><b style="color:#ffd34d">v2.9.109</b>　修复 5V5 建房/房间码节点被移除后不自动补回，导致大号房间码消失；1V1 对手退出消息不再被信任校验误丢，房主立即弹出对手离开与胜利结算</div>
             <div><b style="color:#ffd34d">v2.9.108</b>　修复 5V5 私房客人提示不刷新、房主大号房间码被隐藏；镜像站 503 时 PWA 自动重试并用缓存兜底，不再缓存错误页</div>
             <div><b style="color:#ffd34d">v2.9.107</b>　联机 1V1 客机进入准备室后立即刷新「正在敲门」提示，不再停留在旧文案</div>
@@ -1976,10 +1977,10 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script defer src="./game-main.js?v=2.9.109"></script>
+<script data-keep="1">(function(){var files=["game-main.js","game-boot.js","game-lan.js"],ver="2.9.110";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var i=0;function next(){if(i>=files.length)return;var f=files[i++];var s=document.createElement("script");s.async=false;var done=false;function fin(){if(done)return;done=true;next();}s.onload=fin;s.onerror=function(){if(!gh){fin();return;}var b=document.createElement("script");b.async=false;b.src=alt+f+"?v="+encodeURIComponent(ver);b.onload=fin;b.onerror=fin;document.head.appendChild(b);};s.src="./"+f+"?v="+encodeURIComponent(ver);document.head.appendChild(s);}next();})();</script>
 
-<script defer src="./game-boot.js?v=2.9.109"></script>
 
-<script defer src="./game-lan.js?v=2.9.109"></script>
+
+
 </body>
 </html>
