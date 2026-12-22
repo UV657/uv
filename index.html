@@ -1784,7 +1784,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
-            <div><b style="color:#ffd34d">v2.9.111</b>　镜像站优先从 Altare 加载同版本核心脚本和联机组件，失败自动回退本机，解决镜像大文件加载慢/503；后台自检结束完整还原页面与遮罩状态；队友中途离开的接管播报延长为常驻提示</div>
+            <div><b style="color:#ffd34d">v2.9.111</b>　排行榜改为服务端分桶名单：每端只写自己的记录，电脑/手机/两站始终同一份名单；镜像站优先从 Altare 加载同版本核心脚本和联机组件，失败自动回退本机；后台自检结束完整还原页面与遮罩状态；队友中途离开的接管播报延长为常驻提示</div>
             <div><b style="color:#ffd34d">v2.9.110</b>　镜像站脚本 503 自动重试并从 Altare 加载同版本兜底；启动页加载完成后收起慢加载提示；登录后强制回到主菜单；加固 1V1 对手退出/关页时房主胜利结算</div>
             <div><b style="color:#ffd34d">v2.9.109</b>　修复 5V5 建房/房间码节点被移除后不自动补回，导致大号房间码消失；1V1 对手退出消息不再被信任校验误丢，房主立即弹出对手离开与胜利结算</div>
             <div><b style="color:#ffd34d">v2.9.108</b>　修复 5V5 私房客人提示不刷新、房主大号房间码被隐藏；镜像站 503 时 PWA 自动重试并用缓存兜底，不再缓存错误页</div>
@@ -1978,7 +1978,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script data-keep="1">(function(){var files=[["game-main.js","27b0e6f7ba4f"],["game-boot.js","d3cb74d006e7"],["game-lan.js","fba382701549"]],ver="2.9.111";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var fi=0;function nextFile(){if(fi>=files.length)return;var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");var srcs=gh?[alt+f+q,alt+f+q+"&r="+Date.now(),"./"+f+q]:["./"+f+q];var si=0;function tryNext(){if(si>=srcs.length){nextFile();return;}var s=document.createElement("script");s.async=false;s.onload=function(){nextFile();};s.onerror=function(){try{s.remove();}catch(e){}tryNext();};s.src=srcs[si++];document.head.appendChild(s);}tryNext();}nextFile();})();</script>
+<script data-keep="1">(function(){var files=[["game-main.js","b19e8e81295e"],["game-boot.js","adb04e88a9cf"],["game-lan.js","736c7ba0f9e2"]],ver="2.9.111";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var fi=0;function nextFile(){if(fi>=files.length)return;var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");var srcs=gh?[alt+f+q,alt+f+q+"&r="+Date.now(),"./"+f+q]:["./"+f+q];var si=0;function tryNext(){if(si>=srcs.length){nextFile();return;}var s=document.createElement("script");s.async=false;s.onload=function(){nextFile();};s.onerror=function(){try{s.remove();}catch(e){}tryNext();};s.src=srcs[si++];document.head.appendChild(s);}tryNext();}nextFile();})();</script>
 
 
 
