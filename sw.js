@@ -1,6 +1,6 @@
-/* 枪战对决 PWA 缓存 v2.9.110：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
-const CACHE = 'gunfight-core-v3009';
-const VER = '2.9.110';
+/* 枪战对决 PWA 缓存 v2.9.111：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
+const CACHE = 'gunfight-core-v3010';
+const VER = '2.9.111';
 const CORE = ['./index.html', './manifest.json', './version.json', './icon.svg',
   './game-mqtt.js?v=v' + VER, './game-main.js?v=v' + VER, './game-boot.js?v=v' + VER, './game-lan.js?v=v' + VER];
 const RETRY_MS = [0, 350, 900];
@@ -78,7 +78,8 @@ self.addEventListener('fetch', (e) => {
   // 版本化脚本/静态资源：精确匹配缓存（不同 ?v= 版本不会串），未命中则网络下载（失败自动重试）并写回
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await caches.match(req);
+    // 加载器会带 ?v=版本&h=哈希，预缓存用的是 ?v=v版本；同版本缓存按忽略查询参数匹配，离线回退本机脚本才能命中
+    const cached = await caches.match(req, { ignoreSearch: true });
     if (cached) return cached;
     let net = null;
     try { net = await fetchWithRetry(req); } catch (err) {}
