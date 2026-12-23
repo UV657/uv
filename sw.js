@@ -27,11 +27,27 @@ self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // 逐个缓存并重试：GitHub Pages 偶发 503 时不会因为一个资源失败就丢掉整包缓存
+    const isGh = /github\.io$/i.test(location.hostname);
+    const altBase = 'https://gunfight.go.altare.global/';
+    // 逐个缓存并重试：GitHub Pages 偶发 503 时不会因为一个资源失败就丢掉整包缓存。
+    // v2.9.111：GitHub 镜像在线优先从 Altare 取同版本核心脚本（快且稳），但仍然写入本站同源缓存键；
+    // 断网时加载器改用 ./game-main.js 等同源地址，由这里预缓存的副本直接响应，实现无网打开运行。
     for(const u of CORE){
       try{
-        const r = await fetchWithRetry(new Request(u, { cache: 'no-store' }), { cache: 'no-store' });
-        await storeOk(cache, u, r);
+        let r = null;
+        const localUrl = new URL(u, self.registration.scope).toString();
+        if(isGh && /\/game-(main|boot|lan|mqtt)\.js/.test(u)){
+          const altUrl = altBase + u.replace(/^\.\//, '');
+          try{ r = await fetchWithRetry(new Request(altUrl, { cache: 'no-store', mode: 'cors' }), { cache: 'no-store' }); }catch(e){ r = null; }
+          if(r && r.ok){
+            try{ await cache.put(new Request(localUrl), r.clone()); }catch(e){ await storeOk(cache, u, r); }
+            r = null; // 已写入同源缓存键
+          }
+        }
+        if(!r){
+          r = await fetchWithRetry(new Request(localUrl, { cache: 'no-store' }), { cache: 'no-store' });
+          await storeOk(cache, localUrl, r);
+        }
       }catch(e){}
     }
   })());
@@ -50,6 +66,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // 云端/mqtt 一律直连，不缓存
+  // v2.9.111 系统修复：/api/*（排行榜、配置、管理接口）绝不经过缓存，必须每次直连服务器拿最新权威数据
+  if (url.pathname.indexOf('/api/') === 0) return;
   const isNav = req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname);
   const isVersion = /\/version\.json$/.test(url.pathname);
   const isCore = isNav || isVersion || /\/manifest\.json$|\/icon\.svg$/.test(url.pathname);
