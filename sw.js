@@ -1,6 +1,6 @@
-/* 枪战对决 PWA 缓存 v2.9.111：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
-const CACHE = 'gunfight-core-v3011';
-const VER = '2.9.111';
+/* 枪战对决 PWA 缓存 v2.9.112：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
+const CACHE = 'gunfight-core-v3012';
+const VER = '2.9.112';
 const CORE = ['./index.html', './manifest.json', './version.json', './icon.svg',
   './game-mqtt.js?v=v' + VER, './game-main.js?v=v' + VER, './game-boot.js?v=v' + VER, './game-lan.js?v=v' + VER];
 const RETRY_MS = [0, 350, 900];
@@ -30,7 +30,7 @@ self.addEventListener('install', (e) => {
     const isGh = /github\.io$/i.test(location.hostname);
     const altBase = 'https://gunfight.go.altare.global/';
     // 逐个缓存并重试：GitHub Pages 偶发 503 时不会因为一个资源失败就丢掉整包缓存。
-    // v2.9.111：GitHub 镜像在线优先从 Altare 取同版本核心脚本（快且稳），但仍然写入本站同源缓存键；
+    // v2.9.112：GitHub 镜像在线优先从 Altare 取同版本核心脚本（快且稳），但仍然写入本站同源缓存键；
     // 断网时加载器改用 ./game-main.js 等同源地址，由这里预缓存的副本直接响应，实现无网打开运行。
     for(const u of CORE){
       try{
@@ -66,7 +66,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // 云端/mqtt 一律直连，不缓存
-  // v2.9.111 系统修复：/api/*（排行榜、配置、管理接口）绝不经过缓存，必须每次直连服务器拿最新权威数据
+  // v2.9.112 系统修复：/api/*（排行榜、配置、管理接口）绝不经过缓存，必须每次直连服务器拿最新权威数据
   if (url.pathname.indexOf('/api/') === 0) return;
   const isNav = req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname);
   const isVersion = /\/version\.json$/.test(url.pathname);
