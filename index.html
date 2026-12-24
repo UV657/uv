@@ -881,7 +881,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.113</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.114</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1104,7 +1104,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.113 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.114 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1720,7 +1720,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.113</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.114</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1767,7 +1767,8 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div>换弹提示透明度 <input type="range" id="setReloadAlpha" min="30" max="100" value="92" style="width:100%"></div>
         <div>弹匣提示透明度 <input type="range" id="setMagAlpha" min="30" max="100" value="100" style="width:100%"></div>
         <div>音效音量 <input type="range" id="setVol" min="0" max="100" value="50" style="width:100%"></div>
-        <div>画质（帧率） <select id="setQuality" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="auto">自动（掉帧自动降）</option><option value="high">高清（画面最好）</option><option value="smooth">流畅（省电，久战不卡）</option></select></div>
+        <div>画质模式 <select id="setQuality" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="auto">自动（掉帧自动降）</option><option value="high">高清（画面最好）</option><option value="smooth">流畅（省电，久战不卡）</option></select></div>
+        <div>帧率模式 <select id="setFpsMode" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="save">省电 30 帧</option><option value="standard">标准 60 帧（默认）</option><option value="high">高帧率 120 帧（高刷屏）</option></select></div>
         <div>全屏模式 <button class="btn" id="btnFullscreen" style="width:100%;padding:8px;margin-top:6px">切换全屏 / 退出全屏</button></div>
       </div>
       <div style="margin-top:8px;text-align:center">
@@ -1786,6 +1787,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.114</b>　设置新增帧率模式开关（省电 30 帧 / 标准 60 帧 / 高帧率 120 帧）；联机组件去重避免重复插入；HUD 错误提示自动消失；菜单遮罩加固防叠屏</div>
             <div><b style="color:#ffd34d">v2.9.113</b>　镜像站脚本增加 jsDelivr / GitHub Raw 备用源与单源超时，GitHub Pages 偶发 503 时自动切换；Service Worker 预缓存同步支持备用源兜底</div>
             <div><b style="color:#ffd34d">v2.9.112</b>　登录页新增「无网模式」按钮，断网也能免密码一键进入并玩单机/训练场；无网模式不访问网络，榜单仅本机不同步并显示状态标记</div>
             <div><b style="color:#ffd34d">v2.9.111</b>　排行榜改为自建服务器唯一权威名单，电脑/手机/两站只读同一份；支持无网打开运行（PWA 全量缓存），离线时榜单标注仅本机不同步；镜像站优先从 Altare 加载核心脚本和联机组件并保留本机兜底；后台自检结束完整还原页面与遮罩状态；队友中途离开播报改为常驻提示；服务端拒绝空档案并返回合并后成绩，避免占位玩家卡进榜</div>
@@ -1982,7 +1984,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script data-keep="1">(function(){var files=[["game-main.js","17c0c9b2b6dc"],["game-boot.js","405b31b4afbf"],["game-lan.js","80f2f4691620"]],ver="2.9.113";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/main/";var fi=0;function nextFile(){if(fi>=files.length)return;var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");var off=(navigator.onLine===false);var srcs=gh?(off?["./"+f+q,"./"+f+q+"&r="+Date.now(),alt+f+q,cdn+f+q,raw+f+q]:[alt+f+q,cdn+f+q,raw+f+q,"./"+f+q]):["./"+f+q];var si=0;function tryNext(){if(si>=srcs.length){nextFile();return;}var s=document.createElement("script");s.async=false;var done=false;var idx=si++;var last=(idx>=srcs.length-1);var to=gh?setTimeout(function(){if(done)return;done=true;try{s.remove();}catch(e){}tryNext();},last?25000:9000):null;s.onload=function(){if(done)return;done=true;if(to)clearTimeout(to);nextFile();};s.onerror=function(){if(done)return;done=true;if(to)clearTimeout(to);try{s.remove();}catch(e){}tryNext();};s.src=srcs[idx];document.head.appendChild(s);}tryNext();}nextFile();})();</script>
+<script data-keep="1">(function(){var files=[["game-main.js","6846bfa5ea46"],["game-boot.js","8c0eab035b31"],["game-lan.js","8897607a6225"]],ver="2.9.114";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/main/";var fi=0;function nextFile(){if(fi>=files.length)return;var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");var off=(navigator.onLine===false);var srcs=gh?(off?["./"+f+q,"./"+f+q+"&r="+Date.now(),alt+f+q,cdn+f+q,raw+f+q]:[alt+f+q,cdn+f+q,raw+f+q,"./"+f+q]):["./"+f+q];var si=0;function tryNext(){if(si>=srcs.length){nextFile();return;}var s=document.createElement("script");s.async=false;var done=false;var idx=si++;var last=(idx>=srcs.length-1);var to=gh?setTimeout(function(){if(done)return;done=true;try{s.remove();}catch(e){}tryNext();},last?25000:9000):null;s.onload=function(){if(done)return;done=true;if(to)clearTimeout(to);nextFile();};s.onerror=function(){if(done)return;done=true;if(to)clearTimeout(to);try{s.remove();}catch(e){}tryNext();};s.src=srcs[idx];document.head.appendChild(s);}tryNext();}nextFile();})();</script>
 
 
 
