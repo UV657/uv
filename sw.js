@@ -1,6 +1,6 @@
-/* 枪战对决 PWA 缓存 v2.9.114：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
-const CACHE = 'gunfight-core-v3014';
-const VER = '2.9.114';
+/* 枪战对决 PWA 缓存 v2.9.115：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
+const CACHE = 'gunfight-core-v3015';
+const VER = '2.9.115';
 const TAG = 'v' + String(VER).replace(/-.*$/, '');
 const CORE = ['./index.html', './manifest.json', './version.json', './icon.svg',
   './game-mqtt.js?v=v' + VER, './game-main.js?v=v' + VER, './game-boot.js?v=v' + VER, './game-lan.js?v=v' + VER];
@@ -38,12 +38,12 @@ self.addEventListener('install', (e) => {
     const cache = await caches.open(CACHE);
     const isGh = /github\.io$/i.test(location.hostname);
     const ghBases = [
-      'https://gunfight.go.altare.global/',
       'https://gcore.jsdelivr.net/gh/UV657/uv@' + TAG + '/',
-      'https://raw.githubusercontent.com/UV657/uv/main/'
+      'https://raw.githubusercontent.com/UV657/uv/' + TAG + '/',
+      'https://gunfight.go.altare.global/'
     ];
     // 逐个缓存并重试：GitHub Pages 偶发 503 时不会因为一个资源失败就丢掉整包缓存。
-    // v2.9.114：镜像站预缓存核心脚本时依次尝试 Altare、jsDelivr、GitHub Raw，每个源单独限时，
+    // v2.9.115：镜像站预缓存核心脚本时优先按版本标签从 jsDelivr、GitHub Raw、Altare 依次尝试，每个源单独限时，
     // 任一源成功就写入本站同源缓存键；断网时加载器改用 ./game-main.js 等同源地址直接命中缓存。
     for(const u of CORE){
       try{
