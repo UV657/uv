@@ -1,9 +1,20 @@
-/* 枪战对决 PWA 缓存 v2.9.117：核心页网络优先 + 503 自动重试 + 缓存兜底；版本化脚本缓存优先；绝不把 5xx/503 错误页写进缓存 */
-const CACHE = 'gunfight-core-v3017';
-const VER = '2.9.117';
+/* 枪战对决 PWA 缓存 v2.9.118：核心页网络优先 + 503 重试 + 缓存兜底；脚本按「版本+哈希」精确匹配，绝不跨版本复用旧脚本 */
+const CACHE = 'gunfight-core-v3018';
+const VER = '2.9.118';
 const TAG = 'v' + String(VER).replace(/-.*$/, '');
-const CORE = ['./index.html', './manifest.json', './version.json', './icon.svg',
-  './game-mqtt.js?v=v' + VER, './game-main.js?v=v' + VER, './game-boot.js?v=v' + VER, './game-lan.js?v=v' + VER];
+const HASH = { main: '80cd06abc7fe', boot: 'e614779c146a', lan: '4807909c4ab7' };
+function scriptUrl(file, key){
+  const h = HASH[key] || '';
+  if(!h || h.indexOf('__GF_') === 0) return './' + file + '?v=' + VER;
+  return './' + file + '?v=' + VER + '&h=' + h;
+}
+const CORE = [
+  './index.html', './manifest.json', './version.json', './icon.svg',
+  './game-mqtt.js?v=v' + VER,
+  scriptUrl('game-main.js', 'main'),
+  scriptUrl('game-boot.js', 'boot'),
+  scriptUrl('game-lan.js', 'lan')
+];
 const RETRY_MS = [0, 350, 900];
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 function isRetryable(res){ return !res || res.status >= 500 || res.status === 429 || res.status === 408; }
@@ -37,36 +48,35 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     const isGh = /github\.io$/i.test(location.hostname);
+    // 镜像站预缓存依次尝试：Altare 主站 → jsDelivr → GitHub Raw → 同源；每个源单独限时，任一成功即写入本站同源精确键
     const ghBases = [
+      'https://gunfight.go.altare.global/',
       'https://gcore.jsdelivr.net/gh/UV657/uv@' + TAG + '/',
-      'https://raw.githubusercontent.com/UV657/uv/' + TAG + '/',
-      'https://gunfight.go.altare.global/'
+      'https://raw.githubusercontent.com/UV657/uv/' + TAG + '/'
     ];
-    // 逐个缓存并重试：GitHub Pages 偶发 503 时不会因为一个资源失败就丢掉整包缓存。
-    // v2.9.117：镜像站预缓存核心脚本时优先按版本标签从 jsDelivr、GitHub Raw、Altare 依次尝试，每个源单独限时，
-    // 任一源成功就写入本站同源缓存键；断网时加载器改用 ./game-main.js 等同源地址直接命中缓存。
     for(const u of CORE){
       try{
-        let r = null;
         const localUrl = new URL(u, self.registration.scope).toString();
-        if(isGh && /\/game-(main|boot|lan|mqtt)\.js/.test(u)){
-          const rel = u.replace(/^\.\//, '');
-          for(const base of ghBases){
-            try{
-              const rr = await fetchWithRetry(new Request(base + rel, { cache: 'no-store', mode: 'cors' }), { cache: 'no-store' }, 8000);
-              if(rr && rr.ok && rr.status === 200){ r = rr; break; }
-            }catch(e){}
-          }
-          if(r && r.ok){
-            try{ await cache.put(new Request(localUrl), r.clone()); }catch(e){ await storeOk(cache, localUrl, r); }
-            r = null; // 已写入同源缓存键
-            continue;
-          }
+        const had = await cache.match(localUrl);
+        if(had) continue;
+        let r = null;
+        const tries = [];
+        if(isGh) for(const base of ghBases) tries.push({ url: base + u.replace(/^\.\//, ''), cross: true });
+        tries.push({ url: localUrl, cross: false });
+        for(const t of tries){
+          try{
+            const rr = await fetchWithRetry(new Request(t.url, { cache: 'no-store', mode: t.cross ? 'cors' : 'same-origin' }), { cache: 'no-store' }, 8000);
+            if(rr && rr.ok && rr.status === 200){
+              if(/\/index\.html$/.test(u)){
+                // 跨源 CDN 可能把 HTML 标成 text/plain；按 HTML 重新封装，离线打开才不会显示成源码
+                const txt = await rr.text();
+                r = new Response(txt, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+              } else r = rr;
+              break;
+            }
+          }catch(e){}
         }
-        if(!r){
-          r = await fetchWithRetry(new Request(localUrl, { cache: 'no-store' }), { cache: 'no-store' }, 12000);
-          await storeOk(cache, localUrl, r);
-        }
+        if(r) await storeOk(cache, localUrl, r);
       }catch(e){}
     }
   })());
@@ -85,7 +95,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // 云端/mqtt 一律直连，不缓存
-  // v2.9.112 系统修复：/api/*（排行榜、配置、管理接口）绝不经过缓存，必须每次直连服务器拿最新权威数据
+  // 排行榜、配置、管理接口绝不经过缓存，必须每次直连服务器拿最新权威数据
   if (url.pathname.indexOf('/api/') === 0) return;
   const isNav = req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname);
   const isVersion = /\/version\.json$/.test(url.pathname);
@@ -112,11 +122,11 @@ self.addEventListener('fetch', (e) => {
     })());
     return;
   }
-  // 版本化脚本/静态资源：精确匹配缓存（不同 ?v= 版本不会串），未命中则网络下载（失败自动重试）并写回
+  // 版本化脚本/静态资源：只在「完整 URL（含 ?v=版本&h=哈希）」精确命中时返回缓存，
+  // 旧版本脚本绝不会因为忽略查询参数而被当成新版本执行；未命中则网络下载（重试）并写回
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    // 加载器会带 ?v=版本&h=哈希，预缓存用的是 ?v=v版本；同版本缓存按忽略查询参数匹配，离线回退本机脚本才能命中
-    const cached = await caches.match(req, { ignoreSearch: true });
+    const cached = await cache.match(req);
     if (cached) return cached;
     let net = null;
     try { net = await fetchWithRetry(req); } catch (err) {}
