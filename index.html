@@ -126,28 +126,31 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
 .kf{font-size:12px;padding:4px 10px;border-radius:8px;background:rgba(8,12,24,.72);border:1px solid rgba(255,255,255,.08);color:#dbe6ff;animation:kfIn .2s ease;transition:opacity .5s}
 @keyframes kfIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 
-/* 玩家状态面板（左下 P1 / 右下 P2，1V1 双人） */
-.playerPanel{position:absolute;min-width:230px;padding:10px 14px;border-radius:12px;background:rgba(10,16,30,.6);border:1px solid rgba(255,255,255,.09)}
+/* 玩家状态面板：只保留血条 + 击杀/死亡，去掉没用的名称/角色大字；技能冷却、恢复提示拆成独立小 UI */
+.playerPanel{position:absolute;width:188px;max-width:188px;box-sizing:border-box;padding:8px 11px 7px;border-radius:10px;background:rgba(10,16,30,.54);border:1px solid rgba(255,255,255,.08)}
 #panelP1{left:calc(8px + var(--uiGap,10px));bottom:calc(6px + var(--uiGap,10px) * .8)}
 #panelP2{right:calc(8px + var(--uiGap,10px));bottom:calc(6px + var(--uiGap,10px) * .8);text-align:right}
 #panelP2 #hpBar2{transform:scaleX(-1)} /* P2 血条右起 */
-.ppHead{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#ffd;margin-bottom:6px}
-.ppHead .icon{font-size:16px}
-#hpBar,#hpBar2{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+#hpBar,#hpBar2{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
 #hpFill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffd34d,#ff6b57);transition:width .15s linear}
 #hpFill.blue{background:linear-gradient(90deg,#38b6ff,#4dc3ff)}
 /* 对局等级改画在画布上：贴在每个角色头顶血条左侧，电脑手机同一处，跟着人走 */
-.ppSub{font-size:11px;color:#9fb2d0;margin-top:5px}
-/* 技能面板 */
-.skillBox{position:relative;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);overflow:hidden;margin-top:var(--uiGap,8px)}
-.skillBox .skIcon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ppSub{font-size:10.5px;color:#9fb2d0;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 独立技能冷却小 UI：不塞进玩家面板，尺寸缩小到 38，紧挨面板外侧 */
+.skillBox{position:absolute;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);overflow:hidden;margin-top:0;z-index:58}
+.skillBox .skIcon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px}
 .skillBox .skCd{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);transition:height .1s linear}
-.skillBox .skCdNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;font-family:Consolas,monospace;text-shadow:0 1px 4px rgba(0,0,0,.9);pointer-events:none;z-index:2}
+.skillBox .skCdNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;font-family:Consolas,monospace;text-shadow:0 1px 4px rgba(0,0,0,.9);pointer-events:none;z-index:2}
 .skillBox.ready .skIcon{filter:drop-shadow(0 0 6px rgba(125,211,252,.55))}
 @keyframes skReady{0%,100%{filter:drop-shadow(0 0 0 rgba(125,211,252,0))}50%{filter:drop-shadow(0 0 9px rgba(125,211,252,.95))}}
-.skillBox .skKey{position:absolute;right:3px;top:2px;font-size:9px;background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px;color:#7dd3fc}
-.skillBox .skName{position:absolute;left:0;right:0;bottom:1px;font-size:8px;text-align:center;color:#fff;background:rgba(0,0,0,.5);border-radius:0 0 8px 8px}
-#panelP2 .skillBox{margin-left:auto}
+.skillBox .skKey{position:absolute;right:2px;top:1px;font-size:8px;background:rgba(0,0,0,.6);padding:1px 3px;border-radius:4px;color:#7dd3fc}
+.skillBox .skName{position:absolute;left:0;right:0;bottom:0;font-size:7.5px;text-align:center;color:#fff;background:rgba(0,0,0,.5);border-radius:0 0 8px 8px}
+#skP1{left:calc(204px + var(--uiGap,10px));bottom:calc(10px + var(--uiGap,10px) * .8)}
+#skP2{right:calc(204px + var(--uiGap,10px));bottom:calc(10px + var(--uiGap,10px) * .8)}
+/* 独立恢复提示小胶囊：放技能图标外侧，不再占玩家面板一行 */
+.soloHint{position:absolute;z-index:58;font-size:10px;line-height:1.3;color:#a7f3d0;background:rgba(10,16,30,.55);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:3px 7px;white-space:nowrap;pointer-events:none}
+#recoverHint{left:calc(250px + var(--uiGap,10px));bottom:calc(18px + var(--uiGap,10px) * .8)}
+#recoverHint2{right:calc(250px + var(--uiGap,10px));bottom:calc(18px + var(--uiGap,10px) * .8)}
 #hintBar{position:absolute;right:16px;bottom:70px;font-size:11px;color:#8fa5c8;background:rgba(10,16,30,.5);padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.06)}
 #hintBar.top{right:16px;top:52px;bottom:auto}
 #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,40,60,.28) 100%);opacity:0;transition:opacity .4s}
@@ -404,7 +407,7 @@ body.is-touch .mcDesc{white-space:normal;overflow:hidden;text-overflow:clip;
   display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;word-break:break-word}
 body.is-touch .rowBtns{flex-direction:row !important;gap:8px !important}
 body.is-touch .rowBtns .btn{padding:8px 14px !important;font-size:12px !important}
-body.is-touch .playerPanel{min-width:0;padding:6px 10px;font-size:10px;background:rgba(10,16,30,.45)}
+body.is-touch .playerPanel{width:88px;min-width:0;max-width:88px;padding:3px 6px;font-size:10px;background:rgba(10,16,30,.45)}
 body.is-touch #panelP1{left:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch #panelP2{right:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch .ppHead{font-size:10px;margin-bottom:3px;gap:4px}
@@ -412,7 +415,7 @@ body.is-touch #hpBar,body.is-touch #hpBar2{height:7px}
 body.is-touch .skillBox{width:30px;height:30px;margin-top:4px}
 body.is-touch .skillBox .skIcon{font-size:14px}
 body.is-touch .ppSub{display:none}
-body.is-touch #panelP1 .skillBox, body.is-touch #panelP2 .skillBox{display:none}
+body.is-touch .skillBox{display:none!important}
 body.is-touch #panelP1, body.is-touch #panelP2{padding:3px 8px !important;font-size:9px !important}
 body.is-touch #hpBar,body.is-touch #hpBar2{height:5px !important}
 body.is-touch .ppHead{font-size:9px !important;margin-bottom:2px !important}
@@ -433,7 +436,7 @@ body.is-touch .roleCard .rcStat{font-size:8.5px !important;line-height:1.35 !imp
 body.is-touch .roleRowLabel{font-size:12px !important;margin:8px 0 4px !important}
 body.is-touch .overlay .btn{padding:10px 16px !important;font-size:14px !important}
 body.is-touch #roomCode{font-size:32px !important;letter-spacing:4px !important}
-body.is-touch .playerPanel{min-width:0;padding:6px 10px;font-size:10px;background:rgba(10,16,30,.45)}
+body.is-touch .playerPanel{width:88px;min-width:0;max-width:88px;padding:3px 6px;font-size:10px;background:rgba(10,16,30,.45)}
 body.is-touch #panelP1{left:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch #panelP2{right:calc(2px + var(--uiGap,10px) * .7);top:calc(52px + var(--uiGap,10px) * .6);bottom:auto}
 body.is-touch .ppHead{font-size:10px;margin-bottom:3px;gap:4px}
@@ -580,47 +583,55 @@ body:has(.overlay:not(.hidden)) #mapName{display:none !important}
 body.is-touch #deathPanel{top:calc(78px + var(--uiGap,10px));min-width:168px;padding:8px 13px 9px}
 body:not(.in-game) #deathPanel,body.ended #deathPanel{display:none!important}
 
-/* 换弹独立 UI：弹匣环形进度 + 剩余秒数，画在准星下方；弹药数字只在右下角显示，不再挤在一起 */
-#reloadUI{position:fixed;left:50%;top:50%;transform:translate(-50%,54px);display:none;align-items:center;gap:9px;
-  z-index:44;pointer-events:none;padding:6px 13px 6px 7px;border-radius:999px;
+/* 换弹独立 UI：环 + 倒计时。普通模式在准星下方；面对面 1V1 给 P1/P2 各一个独立位置，互不覆盖 */
+#reloadUI,#reloadUI2{position:fixed;left:50%;top:50%;transform:translate(-50%,54px);display:none;align-items:center;gap:8px;
+  z-index:44;pointer-events:none;padding:5px 11px 5px 6px;border-radius:999px;
   background:rgba(6,12,24,.74);border:1px solid rgba(103,232,249,.34);box-shadow:0 6px 22px rgba(0,0,0,.45)}
-#reloadUI.on{display:flex}
-.rlDial{position:relative;width:38px;height:38px;border-radius:50%;flex:none;
+#reloadUI.on,#reloadUI2.on{display:flex}
+.rlDial{position:relative;width:34px;height:34px;border-radius:50%;flex:none;
   background:conic-gradient(#67e8f9 calc(var(--p,0)*1%), rgba(255,255,255,.13) 0);
   display:flex;align-items:center;justify-content:center}
-.rlDial::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#08111f}
-.rlDial span{position:relative;font-size:11px;font-weight:800;color:#9fe8ff}
-.rlInfo{display:flex;flex-direction:column;line-height:1.18;text-align:left}
-.rlInfo b{font-size:12.5px;font-weight:800;color:#e8f6ff;letter-spacing:.5px}
-.rlInfo span{font-size:11px;color:#9fb2d0}
+.rlDial::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#08111f}
+.rlDial span{position:relative;font-size:10px;font-weight:800;color:#9fe8ff}
+.rlInfo{display:flex;flex-direction:column;line-height:1.16;text-align:left}
+.rlInfo b{font-size:11.5px;font-weight:800;color:#e8f6ff;letter-spacing:.4px}
+.rlInfo span{font-size:10.5px;color:#9fb2d0}
+#reloadUI2{display:none;left:auto;right:calc(14px + var(--uiGap,10px) * .4);top:auto;bottom:calc(118px + var(--uiGap,10px) * .6);transform:none}
+body:not(.local-duel) #reloadUI2{display:none!important}
 body.is-touch #reloadUI{transform:translate(-50%,-46px);top:auto;bottom:calc(230px + var(--uiGap,10px))}
+body.is-touch #reloadUI2{display:none!important}
+/* 面对面：P1 换弹提示贴左下，P2 贴右下；不再放画面正中间挡住两人视线 */
+body.local-duel #reloadUI{left:calc(14px + var(--uiGap,10px) * .4);right:auto;top:auto;bottom:calc(118px + var(--uiGap,10px) * .6);transform:none;align-items:center}
 /* 自由布局：换弹提示可以拖到任意位置（坐标同其它控件，存在 gunLayout 里），透明度走设置里的滑杆 */
 body.layout-free #reloadUI,body.is-touch.layout-free #reloadUI{left:var(--lx,50%);top:var(--ly,56%);bottom:auto;transform:translate(-50%,-50%)}
 body:not(.in-game) #reloadUI{display:none!important}
-body.ended #reloadUI{display:none!important}
-/* 弹匣 UI：胶囊外壳 + 一排弹丸格 + 余弹数，电脑/手机都显示；换弹时整排变暗并显示「换弹中」
-   位置：电脑端紧贴左下弹药的同一行（数值在右、弹格在左），手机端在开火键上方，都不压掩体读图 */
-#magUI{display:none;position:fixed;right:calc(96px + var(--uiGap,10px) * .4);bottom:calc(146px + var(--uiGap,10px));
+body.ended #reloadUI,body.ended #reloadUI2{display:none!important}
+/* 弹匣 UI：胶囊外壳 + 一排弹丸格 + 余弹数；面对面 1V1 两个玩家各自一个独立弹匣 UI */
+.magUI{display:none;position:fixed;right:calc(96px + var(--uiGap,10px) * .4);bottom:calc(146px + var(--uiGap,10px));
   z-index:55;align-items:center;gap:7px;pointer-events:none;font-variant-numeric:tabular-nums}
 body.in-game:not(.has-overlay) #magUI{display:flex}
-body.ended #magUI{display:none!important}
-#magUI .magShell{display:flex;align-items:flex-end;gap:3px;padding:6px 8px;border-radius:10px;
+body.in-game:not(.has-overlay).local-duel #magUI2{display:flex}
+body:not(.local-duel) #magUI2,body.is-touch #magUI2{display:none!important}
+body.ended #magUI,body.ended #magUI2{display:none!important}
+.magUI .magShell{display:flex;align-items:flex-end;gap:3px;padding:5px 7px;border-radius:10px;
   background:rgba(6,12,22,.8);border:1px solid rgba(120,170,220,.3);box-shadow:0 6px 18px rgba(0,0,0,.45)}
-#magUI .magShell i{display:block;width:5px;height:16px;border-radius:2px;background:rgba(150,180,215,.2);
+.magUI .magShell i{display:block;width:4px;height:15px;border-radius:2px;background:rgba(150,180,215,.2);
   transition:background .08s,height .08s}
-#magUI .magShell i.on{background:linear-gradient(180deg,#8ef0ff,#22d3ee);box-shadow:0 0 7px rgba(34,211,238,.5)}
-#magUI.low .magShell i.on{background:linear-gradient(180deg,#ffc2cb,#ff5b6e);box-shadow:0 0 7px rgba(255,91,110,.5)}
-#magUI.low .magShell{border-color:rgba(255,91,110,.55)}
-#magUI.reloading .magShell i.on{background:rgba(143,165,200,.45);box-shadow:none}
-#magUI .magMeta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
-#magUI #magNum{font-size:15px;font-weight:900;color:#dff2ff;text-shadow:0 2px 6px #000}
-#magUI.low #magNum{color:#ff8fa0}
-#magUI.reloading #magNum{color:#8fa5c8}
-#magUI #magState{font-size:10px;color:#8fa5c8;letter-spacing:.5px;white-space:nowrap}
-#magUI.reloading #magState{color:#67e8f9}
-#magUI #magState{font-size:9.5px;color:#8fa5c8;letter-spacing:.5px}
+.magUI .magShell i.on{background:linear-gradient(180deg,#8ef0ff,#22d3ee);box-shadow:0 0 7px rgba(34,211,238,.5)}
+.magUI.low .magShell i.on{background:linear-gradient(180deg,#ffc2cb,#ff5b6e);box-shadow:0 0 7px rgba(255,91,110,.5)}
+.magUI.low .magShell{border-color:rgba(255,91,110,.55)}
+.magUI.reloading .magShell i.on{background:rgba(143,165,200,.45);box-shadow:none}
+.magUI .magMeta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.magUI .magNum{font-size:14px;font-weight:900;color:#dff2ff;text-shadow:0 2px 6px #000}
+.magUI.low .magNum{color:#ff8fa0}
+.magUI.reloading .magNum{color:#8fa5c8}
+.magUI .magState{font-size:9.5px;color:#8fa5c8;letter-spacing:.5px;white-space:nowrap}
+.magUI.reloading .magState{color:#67e8f9}
+/* 面对面 1V1：P1 弹匣在左下玩家面板上方，P2 弹匣在右下玩家面板上方 */
+body.local-duel #magUI{left:calc(12px + var(--uiGap,10px) * .4);right:auto;bottom:calc(64px + var(--uiGap,10px) * .6);transform:none}
+body.local-duel #magUI2{left:auto;right:calc(12px + var(--uiGap,10px) * .4);bottom:calc(64px + var(--uiGap,10px) * .6);transform:none}
 /* 手机上放在恢复键上方（恢复 170、换弹盘 230，这里 292 不会压到任何按钮） */
-body.is-touch #magUI{bottom:calc(244px + var(--uiGap,10px) * .6);right:calc(14px + var(--uiGap,10px) * .4);transform:scale(.95);transform-origin:bottom right}
+body.is-touch .magUI{bottom:calc(244px + var(--uiGap,10px) * .6);right:calc(14px + var(--uiGap,10px) * .4);transform:scale(.95);transform-origin:bottom right}
 /* 自由布局：弹匣 UI 也能拖，坐标跟其它控件一起存进 gunLayout，透明度走设置滑杆 */
 body.layout-free #magUI,body.is-touch.layout-free #magUI{left:var(--lx,88%);top:var(--ly,74%);right:auto;bottom:auto;transform:translate(-50%,-50%)}
 body.is-touch #ammoTag{display:none!important}
@@ -849,6 +860,7 @@ body.layout-free #netChatBar.lay-flip #netChatPanel{left:auto;right:calc(100% + 
 /* ===== v2.9.77：独立视野移动 UI + 指挥落点提示 ===== */
 #viewPad{position:fixed;left:50%;bottom:calc(120px + var(--uiGap,10px) * .4);transform:translate(-50%,50%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:54px;touch-action:none;user-select:none;border-radius:50%;background:rgba(14,40,60,.82);border:2px solid rgba(103,232,249,.65);color:#bff4ff;font-family:inherit;cursor:pointer;z-index:64;touch-action:none;pointer-events:auto;user-select:none;-webkit-user-select:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 body.in-game #viewPad{display:flex}
+body.local-duel #viewPad{display:none!important}
 #viewPad .vpIcon{font-size:18px;line-height:1}
 #viewPad .vpTxt{font-size:9px;font-weight:800;letter-spacing:1px;line-height:1}
 #viewPad.on{background:rgba(20,82,108,.95);border-color:#a5f3fc;box-shadow:0 0 18px rgba(103,232,249,.55)}
@@ -882,7 +894,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.127</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.128</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -935,13 +947,21 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
     <div id="btnRecover"><span id="recLabel">恢</span><div id="recRing"></div><span id="recNum"></span></div>
     <button id="btnFire"><span id="fireLabel">开火</span><div id="fireCdMask"></div></button>
     <div id="ammoTag">30/30</div>
-    <div id="magUI" aria-hidden="true">
+    <div id="magUI" class="magUI" aria-hidden="true">
       <div class="magShell" id="magShell"></div>
-      <div class="magMeta"><span id="magNum">30/30</span><span id="magState"></span></div>
+      <div class="magMeta"><span class="magNum" id="magNum">30/30</span><span class="magState" id="magState"></span></div>
+    </div>
+    <div id="magUI2" class="magUI" aria-hidden="true">
+      <div class="magShell" id="magShell2"></div>
+      <div class="magMeta"><span class="magNum" id="magNum2">30/30</span><span class="magState" id="magState2"></span></div>
     </div>
     <div id="reloadUI" aria-hidden="true">
       <div class="rlDial" id="rlDial"><span id="rlPct">0</span></div>
-      <div class="rlInfo"><b>换弹中</b><span id="rlLeft">0.0s</span></div>
+      <div class="rlInfo"><b id="rlTitle">换弹中</b><span id="rlLeft">0.0s</span></div>
+    </div>
+    <div id="reloadUI2" aria-hidden="true">
+      <div class="rlDial" id="rlDial2"><span id="rlPct2">0</span></div>
+      <div class="rlInfo"><b id="rlTitle2">P2 换弹中</b><span id="rlLeft2">0.0s</span></div>
     </div>
     <div id="joyBase"><div class="knob"></div></div>
     <div id="touchTip">左摇杆移动 · 自动瞄准 · 右下开火按钮射击</div>
@@ -961,22 +981,23 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       <div id="fpsBadge" aria-hidden="true" style="display:none;position:absolute;top:10px;left:12px;z-index:70;padding:2px 7px;border-radius:6px;background:rgba(5,12,24,.72);border:1px solid rgba(103,232,249,.35);color:#67e8f9;font:700 12px/1.4 Consolas,monospace;pointer-events:none">60 FPS</div>
       <div id="killfeed"></div>
 
-      <!-- P1 状态（左下） -->
+      <!-- P1 状态（左下）：只留血条 + 击杀/死亡，不再显示无用的名字/角色标题 -->
       <div class="playerPanel" id="panelP1">
-        <div class="ppHead"><span class="icon" id="p1Icon">⚡</span><span id="p1Name">玩家</span></div>
         <div id="hpBar"><div id="hpFill"></div></div>
         <div class="ppSub" id="p1Sub">击杀 0 · 死亡 0</div>
-        <div class="ppSub pc-only" id="recoverHint" style="color:#a7f3d0;margin-top:2px"></div>
-        <div class="skillBox" id="skP1"><div class="skIcon" id="p1SkIcon">⚡</div><div class="skCd" id="p1SkCd"></div><div class="skCdNum" id="p1SkCdNum"></div><div class="skKey" id="p1SkKey">E</div><div class="skName" id="p1SkName"></div></div>
       </div>
 
       <!-- P2 状态（右下，1V1 显示） -->
       <div class="playerPanel hidden" id="panelP2">
-        <div class="ppHead"><span class="icon" id="p2Icon">🛡️</span><span id="p2Name">对手</span></div>
         <div id="hpBar2"><div id="hpFill2" class="blue"></div></div>
         <div class="ppSub" id="p2Sub">击杀 0 · 死亡 0</div>
-        <div class="skillBox" id="skP2"><div class="skIcon" id="p2SkIcon">🛡️</div><div class="skCd" id="p2SkCd"></div><div class="skCdNum" id="p2SkCdNum"></div><div class="skKey" id="p2SkKey">1</div><div class="skName" id="p2SkName"></div></div>
       </div>
+
+      <!-- 独立小 UI：技能冷却 / 恢复提示，不再塞进大玩家面板 -->
+      <div class="skillBox" id="skP1"><div class="skIcon" id="p1SkIcon">⚡</div><div class="skCd" id="p1SkCd"></div><div class="skCdNum" id="p1SkCdNum"></div><div class="skKey" id="p1SkKey">E</div><div class="skName" id="p1SkName"></div></div>
+      <div class="skillBox hidden" id="skP2"><div class="skIcon" id="p2SkIcon">🛡️</div><div class="skCd" id="p2SkCd"></div><div class="skCdNum" id="p2SkCdNum"></div><div class="skKey" id="p2SkKey">1</div><div class="skName" id="p2SkName"></div></div>
+      <div class="soloHint pc-only" id="recoverHint"></div>
+      <div class="soloHint pc-only hidden" id="recoverHint2"></div>
 
       <div id="hintBar"></div>
     </div>
@@ -1109,7 +1130,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.127 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.128 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1477,8 +1498,12 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         </div>
       </div>
       <div id="weaponRow">
-        <div class="roleRowLabel">武器</div>
+        <div class="roleRowLabel" id="labelWeaponP1">武器</div>
         <div class="roleRow" id="rowWeapon"></div>
+      </div>
+      <div id="weaponRowP2" class="hidden">
+        <div class="roleRowLabel">P2 武器</div>
+        <div class="roleRow" id="rowWeaponP2"></div>
       </div>
       <div id="mapRow" class="hidden">
         <div class="roleRowLabel">战场地图</div>
@@ -1728,7 +1753,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.127</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.128</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1797,6 +1822,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.128</b>　面对面 1V1：P1/P2 可分别选不同武器，各自独立弹匣/换弹/技能冷却/恢复提示 UI，隐藏雷达与视野功能；全模式左下角去掉玩家名称标题、缩成紧凑血条面板；电脑版训练场支持 WASD 移动、鼠标连射、E/空格技能、R 重置靶子</div>
             <div><b style="color:#ffd34d">v2.9.127</b>　电脑版新增「面对面 1V1」同机双人模式（P1 vs P2，不走联机/人机），P1 与 P2 键位均可在设置里分别自定义；面对面不计评级、战绩与每日任务</div>
             <div><b style="color:#ffd34d">v2.9.126</b>　修复同 WiFi 有时搜不到房：新增服务器同出口房间目录，与公共中转双通道发现；同出口自动互通，多出口/代理填相同组名也能发现</div>
             <div><b style="color:#ffd34d">v2.9.125</b>　修复同房两端公共/自建中转不一致互相收不到包；修复5V5快速匹配/私房撞已开局房卡死；修复版本不一致提示被超时文案覆盖；联机提示按实际中转显示</div>
@@ -2006,7 +2032,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script data-keep="1">(function(){var files=[["game-main.js","357237b07e6d"],["game-boot.js","cb57fa0fd82d"],["game-lan.js","ba84965e4b9b"]],ver="2.9.127";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
+<script data-keep="1">(function(){var files=[["game-main.js","20daf86fbf9b"],["game-boot.js","e35ded95c170"],["game-lan.js","2d51805f60b3"]],ver="2.9.128";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
 
 
 
