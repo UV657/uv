@@ -1,8 +1,8 @@
-/* 枪战对决 PWA 缓存 v2.9.132：核心页网络优先 + 503 重试 + 缓存兜底；脚本按「版本+哈希」精确匹配，绝不跨版本复用旧脚本 */
-const CACHE = 'gunfight-core-v3032';
-const VER = '2.9.132';
-const TAG = 'v' + String(VER).replace(/-.*$/, '');
-const HASH = { main: '3896be745564', boot: '51559fe8ea14', lan: 'b99b1b482a38' };
+/* 枪战对决 PWA 缓存 v2.9.133：核心页网络优先 + 503 多重退避重试 + 缓存兜底；脚本按「版本+哈希」精确匹配，绝不跨版本复用旧脚本 */
+const CACHE = 'gunfight-core-v3033';
+const VER = '2.9.133';
+// v2.9.133：跨源兜底改用 main 分支（避免未打 tag 时 raw/jsDelivr 404），脚本内容仍由版本哈希校验
+const HASH = { main: 'c6f7acf80865', boot: 'c7cd311fce4b', lan: 'de62e9fc1ea9' };
 function scriptUrl(file, key){
   const h = HASH[key] || '';
   if(!h || h.indexOf('__GF_') === 0) return './' + file + '?v=' + VER;
@@ -15,7 +15,7 @@ const CORE = [
   scriptUrl('game-boot.js', 'boot'),
   scriptUrl('game-lan.js', 'lan')
 ];
-const RETRY_MS = [0, 350, 900];
+const RETRY_MS = [0, 400, 1000, 2200];
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 function isRetryable(res){ return !res || res.status >= 500 || res.status === 429 || res.status === 408; }
 async function fetchWithRetry(req, init, timeoutMs){
@@ -51,8 +51,8 @@ self.addEventListener('install', (e) => {
     // 镜像站预缓存依次尝试：Altare 主站 → jsDelivr → GitHub Raw → 同源；每个源单独限时，任一成功即写入本站同源精确键
     const ghBases = [
       'https://gunfight.go.altare.global/',
-      'https://gcore.jsdelivr.net/gh/UV657/uv@' + TAG + '/',
-      'https://raw.githubusercontent.com/UV657/uv/' + TAG + '/'
+      'https://gcore.jsdelivr.net/gh/UV657/uv@main/',
+      'https://raw.githubusercontent.com/UV657/uv/main/'
     ];
     for(const u of CORE){
       try{
