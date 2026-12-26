@@ -132,10 +132,10 @@ body:has(.overlay:not(.hidden)) .playerPanel, body.has-overlay .playerPanel{disp
 #panelP2{right:calc(8px + var(--uiGap,10px));bottom:calc(6px + var(--uiGap,10px) * .8);text-align:right}
 #panelP2 #hpBar2{transform:scaleX(-1)} /* P2 血条右起 */
 #hpBar,#hpBar2{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
-#hpFill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffd34d,#ff6b57);transition:width .15s linear}
-#hpFill.blue{background:linear-gradient(90deg,#38b6ff,#4dc3ff)}
+#hpFill,#hpFill2{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffd34d,#ff6b57);transition:width .15s linear}
+#hpFill2{background:linear-gradient(90deg,#38b6ff,#4dc3ff)}
 /* 对局等级改画在画布上：贴在每个角色头顶血条左侧，电脑手机同一处，跟着人走 */
-.ppSub{font-size:10.5px;color:#9fb2d0;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppSub{font-size:10px;color:#9fb2d0;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 独立技能冷却小 UI：不塞进玩家面板，尺寸缩小到 38，紧挨面板外侧 */
 .skillBox{position:absolute;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);overflow:hidden;margin-top:0;z-index:58}
 .skillBox .skIcon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px}
@@ -894,7 +894,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.128</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.129</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1130,7 +1130,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.128 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.129 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1753,7 +1753,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.128</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.129</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1792,6 +1792,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="setSec">战斗辅助</div>
         <div>自动开火 <select id="setAutoFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="off">手动开火</option><option value="on">自动开火</option></select></div>
         <div class="pc-only">长按开火（电脑） <select id="setHoldFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">开启（按住连发）</option><option value="off">关闭（单发，松开再按）</option></select></div>
+        <div class="pc-only">面对面转向灵敏度（越小越细） <input type="range" id="setRotSens" min="10" max="100" value="35" style="width:100%"></div>
         <div>自动瞄准 <select id="setAutoAim" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">开启</option><option value="off">关闭（手动瞄准）</option></select></div>
         <div class="setSec">画面与声音</div>
         <div class="mobile-only">小地图雷达 <select id="setRadarShow" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">显示</option><option value="off">关闭</option></select></div>
@@ -1822,6 +1823,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.129</b>　修复面对面 1V1 P2 血条不显示并给双方血条加数值；训练场武器/角色全部换行展示、角色点选可靠（不再藏在横向滚动条后面）；面对面键盘转向改为轻点微调、长按加速，新增「面对面转向灵敏度」设置</div>
             <div><b style="color:#ffd34d">v2.9.128</b>　面对面 1V1：P1/P2 可分别选不同武器，各自独立弹匣/换弹/技能冷却/恢复提示 UI，隐藏雷达与视野功能；全模式左下角去掉玩家名称标题、缩成紧凑血条面板；电脑版训练场支持 WASD 移动、鼠标连射、E/空格技能、R 重置靶子</div>
             <div><b style="color:#ffd34d">v2.9.127</b>　电脑版新增「面对面 1V1」同机双人模式（P1 vs P2，不走联机/人机），P1 与 P2 键位均可在设置里分别自定义；面对面不计评级、战绩与每日任务</div>
             <div><b style="color:#ffd34d">v2.9.126</b>　修复同 WiFi 有时搜不到房：新增服务器同出口房间目录，与公共中转双通道发现；同出口自动互通，多出口/代理填相同组名也能发现</div>
@@ -2032,7 +2034,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script data-keep="1">(function(){var files=[["game-main.js","20daf86fbf9b"],["game-boot.js","e35ded95c170"],["game-lan.js","2d51805f60b3"]],ver="2.9.128";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
+<script data-keep="1">(function(){var files=[["game-main.js","22b07dc732fd"],["game-boot.js","692c759856ee"],["game-lan.js","75f03ab67fea"]],ver="2.9.129";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
 
 
 
