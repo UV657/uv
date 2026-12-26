@@ -1,8 +1,8 @@
-/* 枪战对决 PWA 缓存 v2.9.131：核心页网络优先 + 503 重试 + 缓存兜底；脚本按「版本+哈希」精确匹配，绝不跨版本复用旧脚本 */
-const CACHE = 'gunfight-core-v3031';
-const VER = '2.9.131';
+/* 枪战对决 PWA 缓存 v2.9.132：核心页网络优先 + 503 重试 + 缓存兜底；脚本按「版本+哈希」精确匹配，绝不跨版本复用旧脚本 */
+const CACHE = 'gunfight-core-v3032';
+const VER = '2.9.132';
 const TAG = 'v' + String(VER).replace(/-.*$/, '');
-const HASH = { main: 'b236ba2e5e97', boot: '64a424cf760d', lan: '1100f9946676' };
+const HASH = { main: 'ea5798926556', boot: '5828238252dc', lan: '2ea5dbb2c101' };
 function scriptUrl(file, key){
   const h = HASH[key] || '';
   if(!h || h.indexOf('__GF_') === 0) return './' + file + '?v=' + VER;

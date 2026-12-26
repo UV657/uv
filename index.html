@@ -833,7 +833,9 @@ body.layout-free #btnFire.on{transform:translate(-50%,-50%) scale(.94) !importan
 .layChip[data-k="panel"]{width:188px;height:46px;border-radius:10px;background:rgba(94,234,212,.14);border-color:rgba(94,234,212,.6);color:#c7fff2;font-size:12px}
 .layChip[data-k="panel2"]{width:188px;height:46px;border-radius:10px;background:rgba(77,195,255,.16);border-color:rgba(77,195,255,.65);color:#bfe9ff;font-size:12px}
 .layChip[data-k="dp"]{width:72px;height:40px;border-radius:10px;background:rgba(255,120,140,.18);border-color:rgba(255,120,140,.7);color:#ffc2cb;font-size:12px}
+.layChip[data-k="fps"]{width:64px;height:28px;border-radius:8px;background:rgba(103,232,249,.15);border-color:rgba(103,232,249,.7);color:#bff4ff;font-size:11px}
 body.layout-free #killfeed{left:var(--lx,72%);top:var(--ly,11%);right:auto;bottom:auto;transform:translate(-50%,-50%);align-items:center}
+body.layout-free #fpsBadge{left:var(--lx,4%) !important;top:var(--ly,3%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
 body.layout-free #panelP1{left:var(--lx,18%) !important;top:var(--ly,13%) !important;bottom:auto !important;transform:translate(-50%,-50%)}
 body.layout-free #deathPanel{left:var(--lx,50%) !important;top:var(--ly,14%) !important;transform:translate(-50%,-50%) !important}
 body.layout-free #netChatBar{left:var(--lx,9%) !important;top:var(--ly,36%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
@@ -916,7 +918,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.131</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.132</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1152,7 +1154,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.131 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.132 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1597,6 +1599,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="layChip mobile-only" id="layFeed" data-k="feed">播报</div>
         <div class="layChip mobile-only" id="layPanel" data-k="panel">血条</div>
         <div class="layChip mobile-only" id="layDp" data-k="dp">观战</div>
+        <div class="layChip mobile-only" id="layFps" data-k="fps">帧率</div>
         <div class="layChip pc-only" id="layPcTop" data-k="top">顶部比分</div>
         <div class="layChip pc-only" id="layPcPanel" data-k="panel">P1 血条</div>
         <div class="layChip pc-only" id="layPcPanel2" data-k="panel2">P2 血条</div>
@@ -1613,6 +1616,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="layChip pc-only" id="layPcView" data-k="view">视野</div>
         <div class="layChip pc-only" id="layPcCmd" data-k="cmd">指挥</div>
         <div class="layChip pc-only" id="layPcDp" data-k="dp">观战</div>
+        <div class="layChip pc-only" id="layPcFps" data-k="fps">帧率</div>
       </div>
       <div class="layBar">
         <button class="btn ghost" id="btnLayReset">恢复默认</button>
@@ -1791,7 +1795,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.131</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.132</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1827,8 +1831,8 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="mobile-only">技能键位置 <select id="setSkillPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="left">开火键旁边</option><option value="right">对角位置</option><option value="joy">贴着摇杆那一侧</option><option value="free">自定义（自己拖）</option></select></div>
         <div class="mobile-only">右摇杆 <select id="setAimStick" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="aim">只瞄准（配合开火键）</option><option value="fire">推开即开火（开火摇杆）</option></select></div>
         <div><button class="btn ghost" id="btnLayout" style="width:100%">调整 UI / 按键布局（可拖动）</button>
-          <div class="pc-only" style="font-size:11.5px;color:#8fa1bf;line-height:1.6;margin-top:4px">电脑端可拖动：顶部比分、P1/P2 血条、技能冷却、恢复提示、弹匣、换弹、击杀播报、雷达、视野、指挥、观战面板；保存后对局内生效。</div>
-          <div class="mobile-only" style="font-size:11.5px;color:#8fa1bf;line-height:1.6;margin-top:4px">手机端可拖动：摇杆、开火、技能、恢复、雷达、视野、换弹、弹匣、✕、指挥、播报、血条、观战面板；保存后对局内生效。</div>
+          <div class="pc-only" style="font-size:11.5px;color:#8fa1bf;line-height:1.6;margin-top:4px">电脑端可拖动：顶部比分、P1/P2 血条、技能冷却、恢复提示、弹匣、换弹、击杀播报、雷达、视野、指挥、观战面板、显示帧率；保存后对局内生效。</div>
+          <div class="mobile-only" style="font-size:11.5px;color:#8fa1bf;line-height:1.6;margin-top:4px">手机端可拖动：摇杆、开火、技能、恢复、雷达、视野、换弹、弹匣、✕、指挥、播报、血条、观战面板、显示帧率；保存后对局内生效。</div>
         </div>
         <div class="setSec">战斗辅助</div>
         <div>自动开火 <select id="setAutoFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="off">手动开火</option><option value="on">自动开火</option></select></div>
@@ -1840,7 +1844,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="mobile-only">雷达大小 <input type="range" id="setRadarSize" min="70" max="180" value="112" style="width:100%"></div>
         <div class="mobile-only">雷达透明度 <input type="range" id="setRadarAlpha" min="35" max="100" value="92" style="width:100%"></div>
         <div class="mobile-only">雷达位置 <select id="setRadarPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="right">右上角</option><option value="left">左上角</option><option value="free">自定义（拖动摆放）</option></select></div>
-        <div class="mobile-only">震动反馈 <select id="setVibe" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.25)"><option value="on">命中/击杀轻微震动</option><option value="off">关闭震动</option></select></div>
+        <div>震动反馈 <select id="setVibe" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.25)"><option value="on">开启（命中/击杀轻微振动或屏幕震动）</option><option value="off">关闭（不振动、不震屏）</option></select></div>
         <div>换弹提示透明度 <input type="range" id="setReloadAlpha" min="30" max="100" value="92" style="width:100%"></div>
         <div>弹匣提示透明度 <input type="range" id="setMagAlpha" min="30" max="100" value="100" style="width:100%"></div>
         <div>音效音量 <input type="range" id="setVol" min="0" max="100" value="50" style="width:100%"></div>
@@ -1864,6 +1868,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.132</b>　手机端训练场新增左侧虚拟摇杆移动 + 右侧独立开火键（自动瞄准最近靶子），并彻底隐藏电脑端键鼠提示文案；显示帧率（FPS）做成可拖动、可保存位置的独立 UI；电脑端设置新增可开关的震动反馈（关闭后不震屏，手机端同时关闭振动）；持续排查并隔离手机端不应出现的电脑版内容</div>
             <div><b style="color:#ffd34d">v2.9.131</b>　电脑版面对面 1V1 长按转向更快（倍率 1.6，默认约 144°/秒，轻点仍微调）；自由布局血条等控件按真实宽高自动夹回屏幕内，不再拖到屏幕外看不见；发现新版本/Service Worker 更新改为底部「立即更新」提示，不再在输密码或对局中途自动刷新；强化开发者工具防护（debugger 计时反调试、停靠视口检测阈值收紧、部署版自防御+反调试卷强化混淆）</div>
             <div><b style="color:#ffd34d">v2.9.130</b>　修复面对面 1V1 中 P2 子弹有时被 P1 单人视野过滤而完全不显示；电脑端 UI 全面支持自定义（顶部比分、P1/P2 血条、技能冷却、恢复提示、弹匣、换弹、击杀播报、雷达、视野、指挥、观战面板均可拖动保存）；加强源码保护（拦截更多开发者工具快捷键、检测到开发者工具打开时全屏遮罩提示、关闭后自动恢复）；同步更新玩法说明</div>
             <div><b style="color:#ffd34d">v2.9.129</b>　修复面对面 1V1 P2 血条不显示并给双方血条加数值；训练场武器/角色全部换行展示、角色点选可靠（不再藏在横向滚动条后面）；面对面键盘转向改为轻点微调、长按加速，新增「面对面转向灵敏度」设置</div>
@@ -2077,7 +2082,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script data-keep="1">(function(){var files=[["game-main.js","b236ba2e5e97"],["game-boot.js","64a424cf760d"],["game-lan.js","1100f9946676"]],ver="2.9.131";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
+<script data-keep="1">(function(){var files=[["game-main.js","ea5798926556"],["game-boot.js","5828238252dc"],["game-lan.js","2ea5dbb2c101"]],ver="2.9.132";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
 
 
 
