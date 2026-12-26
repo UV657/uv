@@ -512,7 +512,7 @@ body.skill-joy-r #btnSkill{right:24px !important;left:auto !important;bottom:aut
 body.skill-free #btnSkill{left:var(--skx,80%) !important;top:var(--sky,72%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%)}
 /* 布局编辑层 */
 #layoutScreen{justify-content:flex-start !important;padding:0}
-.layStage{position:relative;width:100vw;height:100vh;height:100dvh;background:radial-gradient(circle at 30% 70%,rgba(40,80,150,.18),transparent 60%)}
+.layStage{position:relative;width:100vw;height:100vh;height:100dvh;background:radial-gradient(circle at 30% 70%,rgba(40,80,150,.18),transparent 60%);user-select:none;-webkit-user-select:none}
 /* 编辑层的按钮条放顶部居中：底部要留给开火/技能/恢复，放底部会挡拖拽 */
 .layBar{position:fixed;left:50%;top:8px;transform:translateX(-50%);width:min(280px,80vw);padding:5px 8px;display:flex;gap:8px;
   background:rgba(8,14,26,.9);border:1px solid rgba(120,155,215,.28);border-radius:14px;z-index:64;pointer-events:none;
@@ -870,6 +870,27 @@ body.layout-free #viewPad{left:var(--lx,50%) !important;top:var(--ly,76%) !impor
 body.cmd-placing #game{cursor:crosshair}
 #cmdPlaceTip{position:fixed;left:50%;top:calc(70px + var(--uiGap,10px));transform:translateX(-50%);z-index:90;padding:8px 16px;border-radius:999px;background:rgba(6,25,40,.96);border:1px solid rgba(103,232,249,.8);color:#c9f7ff;font-size:12.5px;font-weight:800;letter-spacing:.5px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .layChip[data-k="view"]{width:62px;height:42px;border-radius:12px;background:rgba(103,232,249,.18);border-color:rgba(103,232,249,.75);color:#bff4ff;font-size:12px}
+/* ===== v2.9.130：电脑端全 UI 自由布局（拖动后写入 --lx/--ly，P1/P2 独立） ===== */
+.layChip[data-k="panel2"]{width:86px;height:44px;border-radius:10px;background:rgba(77,195,255,.16);border-color:rgba(77,195,255,.65);color:#bfe9ff;font-size:12px}
+.layChip[data-k="top"]{width:96px;height:40px;border-radius:10px;background:rgba(255,211,77,.16);border-color:rgba(255,211,77,.65);color:#ffe9a8;font-size:12px}
+.layChip[data-k="sk1"],.layChip[data-k="sk2"]{width:52px;height:52px;border-radius:12px;background:rgba(255,211,77,.26);border-color:rgba(255,211,77,.8);color:#ffe9a8;font-size:12px}
+.layChip[data-k="rec1"],.layChip[data-k="rec2"]{width:66px;height:34px;border-radius:9px;background:rgba(134,239,172,.22);border-color:rgba(134,239,172,.75);color:#d9ffe7;font-size:11px}
+.layChip[data-k="reload2"],.layChip[data-k="mag2"]{width:78px;height:38px;border-radius:10px;background:rgba(103,232,249,.18);border-color:rgba(103,232,249,.7);color:#bff4ff;font-size:11px}
+body:not(.is-touch).layout-free #topbar{left:var(--lx,50%) !important;top:var(--ly,4.5%) !important;right:auto !important;bottom:auto !important;width:auto !important;max-width:min(90vw,460px);justify-content:center !important;gap:14px !important;padding:6px 12px !important;border-radius:12px;background:rgba(10,16,30,.52);border:1px solid rgba(255,255,255,.08);transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #panelP1{left:var(--lx,9%) !important;top:var(--ly,94.5%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-48%) !important}
+body:not(.is-touch).layout-free #panelP2{left:var(--lx,91%) !important;top:var(--ly,94.5%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-48%) !important}
+body:not(.is-touch).layout-free #skP1{left:var(--lx,19.7%) !important;top:var(--ly,94%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #skP2{left:var(--lx,80.3%) !important;top:var(--ly,94%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #recoverHint{left:var(--lx,24.5%) !important;top:var(--ly,93.5%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #recoverHint2{left:var(--lx,75.5%) !important;top:var(--ly,93.5%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #reloadUI{left:var(--lx,6%) !important;top:var(--ly,81.5%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #reloadUI2{left:var(--lx,94%) !important;top:var(--ly,81.5%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #magUI{left:var(--lx,6.5%) !important;top:var(--ly,89%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #magUI2{left:var(--lx,93.5%) !important;top:var(--ly,89%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #killfeed{left:var(--lx,88%) !important;top:var(--ly,11.5%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #deathPanel{left:var(--lx,50%) !important;top:var(--ly,17%) !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #netChatBar{left:var(--lx,4.8%) !important;top:var(--ly,29%) !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
+body:not(.is-touch).layout-free #viewPad{left:var(--lx,50%) !important;top:var(--ly,85%) !important;bottom:auto !important;transform:translate(-50%,-50%) !important}
 @media (orientation:landscape) and (max-height:520px){
   body.is-touch:not(.layout-free) #netChatBar{left:142px !important;top:30% !important;}
 }
@@ -894,7 +915,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.129</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.130</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1130,7 +1151,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.129 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.130 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1558,23 +1579,39 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
 
-    <!-- 手机端控件布局编辑：摇杆、开火、技能、恢复、雷达、退出键都能拖 -->
+    <!-- 全端 UI 布局编辑：手机拖触控键，电脑拖 HUD（P1/P2 血条/技能/弹匣/换弹/恢复/顶部比分等） -->
     <div class="overlay hidden" id="layoutScreen">
-      <div class="layTip">按住任意控件拖动，摆成顺手的位置后点保存<br><span style="font-size:11px;color:#7d8aa8">局内 UI 都能拖：摇杆 / 开火 / 技能 / 恢复 / 雷达 / 视野 / 换弹 / 弹匣 / ✕ / 指挥 / 击杀播报 / 血条 / 观战面板</span></div>
+      <div class="layTip">按住任意控件拖动，摆成顺手的位置后点保存<br><span style="font-size:11px;color:#7d8aa8">手机端：摇杆 / 开火 / 技能 / 恢复 / 雷达 / 视野 / 换弹 / 弹匣 / ✕ / 指挥 / 播报 / 血条 / 观战<br>电脑端：顶部比分 / P1·P2 血条 / P1·P2 技能冷却 / 恢复提示 / 弹匣 / 换弹 / 击杀播报 / 雷达 / 视野 / 指挥 / 观战面板</span></div>
       <div class="layStage" id="layStage">
-        <div class="layChip" id="layJoy" data-k="joy">摇杆</div>
-        <div class="layChip" id="layFire" data-k="fire">开火</div>
-        <div class="layChip" id="laySkill" data-k="skill">技</div>
-        <div class="layChip" id="layRecover" data-k="recover">恢</div>
-        <div class="layChip" id="layRadar" data-k="radar">雷达</div>
-        <div class="layChip" id="layReload" data-k="reload">换弹</div>
-        <div class="layChip" id="layMag" data-k="mag">弹匣</div>
-        <div class="layChip" id="layExit" data-k="exit">✕</div>
-        <div class="layChip" id="layView" data-k="view">视野</div>
-        <div class="layChip" id="layCmd" data-k="cmd">指挥</div>
-        <div class="layChip" id="layFeed" data-k="feed">播报</div>
-        <div class="layChip" id="layPanel" data-k="panel">血条</div>
-        <div class="layChip" id="layDp" data-k="dp">观战</div>
+        <div class="layChip mobile-only" id="layJoy" data-k="joy">摇杆</div>
+        <div class="layChip mobile-only" id="layFire" data-k="fire">开火</div>
+        <div class="layChip mobile-only" id="laySkill" data-k="skill">技</div>
+        <div class="layChip mobile-only" id="layRecover" data-k="recover">恢</div>
+        <div class="layChip mobile-only" id="layRadar" data-k="radar">雷达</div>
+        <div class="layChip mobile-only" id="layReload" data-k="reload">换弹</div>
+        <div class="layChip mobile-only" id="layMag" data-k="mag">弹匣</div>
+        <div class="layChip mobile-only" id="layExit" data-k="exit">✕</div>
+        <div class="layChip mobile-only" id="layView" data-k="view">视野</div>
+        <div class="layChip mobile-only" id="layCmd" data-k="cmd">指挥</div>
+        <div class="layChip mobile-only" id="layFeed" data-k="feed">播报</div>
+        <div class="layChip mobile-only" id="layPanel" data-k="panel">血条</div>
+        <div class="layChip mobile-only" id="layDp" data-k="dp">观战</div>
+        <div class="layChip pc-only" id="layPcTop" data-k="top">顶部比分</div>
+        <div class="layChip pc-only" id="layPcPanel" data-k="panel">P1 血条</div>
+        <div class="layChip pc-only" id="layPcPanel2" data-k="panel2">P2 血条</div>
+        <div class="layChip pc-only" id="layPcSk1" data-k="sk1">P1 技能</div>
+        <div class="layChip pc-only" id="layPcSk2" data-k="sk2">P2 技能</div>
+        <div class="layChip pc-only" id="layPcRec1" data-k="rec1">P1 恢复</div>
+        <div class="layChip pc-only" id="layPcRec2" data-k="rec2">P2 恢复</div>
+        <div class="layChip pc-only" id="layPcReload" data-k="reload">P1 换弹</div>
+        <div class="layChip pc-only" id="layPcReload2" data-k="reload2">P2 换弹</div>
+        <div class="layChip pc-only" id="layPcMag" data-k="mag">P1 弹匣</div>
+        <div class="layChip pc-only" id="layPcMag2" data-k="mag2">P2 弹匣</div>
+        <div class="layChip pc-only" id="layPcFeed" data-k="feed">击杀播报</div>
+        <div class="layChip pc-only" id="layPcRadar" data-k="radar">雷达</div>
+        <div class="layChip pc-only" id="layPcView" data-k="view">视野</div>
+        <div class="layChip pc-only" id="layPcCmd" data-k="cmd">指挥</div>
+        <div class="layChip pc-only" id="layPcDp" data-k="dp">观战</div>
       </div>
       <div class="layBar">
         <button class="btn ghost" id="btnLayReset">恢复默认</button>
@@ -1753,7 +1790,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.129</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.130</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1788,7 +1825,10 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         </select></div>
         <div class="mobile-only">技能键位置 <select id="setSkillPos" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="left">开火键旁边</option><option value="right">对角位置</option><option value="joy">贴着摇杆那一侧</option><option value="free">自定义（自己拖）</option></select></div>
         <div class="mobile-only">右摇杆 <select id="setAimStick" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="aim">只瞄准（配合开火键）</option><option value="fire">推开即开火（开火摇杆）</option></select></div>
-        <div class="mobile-only"><button class="btn ghost" id="btnLayout" style="width:100%">调整按键 / 雷达 / 换弹提示位置（可拖动）</button></div>
+        <div><button class="btn ghost" id="btnLayout" style="width:100%">调整 UI / 按键布局（可拖动）</button>
+          <div class="pc-only" style="font-size:11.5px;color:#8fa1bf;line-height:1.6;margin-top:4px">电脑端可拖动：顶部比分、P1/P2 血条、技能冷却、恢复提示、弹匣、换弹、击杀播报、雷达、视野、指挥、观战面板；保存后对局内生效。</div>
+          <div class="mobile-only" style="font-size:11.5px;color:#8fa1bf;line-height:1.6;margin-top:4px">手机端可拖动：摇杆、开火、技能、恢复、雷达、视野、换弹、弹匣、✕、指挥、播报、血条、观战面板；保存后对局内生效。</div>
+        </div>
         <div class="setSec">战斗辅助</div>
         <div>自动开火 <select id="setAutoFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="off">手动开火</option><option value="on">自动开火</option></select></div>
         <div class="pc-only">长按开火（电脑） <select id="setHoldFire" style="width:100%;padding:6px;border-radius:6px;background:#1a2340;color:#fff;border:1px solid rgba(255,255,255,.2)"><option value="on">开启（按住连发）</option><option value="off">关闭（单发，松开再按）</option></select></div>
@@ -1823,6 +1863,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.130</b>　修复面对面 1V1 中 P2 子弹有时被 P1 单人视野过滤而完全不显示；电脑端 UI 全面支持自定义（顶部比分、P1/P2 血条、技能冷却、恢复提示、弹匣、换弹、击杀播报、雷达、视野、指挥、观战面板均可拖动保存）；加强源码保护（拦截更多开发者工具快捷键、检测到开发者工具打开时全屏遮罩提示、关闭后自动恢复）；同步更新玩法说明</div>
             <div><b style="color:#ffd34d">v2.9.129</b>　修复面对面 1V1 P2 血条不显示并给双方血条加数值；训练场武器/角色全部换行展示、角色点选可靠（不再藏在横向滚动条后面）；面对面键盘转向改为轻点微调、长按加速，新增「面对面转向灵敏度」设置</div>
             <div><b style="color:#ffd34d">v2.9.128</b>　面对面 1V1：P1/P2 可分别选不同武器，各自独立弹匣/换弹/技能冷却/恢复提示 UI，隐藏雷达与视野功能；全模式左下角去掉玩家名称标题、缩成紧凑血条面板；电脑版训练场支持 WASD 移动、鼠标连射、E/空格技能、R 重置靶子</div>
             <div><b style="color:#ffd34d">v2.9.127</b>　电脑版新增「面对面 1V1」同机双人模式（P1 vs P2，不走联机/人机），P1 与 P2 键位均可在设置里分别自定义；面对面不计评级、战绩与每日任务</div>
@@ -2034,7 +2075,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script data-keep="1">(function(){var files=[["game-main.js","22b07dc732fd"],["game-boot.js","692c759856ee"],["game-lan.js","75f03ab67fea"]],ver="2.9.129";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
+<script data-keep="1">(function(){var files=[["game-main.js","2169611517be"],["game-boot.js","e58dd0f5919c"],["game-lan.js","8b96579b4887"]],ver="2.9.130";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
 
 
 
