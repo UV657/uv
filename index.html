@@ -882,7 +882,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   <div style="position:absolute;top:0;bottom:0;right:20px;width:1px;background:linear-gradient(180deg,transparent,#4dc3ff44,transparent)"></div>
   <!-- 角标 -->
   <div style="position:absolute;top:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">TACTICAL OPS</div>
-  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.124</div>
+  <div style="position:absolute;top:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:3px">v2.9.126</div>
   <div style="position:absolute;bottom:30px;left:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px">SECURE CONNECTION</div>
   <div style="position:absolute;bottom:30px;right:30px;font-size:10px;color:#4dc3ff88;letter-spacing:2px" id="splashPct">0%</div>
   <!-- Logo -->
@@ -1106,7 +1106,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <div class="admTop">
           <div>
             <div class="admT">管理终端</div>
-            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.124 · 与游戏同步</span></div>
+            <div class="admTSub">GUNFIGHT ARENA · 运营后台 · <span id="admVer">v2.9.126 · 与游戏同步</span></div>
           </div>
           <div style="display:flex;gap:8px;flex:none">
             <button class="btn ghost" id="btnAdminFull" style="padding:7px 12px;font-size:12px">全屏</button>
@@ -1557,7 +1557,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       <div class="netWrap">
         <div class="netTitle">联机对战</div>
         <div style="font-size:12px;font-weight:700;color:#5eead4;margin:2px 0 4px;letter-spacing:.5px">在学校游玩时使用局域网</div>
-        <div class="netHint" id="netHint">和真人对枪 · 公共中转，无需服务器</div>
+        <div class="netHint" id="netHint">和真人对枪 · 自动选择中转</div>
         <div class="rowBtns" style="margin-bottom:8px">
           <button class="btn ghost netModeChip sel" id="netMode1v1" style="font-size:13px">1V1 单挑</button>
           <button class="btn ghost netModeChip" id="netMode2v2" style="font-size:13px">2V2 组队</button>
@@ -1723,7 +1723,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
       </div>
     </div>
     <div class="overlay hidden" id="settingsScreen">
-      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.124</span></div>
+      <div class="title">自定义设置 <span id="verTag" style="font-size:11px;color:#7d8aa8;font-weight:400;display:block;margin-top:2px">v2.9.126</span></div>
       <div class="rowBtns" style="justify-content:center;flex-wrap:wrap;margin:2px auto 8px;max-width:320px;width:100%">
         <button class="btn" id="btnSettingsDoneTop">完成</button>
         <button class="btn ghost" id="btnSettingsExitTop">退出</button>
@@ -1790,6 +1790,8 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
         <button class="btn" id="btnDeleteAccount" style="width:100%;margin-top:8px;padding:7px;font-size:12px;background:#4a1f28;color:#ffb3bd;border-color:rgba(255,120,140,.35)">注销账号（清除本机全部数据）</button>
         <div id="historyBox" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
           <div style="font-size:13px;font-weight:800;color:#67e8f9;margin-bottom:6px">修改历史</div>
+            <div><b style="color:#ffd34d">v2.9.126</b>　修复同 WiFi 有时搜不到房：新增服务器同出口房间目录，与公共中转双通道发现；同出口自动互通，多出口/代理填相同组名也能发现</div>
+            <div><b style="color:#ffd34d">v2.9.125</b>　修复同房两端公共/自建中转不一致互相收不到包；修复5V5快速匹配/私房撞已开局房卡死；修复版本不一致提示被超时文案覆盖；联机提示按实际中转显示</div>
             <div><b style="color:#ffd34d">v2.9.124</b>　修复管理终端登录过期后仍显示后台但无法保存，现会自动校验令牌并提示重新登录</div>
             <div><b style="color:#ffd34d">v2.9.123</b>　修复 5V5 刚退出立刻进新房握手偶发失败、房主点开战无提示；修复房主中途退出被误判成挂机，结算页改为提示房主已离开并提前结束</div>
             <div><b style="color:#ffd34d">v2.9.122</b>　修复局域网 5V5 点进已关闭房间后超时状态残留、提示串成在线 1V1、局域网页签丢失并吞掉下一次建房/加入；修复 5V5 换房首次操作被自身离房序号取消</div>
@@ -1996,7 +1998,7 @@ body.net-lan-mode #btnNetQuick,body.net-lan-mode #netBtnRow,body.net-lan-mode #n
   </div>
 </div>
 
-<script data-keep="1">(function(){var files=[["game-main.js","9237a47e4799"],["game-boot.js","05517b1572f6"],["game-lan.js","10132420d639"]],ver="2.9.124";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
+<script data-keep="1">(function(){var files=[["game-main.js","64401ef6d394"],["game-boot.js","8f1905ebe42d"],["game-lan.js","5e998aff0f1e"]],ver="2.9.126";var gh=/github\.io$/i.test(location.hostname);var alt="https://gunfight.go.altare.global/";var tag=String(ver).replace(/-.*$/,"");var wantVer=/^v/.test(String(ver))?String(ver):("v"+ver);var cdn="https://gcore.jsdelivr.net/gh/UV657/uv@v"+tag+"/";var raw="https://raw.githubusercontent.com/UV657/uv/v"+tag+"/";var fi=0;function hexOf(d){var a=new Uint8Array(d),h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h;}function runCode(code,f){var s=document.createElement("script");s.setAttribute("data-gf-loaded",f);s.textContent=code+"\n//# sourceURL="+f;document.head.appendChild(s);}function verify(txt,h){if(!h)return Promise.resolve(txt);try{if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(txt);var b=new TextEncoder().encode(txt);return crypto.subtle.digest("SHA-256",b).then(function(d){var hx=hexOf(d);if(hx.slice(0,h.length)!==h)throw new Error("hash mismatch");return txt;});}catch(e){return Promise.reject(e);}}function fetchOne(u,h,ms){return new Promise(function(res,rej){var done=false,ctl=null,timer=setTimeout(function(){if(done)return;done=true;try{if(ctl)ctl.abort();}catch(e){}rej(new Error("timeout"));},ms);var opt={cache:"default"};try{if(typeof AbortController!=="undefined"){ctl=new AbortController();opt.signal=ctl.signal;}}catch(e){}if(u.indexOf("./")===0&&navigator.onLine===false){clearTimeout(timer);done=true;rej(new Error("offline"));return;}fetch(u,opt).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text();}).then(function(txt){return verify(txt,h);}).then(function(txt){if(done)return;done=true;clearTimeout(timer);try{runCode(txt,h?u:u);if(!(typeof CFG!=="undefined"&&CFG.version===wantVer))throw new Error("version mismatch");res();}catch(e){rej(e);}},function(e){if(done)return;done=true;clearTimeout(timer);rej(e);});});}function nextFile(){if(fi>=files.length){try{document.documentElement.setAttribute("data-gf-ready","1");}catch(e){}return;}var e=files[fi++],f=e[0],h=e[1]||"";var q="?v="+encodeURIComponent(ver)+(h?"&h="+h:"");if(!gh){var s=document.createElement("script");s.async=false;s.src="./"+f+q;s.onerror=function(){try{s.remove();}catch(e){}nextFile();};s.onload=function(){nextFile();};document.head.appendChild(s);return;}var off=(navigator.onLine===false);var srcs=off?[["./"+f+q,25000]]:[[alt+f+q,6500],[cdn+f+q,10000],[raw+f+q,16000],["./"+f+q,22000]];var si=0;function tryNext(){if(si>=srcs.length){try{console.error("[loader] 所有源均加载失败:",f);}catch(e){}nextFile();return;}var it=srcs[si++];fetchOne(it[0],h,it[1]).then(function(){nextFile();},function(err){try{console.warn("[loader] 源不可用，切换下一个:",it[0],err&&err.message);}catch(e){}tryNext();});}tryNext();}nextFile();})();</script>
 
 
 
