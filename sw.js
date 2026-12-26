@@ -2,7 +2,7 @@
 const CACHE = 'gunfight-core-v3032';
 const VER = '2.9.132';
 const TAG = 'v' + String(VER).replace(/-.*$/, '');
-const HASH = { main: 'ea5798926556', boot: '5828238252dc', lan: '2ea5dbb2c101' };
+const HASH = { main: '3896be745564', boot: '51559fe8ea14', lan: 'b99b1b482a38' };
 function scriptUrl(file, key){
   const h = HASH[key] || '';
   if(!h || h.indexOf('__GF_') === 0) return './' + file + '?v=' + VER;
